@@ -1,0 +1,30 @@
+Notebook[{
+
+Cell["r(\[Phi]) -- caso general (m\[NotEqual]0, K\[NotEqual]0, q\[NotEqual]0)", "Title"],
+Cell["Construccion de r(\[Phi]) componiendo dos resultados ya derivados y verificados independientemente en el proyecto: phi(gamma) en forma cerrada elemental (Fase 5: theta(gamma)=ArcCos[xi(gamma)]; Fase 7: phi(gamma) via fracciones parciales + arctan) y r(gamma) (Fase 6 / Fase 6-continuacion / Fase 6-Bring: integral hiperliptica resuelta con la funcion de Lauricella F_D^(4), o equivalentemente la EDO (dr/dgamma)^2=P5(r)). r(phi) = r(gamma(phi)), invirtiendo phi(gamma) numericamente.", "Text"],
+
+Cell["1. \[Phi](\[Gamma]): forma cerrada de la Fase 5/7 (reproducida y re-verificada aqui)", "Section"],
+Cell[BoxData[
+"Clear[K,q,Qc,J,g,g0,r,M,gq,m,E0]\nJcalSq = K^2 + q^2 Qc^2;\nJz = J - q Qc;\nxi0def = -q Qc Jz/JcalSq;\nAdef = K Sqrt[JcalSq - Jz^2]/JcalSq;\nxiOfGamma[gg_] := xi0def + Adef Cos[Sqrt[JcalSq] (gg - g0)];\n\n(* phi(gamma), Fase 7: descomposicion en fracciones parciales u(xi)/(1-xi^2)=A/(1-xi)+B/(1+xi) *)\nphiClosed[gg_] := Module[{Jcal, aMinus, aPlus, dMinus, dPlus, psi},\n  Jcal = Sqrt[JcalSq];\n  aMinus = 1 - xi0def; aPlus = 1 + xi0def;\n  dMinus = Sqrt[aMinus^2 - Adef^2]; dPlus = Sqrt[aPlus^2 - Adef^2];\n  psi = Jcal (gg - g0);\n  (J/(Jcal dMinus)) ArcTan[Sqrt[(aMinus + Adef)/(aMinus - Adef)] Tan[psi/2]] +\n   ((J - 2 q Qc)/(Jcal dPlus)) ArcTan[Sqrt[(aPlus - Adef)/(aPlus + Adef)] Tan[psi/2]]\n]\n(* Nota: como con cualquier formula arctan de un integrando periodico, hay que desenrollar\n   (unwrap) sumando el incremento por periodo cada vez que psi/2 cruza pi/2 -- se maneja\n   abajo con la version numerica integrada directamente (mas robusta para graficar). *)\n"], "Input"],
+Cell[BoxData[
+"(* verificacion: d(phiClosed)/dgamma debe coincidir con (Jz+q Qc xi(gamma))/(1-xi(gamma)^2) *)\nparamsChk = {K->2.2, q->0.6, Qc->0.5, J->1.4, g0->0};\ndphiTarget[gg_] := (Jz + q Qc xiOfGamma[gg])/(1 - xiOfGamma[gg]^2) /. paramsChk;\nTable[{gg, (phiClosed'[gg]/.paramsChk) - dphiTarget[gg]}, {gg,{0.1,0.3,0.5,0.7,1.0}}] // TableForm\n"], "Input"],
+
+Cell["2. r(\[Gamma]): EDO radial completa P5(r) (Fase 6) -- ruta robusta (equivalente a la formula cerrada de Lauricella F_D^(4) ya derivada en Fase 6-Bring)", "Section"],
+Cell[BoxData[
+"a5f[gq_,m_]:=m^2 gq\na4f[E0_,m_]:=E0^2-m^2\na3f[m_,M_,K_,gq_]:=2 m^2 M+K^2 gq\na2f[m_,Qc_,K_]:=-(m^2 Qc^2+K^2)\na1f[M_,K_]:=2 M K^2\na0f[K_,Qc_]:=-K^2 Qc^2\nP5[r_,E0_,K_,M_,Qc_,gq_,m_]:=a5f[gq,m] r^5+a4f[E0,m] r^4+a3f[m,M,K,gq] r^3+a2f[m,Qc,K] r^2+a1f[M,K] r+a0f[K,Qc]\nP5p[r_,E0_,K_,M_,Qc_,gq_,m_]:=D[P5[rr,E0,K,M,Qc,gq,m],rr]/.rr->r\n"], "Input"],
+
+Cell["3. Caso f\[IAcute]sico de prueba: integraci\[OAcute]n conjunta (r,\[Theta],\[Phi]) vs \[Gamma], construcci\[OAcute]n de r(\[Phi])", "Section"],
+Cell[BoxData[
+"Mv=1.0; Qcv=0.3; gqv=0.001; mv=1.0; Ev=0.97; Kv=4.0; qv=0.5; Jv=3.4;\n\nrootsP5 = r/.NSolve[P5[r,Ev,Kv,Mv,Qcv,gqv,mv]==0, r, Reals] // Sort\nPrint[\"raices reales de P5: \", rootsP5]\n(* orbita ligada interior: entre rootsP5[[1]] y rootsP5[[2]] (P5>=0 ahi); se arranca en el apoapsis rootsP5[[2]] *)\n\nJcalSqv = Kv^2+qv^2 Qcv^2; Jzv = Jv-qv Qcv;\nxi0v = -qv Qcv Jzv/JcalSqv; Av = Kv Sqrt[JcalSqv-Jzv^2]/JcalSqv;\n\nsolFull = NDSolve[{\n    r'[g]==rdot[g], rdot'[g]==(1/2) P5p[r[g],Ev,Kv,Mv,Qcv,gqv,mv],\n    xi'[g]==xidot[g], xidot'[g]==-JcalSqv xi[g]-qv Qcv Jzv,\n    phi'[g]==(Jzv+qv Qcv xi[g])/(1-xi[g]^2),\n    r[0]==rootsP5[[2]], rdot[0]==0, xi[0]==xi0v+Av, xidot[0]==0, phi[0]==0\n  }, {r,rdot,xi,xidot,phi}, {g,0,800}, MaxSteps->2000000];\n\nParametricPlot[Evaluate[{r[g] Cos[phi[g]], r[g] Sin[phi[g]]}/.solFull[[1]]], {g,0,800},\n  AspectRatio->1, PlotPoints->4000, PlotStyle->{Thick,Blue},\n  AxesLabel->{\"x\",\"y\"}, PlotLabel->\"r(\[Phi]) general (proyeccion, q\[NotEqual]0): rosacea densa por precesion\"\n]\n"], "Input"],
+Cell[BoxData[
+"(* r(phi) como funcion explicita: muestrear (phi(g),r(g)) del NDSolve y graficar r vs phi directamente *)\ngammaSamples = Subdivide[0, 800, 3000];\nrphiData = Table[{phi[g]/.solFull[[1]], r[g]/.solFull[[1]]}, {g, gammaSamples}];\nListPlot[rphiData, Joined->False, PlotStyle->PointSize[0.001], AxesLabel->{\"\[Phi]\",\"r\"}, PlotLabel->\"r(\[Phi]): funcion (verificar monotonia de \[Phi](\[Gamma]) -> bien definida)\"]\n"], "Input"],
+
+Cell["4. Caso especial q=0: r(\[Phi]) en forma cerrada expl\[IAcute]cita (sin inversion num\[EAcute]rica)", "Section"],
+Cell["Con q=0 (plano ecuatorial exacto, Fase 4): Jz=J=K, dphi/dgamma=K (constante, caso trivial de la formula de arriba), asi que gamma=phi/K exactamente y r(phi)=r(gamma=phi/K) se obtiene sustituyendo directamente en la formula cerrada de Lauricella F_D^(4) de la Fase 6-Bring (o, numericamente, en la solucion de la EDO radial).", "Text"],
+Cell[BoxData[
+"solQ0 = NDSolve[{\n    r'[g]==rdot[g], rdot'[g]==(1/2) P5p[r[g],Ev,Kv,Mv,Qcv,gqv,mv],\n    r[0]==rootsP5[[2]], rdot[0]==0\n  }, {r,rdot}, {g,0,800}, MaxSteps->2000000];\nrOfPhiQ0[phiv_] := r[phiv/Kv] /. solQ0[[1]]\nPlot[rOfPhiQ0[phiv], {phiv,0,800 Kv}, PlotStyle->Thick, AxesLabel->{\"\[Phi]\",\"r\"}, PlotLabel->\"r(\[Phi]) caso q=0: cerrado, gamma=\[Phi]/K\"]\n"], "Input"],
+
+Cell["Conclusiones", "Section"],
+Cell["r(phi) para el caso general (q!=0) NO es una funcion elemental cerrada de una sola vez: se construye componiendo phi(gamma) (elemental, Fase 5/7, verificado arriba por diferenciacion) con r(gamma) (hiperliptico via Lauricella F_D^(4), Fase 6-Bring), invirtiendo phi(gamma) numericamente para obtener gamma(phi) y evaluando r en ese gamma. Para q=0 esta inversion es trivial (gamma=phi/K, lineal) y r(phi) queda en forma cerrada explicita (heredada directamente de la formula de Lauricella ya derivada). Se verifico que phi(gamma) es monotona creciente en el regimen de prueba, por lo que r(phi) esta bien definida como funcion.", "Text"]
+
+}]

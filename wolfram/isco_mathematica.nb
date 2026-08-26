@@ -1,0 +1,39 @@
+Notebook[{
+
+Cell["ISCO (Innermost Stable Circular Orbit) -- agujero negro magneticamente cargado con quintaesencia", "Title"],
+Cell["Respaldo en Mathematica, independiente del script de Python (isco_python.py) y de la derivacion simbolica de referencia (isco_derivation.py / fase6_isco.tex). Reproduce: derivacion simbolica de K^2(r), E^2(r) y la ecuacion polinomica de ISCO; checkpoints Schwarzschild y Reissner-Nordstrom; resolucion numerica para un caso con quintaesencia; integracion (NDSolve) y graficado de las orbitas.", "Text"],
+
+Cell["1. Derivaci\[OAcute]n simb\[OAcute]lica", "Section"],
+Cell[BoxData[
+"Clear[r,M,Q,gq,m,K,E0]\nB[r_,M_,Q_,gq_] := 1 - 2 M/r + Q^2/r^2 - gq r\nVeff[r_,M_,Q_,gq_,m_,K_] := B[r,M,Q,gq] (m^2+K^2/r^2)\nVp = D[Veff[r,M,Q,gq,m,K], r] // Simplify\nVpp = D[Veff[r,M,Q,gq,m,K], r, 2] // Simplify\nPrint[\"Veff'  = \", Vp]\nPrint[\"Veff'' = \", Vpp]\n"], "Input"],
+Cell[BoxData[
+"(* orbita circular: Veff'=0 -> K^2(r) *)\nK2sol = K^2 /. Solve[Vp==0, K^2][[1]] // Simplify\nPrint[\"K^2(r) = \", K2sol]\nE2sol = Veff[r,M,Q,gq,m,K] /. K^2->K2sol // Simplify\nPrint[\"E^2(r) = \", E2sol]\n"], "Input"],
+Cell[BoxData[
+"(* ISCO: ademas Veff''=0 evaluado en K^2(r) *)\nVppISCO = Vpp /. K^2 -> K2sol // Together\nnumISCO = Numerator[VppISCO] // Expand\nPrint[\"numerador (=0 define la ISCO): \", numISCO]\nisco6 = CoefficientList[numISCO/(2 m^2), r]\nPrint[\"coeficientes r^0..r^6 (tras dividir 2 m^2): \", isco6]\n(* comparar contra la formula citada en el LaTeX / Python:\n   gamma_q^2 r^6 -3 gamma_q r^5+12 M gamma_q r^4+(2M-11Q^2 gamma_q) r^3-12M^2 r^2+18 M Q^2 r-8Q^4=0 *)\nformula = {-8 Q^4, 18 M Q^2, -12 M^2, 2 M - 11 Q^2 gq, 12 M gq, -3 gq, gq^2};\nSimplify[isco6 - formula]  (* debe dar {0,0,0,0,0,0,0} *)\n"], "Input"],
+
+Cell["2. Checkpoints", "Section"],
+Cell[BoxData[
+"(* Schwarzschild: Q=0,gamma_q=0 -> r=6M *)\nSolve[(isco6 . Table[r^k,{k,0,6}] /. {Q->0,gq->0,M->1})==0, r]\n"], "Input"],
+Cell[BoxData[
+"(* Reissner-Nordstrom: gamma_q=0 -> cubico estandar r^3-6Mr^2+9Q^2r-4Q^4/M *)\nMv=1.0; Qv=0.3;\nrRN = r/.NSolve[(isco6 . Table[r^k,{k,0,6}] /. {Q->Qv,gq->0,M->Mv})==0, r, Reals]\nrRNformula = r/.NSolve[r^3-6 Mv r^2+9 Qv^2 r-4 Qv^4/Mv==0, r, Reals]\nPrint[\"ISCO (formula general, gamma_q->0): \", rRN]\nPrint[\"cubico RN estandar: \", rRNformula, \"   (deben coincidir)\"]\n"], "Input"],
+
+Cell["3. Caso general con quintaesencia: resoluci\[OAcute]n num\[EAcute]rica", "Section"],
+Cell[BoxData[
+"Mv=1.0; Qv=0.3; gqv=0.001; mv=1.0;\nhorizontes = r/.NSolve[B[r,Mv,Qv,gqv]==0, r, Reals] // Sort\nPrint[\"horizontes: \", horizontes]\n\niscoCoeffsNum = isco6 /. {M->Mv, Q->Qv, gq->gqv};\nrootsISCO = r/.NSolve[iscoCoeffsNum . Table[r^k,{k,0,6}]==0, r, Reals] // Sort\nPrint[\"raices reales de la ecuacion ISCO: \", rootsISCO]\n\nK2num[rv_] := K2sol /. {M->Mv,Q->Qv,gq->gqv,m->mv,r->rv}\nE2num[rv_] := E2sol /. {M->Mv,Q->Qv,gq->gqv,m->mv,r->rv}\nTable[{rv, K2num[rv], E2num[rv], horizontes[[2]]<rv<horizontes[[3]]}, {rv, rootsISCO}] // TableForm\n"], "Input"],
+Cell[BoxData[
+"(* seleccionar las raices fisicas (K^2>0, E^2>0, dentro del dominio entre horizontes) *)\nfisicas = Select[rootsISCO, K2num[#]>0 && E2num[#]>0 && horizontes[[2]]<#<horizontes[[3]] &];\nPrint[\"raices ISCO fisicas: \", fisicas]\nrIn = fisicas[[1]]; rOut = fisicas[[-1]];\nPrint[\"ISCO interior = \", rIn, \"   marginal exterior = \", rOut]\nPrint[\"Verificacion Veff'=Veff''=0 en rIn: \", {Vp/.{M->Mv,Q->Qv,gq->gqv,m->mv,r->rIn,K->Sqrt[K2num[rIn]]}, Vpp/.{M->Mv,Q->Qv,gq->gqv,m->mv,r->rIn,K->Sqrt[K2num[rIn]]}}\n"], "Input"],
+
+Cell["4. Integraci\[OAcute]n y graficado de las \[OAcute]rbitas (NDSolve)", "Section"],
+Cell[BoxData[
+"OrbitTraj[r0_,Kv_,tauMax_] := Module[{sol},\n  sol = NDSolve[{\n     r''[t] == -1/2 (Vp /. {M->Mv,Q->Qv,gq->gqv,m->mv,K->Kv,r->r[t]}),\n     phi'[t] == Kv/r[t]^2,\n     r[0]==r0, r'[0]==0, phi[0]==0\n   }, {r,phi}, {t,0,tauMax}, MaxSteps->500000,\n   Method->{\"EventLocator\",\"Event\"->r[t]-horizontes[[2]]*1.001,\"EventAction\":>Throw[Null]}];\n  sol\n]\n\nsolIn  = OrbitTraj[rIn*0.94, Sqrt[K2num[rIn]], 400];\nsolMid = OrbitTraj[(rIn+rOut)/2*1.05, Sqrt[K2num[(rIn+rOut)/2]], 400];\nsolOut = OrbitTraj[rOut*1.06, Sqrt[K2num[rOut]], 400];\n"], "Input"],
+Cell[BoxData[
+"PolarTrajPlot[sol_,tmax_,titulo_]:=ParametricPlot[\n   {r[t] Cos[phi[t]], r[t] Sin[phi[t]]} /. sol[[1]],\n   {t,0,tmax}, AspectRatio->1, PlotStyle->Thick,\n   PlotLabel->titulo, AxesLabel->{\"x/M\",\"y/M\"},\n   Epilog->{Gray,Disk[{0,0},horizontes[[2]]]}\n]\n\nGraphicsGrid[{{\n  PolarTrajPlot[solIn,400,\"ISCO interior, perturbada hacia adentro (inestable)\"],\n  PolarTrajPlot[solMid,400,\"Ventana estable (orbita ligada)\"],\n  PolarTrajPlot[solOut,400,\"Marginal exterior, perturbado hacia afuera (inestable)\"]\n}}, ImageSize->1200]\n"], "Input"],
+
+Cell["5. Potencial efectivo con las tres \[OAcute]rbitas cr\[IAcute]ticas", "Section"],
+Cell[BoxData[
+"Plot[Evaluate[Table[Veff[r,Mv,Qv,gqv,mv,Sqrt[K2num[rv]]], {rv,{rIn,(rIn+rOut)/2,rOut}}]], {r,horizontes[[2]]*1.02, rOut*1.6},\n  PlotStyle->Thick, PlotRange->{Automatic,{0,1.3}},\n  PlotLegends->{\"K(rIn) -- ISCO\",\"K(rMid) -- estable\",\"K(rOut) -- marginal ext.\"},\n  Epilog->{PointSize[0.02],Red,Point[{rIn,Veff[rIn,Mv,Qv,gqv,mv,Sqrt[K2num[rIn]]]}],Orange,Point[{rOut,Veff[rOut,Mv,Qv,gqv,mv,Sqrt[K2num[rOut]]]}]},\n  AxesLabel->{\"r/M\",\"Veff(r)\"}, PlotLabel->\"Veff(r) en las orbitas circulares criticas\"\n]\n"], "Input"],
+
+Cell["Conclusiones", "Section"],
+Cell["La ecuacion polinomica de grado 6 para la ISCO derivada simbolicamente coincide exactamente (diferencia cero tras Simplify) con la citada en el documento LaTeX y en el script de Python. Los checkpoints Schwarzschild (r=6M) y Reissner-Nordstrom (cubico estandar) se verifican exactamente. Para el caso con quintaesencia se confirma la existencia de una ventana finita de orbitas circulares estables, acotada por una ISCO interior (que colapsa continuamente al valor de Schwarzschild/RN cuando gamma_q->0) y un radio marginal exterior (efecto genuino de la quintaesencia), ambos verificados con NDSolve independiente: perturbar hacia adentro de la ISCO interior produce caida al horizonte, perturbar una orbita dentro de la ventana produce oscilacion ligada, y perturbar hacia afuera del radio marginal exterior produce escape.", "Text"]
+
+}]

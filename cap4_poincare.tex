@@ -1,0 +1,100 @@
+\section{El vector conservado de Poincaré}
+\label{sec:poincare}
+
+El punto de partida de este capítulo es un resultado clásico, anterior incluso a la formulación
+moderna del monopolo magnético de Dirac~\cite{dirac1931}: en 1896, analizando los experimentos de
+Birkeland sobre partículas cargadas en la vecindad de un imán, Poincaré demostró que una carga
+eléctrica en el campo de un polo magnético puntual no se mueve en un plano, sino confinada a la
+superficie de un cono~\cite{poincare1896}. La razón física es simple: la fuerza de Lorentz
+$q\vec v\times\vec B_{\rm monopolo}$ no conserva el momento angular ordinario $\vec L$, pero sí
+conserva la combinación $\vec{\mathcal J}\equiv\vec L-qQ_m\hat r$ --- el momento angular mecánico
+más el momento angular ``almacenado'' en el campo electromagnético cruzado carga--monopolo. Esta
+misma cantidad, rederivada con notación moderna, aparece en la revisión técnica de
+McDonald~\cite{mcdonald2015}, que sigue siendo la referencia más clara y accesible del resultado
+original de Poincaré y de la derivación equivalente de Darboux.
+
+En este capítulo se muestra que el argumento de Poincaré se traslada, sin ningún cambio
+estructural, al espaciotiempo curvo de esta tesina: basta con reemplazar las derivadas temporales
+ordinarias por derivadas respecto del tiempo propio $\tau$ y usar las ecuaciones de
+Euler--Lagrange ya derivadas en el Capítulo~3. El resultado, $\vec{\mathcal J}$ exactamente
+conservado, es el que sostiene toda la fenomenología del monopolo desarrollada en los
+Capítulos~5 y 8 (el cono invariante $\theta_c$ y la ausencia de precesión nodal), y --- como se
+muestra a continuación --- es completamente insensible a la carga eléctrica $Q_e$ del agujero
+negro.
+
+\subsection{Independencia de $Q_e$}
+El vector clásico de Poincaré (1896) para una partícula cargada en el campo de un monopolo
+magnético surge de la fuerza de Lorentz $q\vec v\times\vec B_{\rm monopolo}$, que no involucra en
+absoluto el campo eléctrico. Formalmente, la demostración de la Fase~4 (componente a componente,
+usando únicamente las ecuaciones de Euler--Lagrange para $\theta$ y $\varphi$) depende sólo de
+$A_\varphi=-Q_m\cos\theta$; $A_t=-Q_e/r$ no aparece en ninguna de las dos ecuaciones angulares
+(Capítulo~3, ecs.~\eqref{eq:EL-theta-dionica} y \eqref{eq:Pivarphi-dionica}). Por lo tanto, la
+demostración completa de la Fase~4 se traslada sin ningún cambio estructural, con la única
+sustitución notacional $Q\to Q_m$, y \textbf{la conclusión $d\vec{\mathcal J}/d\tau=0$ es exacta e
+independiente de $Q_e$, para cualquier valor de la carga eléctrica del agujero negro.} Este es el
+punto central que permite mantener toda la fenomenología del monopolo (cono invariante, ausencia
+de precesión nodal) exactamente igual que en la versión puramente magnética de la tesina.
+
+\subsection{Derivación (idéntica en estructura a la Fase 4, con el nuevo gauge)}
+Con $\vec L\equiv r^2\dot\theta\,\hat\varphi-r^2\sin\theta\,\dot\varphi\,\hat\theta$ (momento
+angular ordinario, per unit mass), se tiene $L_z=r^2\sin^2\theta\,\dot\varphi=u(\theta)$ (de
+\eqref{eq:Pivarphi-dionica}), con $u(\theta)=J+qQ_m\cos\theta$. Repitiendo la sustitución de la
+ecuación de Euler--Lagrange \eqref{eq:EL-theta-dionica} y de $\dot\Pi_\varphi=0$ en
+$d\vec L/d\tau$ (mismo álgebra componente a componente que en la Fase~4, ver Sec.~3 de ese
+documento), se obtiene
+\begin{equation}
+\frac{d\vec L}{d\tau}=qQ_m\frac{d\hat r}{d\tau}\;\Longrightarrow\;\frac{d}{d\tau}\big(\vec L-qQ_m\hat r\big)=0.
+\label{eq:Jvec-conservado}
+\end{equation}
+Se define $\vec{\mathcal J}\equiv\vec L-qQ_m\hat r$, constante en magnitud y dirección.
+
+\subsection{Forma cerrada de $\mathcal J$ y simplificación por el nuevo gauge}
+Usando $|\vec L|=K$ (demostrado en la Fase~4 por sustitución directa de $\Theta(\theta)$; la
+demostración es idéntica aquí porque $\Theta(\theta)=K^2-u(\theta)^2/\sin^2\theta$ tiene
+exactamente la misma forma funcional, sólo con $u(\theta)=J+qQ_m\cos\theta$) y $\vec L\perp\hat r$
+siempre:
+\begin{equation}
+\mathcal J^2=|\vec L-qQ_m\hat r|^2=K^2+q^2Q_m^2\;\Longrightarrow\;\boxed{\mathcal J=\sqrt{K^2+q^2Q_m^2}.}
+\label{eq:Jcal-dionico}
+\end{equation}
+Para la componente $z$: $L_z=u(\theta)=J+qQ_m\cos\theta=J+qQ_m\hat r_z$, así que
+\begin{equation}
+\mathcal J_z=L_z-qQ_m\hat r_z=(J+qQ_m\hat r_z)-qQ_m\hat r_z=J.
+\label{eq:Jz-simplificado}
+\end{equation}
+\textbf{Éste es exactamente el resultado técnico anunciado en la Introducción}: con el gauge
+$A_\varphi=-Q_m\cos\theta$, la componente $z$ del vector de Poincaré coincide \emph{directamente}
+con el momento angular canónico $J$, sin el corrimiento aditivo $\mathcal J_z=J-qQ_m$ que aparecía
+con el gauge de Dirac $Q_m(1-\cos\theta)$ usado en la Fase~4 original. Esta simplificación se
+propaga a todas las fórmulas de los Capítulos~5--7 (donde $\mathcal J_z$ puede reemplazarse
+directamente por $J$, sin corrimientos).
+
+\subsection{El cono invariante $\theta_c$ y el cruce HJ$\leftrightarrow$Poincaré}
+Exactamente como en la Fase~4 (el argumento no involucra $A_t$ en ningún paso):
+\begin{equation}
+\cos\theta_c=\frac{\hat r\cdot\vec{\mathcal J}}{\mathcal J}=-\frac{qQ_m}{\mathcal J}=-\frac{qQ_m}{\sqrt{K^2+q^2Q_m^2}}.
+\label{eq:thetac-dionico}
+\end{equation}
+Sustituyendo en el marco alineado con $\vec{\mathcal J}$ (donde $\mathcal J_z=\mathcal J=J$, es
+decir $J=\mathcal J$ en ese marco particular) en la condición de doble raíz
+$\Theta(\theta_c)=\Theta'(\theta_c)=0$ de la ec.~\eqref{eq:polar-dionica}, se verifica exactamente
+(mismo álgebra que en la Fase~4, Sec.~6, sin ningún cambio salvo notación) que ambas condiciones
+se satisfacen idénticamente. Esto cierra el cruce HJ$\leftrightarrow$Poincaré para el caso diónico
+completo, con la conclusión adicional de que \textbf{el resultado es exactamente independiente de
+$Q_e$}.
+
+\subsection{Verificación numérica}
+Script \texttt{verificacion\_cap4\_poincare.py}: integra numéricamente las ecuaciones de
+movimiento completas (incluyendo $\dot r$ con el término $(E-qQ_e/r)^2$) para varios valores de
+$Q_e$ (desde $Q_e=0$ hasta $Q_e$ comparable a $Q_m$) y confirma que $|\vec{\mathcal J}(\tau)|$ y la
+dirección de $\vec{\mathcal J}(\tau)$ permanecen constantes a precisión numérica en todos los
+casos, verificando explícitamente la independencia de $Q_e$ afirmada arriba.
+
+\bigskip\noindent\textbf{Checkpoints finales del Capítulo~4:}
+\begin{enumerate}
+\item $d\vec{\mathcal J}/d\tau=0$ exacto, independiente de $Q_e$: verificado analítica y
+numéricamente.
+\item Forma cerrada $\mathcal J=\sqrt{K^2+q^2Q_m^2}$, idéntica a la Fase~4 salvo notación.
+\item Simplificación por el nuevo gauge: $\mathcal J_z=J$ directamente, sin corrimiento aditivo.
+\item Cruce HJ$\leftrightarrow$Poincaré cerrado exactamente, independiente de $Q_e$.
+\end{enumerate}

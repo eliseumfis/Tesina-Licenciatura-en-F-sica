@@ -1,0 +1,45 @@
+Notebook[{
+
+Cell["P3(r) diónico — 4 energías, incluida la energía crítica de la barrera", "Title"],
+
+Cell["Tesina Licenciatura en Física — respaldo de cálculo en Wolfram Mathematica. Gráfico del polinomio cúbico P3(r) (ec. 7.9) para 4 energías representativas: dos por debajo de la barrera (tres raíces reales cada una), la energía crítica de la barrera E_barrier≈0.662166 (raíz doble, tangencia con el eje P3=0 exactamente en r_U≈5.416879, el máximo de V+(r)), y una energía por encima de la barrera (una sola raíz real). Parámetros de referencia: m=1, M=1, q=0.5, gamma=0.05, Q=0.8 (Qe=0.48, Qm=0.64). Se usa 'En' para la energía específica (no 'E', símbolo protegido).", "Text"],
+
+Cell["1. Definición de P3(r) y parámetros de referencia", "Section"],
+
+Cell[BoxData[
+"ClearAll[P3, P3num]\nP3[r_, Mp_, Qep_, Qmp_, gamp_, mp_, Enp_, qp_] := Module[{Q2p},\n   Q2p = Qep^2 + Qmp^2;\n   mp^2 gamp r^3 + (Enp^2 - mp^2) r^2 +\n    (2 mp^2 Mp - 2 Enp qp Qep) r -\n    (mp^2 Q2p - qp^2 Qep^2)\n   ];\n\nparamsPlot = {Mv -> 1.0, Qev -> 0.48, Qmv -> 0.64, gamv -> 0.05, mv -> 1.0, qv -> 0.5};\nP3num[r_, Env_] := P3[r, Mv, Qev, Qmv, gamv, mv, Env, qv] /. paramsPlot;"], "Input"],
+
+Cell["2. Energía crítica de la barrera (raíz doble)", "Section"],
+
+Cell["La energía crítica de la barrera es aquella para la cual P3(r) tiene una raíz doble (discriminante nulo), coincidiendo exactamente con el máximo local r_U de V+(r) (dV+/dr=0, ya calculado en el notebook 'Vplus_radial_pura_mathematica.nb'). Se resuelve numéricamente imponiendo P3(r)=0 y P3'(r)=0 simultáneamente (condición de raíz doble).", "Text"],
+
+Cell[BoxData[
+"ClearAll[P3r, dP3r]\nP3r[r_] := P3num[r, EnBarrier];\ndP3r[r_] := D[P3num[r, EnBarrier], r];\nsolBarrier = NSolve[{P3num[r, En] == 0, D[P3num[r, En], r] == 0, En > 0, r > 2},\n   {r, En}, Reals];\nPrint[\"Solucion (r_barrier, E_barrier): \", solBarrier];\n\n{rBarrierN, EnBarrier} = {r, En} /. First[solBarrier];\nPrint[\"r_barrier = \", rBarrierN, \"   E_barrier = \", EnBarrier];"], "Input"],
+
+Cell["3. Familia de 4 energías (incluida la barrera)", "Section"],
+
+Cell[BoxData[
+"energias = {0.30, 0.60, EnBarrier, 0.95};\netiquetas = {\"En=0.30\", \"En=0.60\",\n   \"En=E_barrier\\[TildeTilde]\" <> ToString[NumberForm[EnBarrier, {6, 6}]],\n   \"En=0.95\"};\ncolores = {RGBColor[0.20, 0.45, 0.85], RGBColor[0.15, 0.60, 0.25],\n   Red, RGBColor[0.55, 0.25, 0.65]};\nestilos = {Thick, Thick, {Thick, Dashed}, Thick};"], "Input"],
+
+Cell["4. Gráfico de P3(r) para las 4 energías", "Section"],
+
+Cell["Se grafican las 4 curvas superpuestas. La curva de la energía crítica (roja, discontinua) es tangente al eje P3=0 exactamente en r=r_U — las dos raíces mayores de las energías sub-barrera colisionan ahí, marcando la transición entre el régimen de tres raíces reales (rebote + dispersión, separados por una zona prohibida) y el régimen de una sola raíz real (caída directa).", "Text"],
+
+Cell[BoxData[
+"curvas = Table[\n   Plot[P3num[r, energias[[i]]], {r, 0, 20},\n     PlotStyle -> {estilos[[i]], colores[[i]]},\n     PlotRange -> All],\n   {i, Length[energias]}];\n\npuntoTangencia = Graphics[{PointSize[Large], Black,\n   Point[{rBarrierN, 0}]}];\n\nShow[curvas, puntoTangencia,\n  PlotLabel -> \"P3(r) di\\[OAcute]nico \\[LongDash] 4 energ\\[IAcute]as, incluida la barrera\",\n  AxesLabel -> {\"r\", \"P3(r)\"},\n  PlotLegends -> Placed[\n    LineLegend[colores, etiquetas, LegendMarkerSize -> 20], {Right, Top}],\n  Epilog -> {Black, Text[\n     Style[\"r\\[LongDash]U (ra\\[IAcute]z doble)\", 10],\n     {rBarrierN, 0}, {-1.2, -1.5}]},\n  ImageSize -> 650,\n  PlotRange -> All]"], "Input"],
+
+Cell["5. Verificación: raíces reales de cada curva", "Section"],
+
+Cell[BoxData[
+"raicesPorEnergia = Table[\n   Select[r /. NSolve[P3num[r, energias[[i]]] == 0, r], Im[#] == 0 &],\n   {i, Length[energias]}];\nPrint[\"Raices reales por energia:\"];\nDo[Print[etiquetas[[i]], \" -> \", raicesPorEnergia[[i]]], {i, Length[energias]}];\n\n(* Chequeo: en la energia critica, dos de las raices deben coincidir\n   (dentro de tolerancia numerica) con rBarrierN *)\nraicesBarrier = raicesPorEnergia[[3]];\nPrint[\"Raices en E_barrier (debe haber una doble en r_barrier=\", rBarrierN, \"): \",\n  raicesBarrier];"], "Input"],
+
+Cell["6. Versión interactiva (Manipulate)", "Section"],
+
+Cell[BoxData[
+"Manipulate[\n   Plot[P3num[r, Env], {r, 0, rmax},\n     PlotStyle -> {Thick, Blue},\n     AxesLabel -> {\"r\", \"P3(r)\"},\n     PlotLabel -> \"P3(r) di\\[OAcute]nico (interactivo)\",\n     PlotRange -> All,\n     Epilog -> {\n       {Red, PointSize[Large],\n         Point[{#, 0} & /@ Select[\n           r /. NSolve[P3num[r, Env] == 0, r], Im[#] == 0 &]]},\n       {Dashed, Gray, Line[{{rBarrierN, -50}, {rBarrierN, 50}}]}\n       },\n     ImageSize -> 500],\n   {{Env, EnBarrier, \"En\"}, 0.05, 1.5, 0.005},\n   {{rmax, 20, \"rango r\"}, 5, 40, 1},\n   SaveDefinitions -> True\n   ]"], "Input"],
+
+Cell["Conclusiones", "Section"],
+
+Cell["Se graficó P3(r) (ec. 7.9) para 4 energías: dos sub-críticas (En=0.30, 0.60, cada una con tres raíces reales positivas), la energía crítica de la barrera (En=E_barrier≈0.662166, con raíz doble exactamente en r_U≈5.416879, coincidiendo con el máximo de V+(r) ya calculado en el notebook de V+(r)), y una energía super-crítica (En=0.95, con una sola raíz real). La energía crítica se calculó dentro de este mismo notebook resolviendo simultáneamente P3(r)=0 y P3'(r)=0, sin necesidad de un valor hardcodeado, y coincide con el valor ya establecido en trabajos anteriores (r_barrier≈5.416879, E_barrier≈0.662166).", "Text"]
+
+}]

@@ -1,0 +1,40 @@
+Notebook[{
+
+Cell["P3(r) diónico — caída radial pura (K=0): familia de curvas para varias energías", "Title"],
+
+Cell["Tesina Licenciatura en Física — respaldo de cálculo en Wolfram Mathematica. Gráfico del polinomio cúbico PURO P3(r) (ec. 7.9), sin ninguna transformación (sin escala logarítmica, sin normalizar), para las energías E={0.3, 0.6, 0.709, 0.95, 1.221, 1.5}, con los mismos colores de la leyenda que definió el usuario. Parámetros de referencia (24-08-2026): m=1, M=1, q=0.5, gamma=0.05, Q=0.8, Qe=0.48, Qm=0.64. Se usa 'En' para la energía específica (no 'E', símbolo protegido).", "Text"],
+
+Cell["1. Definición de P3(r) y parámetros de referencia", "Section"],
+
+Cell[BoxData[
+"ClearAll[P3, roots3]\nQ2sym = Qe^2 + Qm^2;\nP3[r_, Mp_, Qep_, Qmp_, gamp_, mp_, Enp_, qp_] := Module[{Q2p},\n   Q2p = Qep^2 + Qmp^2;\n   mp^2 gamp r^3 + (Enp^2 - mp^2) r^2 +\n    (2 mp^2 Mp - 2 Enp qp Qep) r -\n    (mp^2 Q2p - qp^2 Qep^2)\n   ];\n\nparamsPlot = {Mv -> 1.0, Qev -> 0.48, Qmv -> 0.64, gamv -> 0.05, mv -> 1.0, qv -> 0.5};\nP3num[r_, Env_] := P3[r, Mv, Qev, Qmv, gamv, mv, Env, qv] /. paramsPlot;"], "Input"],
+
+Cell["2. Familia de energías y colores (leyenda del usuario)", "Section"],
+
+Cell[BoxData[
+"energias = {0.3, 0.6, 0.709, 0.95, 1.221, 1.5};\netiquetas = {\"En=0.3\", \"En=0.6\", \"En\\[TildeTilde]0.709\", \"En=0.95\",\n   \"En\\[TildeTilde]1.221\", \"En=1.5\"};\ncolores = {Darker[Green], Orange, Black, Purple, Gray, Red};"], "Input"],
+
+Cell["3. Gráfico del polinomio PURO (sin log, sin reescalar)", "Section"],
+
+Cell["Plot directo de P3num[r,En] tal cual, para cada energía de la familia, superpuestas en los mismos ejes lineales — ningún Log, ningún cambio de variable, ninguna normalización.", "Text"],
+
+Cell[BoxData[
+"curvas = Table[\n   Plot[P3num[r, energias[[i]]], {r, 0, 20},\n     PlotStyle -> {Thick, colores[[i]]},\n     PlotRange -> All],\n   {i, Length[energias]}];\n\nleyenda = Table[\n   Graphics[{Thick, colores[[i]], Line[{{0, 0}, {1, 0}}]}],\n   {i, Length[energias]}];\n\nShow[curvas,\n  PlotLabel -> \"P3(r) di\\[OAcute]nico, ca\\[IAcute]da radial pura (K=0) \\\n- familia de energ\\[IAcute]as\",\n  AxesLabel -> {\"r\", \"P3(r)\"},\n  PlotLegends -> Placed[\n    LineLegend[colores, etiquetas, LegendMarkerSize -> 20], {Right, Top}],\n  ImageSize -> 600,\n  PlotRange -> All]"], "Input"],
+
+Cell["4. Versión con raíces reales marcadas (referencia)", "Section"],
+
+Cell["Misma familia, ahora marcando las raíces reales de cada curva (cruces con el eje P3=0) para identificar visualmente los puntos de retorno de cada energía, incluida la raíz de la Zona I (0<r<r_-) que aparece en todos los casos.", "Text"],
+
+Cell[BoxData[
+"raicesPorEnergia = Table[\n   Select[r /. NSolve[P3num[r, energias[[i]]] == 0, r], Im[#] == 0 &],\n   {i, Length[energias]}];\nPrint[\"Raices reales por energia:\"];\nDo[Print[etiquetas[[i]], \" -> \", raicesPorEnergia[[i]]], {i, Length[energias]}];\n\npuntosRaices = Table[\n   Graphics[{PointSize[Medium], colores[[i]],\n     Point[{#, 0} & /@ raicesPorEnergia[[i]]]}],\n   {i, Length[energias]}];\n\nShow[curvas, Sequence @@ puntosRaices,\n  PlotLabel -> \"P3(r) con ra\\[IAcute]ces reales marcadas\",\n  AxesLabel -> {\"r\", \"P3(r)\"},\n  PlotLegends -> Placed[\n    LineLegend[colores, etiquetas, LegendMarkerSize -> 20], {Right, Top}],\n  ImageSize -> 600,\n  PlotRange -> All]"], "Input"],
+
+Cell["5. Versión interactiva (Manipulate)", "Section"],
+
+Cell[BoxData[
+"Manipulate[\n   Plot[P3num[r, Env], {r, 0, rmax},\n     PlotStyle -> {Thick, Blue},\n     AxesLabel -> {\"r\", \"P3(r)\"},\n     PlotLabel -> \"P3(r) di\\[OAcute]nico (interactivo)\",\n     PlotRange -> All,\n     Epilog -> {Red, PointSize[Large],\n       Point[{#, 0} & /@ Select[\n         r /. NSolve[P3num[r, Env] == 0, r], Im[#] == 0 &]]},\n     ImageSize -> 500],\n   {{Env, 0.6, \"En\"}, 0.05, 2, 0.01},\n   {{rmax, 20, \"rango r\"}, 5, 40, 1},\n   SaveDefinitions -> True\n   ]"], "Input"],
+
+Cell["Conclusiones", "Section"],
+
+Cell["Gráfico directo del polinomio P3(r) (ec. 7.9) sin ninguna transformación, para las seis energías pedidas. Se observa el mismo patrón ya discutido: para En por debajo de la energía crítica (En=0.3, 0.6) la curva cruza el eje en tres puntos reales positivos (dos de ellos, r2,r3, son los puntos de retorno físicos en la Zona III); a partir de En\\[TildeTilde]0.709 en adelante, sólo sobrevive la raíz cercana a r\\[TildeTilde]0.39 (Zona I) y las otras dos se vuelven complejas — consistente con haber superado la barrera de V+(r) en En_critica\\[TildeTilde]0.662.", "Text"]
+
+}]

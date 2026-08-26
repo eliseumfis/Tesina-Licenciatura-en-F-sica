@@ -1,0 +1,304 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+Notebook[{
+
+Cell["Fotones en el agujero negro magnéticamente cargado con quintaesencia: desarrollo analítico de las geodésicas nulas", "Title"],
+
+Cell["Desarrollo análogo al notebook del profesor Marcos Olivares (MQ\[Gamma], geodésicas nulas), construido de cero en la notación de la tesina \"Geodésicas y órbitas de partículas cargadas en un agujero negro magnéticamente cargado con quintaesencia\". Caso particular m=0, q=0 (fotón neutro) del formalismo general de las Fases 0-10 y la Fase 6-continuación. NO ejecutado en el entorno de trabajo por falta de wolframscript instalado; se entrega para que el usuario lo corra y contraste contra el notebook del profesor.", "Subtitle"],
+
+Cell["Convención de notación (igual a la tesina): M = masa del agujero negro, Q = carga magnética (monopolo de Dirac), \[Gamma] = parámetro de quintaesencia lineal (w_q=-2/3), B(r) = f(r) = función lapso. Para el fotón se usa E = energía conservada, L = |momento angular orbital| (en la Fase 4 de la tesina se demostró K=|L\[VectorArrow]| exactamente para la partícula cargada masiva general; aquí, con q=0, el momento angular ordinario se conserva trivialmente y el movimiento es plano, por lo que basta L). b=L/E es el parámetro de impacto.", "Text"],
+
+Cell["1) Constantes, función lapso y horizontes", "Section"],
+
+Cell["1.1 Constantes de referencia M0, Q0, \[Gamma]0", "Subsection"],
+
+Cell[BoxData["M0 = 1;\nQ0 = 0.8;\n\[Gamma]0 = 0.05;\nL0 = 1;"], "Input"],
+
+Cell["1.2 Función lapso f(r,M,Q,\[Gamma])=B(r) y su derivada", "Subsection"],
+
+Cell["Es la misma B(r) usada en toda la tesina (Fases 0-10): f(r)=1-2M/r+Q^2/r^2-\[Gamma] r. El horizonte se obtiene de f(r)=0, que multiplicado por -r^2/\[Gamma] da el polinomio cúbico PH(r)=r^3-Q^2/\[Gamma]+2Mr/\[Gamma]-r^2/\[Gamma].", "Text"],
+
+Cell[BoxData["f[r_, M_, Q_, \[Gamma]_] = Collect[1 - 2*M/r + Q^2/r^2 - \[Gamma]*r, r]"], "Input"],
+
+Cell[BoxData["fp[r_, M_, Q_, \[Gamma]_] = D[f[r, M, Q, \[Gamma]], r]"], "Input"],
+
+Cell[BoxData["PH[r_, M_, Q_, \[Gamma]_] = Collect[-(r^2/\[Gamma])*f[r, M, Q, \[Gamma]], r]"], "Input"],
+
+Cell[BoxData["(* verificación: PH debe ser el cúbico mónico -Q^2/\[Gamma]+2Mr/\[Gamma]-r^2/\[Gamma]+r^3 *)\nPH[r, M, Q, \[Gamma]]"], "Input"],
+
+Cell[BoxData["Plot[{f[r, M0, Q0, 0], f[r, M0, Q0, \[Gamma]0], 1}, {r, -2, 25}, PlotStyle -> {{Black, Dashed}, {Red, Thick}, {Black, Dashed}}, PlotRange -> {-1, 2.5}, Frame -> True, FrameLabel -> {Style[\"r\", Bold], Style[\"f(r)\", Bold]}]"], "Input"],
+
+Cell["1.3 Casos extremos del horizonte", "Subsection"],
+
+Cell["Como en toda cúbica con tres raíces reales, hay tres formas de degeneración: (i) triple raíz r_-=r_+=r_++ (agujero \"ultra-extremo\"); (ii) doble raíz externa r_+=r_++; (iii) doble raíz interna r_-=r_+. El discriminante \[CapitalDelta](M,Q,\[Gamma]) de PH controla estos casos.", "Text"],
+
+Cell["Caso (i): raíz triple", "Subsubsection"],
+
+Cell["Igualando PH(r) con (r-H)^3 e imponiendo M=M0=1 se obtiene el punto ultra-extremo \[Gamma]C=1/6, QC=2 Sqrt[3]/3, con horizonte triple en r=2.", "Text"],
+
+Cell[BoxData["Collect[(r - H)^3, r]"], "Input"],
+
+Cell[BoxData["\[Gamma]C = N[1/6]"], "Input"],
+
+Cell[BoxData["QC = N[2*Sqrt[3]/3]"], "Input"],
+
+Cell[BoxData["NSolve[f[r, M0, QC, \[Gamma]C] == 0, r]"], "Input"],
+
+Cell["Caso (ii): r_+ = r_++ (curva crítica \[Gamma]Q[M,Q])", "Subsubsection"],
+
+Cell["El discriminante \[CapitalDelta](M,Q,\[Gamma]) (forma reducida vía U=r-1/(3\[Gamma])) se anula sobre esta curva crítica; despejando \[Gamma] en función de (M,Q) se obtiene la forma cerrada \[Gamma]Q[M,Q].", "Text"],
+
+Cell[BoxData["\[CapitalDelta][M_, Q_, \[Gamma]_] = Collect[(1/\[Gamma]^2)*(4*(-1 + 6*M*\[Gamma])^3 + (-2 + 18*M*\[Gamma] - 27*Q^2*\[Gamma]^2)^2), \[Gamma]]"], "Input"],
+
+Cell[BoxData["NSolve[\[CapitalDelta][M0, Q0, \[Gamma]] == 0, \[Gamma]]"], "Input"],
+
+Cell[BoxData["\[Gamma]Q[M_, Q_] = (2*(-8*M^3 + 9*M*Q^2 + Sqrt[(4*M^2 - 3*Q^2)^3]))/(27*Q^4);"], "Input"],
+
+Cell[BoxData["\[Gamma]Q[M0, Q0]  (* debe coincidir con la raíz positiva de arriba *)"], "Input"],
+
+Cell["Caso (iii): r_- = r_+ (curva crítica Q\[Gamma][M,\[Gamma]])", "Subsubsection"],
+
+Cell["Análogamente, despejando Q en \[CapitalDelta]=0 se obtiene Q\[Gamma][M,\[Gamma]].", "Text"],
+
+Cell[BoxData["NSolve[\[CapitalDelta][M0, Q, \[Gamma]0] == 0, Q, WorkingPrecision -> 15]"], "Input"],
+
+Cell[BoxData["Q\[Gamma][M_, \[Gamma]_] = (1/3)*Sqrt[2/3]*Sqrt[(-1 + 9*M*\[Gamma] + Sqrt[-(-1 + 6*M*\[Gamma])^3])/\[Gamma]^2];"], "Input"],
+
+Cell[BoxData["Q\[Gamma][M0, \[Gamma]0]"], "Input"],
+
+Cell["1.4 Horizontes: solución analítica cerrada (Cardano trigonométrico)", "Subsection"],
+
+Cell["Con la sustitución de depresión r=U+1/(3\[Gamma]) se elimina el término cuadrático de PH, quedando un cúbico deprimido U^3+pU+q=0. Como \[CapitalDelta]>0 en el régimen sub-extremo (tres raíces reales), se usa la forma trigonométrica de Cardano: U_n = \[Chi]*Cos[(1/3)ArcCos[\[Xi]]+2n\[Pi]/3], n=0,1,2.", "Text"],
+
+Cell[BoxData["PHU[U_, M_, Q_, \[Gamma]_] = Collect[PH[U + 1/(3*\[Gamma]), M, Q, \[Gamma]], U]"], "Input"],
+
+Cell[BoxData["{\[Chi][M_, \[Gamma]_] = (2*Sqrt[1 - 6*M*\[Gamma]])/(3*\[Gamma]);\n\[CapitalXi][M_, Q_, \[Gamma]_] = (2 - 18*M*\[Gamma] + 27*Q^2*\[Gamma]^2)/(2*Sqrt[(1 - 6*M*\[Gamma])^3]);\nU[n_, M_, Q_, \[Gamma]_] = \[Chi][M, \[Gamma]]*Cos[(1/3)*ArcCos[\[CapitalXi][M, Q, \[Gamma]]] + 2*n*\[Pi]/3];}"], "Input"],
+
+Cell[BoxData["rh1[n_, M_, Q_, \[Gamma]_] = N[U[n, M, Q, \[Gamma]] + 1/(3*\[Gamma])];"], "Input"],
+
+Cell[BoxData["(* verificación contra NSolve numérico *)\n{NSolve[f[r, M0, Q0, \[Gamma]0] == 0, r], {rh1[0, M0, Q0, \[Gamma]0], rh1[1, M0, Q0, \[Gamma]0], rh1[2, M0, Q0, \[Gamma]0]}}"], "Input"],
+
+Cell["Ordenando por magnitud se definen los tres horizontes con nombre: RC = r_- (Cauchy), RH = r_+ (de eventos), RHH = r_++ (tipo-cosmológico, generado por la quintaesencia).", "Text"],
+
+Cell[BoxData["RHH[M_, Q_, \[Gamma]_] = 1/(3*\[Gamma]) + \[Chi][M, \[Gamma]]*Cos[(1/3)*ArcCos[\[CapitalXi][M, Q, \[Gamma]]]];"], "Input"],
+
+Cell[BoxData["RH[M_, Q_, \[Gamma]_] = 1/(3*\[Gamma]) + (\[Chi][M, \[Gamma]]/2)*(Sqrt[3]*Sin[(1/3)*ArcCos[\[CapitalXi][M, Q, \[Gamma]]]] - Cos[(1/3)*ArcCos[\[CapitalXi][M, Q, \[Gamma]]]]);"], "Input"],
+
+Cell[BoxData["RC[M_, Q_, \[Gamma]_] = 1/(3*\[Gamma]) - (\[Chi][M, \[Gamma]]/2)*(Sqrt[3]*Sin[(1/3)*ArcCos[\[CapitalXi][M, Q, \[Gamma]]]] + Cos[(1/3)*ArcCos[\[CapitalXi][M, Q, \[Gamma]]]]);"], "Input"],
+
+Cell[BoxData["{RC[M0, Q0, \[Gamma]0], RH[M0, Q0, \[Gamma]0], RHH[M0, Q0, \[Gamma]0]}"], "Input"],
+
+Cell[BoxData["raicesQ[Q_?NumericQ, \[Gamma]_?NumericQ] := Module[{sols},\n sols = r /. NSolve[-\[Gamma]*r^3 + r^2 - 2*M0*r + Q^2 == 0, r];\n SortBy[sols, Re]];\nPlot[Evaluate[Re /@ (raicesQ[Q, \[Gamma]0] & /@ {Q})], {Q, 0.01, 1.15}] (* placeholder: reemplazar por Table+ListLinePlot como en el notebook del profesor para el gráfico horizontes-vs-Q, ver Sec. 1.5 *)"], "Input"],
+
+Cell["1.5 Gráficos horizontes vs (Q,\[Gamma])", "Subsection"],
+
+Cell["Réplica de las Figs. 6-9 del profesor (barrido horizontes vs Q a \[Gamma] fijo, vs \[Gamma] a Q fijo, y superficie 3D horizontes vs (Q,\[Gamma])). Se deja como plantilla ejecutable: el usuario puede correr estas celdas y comparar directamente con las figuras correspondientes del notebook del profesor Olivares.", "Text"],
+
+Cell[BoxData["datosQ = Table[{Q, raicesQ[Q, \[Gamma]0]}, {Q, 0.01, 1.15, 0.01}];\nr1Q = {#[[1]], Re[#[[2, 1]]]} & /@ datosQ;\nr2Q = {#[[1]], Re[#[[2, 2]]]} & /@ datosQ;\nr3Q = {#[[1]], Re[#[[2, 3]]]} & /@ datosQ;\nListLinePlot[{r1Q, r2Q, r3Q}, PlotStyle -> {Green, Red, Blue}, PlotLegends -> {\"r-\", \"r+\", \"r++\"}, Frame -> True, FrameLabel -> {\"Q\", \"r\"}]"], "Input"],
+
+Cell["2) Potencial efectivo de fotones V(r)", "Section"],
+
+Cell["Conexión con la tesina: el potencial efectivo de fotones que sigue es exactamente el límite m\[Rule]0 (y q=0) del sistema de la Fase 6. Ahí se mostró que \[ScriptCapitalP]_5(r)|_{m=0} = E^2 r^4 + K^2 \[Gamma] r^3 - K^2 r^2 + 2MK^2 r - K^2 Q^2 (el término a_5 r^5 desaparece con m^2, quedando un cuártico puro: el checkpoint m\[Rule]0 de la Fase 6, que ahí se verificó contra JOPV). Con L=K (q=0) y dividiendo por E^2, con b=L/E, se recupera exactamente el polinomio P4(r,b) de la Sec. 2.6 más abajo.", "Text"],
+
+Cell["2.1 Definición V(r,M,Q,\[Gamma],L) y derivadas", "Subsection"],
+
+Cell[BoxData["V[r_, M_, Q_, \[Gamma]_, L_] = Collect[(1 - 2*M/r + Q^2/r^2 - \[Gamma]*r)*(L^2/r^2), r]"], "Input"],
+
+Cell[BoxData["Vp[r_, M_, Q_, \[Gamma]_, L_] = D[V[r, M, Q, \[Gamma], L], r]"], "Input"],
+
+Cell[BoxData["Vpp[r_, M_, Q_, \[Gamma]_, L_] = D[Vp[r, M, Q, \[Gamma], L], r]"], "Input"],
+
+Cell["2.2 Órbita circular inestable r_U (fotosfera): V'(r_U)=0", "Subsection"],
+
+Cell["V'(r)=0 se reduce (multiplicando por r^5/(\[Gamma] L^2)) al cúbico PU(r)=r^3-4Q^2/\[Gamma]+6Mr/\[Gamma]-2r^2/\[Gamma], resuelto por el mismo método de Cardano trigonométrico de la Sec. 1.4 (depresión r=U+2/(3\[Gamma])).", "Text"],
+
+Cell[BoxData["PU[r_, M_, Q_, \[Gamma]_] = Collect[(r^5/(\[Gamma]*L^2))*Vp[r, M, Q, \[Gamma], L], r]"], "Input"],
+
+Cell[BoxData["{\[Chi]u[M_, \[Gamma]_] = (2*Sqrt[4 - 18*M*\[Gamma]])/(3*\[Gamma]);\n\[CapitalXi]u[M_, Q_, \[Gamma]_] = (Sqrt[2]*(4 - 27*M*\[Gamma] + 27*Q^2*\[Gamma]^2))/(2*Sqrt[(2 - 9*M*\[Gamma])^3]);\nUu[n_, M_, Q_, \[Gamma]_] = \[Chi]u[M, \[Gamma]]*Cos[(1/3)*ArcCos[\[CapitalXi]u[M, Q, \[Gamma]]] + 2*n*\[Pi]/3];}"], "Input"],
+
+Cell[BoxData["rUu[n_, M_, Q_, \[Gamma]_] = N[Uu[n, M, Q, \[Gamma]] + 2/(3*\[Gamma])];"], "Input"],
+
+Cell[BoxData["(* la raíz físicamente relevante (fotosfera, entre r+ y r++) *)\nrU = Select[{rUu[0, M0, Q0, \[Gamma]0], rUu[1, M0, Q0, \[Gamma]0], rUu[2, M0, Q0, \[Gamma]0]}, RH[M0, Q0, \[Gamma]0] < # < RHH[M0, Q0, \[Gamma]0] &][[1]]"], "Input"],
+
+Cell[BoxData["Vpp[rU, M0, Q0, \[Gamma]0, L0]  (* < 0: confirma inestabilidad *)"], "Input"],
+
+Cell["2.3 Energía y parámetro de impacto críticos", "Subsection"],
+
+Cell[BoxData["E2U = V[rU, M0, Q0, \[Gamma]0, L0]"], "Input"],
+
+Cell[BoxData["bc = L0/Sqrt[E2U]"], "Input"],
+
+Cell["2.4 Punto de inflexión r_I: V''(r_I)=0", "Subsection"],
+
+Cell["Análogamente, V''(r)=0 se reduce (factor -r^6/(2\[Gamma] L^2)) al cúbico Px(r)=r^3-10Q^2/\[Gamma]+12Mr/\[Gamma]-3r^2/\[Gamma], depresión r=U+1/\[Gamma].", "Text"],
+
+Cell[BoxData["Px[r_, M_, Q_, \[Gamma]_] = Collect[-(r^6/(2*\[Gamma]*L^2))*Vpp[r, M, Q, \[Gamma], L], r]"], "Input"],
+
+Cell[BoxData["{\[Chi]I[M_, \[Gamma]_] = (2*Sqrt[1 - 4*M*\[Gamma]])/\[Gamma];\n\[CapitalXi]I[M_, Q_, \[Gamma]_] = (1 - 6*M*\[Gamma] + 5*Q^2*\[Gamma]^2)/Sqrt[(1 - 4*M*\[Gamma])^3];\nUI[n_, M_, Q_, \[Gamma]_] = \[Chi]I[M, \[Gamma]]*Cos[(1/3)*ArcCos[\[CapitalXi]I[M, Q, \[Gamma]]] + 2*n*\[Pi]/3];}"], "Input"],
+
+Cell[BoxData["rII[n_, M_, Q_, \[Gamma]_] = N[UI[n, M, Q, \[Gamma]] + 1/\[Gamma]];"], "Input"],
+
+Cell[BoxData["rI = Select[{rII[0, M0, Q0, \[Gamma]0], rII[1, M0, Q0, \[Gamma]0], rII[2, M0, Q0, \[Gamma]0]}, RH[M0, Q0, \[Gamma]0] < # < RHH[M0, Q0, \[Gamma]0] &][[1]]"], "Input"],
+
+Cell[BoxData["E2I = V[rI, M0, Q0, \[Gamma]0, L0]"], "Input"],
+
+Cell["2.5 Regímenes de energía y gráfico de V(r)", "Subsection"],
+
+Cell[BoxData["{E2sub = 0.80*E2U, E2sup = 1.03*E2U};\n{bsub = L0/Sqrt[E2sub], bsup = L0/Sqrt[E2sup]}"], "Input"],
+
+Cell[BoxData["Plot[{V[r, M0, Q0, \[Gamma]0, L0], E2sub, E2U, E2sup}, {r, RH[M0, Q0, \[Gamma]0], RHH[M0, Q0, \[Gamma]0]}, PlotStyle -> {Black, Blue, Magenta, {Darker[Green]}}, Frame -> True, FrameLabel -> {Style[\"r\", Bold], Style[\"V(r)\", Bold]}]"], "Input"],
+
+Cell["2.6 Polinomio radial P4(r,b) y verificación cruzada", "Subsection"],
+
+Cell[BoxData["P4[r_, M_, Q_, \[Gamma]_, b_] = Collect[r^4 + \[Gamma]*b^2*r^3 - b^2*r^2 + 2*M*b^2*r - Q^2*b^2, r]"], "Input"],
+
+Cell[BoxData["(* identidad: P4/b^2 = r^4/b^2 - r^2 f(r) *)\nSimplify[P4[r, M, Q, \[Gamma], b]/b^2 - (r^4/b^2 - r^2*f[r, M, Q, \[Gamma]])]"], "Input"],
+
+Cell["2.7 Cross-check con la Fase 6 de la tesina (m\[Rule]0)", "Subsection"],
+
+Cell["P5(r)|_{m=0} de la Fase 6 (con K\[Rule]L, q=0): \[ScriptCapitalP]_5(r)|_{m=0}=E^2 r^4+L^2\[Gamma] r^3-L^2 r^2+2ML^2 r-L^2 Q^2. Dividiendo por E^2 y usando b=L/E, se recupera EXACTAMENTE P4(r,b) de la Sec. 2.6 — la misma cuártica que en la Fase 6 se verificó como checkpoint m\[Rule]0 del polinomio quíntico general \[ScriptCapitalP]_5(r), y que en la Fase 6-continuación se usó para el checkpoint de colapso F_D^(4)\[Rule]F_D^(3) de la función de Lauricella.", "Text"],
+
+Cell[BoxData["P5m0[r_, M_, Q_, \[Gamma]_, E_, L_] = E^2*r^4 + L^2*\[Gamma]*r^3 - L^2*r^2 + 2*M*L^2*r - L^2*Q^2;\n(* verificación: P5m0/E^2 con b=L/E debe ser P4(r,b) *)\nSimplify[(P5m0[r, M, Q, \[Gamma], E, L]/E^2) /. L -> b*E] - P4[r, M, Q, \[Gamma], b]"], "Input"],
+
+Cell["3) Geodésicas nulas: puntos de retorno (raíces de P4)", "Section"],
+
+Cell["P4(r,b) es una cuártica en r: se resuelve con el método de Ferrari generalizado (depresión + cúbica resolvente), en el mismo espíritu que la depresión de Tschirnhaus usada para el quíntico \[ScriptCapitalP]_5(r) en la Fase 6-continuación, pero aquí de forma exacta y cerrada porque el grado es 4, no 5 (el cuártico SÍ es resoluble por radicales; el quíntico general de la tesina no, salvo vía Lauricella).", "Text"],
+
+Cell["3.1 Depresión y resolvente cúbica", "Subsection"],
+
+Cell["Con \[Xi]=Sqrt[E^2] y L=10 fijo (convención del parámetro de impacto \[Xi]=b^{-1}L en unidades L=10, igual que en el notebook del profesor), la depresión r=U-\[Gamma] L^2/(4\[Xi]^2) elimina el término cúbico de Pd(r).", "Text"],
+
+Cell[BoxData["Pd[r_, M_, Q_, \[Gamma]_, L_, \[Xi]_] = Collect[(r^4/\[Xi]^2)*(\[Xi]^2 - V[r, M, Q, \[Gamma], L]), r]"], "Input"],
+
+Cell[BoxData["{Ad[\[Gamma]_, L_, \[Xi]_] = -3*L^4*\[Gamma]^2/(8*\[Xi]^4) - L^2/\[Xi]^2;\nBd[M_, \[Gamma]_, L_, \[Xi]_] = L^6*\[Gamma]^3/(8*\[Xi]^6) + L^4*\[Gamma]/(2*\[Xi]^4) + 2*L^2*M/\[Xi]^2;\nCd[M_, Q_, \[Gamma]_, L_, \[Xi]_] = -3*L^8*\[Gamma]^4/(256*\[Xi]^8) - L^6*\[Gamma]^2/(16*\[Xi]^6) - L^4*M*\[Gamma]/(2*\[Xi]^4) - L^2*Q^2/\[Xi]^2;}"], "Input"],
+
+Cell["3.2 Invariantes tipo Weierstrass y solución de la resolvente", "Subsection"],
+
+Cell["g2d,g3d son los invariantes de la cúbica resolvente asociada a la cuártica deprimida (idéntica estructura algebraica a los invariantes de Weierstrass g2,g3 usados en el subcaso K=0 de la Fase 6, y en la reducción de la Fase 6-continuación para el checkpoint K=0 de \[ScriptCapitalP]_5). Como el discriminante de esta resolvente tiene signo opuesto al caso de los horizontes (Sec. 1.4), la rama trigonométrica se reemplaza por la rama hiperbólica: Ud=\[Chi]d*Cosh[(1/3)ArcCosh[\[Xi]d]].", "Text"],
+
+Cell[BoxData["g2d[M_, Q_, \[Gamma]_, L_, \[Xi]_] = (1/12)*Ad[\[Gamma], L, \[Xi]]^2 + Cd[M, Q, \[Gamma], L, \[Xi]];\ng3d[M_, Q_, \[Gamma]_, L_, \[Xi]_] = (1/216)*Ad[\[Gamma], L, \[Xi]]^3 - (1/6)*Ad[\[Gamma], L, \[Xi]]*Cd[M, Q, \[Gamma], L, \[Xi]] + (1/16)*Bd[M, \[Gamma], L, \[Xi]]^2;"], "Input"],
+
+Cell[BoxData["{\[Chi]d[M_, Q_, \[Gamma]_, L_, \[Xi]_] = Sqrt[L^4 - 6*L^4*M*\[Gamma] - 12*L^2*Q^2*\[Xi]^2]/(6*\[Xi]^2);\n\[CapitalXi]d[M_, Q_, \[Gamma]_, L_, \[Xi]_] = (L*(-2*L^2 + 18*L^2*M*\[Gamma] - 27*L^2*Q^2*\[Gamma]^2 + 108*M^2*\[Xi]^2 - 72*Q^2*\[Xi]^2))/(2*Sqrt[(L^2 - 6*L^2*M*\[Gamma] - 12*Q^2*\[Xi]^2)^3]);\nUd[M_, Q_, \[Gamma]_, L_, \[Xi]_] = \[Chi]d[M, Q, \[Gamma], L, \[Xi]]*Cosh[(1/3)*ArcCosh[\[CapitalXi]d[M, Q, \[Gamma], L, \[Xi]]]];}"], "Input"],
+
+Cell[BoxData["{\[Alpha]d[M_, Q_, \[Gamma]_, L_, \[Xi]_] = Re[Sqrt[Ud[M, Q, \[Gamma], L, \[Xi]] - Ad[\[Gamma], L, \[Xi]]/6]];\n\[Beta]d[M_, Q_, \[Gamma]_, L_, \[Xi]_] = Re[Ad[\[Gamma], L, \[Xi]]/2 + 2*\[Alpha]d[M, Q, \[Gamma], L, \[Xi]]^2 + Bd[M, \[Gamma], L, \[Xi]]/(4*\[Alpha]d[M, Q, \[Gamma], L, \[Xi]])];\n\[Delta]d[M_, Q_, \[Gamma]_, L_, \[Xi]_] = Re[Ad[\[Gamma], L, \[Xi]]/2 + 2*\[Alpha]d[M, Q, \[Gamma], L, \[Xi]]^2 - Bd[M, \[Gamma], L, \[Xi]]/(4*\[Alpha]d[M, Q, \[Gamma], L, \[Xi]])];}"], "Input"],
+
+Cell["3.3 Las cuatro raíces de P4 (r_D > r_F > r_f > 0 > r_4)", "Subsection"],
+
+Cell[BoxData["{re1[M_, Q_, \[Gamma]_, L_, \[Xi]_] = \[Alpha]d[M, Q, \[Gamma], L, \[Xi]] + Sqrt[\[Alpha]d[M, Q, \[Gamma], L, \[Xi]]^2 - \[Beta]d[M, Q, \[Gamma], L, \[Xi]]] - \[Gamma]*L^2/(4*\[Xi]^2);\nre2[M_, Q_, \[Gamma]_, L_, \[Xi]_] = \[Alpha]d[M, Q, \[Gamma], L, \[Xi]] - Sqrt[\[Alpha]d[M, Q, \[Gamma], L, \[Xi]]^2 - \[Beta]d[M, Q, \[Gamma], L, \[Xi]]] - \[Gamma]*L^2/(4*\[Xi]^2);\nre3[M_, Q_, \[Gamma]_, L_, \[Xi]_] = -\[Alpha]d[M, Q, \[Gamma], L, \[Xi]] + Sqrt[\[Alpha]d[M, Q, \[Gamma], L, \[Xi]]^2 - \[Delta]d[M, Q, \[Gamma], L, \[Xi]]] - \[Gamma]*L^2/(4*\[Xi]^2);\nre4[M_, Q_, \[Gamma]_, L_, \[Xi]_] = -\[Alpha]d[M, Q, \[Gamma], L, \[Xi]] - Sqrt[\[Alpha]d[M, Q, \[Gamma], L, \[Xi]]^2 - \[Delta]d[M, Q, \[Gamma], L, \[Xi]]] - \[Gamma]*L^2/(4*\[Xi]^2);}"], "Input"],
+
+Cell[BoxData["(* verificación contra NSolve directo, con \[Xi]=Sqrt[E2I], L=10 *)\n{NSolve[Pd[r, M0, Q0, \[Gamma]0, 10, Sqrt[E2I]] == 0, r],\n {re1[M0, Q0, \[Gamma]0, 10, Sqrt[E2I]], re2[M0, Q0, \[Gamma]0, 10, Sqrt[E2I]], re3[M0, Q0, \[Gamma]0, 10, Sqrt[E2I]], re4[M0, Q0, \[Gamma]0, 10, Sqrt[E2I]]}}"], "Input"],
+
+Cell["4) Ángulo de deflexión (geodésicas de primera clase)", "Section"],
+
+Cell["Con las cuatro raíces r_D>r_F>r_f>0>r_4 se lleva la ecuación radial (dr/d\[Phi])^2=P4(r,b)/b^2 a la forma normal de Legendre mediante la sustitución estándar sn^2, obteniendo r(\[Phi]) en términos de JacobiSN — exactamente el mismo tipo de reducción elíptica que JOPV (ref. 17 de la tesina) usan para su caso fotónico, y que en la Fase 6-continuación se generalizó al caso hiperelíptico masivo vía la función de Lauricella F_D^(4) (que colapsa a esta forma elíptica cuando m\[Rule]0, checkpoint verificado en esa fase).", "Text"],
+
+Cell["4.1 Parámetros elípticos y órbita r(\[Phi])", "Subsection"],
+
+Cell[BoxData["{rD\[Xi][\[Xi]_] = re1[M0, Q0, \[Gamma]0, 10, \[Xi]];\nrF\[Xi][\[Xi]_] = re2[M0, Q0, \[Gamma]0, 10, \[Xi]];\nrf\[Xi][\[Xi]_] = re3[M0, Q0, \[Gamma]0, 10, \[Xi]];\nr4\[Xi][\[Xi]_] = re4[M0, Q0, \[Gamma]0, 10, \[Xi]];}"], "Input"],
+
+Cell[BoxData["{\[Lambda][\[Xi]_] = (rD\[Xi][\[Xi]] - r4\[Xi][\[Xi]])/(rF\[Xi][\[Xi]] - r4\[Xi][\[Xi]]);\n\[Kappa][\[Xi]_] = Sqrt[(rD\[Xi][\[Xi]] - rf\[Xi][\[Xi]])*(rF\[Xi][\[Xi]] - r4\[Xi][\[Xi]])]/(2*(10/\[Xi]));\nk[\[Xi]_] = Sqrt[((rD\[Xi][\[Xi]] - r4\[Xi][\[Xi]])/(rF\[Xi][\[Xi]] - r4\[Xi][\[Xi]]))*((rF\[Xi][\[Xi]] - rf\[Xi][\[Xi]])/(rD\[Xi][\[Xi]] - rf\[Xi][\[Xi]]))];\nsn[\[Phi]_, \[Xi]_] = JacobiSN[\[Kappa][\[Xi]]*\[Phi], k[\[Xi]]];}"], "Input"],
+
+Cell[BoxData["r\[Phi][\[Phi]_, \[Xi]_] = Re[(rD\[Xi][\[Xi]] - rF\[Xi][\[Xi]]*\[Lambda][\[Xi]]*sn[\[Phi], \[Xi]]^2)/(1 - \[Lambda][\[Xi]]*sn[\[Phi], \[Xi]]^2)];"], "Input"],
+
+Cell["4.2 Ángulo de deflexión \[CapitalTheta](\[Xi]) en forma cerrada", "Subsection"],
+
+Cell[BoxData["{\[CapitalTheta][\[Xi]_] = (2/\[Kappa][\[Xi]])*InverseJacobiSN[Sqrt[1/\[Lambda][\[Xi]]], k[\[Xi]]] - \[Pi];\n\[CapitalTheta]p[\[Xi]_] = D[\[CapitalTheta][\[Xi]], \[Xi]];}"], "Input"],
+
+Cell[BoxData["Plot[Re[\[CapitalTheta][\[Xi]]], {\[Xi], 0.01, Sqrt[E2U]}, Frame -> True, FrameLabel -> {\"\[Xi] (=Sqrt[E^2])\", \"\[CapitalTheta]\"}]"], "Input"],
+
+Cell[BoxData["(* mínimo de deflexión (aprox., cerca de \[Xi]~0.69 en el ejemplo del profesor; comparar contra NMinimize aquí) *)\nNMinimize[{\[CapitalTheta][\[Xi]], 0.1 <= \[Xi] <= 1.5}, \[Xi]]"], "Input"],
+
+Cell["4.3 Gráficos polares de trayectorias deflectantes", "Subsection"],
+
+Cell[BoxData["PolarPlot[{r\[Phi][\[Phi], 0.1], r\[Phi][\[Phi], 0.25]}, {\[Phi], -0.95*Pi, 0.95*Pi}, PlotStyle -> {Blue, Red}, PlotRange -> {{-220, 50}, {-100, 100}}]"], "Input"],
+
+Cell["5) Geodésicas de segunda clase", "Section"],
+
+Cell["Trayectorias que parten de r_F en vez de r_D (fotones que emergen desde dentro de la región entre raíces, rodeando el centro repulsivo efectivo). Misma reducción elíptica, con \[Lambda]2 en vez de \[Lambda].", "Text"],
+
+Cell[BoxData["{\[Lambda]2[\[Xi]_] = (rF\[Xi][\[Xi]] - rf\[Xi][\[Xi]])/(rD\[Xi][\[Xi]] - rf\[Xi][\[Xi]]);}"], "Input"],
+
+Cell[BoxData["r2\[Phi][\[Phi]_, \[Xi]_] = Re[(rF\[Xi][\[Xi]] - rD\[Xi][\[Xi]]*\[Lambda]2[\[Xi]]*sn[\[Phi], \[Xi]]^2)/(1 - \[Lambda]2[\[Xi]]*sn[\[Phi], \[Xi]]^2)];"], "Input"],
+
+Cell[BoxData["PolarPlot[{r2\[Phi][\[Phi], 0.1]}, {\[Phi], -1.8*Pi, 1.8*Pi}, PlotStyle -> Purple, PlotRange -> {{-3, 3}, {-3, 3}}]"], "Input"],
+
+Cell["6) Zona de captura", "Section"],
+
+Cell["Para \[Xi]>\[Xi]_U (energía por encima de la crítica de la fotosfera) sólo dos raíces son reales (rf, r4); la reducción elíptica usa JacobiCN en vez de JacobiSN.", "Text"],
+
+Cell[BoxData["{A1[\[Xi]_] = Sqrt[(rf\[Xi][\[Xi]] - (rD\[Xi][\[Xi]] + rF\[Xi][\[Xi]])/2)^2 - (1/4)*(rD\[Xi][\[Xi]] - rF\[Xi][\[Xi]])^2];\nB1[\[Xi]_] = Sqrt[(r4\[Xi][\[Xi]] - (rD\[Xi][\[Xi]] + rF\[Xi][\[Xi]])/2)^2 - (1/4)*(rD\[Xi][\[Xi]] - rF\[Xi][\[Xi]])^2];\n\[Kappa]1[\[Xi]_] = Sqrt[A1[\[Xi]]*B1[\[Xi]]]/(10/\[Xi]);\nk1[\[Xi]_] = Sqrt[((A1[\[Xi]] + B1[\[Xi]])^2 - (rf\[Xi][\[Xi]] - r4\[Xi][\[Xi]])^2)/(4*A1[\[Xi]]*B1[\[Xi]])];\ncn[\[Phi]_, \[Xi]_] = JacobiCN[\[Kappa]1[\[Xi]]*\[Phi], k1[\[Xi]]];}"], "Input"],
+
+Cell[BoxData["R\[Phi][\[Phi]_, \[Xi]_] = Re[(A1[\[Xi]]*r4\[Xi][\[Xi]] - B1[\[Xi]]*rf\[Xi][\[Xi]] - (A1[\[Xi]]*r4\[Xi][\[Xi]] + B1[\[Xi]]*rf\[Xi][\[Xi]])*cn[\[Phi], \[Xi]])/(A1[\[Xi]] - B1[\[Xi]] - (A1[\[Xi]] + B1[\[Xi]])*cn[\[Phi], \[Xi]])];"], "Input"],
+
+Cell[BoxData["PolarPlot[{R\[Phi][\[Phi], 2]}, {\[Phi], 0, 2.3*Pi}, PlotStyle -> Blue, PlotRange -> {{-30, 30}, {-30, 30}}]"], "Input"],
+
+Cell["7) Órbita crítica (primera clase, \[Xi]=\[Xi]_U)", "Section"],
+
+Cell["En el límite \[Xi]\[Rule]\[Xi]_U, r_D y r_F coinciden (raíz doble en la fotosfera r_U): la reducción elíptica degenera a funciones hiperbólicas (Cosh), y la órbita se aproxima asintóticamente en espiral a la fotosfera — comportamiento análogo, en espíritu, a la reducción de género 2\[Rule]1 (Weierstrass) documentada para el caso masivo K=0 en la Fase 6 y en la Fase 6-continuación.", "Text"],
+
+Cell[BoxData["{\[Delta]1[\[Xi]_] = ArcCosh[(2*rD\[Xi][\[Xi]] - rf\[Xi][\[Xi]] - r4\[Xi][\[Xi]])/(rf\[Xi][\[Xi]] - r4\[Xi][\[Xi]])];\n\[Kappa]c[\[Xi]_] = Sqrt[(rD\[Xi][\[Xi]] - rf\[Xi][\[Xi]])*(rD\[Xi][\[Xi]] - r4\[Xi][\[Xi]])]/(10/\[Xi]);}"], "Input"],
+
+Cell[BoxData["rc1[\[Phi]_, \[Xi]_] = Re[rD\[Xi][\[Xi]] + (2*(rD\[Xi][\[Xi]] - rf\[Xi][\[Xi]])*(rD\[Xi][\[Xi]] - r4\[Xi][\[Xi]]))/((rf\[Xi][\[Xi]] - r4\[Xi][\[Xi]])*Cosh[\[Kappa]c[\[Xi]]*\[Phi] + \[Delta]1[\[Xi]]] - (2*rD\[Xi][\[Xi]] - rf\[Xi][\[Xi]] - r4\[Xi][\[Xi]]))];"], "Input"],
+
+Cell[BoxData["PolarPlot[{rc1[\[Phi], Sqrt[E2U]]}, {\[Phi], 0.2, 4*Pi}, PlotStyle -> Blue, PlotRange -> {{-5, 20}, {-5, 10}}]"], "Input"],
+
+Cell["8) Geodésicas radiales nulas y coordenada tortuga", "Section"],
+
+Cell["8.1 Tiempo coordenado radial t(r)", "Subsection"],
+
+Cell["Para geodésicas radiales (L=0), dt/dr=\[PlusMinus]1/f(r). Con f(r) cúbico en 1/r con tres horizontes simples, 1/f(r) se descompone en fracciones parciales; cada residuo es proporcional al inverso de la gravedad superficial \[Kappa]_h=f'(r_h)/2 de ese horizonte.", "Text"],
+
+Cell[BoxData["Apart[r^2/((rpp - r)*(r - rp)*(r - rm)), r]  (* forma simbólica de la descomposición, rp=r_+, rm=r_-, rpp=r_++ *)"], "Input"],
+
+Cell[BoxData["{hH = rh1[0, M0, Q0, \[Gamma]0]; hc = rh1[1, M0, Q0, \[Gamma]0]; hh = rh1[2, M0, Q0, \[Gamma]0];}"], "Input"],
+
+Cell[BoxData["{Ah = hH^2/((hH - hh)*(hH - hc));\nBh = hh^2/((hH - hh)*(hh - hc));\nCh = -hc^2/((hH - hc)*(hh - hc));}"], "Input"],
+
+Cell[BoxData["r0ref = 10;\nte[r_] = -Ah*Log[(hH - r)/(hH - r0ref)] + Bh*Log[(r - hh)/(r0ref - hh)] + Ch*Log[(r - hc)/(r0ref - hc)];"], "Input"],
+
+Cell["8.2 Coordenada tortuga r_*(r)", "Subsection"],
+
+Cell[BoxData["\[Kappa]h[ri_] := fp[ri, M0, Q0, \[Gamma]0]/2;\ncH = Table[1/(2*\[Kappa]h[ri]), {ri, {hc, hh, hH}}]\n(* identidad: suma de residuos = -1/\[Gamma] *)\nTotal[cH] + 1/\[Gamma]0"], "Input"],
+
+Cell[BoxData["rstar[r_] := cH[[1]]*Log[Abs[r - hc]] + cH[[2]]*Log[Abs[r - hh]] + cH[[3]]*Log[Abs[r - hH]];\n(* verificación cruzada contra cuadratura numérica de 1/f *)\n{rstar[3] - rstar[2.5], NIntegrate[1/f[r, M0, Q0, \[Gamma]0], {r, 2.5, 3}]}"], "Input"],
+
+Cell["8.3 Zonas I-IV y estructura de conos de luz", "Subsection"],
+
+Cell["Zona I: 0<r<r_-. Zona II: r_-<r<r_+. Zona III: r_+<r<r_++. Zona IV: r>r_++. En I y III, f(r)>0 y r_* crece con r; en II y IV, f(r)<0 y r_* decrece — esto inclina los conos de luz en sentidos opuestos al cruzar cada horizonte, tal como en el diagrama de Penrose de Reissner-Nordström, pero aquí con una CUARTA región (IV) generada por el horizonte tipo-cosmológico r_++ de la quintaesencia (rasgo que no tiene el RN puro).", "Text"],
+
+Cell[BoxData["zonas = {{10^-3, 0.98*hc}, {1.02*hc, 0.98*hh}, {1.02*hh, 0.98*hH}, {1.02*hH, 30}};\nventana = Table[With[{a = z[[1]], b = z[[2]]},\n {a, b, rstar[a], rstar[b], Abs[rstar[b] - rstar[a]]}], {z, zonas}];\nTableForm[N[ventana, 5], TableHeadings -> {{\"I\", \"II\", \"III\", \"IV\"}, {\"ra\", \"rb\", \"r*(ra)\", \"r*(rb)\", \"\[CapitalDelta]r*\"}}]"], "Input"],
+
+Cell["8.4 Panel de diagramas tipo-Penrose (conos u,v) por zona", "Subsection"],
+
+Cell["Igual que en el notebook del profesor: en cada zona se construyen familias de rayos nulos entrantes/salientes u=t-r_*(r), v=t+r_*(r), y se dibujan conos de luz esquemáticos en cada punto de muestreo. Se deja la maquinaria genérica (conoF, panelZona) para que el usuario reproduzca las 4 figuras del profesor con sus propios rangos por zona.", "Text"],
+
+Cell[BoxData["conoF[{r0_, t0_}, {ra_, rb_}, {ta_, tb_}, esc_, dir_] := Module[{sr = rb - ra, st = tb - ta, s, v1, v2, nn},\n s = 1/f[r0, M0, Q0, \[Gamma]0];\n {v1, v2} = Switch[dir, \"t+\", {{1, s}, {-1, s}}, \"r-\", {{-1, -s}, {-1, s}}, \"r+\", {{1, s}, {1, -s}}];\n nn[v_] := Sqrt[(v[[1]]/sr)^2 + (v[[2]]/st)^2];\n Polygon[{{r0, t0}, {r0, t0} + esc*v1/nn[v1], {r0, t0} + esc*v2/nn[v2]}]];"], "Input"],
+
+Cell["8.5 Verificación: residuos vs. gravedad superficial", "Subsection"],
+
+Cell["Los residuos c_H de la descomposición en fracciones parciales de 1/f(r) son exactamente 1/(2\[Kappa]_h) para cada horizonte — la misma relación estructural (residuo \[LeftRightArrow] gravedad superficial) que en la Fase 7 de la tesina aparece para t(\[Sigma]) en el subcaso K=0 (ahí con tres horizontes también, resuelto vía funciones \[Zeta],\[Sigma] de Weierstrass en vez de logaritmos porque el caso masivo tiene además el término cuadrático extra).", "Text"],
+
+Cell[BoxData["(* la identidad ya verificada arriba: Total[cH]+1/\[Gamma]0 == 0 *)\n(* verificación adicional en otro punto de referencia *)\nrstarN[r_, r0_] := Sum[cH[[i]]*Log[Abs[(r - {hc, hh, hH}[[i]])/(r0 - {hc, hh, hH}[[i]])]], {i, 3}];\n{rstarN[9, 6], rstar[9] - rstar[6], NIntegrate[1/f[r, M0, Q0, \[Gamma]0], {r, 6, 9}]}"], "Input"],
+
+Cell["9) Cono de avoidance", "Section"],
+
+Cell["\[Psi](r) es el ángulo (medido en el marco local ortonormal) entre una geodésica nula radial y la dirección hacia el centro, evaluado a lo largo de una trayectoria que pasa cerca de la fotosfera inestable r_U. Cuantifica cuánto se \"evita\" la caída radial pura cerca de r_U: en r=r_U el ángulo tiende a 90\[Degree] (el fotón queda momentáneamente tangencial, sobre la órbita circular inestable).", "Text"],
+
+Cell[BoxData["B[r_] := 1 - 2*M0/r + Q0^2/r^2 - \[Gamma]0*r;\n\[Psi][r_] := ArcTan[(rU*r*Sqrt[B[r]])/(Abs[r - rU]*Sqrt[B[rU]*r^2 + (2*M0 - 2*Q0^2/rU)*r - Q0^2 + \[Gamma]0*rU^2*r^2])];"], "Input"],
+
+Cell[BoxData["Plot[\[Psi][r]*180/Pi, {r, hh, hH}, PlotRange -> {0, 90}, Frame -> True, PlotStyle -> Black, FrameLabel -> {Style[\"r\", Bold], Style[\"\[Psi] (grados)\", Bold]}]"], "Input"],
+
+Cell["10) Checkpoints finales y conexión con el resto de la tesina", "Section"],
+
+Cell["1) La cuártica P4(r,b) de este notebook coincide exactamente (Sec. 2.7) con el límite m\[Rule]0 del polinomio quíntico general \[ScriptCapitalP]_5(r) de la Fase 6 — el mismo checkpoint que ahí se verificó algebraica y cinemáticamente contra JOPV.
+2) La reducción a funciones elípticas de Jacobi (Secs. 4-7) es exactamente el caso límite de género 1 al que colapsa la función de Lauricella F_D^(4) cuando m\[Rule]0 (checkpoint de la Fase 6-continuación, verificado ahí numéricamente para el caso masivo).
+3) La coordenada tortuga y la estructura de 4 zonas (Sec. 8) es el análogo m=0 de t(\[Sigma]) para el subcaso K=0 de la Fase 7 (ahí con funciones de Weierstrass \[Zeta],\[Sigma] en vez de logaritmos puros, porque el caso masivo tiene un término cuadrático adicional en el denominador).
+4) Con esto, el notebook cubre para el fotón (m=0,q=0) el mismo arco completo que la tesina desarrolla para la partícula cargada masiva general: horizontes, potencial efectivo, puntos de retorno, movimiento angular (deflexión/captura), y movimiento radial (incluida la estructura causal vía coordenada tortuga).
+5) NOTA: este notebook no fue ejecutado en el entorno de trabajo (no hay wolframscript instalado); todas las celdas de Input están listas para correr en Mathematica y contrastarse numéricamente, tanto contra el notebook original del profesor Olivares como contra los scripts .wls y figuras Python ya entregados en las Fases 0-10 y Fase 6-continuación de la tesina.", "Text"]
+
+}]
+
+(* End of Notebook Content *)

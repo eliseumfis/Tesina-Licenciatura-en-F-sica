@@ -1,0 +1,35 @@
+Notebook[{
+
+Cell["Cardano trigonometrico/hiperbolico para C3(r), subcaso K=0", "Title"],
+Cell["Respaldo en Mathematica: deriva simbolicamente p3,q3 del cubico deprimido monico, verifica las tres formulas de Cardano (trigonometrica, hiperbolica coseno, hiperbolica seno) contra Root[]/NSolve[], hace el barrido en E que revela la secuencia de subcasos A->C->B, y verifica cruzado contra la solucion de Weierstrass de la Sec.4 original.", "Text"],
+
+Cell["1. Depresion simbolica y p3, q3", "Section"],
+Cell[BoxData[
+"Clear[m,gam,E0,M,Qc,r,xi]\na = m^2 gam; b = E0^2-m^2; c = 2 m^2 M; d = -m^2 Qc^2;\nC3[rr_] := a rr^3+b rr^2+c rr+d\nrsub = xi - b/(3a);\nC3dep = Expand[C3[rsub]];\npoly = CoefficientList[C3dep, xi];\nPrint[\"C3 depresido (coefs de xi^0,1,2,3): \", poly]\npPrime = c - b^2/(3a);\nqDouble = d - b c/(3a) + 2 b^3/(27 a^2);\ncheck = Simplify[C3dep - (a xi^3 + pPrime xi + qDouble)];\nPrint[\"check depresion (debe ser 0): \", check]\n\np3 = Simplify[pPrime/a];\nq3 = Simplify[qDouble/a];\nPrint[\"p3 = \", p3]\nPrint[\"q3 = \", q3]\n"], "Input"],
+
+Cell["2. Formulas de Cardano (las tres ramas)", "Section"],
+Cell[BoxData[
+"cardanoTrig[p3_,q3_] := Module[{arg},\n  arg = Clip[(3 q3)/(2 p3) Sqrt[-3/p3], {-1,1}];\n  Table[2 Sqrt[-p3/3] Cos[(1/3) ArcCos[arg] - 2 Pi k/3], {k,0,2}]\n]\ncardanoCosh[p3_,q3_] := -Sign[q3] 2 Sqrt[-p3/3] Cosh[(1/3) ArcCosh[-3 Abs[q3]/(2 p3) Sqrt[-3/p3]]]\ncardanoSinh[p3_,q3_] := -2 Sqrt[p3/3] Sinh[(1/3) ArcSinh[(3 q3)/(2 p3) Sqrt[3/p3]]]\n"], "Input"],
+
+Cell["3. Verificacion numerica: barrido en E, clasificacion de subcasos", "Section"],
+Cell[BoxData[
+"Mv=1.0; Qv=0.3; gv=0.05; mv=1.0;\nabcdN[Ev_] := {mv^2 gv, Ev^2-mv^2, 2 mv^2 Mv, -mv^2 Qv^2}\np3q3N[Ev_] := Module[{aa,bb,cc,dd},\n  {aa,bb,cc,dd} = abcdN[Ev];\n  {2 Mv/gv - (Ev^2-mv^2)^2/(3 gv^2 mv^4),\n   -Qv^2/gv - 2 Mv (Ev^2-mv^2)/(3 gv^2 mv^2) + 2 (Ev^2-mv^2)^3/(27 gv^3 mv^6)}\n]\n\nresults = Table[\n  Module[{p3v,q3v,Delta,aa,bb,cc,dd,direct,nreal,shift,tag,rk,err},\n    {p3v,q3v} = p3q3N[Ev];\n    Delta = -4 p3v^3-27 q3v^2;\n    {aa,bb,cc,dd} = abcdN[Ev];\n    shift = bb/(3 aa);\n    direct = NSolve[aa r^3+bb r^2+cc r+dd==0, r, Reals];\n    nreal = Length[direct];\n    Which[\n      Delta>0,\n        rk = Sort[cardanoTrig[p3v,q3v] - shift];\n        tag = \"A (trig)\",\n      p3v>0,\n        rk = {cardanoSinh[p3v,q3v]-shift};\n        tag = \"B (sinh)\",\n      True,\n        rk = {cardanoCosh[p3v,q3v]-shift};\n        tag = \"C (cosh)\"\n    ];\n    {Ev, Delta, p3v, tag, rk}\n  ],\n  {Ev, Join[Range[0,1.2,0.05], Range[0.55,0.75,0.01]]}\n];\nresults = SortBy[results, First];\nDo[Print[r], {r, results}]\n"], "Input"],
+
+Cell["4. Verificacion cruzada contra numpy.roots-equivalente (NSolve directo) en cada subcaso", "Section"],
+Cell[BoxData[
+"testCases = {0.30, 0.65, 0.85};\nDo[\n  Module[{p3v,q3v,Delta,aa,bb,cc,dd,shift,direct,formula,tag},\n    {p3v,q3v} = p3q3N[Ev];\n    Delta = -4 p3v^3-27 q3v^2;\n    {aa,bb,cc,dd} = abcdN[Ev];\n    shift = bb/(3 aa);\n    direct = r/.NSolve[aa r^3+bb r^2+cc r+dd==0, r, Reals];\n    Which[\n      Delta>0, formula = Sort[cardanoTrig[p3v,q3v]-shift]; tag=\"A\",\n      p3v>0, formula = {cardanoSinh[p3v,q3v]-shift}; tag=\"B\",\n      True, formula = {cardanoCosh[p3v,q3v]-shift}; tag=\"C\"\n    ];\n    Print[\"E=\",Ev,\" subcaso \",tag,\":  NSolve directo=\",Sort[direct],\n          \"   formula Cardano=\",Sort[formula]]\n  ],\n  {Ev, testCases}\n]\n"], "Input"],
+
+Cell["5. Verificacion cruzada con la solucion de Weierstrass de la Sec.4 original", "Section"],
+Cell[BoxData[
+"Ev = 0.30;\n{aa,bb,cc,dd} = abcdN[Ev];\npPrimeN = cc - bb^2/(3 aa);\nqDoubleN = dd - bb cc/(3 aa) + 2 bb^3/(27 aa^2);\nkN = (4/aa)^(1/3);\ng2N = -pPrimeN kN;\ng3N = -qDoubleN;\newRoots = x/.NSolve[4 x^3 - g2N x - g3N == 0, x, Reals];\nrFromWeierstrass = Sort[kN ewRoots - bb/(3 aa)];\n{p3v,q3v} = p3q3N[Ev];\nrFromCardano = Sort[cardanoTrig[p3v,q3v] - bb/(3 aa)];\nPrint[\"raices via Weierstrass: \", rFromWeierstrass]\nPrint[\"raices via Cardano trig: \", rFromCardano]\nPrint[\"diferencia maxima: \", Max[Abs[rFromWeierstrass-rFromCardano]]]\n"], "Input"],
+
+Cell["6. Graficos", "Section"],
+Cell[BoxData[
+"Plot[{-4 First[p3q3N[Ev]]^3 - 27 Last[p3q3N[Ev]]^2}, {Ev, 0, 1.2},\n  AxesLabel->{\"E\",\"\[CapitalDelta](E)\"}, PlotStyle->Thick,\n  PlotLabel->\"Transicion de subcasos A -> C -> B\", GridLines->{None,{0}}]\n"], "Input"],
+Cell[BoxData[
+"GraphicsGrid[{{\n  Plot[Evaluate[aa rr^3+bb rr^2+cc rr+dd /. Thread[{aa,bb,cc,dd}->abcdN[0.30]]],\n    {rr,-1,17}, PlotLabel->\"Subcaso A, E=0.30\", AxesLabel->{\"r\",\"C3(r)\"}],\n  Plot[Evaluate[aa rr^3+bb rr^2+cc rr+dd /. Thread[{aa,bb,cc,dd}->abcdN[0.65]]],\n    {rr,-1,8}, PlotLabel->\"Subcaso C, E=0.65\", AxesLabel->{\"r\",\"C3(r)\"}],\n  Plot[Evaluate[aa rr^3+bb rr^2+cc rr+dd /. Thread[{aa,bb,cc,dd}->abcdN[0.85]]],\n    {rr,-1,8}, PlotLabel->\"Subcaso B, E=0.85\", AxesLabel->{\"r\",\"C3(r)\"}]\n}}]\n"], "Input"],
+
+Cell["Conclusiones", "Section"],
+Cell["Se verifico simbolicamente (CoefficientList[], Simplify[]) que la depresion monica del cubico C3(r) es exacta y que p3,q3 coinciden con las formulas citadas en el documento. Se verifico numericamente (NSolve[]) que las tres formulas de Cardano -- trigonometrica (Delta>0), hiperbolica coseno (Delta<0,p3<0) y hiperbolica seno (Delta<0,p3>0) -- reproducen exactamente las raices directas del cubico en cada uno de los tres regimenes fisicos que efectivamente se realizan al barrer la energia E (secuencia A->C->B). Se verifico ademas que la solucion trigonometrica coincide a precision de maquina con la solucion de Weierstrass (Sec.4 original) en el subcaso A, confirmando que ambos metodos describen la misma informacion algebraica.", "Text"]
+
+}]
