@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{listings}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue}
+
+\definecolor{codebg}{gray}{0.95}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  language=TeX,
+  extendedchars=true,
+  literate=%
+    {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+    {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+    {ñ}{{\~n}}1 {Ñ}{{\~N}}1
+    {ö}{{\"o}}1 {Ö}{{\"O}}1 {ü}{{\"u}}1 {Ü}{{\"U}}1
+}
+
+\newcommand{\corr}[1]{\textcolor{blue!60!black}{#1}}
+\newcommand{\ok}[1]{\textcolor{green!45!black}{#1}}
+
+\title{Guía de integración de figuras --- Capítulo 5 (Movimiento angular $\theta$)\\[2pt]
+\large Dónde va cada gráfico ya generado, y cómo insertarlo}
+\author{Notas de cálculo --- Tesina de Mauro Jélvez}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{Objetivo}
+
+Este documento indica dónde insertar, dentro del Capítulo 5 (\emph{Movimiento angular $\theta$}, ecs.\ 5.1--5.18), cada una de las cuatro figuras generadas en esta sesión: después de qué ecuación, con qué numeración sugerida, y con qué caption. Todas se verificaron primero en Python y luego se replicaron de forma independiente en \texttt{Capitulo5\_Graficos.nb} (Mathematica), con resultados idénticos en ambos caminos.
+
+\textbf{Nota destacada}: al construir la Figura 4 se encontró y verificó numéricamente (con cuadratura de alta precisión, en cinco juegos distintos de parámetros $K,J,q,Q_m$) un resultado que no estaba señalado explícitamente en el texto: el promedio de $d\varphi/d\lambda$ a lo largo de un período completo de nutación es \textbf{exactamente} $\mathcal{J}$ --- no una aproximación. Como el período de nutación es $2\pi/\mathcal{J}$ (ec.\ 5.18), esto implica que el avance neto de $\varphi$ en un período $\theta$ es \textbf{exactamente} $2\pi$: la órbita angular casi se cierra sobre sí misma tras un solo período de nutación. Ver Sección~\ref{sec:hallazgo} para el detalle y la verificación.
+
+\section{Resumen: qué va dónde}
+
+\begin{center}
+\begin{tabular}{@{}p{3.8cm}p{4.6cm}p{5.4cm}@{}}
+\toprule
+\textbf{Figura} & \textbf{Ubicación sugerida} & \textbf{Archivo} \\
+\midrule
+$\Xi(\xi)$ cuadrática & Después de ec.\ 5.5, antes de ec.\ 5.6 & \texttt{Xi\_xi\_cuadratica.pdf} \\
+$\xi(\lambda)$ vs.\ $\theta(\lambda)$ & Después de ec.\ 5.16, junto a ec.\ 5.18 & \texttt{theta\_lambda\_vs\_xi\_lambda.pdf} \\
+$\theta_1,\theta_2$ vs.\ $q$ & Junto a ec.\ 5.17 (límite $q\to0$) & \texttt{theta12\_vs\_q.pdf} \\
+Trayectoria angular completa & Cierre del capítulo, después de ec.\ 5.18 & \texttt{trayectoria\_esferica\_nutacion.pdf} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Figura: $\Xi(\xi)$ como parábola en $\xi=\cos\theta$}
+
+\textbf{Contexto}: las ecs.\ 5.3--5.5 definen $\Xi(\xi)\equiv(1-\xi^2)\Theta(\theta)$, que reduce la función trigonométrica $\Theta(\theta)$ (ec.\ 3.24/5.1) a una \textbf{parábola} hacia abajo en $\xi$: $\Xi(\xi)=-\mathcal{J}^2\xi^2-2qQ_mJ\xi+(K^2-J^2)$. Sus raíces $\xi_\pm$ (ec.\ 5.6) acotan la banda accesible $[\theta_1,\theta_2]$ (ec.\ 5.7). La figura hace visible por qué esta reducción es tan valiosa: convierte un problema trigonométrico en uno cuadrático elemental.
+
+\textbf{Ubicación}: inmediatamente después de la ec.\ 5.5, antes de escribir las raíces (ec.\ 5.6).
+
+\begin{lstlisting}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.68\textwidth]{Xi_xi_cuadratica.pdf}
+\caption{$\Xi(\xi)=(1-\xi^2)\Theta(\theta)$ como función cuadrática de
+$\xi=\cos\theta$ (ecs.\ 5.3--5.5): una parábola hacia abajo cuyas raíces
+$\xi_\pm$ acotan la banda accesible $[\theta_1,\theta_2]$ (ec.\ 5.7). El
+vértice está en $\xi_0=-qQ_mJ/\mathcal{J}^2$ (ec.\ 5.10). Se verificó
+numéricamente la identidad $\Xi(\xi)=(1-\xi^2)\Theta(\arccos\xi)$ y que
+las raíces coinciden con las de $\Theta(\theta)$ halladas por búsqueda
+directa e independiente.}
+\label{fig:Xi-xi}
+\end{figure}
+\end{lstlisting}
+
+\begin{center}
+\includegraphics[width=0.55\textwidth]{Xi_xi_cuadratica.png}
+\end{center}
+
+\section{Figura: $\xi(\lambda)$ (oscilador armónico) vs.\ $\theta(\lambda)$}
+
+\textbf{Contexto}: la ec.\ 5.16 da la solución cerrada $\theta(\lambda)=\arccos[\xi_0+A\cos(\mathcal{J}(\lambda-\lambda_0))]$. El punto pedagógico central es que $\xi(\lambda)=\xi_0+A\cos(\mathcal{J}(\lambda-\lambda_0))$ es un oscilador armónico simple \textbf{exacto} (ec.\ 5.9--5.15), mientras que $\theta(\lambda)=\arccos[\xi(\lambda)]$ tiene el mismo período $\omega_\theta=2\pi/\mathcal{J}$ (ec.\ 5.18) pero \textbf{no} es sinusoidal --- el $\arccos$ lo deforma. Verlos lado a lado justifica por qué conviene trabajar en $\xi$ (Sec.\ anterior) y no directamente en $\theta$.
+
+\textbf{Ubicación}: inmediatamente después de la ec.\ 5.16, junto con la mención del período (ec.\ 5.18).
+
+\begin{lstlisting}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\textwidth]{theta_lambda_vs_xi_lambda.pdf}
+\caption{\emph{Izquierda}: $\xi(\lambda)=\xi_0+A\cos[\mathcal{J}(\lambda-\lambda_0)]$
+es un oscilador armónico simple exacto en tiempo de Mino (ec.\ 5.16).
+\emph{Derecha}: $\theta(\lambda)=\arccos[\xi(\lambda)]$ tiene exactamente
+el mismo período $\omega_\theta=2\pi/\mathcal{J}$ (ec.\ 5.18, verificado
+numéricamente: $\theta(\lambda_0)=\theta(\lambda_0+\text{período})$ a
+precisión de máquina) pero no es sinusoidal --- su tercer armónico de
+Fourier tiene un $2.4\%$ de amplitud relativa, frente a $0\%$ para
+$\xi(\lambda)$.}
+\label{fig:theta-xi-lambda}
+\end{figure}
+\end{lstlisting}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{theta_lambda_vs_xi_lambda.png}
+\end{center}
+
+\section{Figura: $\theta_1,\theta_2$ vs.\ carga $q$}
+
+\textbf{Contexto}: la ec.\ 5.17 afirma que en el límite $q\to0$ se recupera $\theta\to\pi/2$. Esto es \textbf{cierto solo en el caso especial $K=J$} (la misma convención usada en el Cap.\ 3 para el chequeo $\Theta(\theta)|_{q=0,K=J}=-J^2\cot^2\theta$). Con $K,J$ fijos y \textbf{distintos} --- los valores de referencia del proyecto, $K=4,J=3$ --- se verificó numéricamente que el límite $q\to0$ \textbf{no} da $90^\circ$, sino que la banda converge a $[\arccos(\sqrt{K^2-J^2}/K),\arccos(-\sqrt{K^2-J^2}/K)]=[48.59^\circ,131.41^\circ]$. La razón física: cuando $q=0$, el vector de Poincaré $\vec{\mathcal{J}}$ se reduce exactamente a $\vec L$ (que en el caso neutro se conserva como vector completo), y la banda $[\theta_1,\theta_2]$ medida desde $z$ es la nutación aparente de una órbita \emph{plana} (fija en el plano perpendicular a $\vec L$) cuando ese plano está inclinado respecto de $z$ --- el mismo fenómeno geométrico de la Fig.\ 3 del Cap.\ 4, llevado a su límite neutro.
+
+\textbf{Ubicación}: junto a la ec.\ 5.17, aclarando explícitamente que el límite $\theta\to\pi/2$ requiere $K=J$.
+
+\begin{lstlisting}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.62\textwidth]{theta12_vs_q.pdf}
+\caption{Banda de nutación $[\theta_2,\theta_1]$ en función de la carga
+$q$ (ecs.\ 5.6--5.7), a $K=4,J=3,Q_m=0.64$ fijos (panel principal): el
+límite $q\to0$ \textbf{no} recupera el plano ecuatorial, sino la banda
+fija $[48.59^\circ,131.41^\circ]$ de una órbita plana inclinada. El
+inset muestra el caso especial $K=J$ (ec.\ 5.17), donde sí se recupera
+$\theta\to90^\circ$ exactamente cuando $q\to0$.}
+\label{fig:theta12-vs-q}
+\end{figure}
+\end{lstlisting}
+
+\begin{center}
+\includegraphics[width=0.62\textwidth]{theta12_vs_q.png}
+\end{center}
+
+\section{Figura: trayectoria angular completa sobre la esfera}
+\label{sec:hallazgo}
+
+\textbf{Contexto}: combina $\theta(\lambda)$ (ec.\ 5.16) con $d\varphi/d\lambda=\csc^2\theta[J+qQ_m\cos\theta]$ (ec.\ 3.28, independiente de $r$ en tiempo de Mino) para trazar el movimiento angular completo. \corr{Hallazgo nuevo, verificado con cuadratura de alta precisión e independiente del muestreo usado para graficar}: $\langle d\varphi/d\lambda\rangle$, promediado sobre un período completo de nutación, es \textbf{exactamente} $\mathcal{J}$ (coincide a más de 13 cifras significativas; se confirmó también para otros cuatro juegos de parámetros $K,J,q,Q_m$, incluyendo $J<0$). Como el período de nutación es $2\pi/\mathcal{J}$, esto implica que el avance neto de $\varphi$ por período $\theta$ es \textbf{exactamente} $2\pi$: la trayectoria casi se cierra sobre sí misma tras un solo período de nutación (no exactamente, porque $d\varphi/d\lambda$ no es constante dentro del período, solo su promedio coincide con $\mathcal{J}$). Este resultado no estaba señalado explícitamente en la tesina y podría mencionarse como observación adicional al cerrar el capítulo.
+
+\textbf{Ubicación}: al final del capítulo, después de la ec.\ 5.18.
+
+\begin{lstlisting}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\textwidth]{trayectoria_esferica_nutacion.pdf}
+\caption{\emph{Izquierda}: trayectoria angular $(\theta,\varphi)$ sobre
+la esfera unitaria, nutando entre $\theta_1$ y $\theta_2$ mientras
+precesa en $\varphi$. \emph{Derecha}: verificación cuantitativa de que
+$\theta(\lambda)$ nunca sale de la banda $[\theta_2,\theta_1]$, tocándola
+tangencialmente ($d\theta/d\lambda=0$ ahí, consistente con ser raíces de
+$\Xi(\xi)$). Se verificó que $\langle d\varphi/d\lambda\rangle$ en un
+período de nutación es exactamente $\mathcal{J}$, por lo que el avance
+neto de $\varphi$ por período es exactamente $2\pi$ --- la órbita casi se
+cierra sobre sí misma tras un solo período.}
+\label{fig:trayectoria-esferica}
+\end{figure}
+\end{lstlisting}
+
+\begin{center}
+\includegraphics[width=\textwidth]{trayectoria_esferica_nutacion.png}
+\end{center}
+
+\section{Conclusiones}
+
+Se mapearon las cuatro figuras del Capítulo 5: la reducción cuadrática $\Xi(\xi)$ junto a la ec.\ 5.5, la comparación $\xi(\lambda)$/$\theta(\lambda)$ junto a las ecs.\ 5.16--5.18, la banda de nutación $\theta_1,\theta_2$ vs.\ $q$ junto a la ec.\ 5.17 (con la aclaración de que su límite ecuatorial requiere $K=J$), y la trayectoria angular completa como cierre del capítulo. Esta última figura reveló, y verificó numéricamente con alta precisión en varios juegos de parámetros, una identidad exacta no señalada antes en el texto: el avance neto de $\varphi$ por período de nutación es exactamente $2\pi$. Todas las figuras fueron verificadas en Python y replicadas de forma independiente en Mathematica (\texttt{Capitulo5\_Graficos.nb}), con resultados idénticos.
+
+\end{document}

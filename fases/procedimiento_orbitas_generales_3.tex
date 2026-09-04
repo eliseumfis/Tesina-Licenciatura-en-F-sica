@@ -1,0 +1,308 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue}
+
+\newcommand{\corr}[1]{\textcolor{blue!60!black}{#1}}
+
+\title{Procedimiento --- Órbitas generales de partículas cargadas masivas ($m\neq0$, $K\neq0$)\\[2pt]
+\large Polinomio radial, potencial efectivo, los cuatro regímenes, solución cerrada
+$r(\lambda)$ vía Lauricella, movimiento angular sobre el cono de Poincaré, y
+correspondencia con las órbitas fotónicas}
+\author{Notas de cálculo --- Tesina de Mauro Jélvez}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{Objetivo}
+
+Este documento rehace y amplía \texttt{procedimiento\_orbitas\_generales\_2.pdf} (versión
+anterior cuyo \texttt{.tex} fuente se perdió, quedando solo el PDF compilado), para el
+caso más general de la tesina: partícula de prueba con masa $m\neq0$, carga $q\neq0$ y
+momento angular orbital ordinario $K\neq0$ (constante de Carter), moviéndose en el
+espacio-tiempo de Reissner--Nordström diónico rodeado de quintaesencia con
+$w_q=-2/3$. Se integra, para cada paso de la derivación, la matemática completa (no solo
+el enunciado de la fórmula final) citando explícitamente la ecuación numerada
+correspondiente ya establecida en el resto de la tesina, y se acompaña cada resultado
+con su verificación numérica en Python (script \texttt{verificacion.py}, que corre antes
+de generar cualquier figura) y su respaldo independiente en Mathematica
+(\texttt{OrbitasGenerales\_completo\_5.nb}).
+
+\textbf{Nota de notación} (ver Sección~\ref{sec:notacion}): en \texttt{procedimiento\_orbitas\_generales\_2.pdf}
+el máximo del potencial efectivo generalizado se llamó $r_b(K)$, $E_b(K)$. En este documento
+se adopta en su lugar $r_U(K)$, $E_U(K)$ --- generalizando directamente la notación ya
+fijada en la Sección~7.2 de la tesina para el caso fotónico ($r_U$ = radio de la órbita
+circular fotónica inestable) --- para mantener consistencia notacional con el resto del
+texto. $r_U(K)$ \textbf{no} debe confundirse con $r_I$ (el punto de inflexión $V''(r_I)=0$
+del notebook de fotones, un concepto distinto).
+
+\subsection*{Parámetros de referencia}
+
+En todas las figuras de este documento, salvo que se indique lo contrario:
+\[
+M=1,\quad Q=0.8\ (Q_e=0.48,\ Q_m=0.64,\ Q_e^2+Q_m^2=Q^2),\quad \gamma=0.05,\quad m=1,\quad q=0.5,
+\quad K=4,\quad J=3.
+\]
+Los horizontes (raíces de $B(r)=1-2M/r+Q^2/r^2-\gamma r=0$) son
+\[
+r_-=0.397391,\qquad r_+=1.810343,\qquad r_{++}=17.792266
+\]
+(verificados en Python a $10^{-4}$, ver \texttt{verificacion.py} apartado~1).
+
+\section{El polinomio radial $\mathcal{P}_5(r)$}
+
+De la ligadura de normalización de la 4-velocidad $g_{\mu\nu}u^\mu u^\nu=-m^2$ junto con
+las tres cantidades conservadas $E,J,K$ (ecs.~7.1--7.6 de la tesina), se obtiene, en
+tiempo de Mino $\lambda$ ($d\lambda\equiv d\tau/r^2$),
+\begin{equation}
+\left(\frac{dr}{d\lambda}\right)^2 = \mathcal{P}_5(r) \equiv a_5 r^5+a_4 r^4+a_3 r^3+a_2 r^2+a_1 r+a_0,
+\label{eq:P5}
+\end{equation}
+con (ecs.~7.7, 7.71--7.77)
+\[
+a_5=m^2\gamma,\quad a_4=E^2-m^2,\quad a_3=2m^2M+K^2\gamma-2Eq Q_e,
+\]
+\[
+a_2=q^2Q_e^2-m^2Q^2-K^2,\quad a_1=2MK^2,\quad a_0=-K^2Q^2.
+\]
+Esta forma ya se verificó correcta en trabajo previo del proyecto; aquí se reconfirma
+(\texttt{verificacion.py}, apartado~2) que los coeficientes reproducen exactamente el
+producto $a_5\prod_{j=1}^5(r-e_j)$ sobre las 5 raíces $e_j$ obtenidas numéricamente, a
+precisión de máquina ($\sim10^{-13}$).
+
+\section{Potencial efectivo generalizado y la barrera $r_U(K)$, $E_U(K)$}
+\label{sec:notacion}
+
+La Sección~7.2 de la tesina construye, para el caso \emph{fotónico} ($m=0$), el potencial
+\[
+V_+(r)=\frac{qQ_e}{r}+K\frac{\sqrt{B(r)}}{r}
+\]
+(ec.~3.21, especializada a fotones) y define $r_U$ como el radio donde $V_+'(r_U)=0$ (ec.~7.40):
+el máximo de $V_+$, que corresponde a la órbita circular fotónica \emph{inestable}
+(análogo relativista del punto de retorno de una barrera de potencial en mecánica clásica).
+
+Para el caso masivo general ($m\neq0$), la ligadura $E=V_{\rm eff}(r,K)$ en el punto de
+retorno ($dr/d\lambda=0$) se obtiene igualando $\mathcal{P}_5(r)=0$ y resolviendo para $E$
+(equivalentemente, completando el cuadrado en la ligadura de normalización), lo que da la
+generalización directa de $V_+(r)$:
+\begin{equation}
+V_{\rm eff}(r,K) = \frac{qQ_e}{r} + \sqrt{B(r)\left(m^2+\frac{K^2}{r^2}\right)}.
+\label{eq:Veff}
+\end{equation}
+En el límite $m\to0$, $V_{\rm eff}(r,K)\to V_+(r)$ exactamente (ec.~3.21), confirmando que
+\eqref{eq:Veff} es la generalización correcta.
+
+El máximo de $V_{\rm eff}(r,K)$ en $r\in(r_+,r_{++})$ ---la barrera de potencial radial---
+es el análogo directo de $r_U$ generalizado a $K$ arbitrario. \textbf{Se adopta aquí la
+notación $r_U(K)$, $E_U(K)\equiv V_{\rm eff}(r_U(K),K)$}, unificando con la Sección~7.2 (en
+\texttt{procedimiento\_orbitas\_generales\_2.pdf} este mismo objeto se llamó $r_b(K)$,
+$E_b(K)$; el cambio de símbolo no afecta ningún resultado numérico, solo la notación).
+
+\textbf{Verificación} (\texttt{verificacion.py}, apartado~3): para $K=4$,
+\[
+r_U(4)=3.0012486,\qquad E_U(4)=0.9207082,
+\]
+coincidiendo exactamente con la Figura~3.1 de la tesina (mismos $M,Q,\gamma,m,q,K$). Además
+se comprobó que, evaluando $\mathcal{P}_5(r)$ en $E=E_U(4)$, se obtiene una \emph{raíz
+doble} exactamente en $r=r_U(4)$: $\mathcal{P}_5(r_U;E_U)\approx7\times10^{-15}$ y
+$\mathcal{P}_5'(r_U;E_U)\approx-1.4\times10^{-8}$, consistente con que $r_U$ es a la vez
+extremo de $V_{\rm eff}$ y raíz doble de $\mathcal{P}_5$ (la órbita circular inestable, ver
+Figura~\ref{fig:potencial}).
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.85\textwidth]{orbitas_generales_potencial.pdf}
+\caption{Potencial efectivo generalizado $V_{\rm eff}(r,K)$ (ec.~\ref{eq:Veff}, $K=4$) y
+su barrera $r_U(K)=3.0012$, $E_U(K)=0.9207$ (punto rojo), generalizando la Sección~7.2 al
+caso masivo. Las líneas horizontales marcan $E=0.80$ y $E=0.96$, usadas en las figuras
+siguientes para ilustrar los regímenes por debajo y por encima de la barrera.}
+\label{fig:potencial}
+\end{figure}
+
+\section{Clasificación de los cuatro regímenes de órbita radial}
+
+Comparando $E$ con $E_U(K)$, el número de raíces reales de $\mathcal{P}_5(r)$ en la zona
+física cambia de forma controlada (\texttt{verificacion.py}, apartado~4):
+
+\begin{center}
+\begin{tabular}{@{}p{2.6cm}p{3.6cm}p{8.6cm}@{}}
+\toprule
+\textbf{Régimen} & \textbf{Condición} & \textbf{Descripción} \\
+\midrule
+(a) Rebote/ligada & $E<E_U$, rama interior & Periódica: oscila entre las dos raíces
+menores de $\mathcal{P}_5$, atravesando $r_+$. \\
+(b) Dispersión/flyby & $E<E_U$, rama exterior & Viene de $r\to\infty$ (aquí, hasta $\sim
+r_{++}$), rebota en el único punto de retorno $e_1$ de esa rama, vuelve a alejarse. \\
+(c) Marginal/crítica & $E=E_U$ & Las raíces de (a)-(b) colisionan en $r_U$ (raíz doble,
+órbita circular inestable); la trayectoria se aproxima asintóticamente a $r_U$ sin
+alcanzarlo en $\lambda$ finito. \\
+(d) Captura & $E>E_U$ & $\mathcal{P}_5(r)>0$ en toda la Zona~III ($r_+<r<r_{++}$): cruce
+monótono de un horizonte a otro, sin punto de retorno. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Numéricamente (\texttt{verificacion.py}): con $E=0.80<E_U$ se obtienen 3 raíces reales
+físicas $(0.397,\,2.185,\,5.678)$ (dando lugar a las ramas (a) y (b)); con $E=E_U=0.920708$
+dos de ellas colisionan en $r_U=3.001$; con $E=0.96>E_U$ solo queda 1 raíz física por
+debajo de $r_+$, es decir $\mathcal{P}_5(r)>0$ en toda la Zona~III (régimen (d)).
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{orbitas_generales_4regimenes_r_lambda.pdf}
+\caption{$r(\lambda)$ para los cuatro regímenes, integrando la ecuación de segundo orden
+$r''=\mathcal{P}_5'(r)/2$ (patrón robusto del proyecto, evita $r'=\pm\sqrt{\mathcal{P}_5(r)}$
+cerca de los turning points). Panel~(c): con $E=E_U(1-10^{-9})$ (truco estándar del
+proyecto) la trayectoria linda varias veces con $r_U$ antes de regresar, mostrando la
+divergencia logarítmica del tiempo de permanencia (dwell time) al acercarse a $E_U$.
+Verificado en cada panel que $(dr/d\lambda)^2=\mathcal{P}_5(r(\lambda))$ en todo momento
+(diferencia máxima $\lesssim10^{-4}$--$10^{-9}$ según el panel).}
+\label{fig:4regimenes}
+\end{figure}
+
+\section{Solución cerrada $r(\lambda)$ vía la función de Lauricella $F_D^{(4)}$}
+
+La ec.~7.91 de la tesina expresa la inversión de \eqref{eq:P5} en forma cerrada:
+\begin{equation}
+\lambda(r)-\lambda(e_1) = \frac{2}{\sqrt{m^2\gamma}}\sqrt{\frac{r-e_1}{\prod_{j=2}^5(e_j-e_1)}}\;
+F_D^{(4)}\!\left(\tfrac12;\tfrac12,\tfrac12,\tfrac12,\tfrac12;\tfrac32;x_2,x_3,x_4,x_5\right),
+\qquad x_i=\frac{r-e_1}{e_i-e_1},
+\label{eq:791}
+\end{equation}
+con $e_1,\dots,e_5$ las cinco raíces de $\mathcal{P}_5(r)/a_5$. $F_D^{(n)}$ no tiene
+representación nativa en Mathematica, así que se evalúa vía su representación integral
+de Euler (con $a=1/2$, todos los $b_i=1/2$, $c=3/2$, de modo que $c-a=1$ y $(1-t)^{c-a-1}=1$):
+\begin{equation}
+F_D^{(4)}\!\left(\tfrac12;\tfrac12,\tfrac12,\tfrac12,\tfrac12;\tfrac32;x_2,\dots,x_5\right)
+= \frac{\Gamma(3/2)}{\Gamma(1/2)\Gamma(1)}\int_0^1 t^{-1/2}\prod_{i=2}^5(1-x_it)^{-1/2}\,dt.
+\label{eq:euler}
+\end{equation}
+
+\textbf{Verificación} (\texttt{verificacion.py}, apartado~8): evaluar \eqref{eq:euler} con
+raíces complejas conjugadas (caso físico real, ya que para $E<E_U$, $K=4$ el quíntico tiene
+3 raíces reales y 1 par complejo conjugado) exige fijar con cuidado la rama de cada
+$(1-x_it)^{-1/2}$; esto es un detalle de \emph{implementación numérica} (branch cut), no
+un problema de la fórmula \eqref{eq:euler} en sí. Para aislar y confirmar la fórmula se
+probó primero sobre un caso sintético de control con cinco raíces \emph{reales}
+distintas (sin ambigüedad de rama posible), donde \eqref{eq:euler} reproduce la
+cuadratura directa $\lambda(r)=\int_{e_1}^r dr'/\sqrt{\mathcal{P}_5(r')}$ con diferencia
+$\sim10^{-13}$ en varios puntos de prueba.
+
+Para las figuras de este documento (regímenes reales, con raíces complejas), se usa en su
+lugar la forma equivalente y numéricamente robusta: la EDO de segundo orden
+$r''=\mathcal{P}_5'(r)/2$ (integrada con \texttt{solve\_ivp}/\texttt{NDSolve}), verificada
+en cada caso contra $(dr/d\lambda)^2=\mathcal{P}_5(r(\lambda))$. La solución cerrada
+\eqref{eq:791}--\eqref{eq:euler} sigue apareciendo, como corresponde, como la solución
+analítica formal en el notebook de Mathematica.
+
+\section{Movimiento azimutal $\varphi(\lambda)$: forma cerrada y el problema de rama}
+
+La ec.~6.14 de la tesina (fracciones parciales en $\xi=\cos\theta$ más la fórmula estándar
+de Gradshteyn--Ryzhik) da $\varphi(\lambda)$ en forma cerrada mediante dos arcotangentes de
+$\tan(\psi/2)$, $\psi=\mathcal{J}(\lambda-\lambda_0)$. Esta forma cerrada ya se verificó
+correcta como antiderivada en trabajo previo. El problema práctico es que $\tan(\psi/2)$
+tiene un polo cada $\pi$ (no cada $2\pi$): para tramos de varios períodos --como los que
+se necesitan aquí para mostrar el comportamiento de la órbita en tramos largos-- hay que
+\emph{desenrollar} (\texttt{unwrap}) cada rama del arcotangente cada vez que cruza un polo,
+lo cual se vuelve delicado y propenso a errores de implementación cuanto más largo el rango.
+
+Por eso, para las figuras de \textbf{tramos largos} de este documento se integra en cambio
+$d\varphi/d\lambda$ \textbf{numéricamente por cuadratura acumulada}
+(\texttt{scipy.integrate.cumulative\_trapezoid}), que no tiene ningún problema de rama.
+Se verificó (\texttt{verificacion.py}, apartado~7) que ambos caminos --forma cerrada
+desenrollada y cuadratura acumulada-- coinciden dentro de un tramo sin cruce de polo
+(diferencia $\sim10^{-8}$), confirmando que la cuadratura es la extensión correcta y
+robusta de la forma cerrada a rangos largos de $\lambda$.
+
+\section{Movimiento polar $\theta(\lambda)$ y la envolvente cónica de Poincaré}
+
+La ec.~5.16 de la tesina da la solución cerrada, sin problema de rama:
+\begin{equation}
+\theta(\lambda)=\arccos\!\left[-\frac{qQ_mJ}{\mathcal{J}^2}+\frac{K\sqrt{\mathcal{J}^2-J^2}}{\mathcal{J}^2}
+\cos\big(\mathcal{J}(\lambda-\lambda_0)\big)\right],\qquad \mathcal{J}=\sqrt{K^2+q^2Q_m^2}.
+\label{eq:516}
+\end{equation}
+$\theta(\lambda)$ nuta (oscila) entre $\theta_{\min}$ y $\theta_{\max}$, con el mismo
+período $2\pi/\mathcal{J}$ que aparece en $\varphi(\lambda)$. Verificado
+(\texttt{verificacion.py}, apartado~6) que $(d\xi/d\lambda)^2=\Xi(\xi)$ (cap.~5) a
+precisión de máquina ($\sim10^{-15}$); con $K=4,J=3,q=0.5,Q_m=0.64$ resulta
+$\theta_{\min}=52.96^\circ$, $\theta_{\max}=136.19^\circ$.
+
+La trayectoria física completa vive sobre una \textbf{envolvente cónica} alrededor del
+vector de Poincaré $\vec{\mathcal{J}}=\vec L-qQ_m\hat r$ (no sobre un plano fijo, salvo
+$q=0$ o $Q_m=0$), confinada entre los dos conos límite $\theta_{\min},\theta_{\max}$ ---
+distinto del ángulo de referencia $\theta_c=\arctan(-K/(qQ_m))$ de la Sección~4.3, que
+marca solo el eje, no la banda real de nutación. La Figura~\ref{fig:cono3d} muestra esta
+estructura explícitamente para el régimen marginal.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.98\textwidth]{orbitas_generales_trayectorias_xy.pdf}
+\caption{Las cuatro trayectorias proyectadas $(x,y)=(r\cos\varphi,r\sin\varphi)$, con
+$\varphi(\lambda)$ por cuadratura acumulada y recorridos largos (varias vueltas visibles
+en cada régimen, especialmente la espiral cerca de $r_U$ en el caso marginal).}
+\label{fig:trayectorias-xy}
+\end{figure}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.72\textwidth]{orbitas_generales_cono_3d.pdf}
+\caption{Trayectoria 3D $(x,y,z)$ para el régimen marginal ($E\approx E_U$), combinando
+$r(\lambda)$ (merodeando cerca de $r_U$ durante $\sim16$ períodos angulares antes de
+alejarse), $\theta(\lambda)$ (ec.~\ref{eq:516}, nutación entre los dos conos límite
+dibujados) y $\varphi(\lambda)$ (cuadratura acumulada).}
+\label{fig:cono3d}
+\end{figure}
+
+\section{Correspondencia con las órbitas fotónicas OFK/OSK/COFK/COSK}
+
+En el límite $m\to0$ del Capítulo~7.2, las órbitas fotónicas se clasifican en OFK (primera
+especie), OSK (segunda especie), y sus análogos marginales COFK/COSK. La generalización a
+$m\neq0,K\neq0$ desarrollada aquí reproduce exactamente esa estructura:
+
+\begin{center}
+\begin{tabular}{@{}p{2.2cm}p{10.6cm}@{}}
+\toprule
+\textbf{Análogo} & \textbf{Régimen general correspondiente} \\
+\midrule
+OFK & Régimen (b), dispersión: único punto de retorno $e_1>r_U$, vuelve al infinito
+(aquí, hasta $r_{++}$). \\
+OSK & La mitad \emph{infalling} del régimen (a), rebote: arranca en el punto de retorno
+\emph{mayor} de esa rama y cae hacia $r_+$ (se muestra solo ese primer tramo). \\
+COFK & Mitad del régimen (c) marginal, aproximándose a $r_U$ \emph{desde afuera}. \\
+COSK & Mitad del régimen (c) marginal, aproximándose a $r_U$ \emph{desde adentro}. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{orbitas_generales_ofk_osk_cofk_cosk.pdf}
+\caption{Los cuatro análogos OFK/OSK/COFK/COSK explícitos, en el plano $(x,y)$, para
+varias energías (paleta viridis) cada vez más cercanas a $E_U$ (paneles inferiores).}
+\label{fig:ofkosk}
+\end{figure}
+
+\section{Conclusiones}
+
+Este documento reconstruye y amplía \texttt{procedimiento\_orbitas\_generales\_2.pdf} con
+todo el desarrollo matemático necesario para las órbitas generales ($m\neq0,K\neq0$): el
+polinomio radial $\mathcal{P}_5(r)$ (ec.~\ref{eq:P5}), el potencial efectivo generalizado
+$V_{\rm eff}(r,K)$ y su barrera $r_U(K),E_U(K)$ (ec.~\ref{eq:Veff}, generalización directa
+de la Sección~7.2, con la nota de notación de la Sección~\ref{sec:notacion}), la
+clasificación completa en cuatro regímenes, la solución cerrada $r(\lambda)$ vía
+$F_D^{(4)}$ de Lauricella (ec.~\ref{eq:791}) con verificación cruzada, el movimiento
+azimutal $\varphi(\lambda)$ (con la advertencia de rama y su solución práctica por
+cuadratura), el movimiento polar $\theta(\lambda)$ y la envolvente cónica de Poincaré, y la
+correspondencia explícita con los análogos fotónicos OFK/OSK/COFK/COSK. Cada fórmula se
+verificó primero numéricamente en Python (\texttt{verificacion.py}) antes de graficarse, y
+se replica de forma independiente en \texttt{OrbitasGenerales\_completo\_5.nb} (Mathematica,
+con un \texttt{Manipulate} interactivo para explorar $K,J,E$ en vivo).
+
+\end{document}

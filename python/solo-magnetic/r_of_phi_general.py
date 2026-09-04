@@ -43,8 +43,8 @@ plt.figure(figsize=(6,6))
 plt.plot(r_num*np.cos(phi_num), r_num*np.sin(phi_num), lw=0.7)
 plt.gca().set_aspect('equal')
 plt.title("Orbita general q!=0 (integracion directa r,theta,phi vs gamma)")
-plt.savefig("r_of_phi_orbit.png", dpi=130)
-print("guardada r_of_phi_orbit.png")
+plt.savefig("11r_of_phi_orbit.png", dpi=130)
+print("guardada 11r_of_phi_orbit.png")
 
 # muestreo r(phi): como phi(gamma) es monotona creciente aqui (dphi/dgamma>0 en este regimen), r(phi) es funcion bien definida
 print("\nphi monotona creciente?", np.all(np.diff(phi_num)>=-1e-9))

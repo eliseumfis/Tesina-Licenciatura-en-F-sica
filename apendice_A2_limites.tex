@@ -1,0 +1,717 @@
+\documentclass[11pt]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\usepackage[round]{natbib}
+
+% Macros de abreviaturas de revista usadas por entradas .bib estilo ADS
+\newcommand{\prd}{Phys.\ Rev.\ D}
+\newcommand{\epjc}{Eur.\ Phys.\ J.\ C}
+
+\title{Ap\'endice A.2 -- L\'imites de consistencia del caso general\\
+\large (documento independiente, para insertar como continuaci\'on\\
+de la secci\'on A.1 del Ap\'endice A de la tesina)}
+\author{Mauro Eliseo J\'elvez J\'elvez}
+\date{}
+
+\renewcommand{\theequation}{A.2.\arabic{equation}}
+
+\begin{document}
+\maketitle
+
+\noindent\textit{Nota de compilaci\'on:} este documento es aut\'onomo
+(no forma parte del archivo maestro de la tesina), por lo que las citas
+a ecuaciones de los cap\'itulos 2--7 y de la secci\'on A.1 del Ap\'endice
+A se escriben en texto plano, p.ej. ``(ecuaci\'on 7.35)'', en vez de como
+hiperv\'inculos internos. Al integrar este archivo al documento maestro
+(\texttt{main.tex}), esas citas en texto plano deben reemplazarse por
+\verb|\eqref{}| a las etiquetas reales ya existentes en cada cap\'itulo.
+Las ecuaciones \emph{nuevas} de este ap\'endice s\'i llevan numeraci\'on
+propia (A.2.1, A.2.2, \ldots) y referencias cruzadas internas
+funcionales.
+
+% =====================================================================
+% Apendice A.2 -- Limites de consistencia del caso general de particula
+% cargada masiva (continuacion de A.1, Funciones de Lauricella F_D^{(n)})
+% =====================================================================
+% Requiere en el preambulo del documento maestro (ya presentes, dado que
+% se usan en el cuerpo de la tesina): amsmath, amssymb, hyperref (para
+% \eqref y \cite), y el paquete de bibliografia con las claves:
+% Olivares11, Pugliese11, Chandrasekhar1983, Misner:1973, Villanueva,
+% Carter1968, GradshteynRyzhik2007, Kiselev03.
+% =====================================================================
+
+\section{Limites de consistencia del caso general}
+\label{sec:A2-limites}
+
+En esta seccion se verifica que las formulas generales obtenidas en los
+capitulos Cap. 5--Cap. 7 (movimiento angular
+$\theta$, azimutal $\varphi$ y temporal $t$, y radial $r$, de una
+particula masiva electricamente cargada) recuperan de manera exacta y
+explicita los casos limite conocidos de la literatura. Se analizan por
+separado los limites $q\to0$ (particula neutra), $\gamma\to0$ (sin
+quintaesencia), $Q\to0$ (sin carga de fondo, Schwarzschild) y el caso
+ultrarelativista $m\to0$ (fotones), comparando en cada caso con
+\citet{Olivares11}, \citet{Pugliese11}, \citet{Chandrasekhar1983},
+\citet{Misner:1973} y con el trabajo previo del autor sobre geodesicas
+nulas en el mismo fondo \citep{Villanueva}. Cada limite parte
+explicitamente de la ecuacion numerada correspondiente de la tesina, y
+se muestra cada paso algebraico sin saltos.
+
+Como notacion de referencia, se recuerda la funcion lapso diagnostica
+del fondo (ecuacion (2.32)),
+\begin{equation}
+B(r) = 1 - \frac{2M}{r} + \frac{Q^2}{r^2} - \gamma r, \qquad
+Q^2 \equiv Q_e^2+Q_m^2,
+\label{eq:A2-B}
+\end{equation}
+y el polinomio radial general de grado cinco (ecuaciones
+(7.6)--(7.7), reescrito en la forma de coeficientes
+(7.72)--(7.78)),
+\begin{align}
+\mathcal{P}_5(r) &= a_5 r^5+a_4 r^4+a_3 r^3+a_2 r^2+a_1 r+a_0,
+\label{eq:A2-P5}\\
+a_5&=m^2\gamma, \quad a_4=E^2-m^2, \quad a_3=2m^2M+K^2\gamma-2EqQ_e,\notag\\
+a_2&=q^2Q_e^2-m^2Q^2-K^2, \quad a_1=2MK^2, \quad a_0=-K^2Q^2,
+\notag
+\end{align}
+que satisface $(dr/d\lambda)^2=\mathcal{P}_5(r)$ (ecuacion
+(7.5)), con $d\lambda\equiv d\tau/r^2$ el tiempo tipo Mino.
+Cada uno de los cuatro limites se reduce, en ultima instancia, a
+estudiar como se modifican estos seis coeficientes y el bloque angular
+asociado.
+
+% ---------------------------------------------------------------
+\subsection{Limite \texorpdfstring{$q\to0$}{q->0}: particula neutra}
+\label{sec:A2-qneutro}
+
+\paragraph{Punto de partida.}
+El acoplamiento electromagnetico entra en el lagrangiano unicamente a
+traves del termino lineal en la velocidad $qA_\mu \dot x^\mu$
+(ecuacion (3.1)), que en componentes es
+\begin{equation}
+\mathcal{L} = \frac{1}{2}\left[-B(r)\dot t^2+\frac{\dot r^2}{B(r)}
++r^2\dot\theta^2+r^2\sin^2\theta\,\dot\varphi^2\right]
+-\frac{qQ_e}{r}\dot t - qQ_m\cos\theta\,\dot\varphi.
+\label{eq:A2-L}
+\end{equation}
+(ecuacion (3.2)). Los dos ultimos terminos son, por
+construccion, proporcionales a $q$: el primero acopla la carga
+electrica de fondo $Q_e$ con la velocidad temporal, el segundo acopla
+la carga magnetica de fondo $Q_m$ con la velocidad azimutal (este
+ultimo es exactamente el termino que en 1896 identifico Poincar\'e
+como responsable del movimiento conico de una carga en el campo de un
+monopolo \citep{Poincare:1896}). Cuando $q\to0$ ambos terminos se
+anulan identicamente y
+\begin{equation}
+\mathcal{L}\Big|_{q=0} = \frac{1}{2}\left[-B(r)\dot t^2+\frac{\dot
+r^2}{B(r)}+r^2\dot\theta^2+r^2\sin^2\theta\,\dot\varphi^2\right],
+\end{equation}
+que es exactamente el lagrangiano geodesico neutro estandar en el
+fondo Reissner-Nordstr\"om-diónico-quintaesencia
+\eqref{eq:A2-B}: no hay ninguna referencia residual a $Q_e$ o $Q_m$
+por separado, solo a traves de $Q^2=Q_e^2+Q_m^2$ dentro de $B(r)$
+mismo, que es puramente geometrico (curva el espacio-tiempo
+independientemente de si la particula de prueba puede sentirlo
+electromagneticamente).
+
+\paragraph{Sector radial.}
+De la ecuacion radial general (3.16),
+\begin{equation}
+\dot r^2 = \left(E-\frac{qQ_e}{r}\right)^2-B(r)\left(m^2+\frac{K^2}{r^2}\right),
+\end{equation}
+al tomar $q\to0$ el primer termino pierde su dependencia en $r$:
+\begin{equation}
+\dot r^2\Big|_{q=0} = E^2-B(r)\left(m^2+\frac{K^2}{r^2}\right).
+\label{eq:A2-rdot-q0}
+\end{equation}
+Del mismo modo, el potencial efectivo con sus dos ramas (ecuacion
+(3.21)),
+\begin{equation}
+V_\pm(r)=\frac{qQ_e}{r}\pm\sqrt{B(r)\left(m^2+\frac{K^2}{r^2}\right)},
+\end{equation}
+pierde el termino de desplazamiento lineal $qQ_e/r$ y las dos ramas se
+vuelven exactamente opuestas entre si,
+\begin{equation}
+\boxed{\,V_\pm(r)\Big|_{q=0} = \pm\sqrt{B(r)\left(m^2+\frac{K^2}{r^2}\right)}\,},
+\label{eq:A2-Vpm-q0}
+\end{equation}
+que es la forma estandar del potencial efectivo radial de una
+geodesica temporal neutra en cualquier fondo estatico y esfericamente
+simetrico (cf. la ecuacion analoga con $q=0$ en \citet{Olivares11}, y
+la seccion \ref{sec:A2-Q0} de este mismo apendice para el caso
+particular $Q=\gamma=0$, donde \eqref{eq:A2-Vpm-q0} se reduce
+ademas a la forma de Schwarzschild). Fisicamente, la desaparicion del
+termino $qQ_e/r$ es exactamente lo que se espera: sin carga de
+prueba no hay fuerza de Coulomb entre la particula y el campo
+electrico de fondo, y la unica interaccion que sobrevive es la
+puramente gravitatoria, codificada en $B(r)$.
+
+En el polinomio general \eqref{eq:A2-P5}, el limite $q\to0$ anula
+directamente los dos terminos donde aparece $q$ ($-2EqQ_e$ en $a_3$ y
+$q^2Q_e^2$ en $a_2$):
+\begin{equation}
+\boxed{\begin{aligned}
+\mathcal{P}_5(r)\Big|_{q=0} &= m^2\gamma\,r^5+(E^2-m^2)r^4
++\left(2m^2M+K^2\gamma\right)r^3\\
+&\quad-\left(m^2Q^2+K^2\right)r^2+2MK^2 r-K^2Q^2,
+\end{aligned}}
+\label{eq:A2-P5-q0}
+\end{equation}
+que es precisamente el polinomio radial de quinto grado para una
+particula \emph{masiva pero electricamente neutra} inmersa en el fondo
+Reissner-Nordstr\"om-diónico rodeado de quintaesencia: el termino de
+quintaesencia ($\gamma$) y el termino de carga de fondo ($Q^2$, via
+$B(r)$) sobreviven intactos porque son propiedades geometricas del
+espacio-tiempo, mientras que toda huella del acoplamiento
+carga-particula/carga-fondo ($q$) desaparece. Este resultado, junto
+con la solucion cerrada $\lambda(r)$ vıa $F_D^{(4)}$ de la ecuacion
+(7.92) evaluada con $q=0$, describe exactamente el analogo
+neutro-con-quintaesencia del problema hiperelıptico resuelto en el
+capitulo Cap. 7.
+
+\paragraph{Sector angular.}
+La ecuacion polar general (ecuacion (3.24)),
+\begin{equation}
+\Theta(\theta)\equiv r^4\dot\theta^2 = K^2-\csc^2\theta\,[J+qQ_m\cos\theta]^2,
+\end{equation}
+se reduce, con $q\to0$, a
+\begin{equation}
+\Theta(\theta)\Big|_{q=0} = K^2-J^2\csc^2\theta.
+\end{equation}
+Como se establece en el propio cuerpo de la tesina (ecuacion
+(3.26)), la identificacion natural con el caso neutro es
+$K=J$ (en ese limite $K$ pierde su origen en el acoplamiento
+magnetico y se reduce al momento angular ordinario total), con lo cual
+\begin{equation}
+\boxed{\,\Theta(\theta)\Big|_{q=0,\,K=J} = J^2-J^2\csc^2\theta=-J^2\cot^2\theta\,\le0\,},
+\label{eq:A2-Theta-q0}
+\end{equation}
+con una unica raiz doble en $\theta=\pi/2$ (verificado tambien en
+$\Theta'(\pi/2)=0$, ecuacion (3.27)). Fisicamente, esto dice
+que el unico movimiento angular compatible con $\dot\theta$ real es
+$\theta\equiv\pi/2$: el plano ecuatorial deja de ser una eleccion
+particular y se convierte en la unica orbita fisicamente accesible
+(orbita polar degenerada), recuperando el resultado clasico de una
+particula neutra en un campo central, cuyo momento angular orbital se
+conserva vectorialmente y confina el movimiento a un plano fijo. Esto
+es consistente con \citet{Olivares11} (donde $q=0$ da movimiento
+plano trivial) y con el limite $m=0$ de \citet{Villanueva} (fotones
+neutros, tambien confinados al plano).
+
+Este colapso a la orbita ecuatorial se sigue tambien, de forma
+totalmente independiente, del vector de Poincar\'e: de la ecuacion
+(4.20),
+\begin{equation}
+\theta_c=\arccos\left(-\frac{qQ_m}{\mathcal{J}}\right)
+\xrightarrow{q\to0}\arccos(0)=\frac{\pi}{2},
+\label{eq:A2-thetac-q0}
+\end{equation}
+el cono invariante de semiangulo $\theta_c$ degenera exactamente al
+plano ecuatorial: sin acoplamiento con el monopolo magnetico de
+fondo, no existe torque fuera del plano y el fenomeno de Poincar\'e
+(1896) desaparece por completo, tal como debe ser.
+
+\paragraph{Solucion cerrada $\theta(\lambda)$.}
+La solucion general (ecuacion (5.16)),
+\begin{equation}
+\theta(\lambda)=\arccos\left[-\frac{qQ_mJ}{\mathcal{J}^2}
++\frac{K\sqrt{\mathcal{J}^2-J^2}}{\mathcal{J}^2}
+\cos\big(\mathcal{J}(\lambda-\lambda_0)\big)\right],
+\end{equation}
+con $\mathcal{J}=\sqrt{K^2+q^2Q_m^2}$, se reduce con $q\to0$ (por lo
+tanto $\mathcal{J}\to K=J$) exactamente como ya lo documenta el cuerpo
+de la tesina en la ecuacion (5.17): el centro de oscilacion y
+la semiamplitud se anulan identicamente,
+\begin{equation}
+\xi_0\Big|_{q=0}\to0, \qquad \mathcal{A}\Big|_{q=0,K=J}
+=\frac{K\sqrt{K^2-J^2}}{K^2}\to0,
+\end{equation}
+por lo que $\boxed{\theta(\lambda)\equiv\pi/2}$ para todo $\lambda$,
+consistente con \eqref{eq:A2-Theta-q0}.
+
+\paragraph{Sector azimutal.}
+La solucion cerrada de $\varphi(\lambda)$ (ecuacion (6.9)),
+\begin{equation}
+\frac{d\varphi}{d\lambda}=\frac{1}{2}\frac{J+qQ_m}{\alpha_--\mathcal{A}\cos\psi}
++\frac{1}{2}\frac{J-qQ_m}{\alpha_++\mathcal{A}\cos\psi}, \qquad
+\psi\equiv\mathcal{J}(\lambda-\lambda_0),
+\end{equation}
+con $\alpha_\mp=1\pm qQ_mJ/\mathcal{J}^2$ (ecuacion (6.13)),
+se reduce con $q\to0$ a $\alpha_-=\alpha_+=1$ y $\mathcal{A}=0$
+(pues $\mathcal{J}=J$), de modo que
+\begin{equation}
+\frac{d\varphi}{d\lambda}\bigg|_{q=0}=\frac{J}{2}+\frac{J}{2}=J
+\quad\Longrightarrow\quad
+\boxed{\varphi(\lambda)-\varphi(\lambda_0)=J(\lambda-\lambda_0)},
+\label{eq:A2-phi-q0}
+\end{equation}
+que integrada de vuelta a tiempo propio usando $d\lambda=d\tau/r^2$
+da $\dot\varphi=J/r^2$, la conservacion estandar del momento angular
+azimutal de Kepler-tipo-orbital para una particula neutra en un campo
+central (la misma forma que aparece, por ejemplo, en la dinamica
+geodesica ecuatorial de Schwarzschild en \citet{Chandrasekhar1983}).
+
+Todos los resultados de esta subseccion fueron verificados
+simbolicamente con \texttt{sympy} (script
+\texttt{verificacion\_limites.py}, seccion ``L\'IMITE 1''):
+coincidencia exacta ($\Delta=0$, sin residuo) de
+\eqref{eq:A2-P5-q0}, \eqref{eq:A2-Vpm-q0}, \eqref{eq:A2-Theta-q0},
+\eqref{eq:A2-thetac-q0} y \eqref{eq:A2-phi-q0} contra las expresiones
+generales evaluadas en $q=0$.
+
+% ---------------------------------------------------------------
+\subsection{Limite \texorpdfstring{$\gamma\to0$}{gamma->0}: Reissner-Nordstr\"om
+di\'onica pura}
+\label{sec:A2-gamma0}
+
+\paragraph{Metrica de fondo.}
+Sustituyendo $\gamma=0$ directamente en la funcion lapso general
+\eqref{eq:A2-B} (ecuacion (2.32)):
+\begin{equation}
+\boxed{\,B(r)\Big|_{\gamma=0} = 1-\frac{2M}{r}+\frac{Q^2}{r^2}\,},
+\qquad Q^2=Q_e^2+Q_m^2,
+\label{eq:A2-B-g0}
+\end{equation}
+que es exactamente la metrica de Reissner-Nordstr\"om di\'onica
+est\'andar (sin termino de quintaesencia): el termino $-\gamma r$ es
+precisamente el que codifica, siguiendo a \citet{Kiselev03}, la
+componente cosmologica tipo fluido anisotropico con
+$w_q=-2/3$ (ecuacion (2.32)); al apagar $\gamma$ se apaga la
+densidad de energ\'ia de quintaesencia $\rho_q=\gamma/(4\pi r)$
+(ecuacion (2.33)) en todo punto, dejando solo la fuente
+electromagnetica pura. Fisicamente, este es el limite en que el
+universo circundante deja de acelerarse (se apaga la componente de
+energ\'ia oscura tipo Kiselev) y el agujero negro queda aislado en un
+espacio-tiempo asintoticamente plano.
+
+\paragraph{Degeneracion del polinomio radial: de quintico a cu\'artico.}
+El coeficiente de mayor grado de \eqref{eq:A2-P5} es $a_5=m^2\gamma$.
+Por lo tanto, con $\gamma\to0$ (y $m\neq0$ fijo, a diferencia de la
+seccion \ref{sec:A2-fotones} donde el mismo coeficiente se anula por
+$m\to0$),
+\begin{equation}
+a_5\Big|_{\gamma=0}=0
+\quad\Longrightarrow\quad
+\mathcal{P}_5(r)\Big|_{\gamma=0}=\mathcal{P}_4(r)
+\equiv a_4r^4+a_3r^3+a_2r^2+a_1r+a_0,
+\label{eq:A2-P5-g0}
+\end{equation}
+con (evaluando \eqref{eq:A2-P5} en $\gamma=0$)
+\begin{equation}
+\boxed{\begin{aligned}
+a_4&=E^2-m^2, & a_3&=2m^2M-2EqQ_e,\\
+a_2&=q^2Q_e^2-m^2Q^2-K^2, & a_1&=2MK^2, \qquad a_0=-K^2Q^2.
+\end{aligned}}
+\label{eq:A2-P4-g0}
+\end{equation}
+Este mecanismo de degeneracion --el coeficiente principal
+anulandose y una de las cinco raices escapando a infinito-- es
+estructuralmente identico al que ocurre en el limite fotonico $m\to0$
+de la seccion \ref{sec:A2-fotones} (alli tambien se anula $a_5=m^2\gamma$,
+pero por la otra via). Concretamente, si $e_1,\dots,e_5$ son las cinco
+raices de $\mathcal{P}_5(r)$ y $a_5\to0$ manteniendo $a_4$ finito, por
+las relaciones de Vieta $\sum_i e_i=-a_4/a_5\to\infty$: genericamente
+una raiz, digamos $e_5$, escapa a infinito mientras las otras cuatro
+permanecen finitas y tienden exactamente a las raices de
+$\mathcal{P}_4(r)$. En la variable $x_5=(r-e_1)/(e_5-e_1)$ de la
+formula maestra (7.92)/(A.9), esto significa
+$x_5\to0$, y el factor $(1-x_5\varrho)^{-1/2}\to1$ en el integrando
+de Euler (A.3). Por la propia clasificacion del Apendice
+Sec. A.1 (tabla Tabla A.1.5 y la observacion de la
+seccion Sec. A.1.4 para $N=4$: ``integral el\'iptica, v\'ia forma
+de Legendre, con soluciones en terminos de $sn$ y $cn$''), esto
+implica directamente
+\begin{equation}
+\boxed{\,F_D^{(4)}\Big(\tfrac12;\tfrac12,\tfrac12,\tfrac12,\tfrac12;\tfrac32;x_2,x_3,x_4,x_5\Big)
+\xrightarrow[\ x_5\to0\ ]{}
+F_D^{(3)}\Big(\tfrac12;\tfrac12,\tfrac12,\tfrac12;\tfrac32;x_2,x_3,x_4\Big)\,},
+\label{eq:A2-FD4-FD3-gamma}
+\end{equation}
+es decir, la funcion de Lauricella hiperel\'iptica de cuatro variables
+del capitulo Cap. 7 colapsa exactamente a la funcion de tres
+variables asociada al polinomio de cuarto grado \eqref{eq:A2-P5-g0},
+reduciendose (ecuacion (A.9) con $N=4$) a una integral
+el\'iptica estandar en forma de Legendre, resoluble en terminos de
+funciones el\'ipticas de Jacobi $sn,cn,dn$ -- exactamente el tipo de
+solucion que utiliza \citet{Pugliese11} para el problema de
+Reissner-Nordstr\"om puro.
+
+\paragraph{Comparacion directa con Pugliese, Quevedo \& Ruffini (2011).}
+El potencial efectivo radial general (ecuacion (3.21)),
+\begin{equation}
+V_\pm(r)=\frac{qQ_e}{r}\pm\sqrt{B(r)\left(m^2+\frac{K^2}{r^2}\right)},
+\end{equation}
+evaluado en $\gamma=0$ mediante \eqref{eq:A2-B-g0}, con la
+normalizacion por unidad de masa $m=1$ ya usada en toda la tesina
+(seccion Cap. 3, pie de la ecuacion (3.1)) y
+restringiendo, para la comparacion directa, al caso puramente
+electrico $Q_m=0\Rightarrow Q=Q_e$ (que es exactamente la
+configuracion estudiada por Pugliese, Quevedo \& Ruffini, quienes no
+incluyen carga magnetica de fondo), es
+\begin{equation}
+V_\pm(r)\Big|_{\gamma=0,\,m=1,\,Q_m=0}
+=\frac{qQ_e}{r}\pm\sqrt{\left(1+\frac{K^2}{r^2}\right)
+\left(1-\frac{2M}{r}+\frac{Q_e^2}{r^2}\right)}.
+\label{eq:A2-Vpm-PQR-tesina}
+\end{equation}
+La ecuacion (7) de \citet{Pugliese11} (usando su notacion: $\mu$ la
+masa de la particula, $\epsilon\equiv q_{\rm PQR}/\mu$ la carga
+espec\'ifica, $L$ el momento angular, $Q_{\rm PQR}$ la carga del
+agujero negro) es
+\begin{equation}
+V_\pm^{\rm PQR}(r)=\frac{E^\pm}{\mu}
+=\frac{\epsilon\,Q_{\rm PQR}}{r}\pm\sqrt{\left(1+\frac{L^2}{\mu^2r^2}\right)
+\left(1-\frac{2M}{r}+\frac{Q_{\rm PQR}^2}{r^2}\right)}.
+\label{eq:A2-Vpm-PQR}
+\end{equation}
+Comparando termino a termino \eqref{eq:A2-Vpm-PQR-tesina} con
+\eqref{eq:A2-Vpm-PQR}, la identificacion de constantes
+\begin{equation}
+\epsilon \longleftrightarrow q, \qquad
+L \longleftrightarrow K, \qquad
+Q_{\rm PQR}\longleftrightarrow Q_e, \qquad
+\mu\longleftrightarrow m=1
+\end{equation}
+hace que ambas expresiones coincidan \textbf{exactamente}, sin
+diferencia de signo ni de normalizacion (verificado simbolicamente,
+diferencia identicamente nula):
+\begin{equation}
+\boxed{\,V_\pm(r)\Big|_{\gamma=0,\,m=1,\,Q_m=0} \equiv V_\pm^{\rm PQR}(r)\,}.
+\label{eq:A2-match-PQR}
+\end{equation}
+Este resultado es mas fuerte de lo que podr\'ia parecer a primera
+vista: la coincidencia no depende de fijar $Q_m=0$ en $B(r)$, ya que
+$B(r)$ solo ve la combinacion $Q^2=Q_e^2+Q_m^2$ y nunca $Q_e,Q_m$ por
+separado en el sector radial (la carga magnetica de fondo entra
+\'unicamente en el sector angular a traves de $qQ_m\cos\theta$, ecuacion
+(3.24), que no aparece en absoluto en $V_\pm(r)$). Por lo
+tanto, \eqref{eq:A2-Vpm-PQR-tesina} es valida para el caso di\'onico
+general reinterpretando $Q_{\rm PQR}^2\to Q^2=Q_e^2+Q_m^2$: la
+dinamica \emph{radial} de una particula cargada en Reissner-Nordstr\"om
+di\'onico sin quintaesencia es id\'entica, termino a termino, a la de
+Pugliese-Quevedo-Ruffini en Reissner-Nordstr\"om puramente el\'ectrico,
+una consecuencia directa de que $B(r)$ solo puede depender de $Q^2$
+por la simetr\'ia esferica del ansatz (ecuacion (2.17)), y de
+que el acoplamiento el\'ectrico de la particula de prueba solo se da
+con $Q_e$ (ecuacion (2.15)). Fisicamente, esto dice que un
+observador que solo mida la dinamica \emph{radial} de particulas
+cargadas no puede distinguir un agujero negro puramente el\'ectrico de
+uno di\'onico con la misma carga total $Q$: la distincion s\'olo se
+manifiesta en el sector angular, a traves del cono de Poincar\'e
+(seccion \ref{sec:A2-qneutro}, ecuacion \eqref{eq:A2-thetac-q0}), que
+depende expl\'icitamente de $Q_m$ y no de $Q_e$.
+
+Todo lo anterior se verific\'o simb\'olicamente con \texttt{sympy}
+(script \texttt{verificacion\_limites.py}, secci\'on ``L\'IMITE 2''):
+la diferencia entre \eqref{eq:A2-Vpm-PQR-tesina} y
+\eqref{eq:A2-Vpm-PQR} bajo la identificaci\'on de constantes anterior
+es id\'enticamente cero.
+
+% ---------------------------------------------------------------
+\subsection{Limite \texorpdfstring{$Q\to0$}{Q->0}: Schwarzschild(-quintaesencia)}
+\label{sec:A2-Q0}
+
+\paragraph{Metrica de fondo.}
+Sustituyendo $Q_e=Q_m=0$ (es decir $Q=0$) en \eqref{eq:A2-B}
+(ecuacion (2.32)):
+\begin{equation}
+\boxed{\,B(r)\Big|_{Q=0} = 1-\frac{2M}{r}-\gamma r\,}.
+\label{eq:A2-B-Q0}
+\end{equation}
+Este es el espacio-tiempo de Schwarzschild rodeado de quintaesencia,
+ya estudiado en la literatura por \citet{Cardenas2021} para el caso
+neutro. Si adicionalmente se toma $\gamma\to0$ (combinando este
+limite con el de la seccion \ref{sec:A2-gamma0}):
+\begin{equation}
+\boxed{\,B(r)\Big|_{Q=0,\,\gamma=0} = 1-\frac{2M}{r}\,},
+\label{eq:A2-B-Schw}
+\end{equation}
+que es exactamente la m\'etrica de Schwarzschild pura. Como $Q=0$
+implica autom\'aticamente $Q_e=0$, el acoplamiento electrico
+$qQ_e/r\dot t$ del lagrangiano \eqref{eq:A2-L} se anula
+identicamente sin necesidad de imponer $q=0$ por separado (aunque el
+resultado final coincide con el de la secci\'on
+\ref{sec:A2-qneutro} para cualquier valor de $q$, ya que no queda
+ning\'un campo el\'ectrico de fondo con el cual acoplarse). Solo el
+acoplamiento magn\'etico $qQ_m\cos\theta\,\dot\varphi$ requiere
+adem\'as $Q_m\to0$, lo cual ya est\'a incluido en $Q=0$.
+
+\paragraph{Sector radial: reduccion a la ecuacion de Chandrasekhar/MTW.}
+Partiendo de la ecuacion radial general (3.16) y sustituyendo
+\eqref{eq:A2-B-Schw} junto con $Q_e=0$:
+\begin{equation}
+\dot r^2 = \left(E-\frac{q\cdot0}{r}\right)^2-\left(1-\frac{2M}{r}\right)
+\left(m^2+\frac{K^2}{r^2}\right)
+\end{equation}
+\begin{equation}
+\boxed{\,\dot r^2\Big|_{Q=0,\,\gamma=0} = E^2-\left(1-\frac{2M}{r}\right)
+\left(m^2+\frac{K^2}{r^2}\right)\,}.
+\label{eq:A2-rdot-Schw}
+\end{equation}
+Esta es, termino a termino, la ecuacion radial est\'andar de una
+geod\'esica temporal en Schwarzschild tal como aparece en
+\citet{Chandrasekhar1983} (cap. 3, ecuaci\'on an\'aloga a su
+$(19)$--$(20)$ para $m^2=1$) y en \citet{Misner:1973} (\S25.5,
+ecuaci\'on de conservaci\'on de energ\'ia para \'orbitas), con la
+identificaci\'on $K\leftrightarrow L$ (aqu\'i $K=|\vec L|$, ecuaci\'on
+(4.8), es exactamente el momento angular orbital ordinario
+para una part\'icula neutra tras el l\'imite de la secci\'on
+\ref{sec:A2-qneutro}).
+
+Multiplicando \eqref{eq:A2-rdot-Schw} por $r^4$ para volver al
+polinomio radial en tiempo tipo Mino (ecuaci\'on (7.2)):
+\begin{align}
+r^4\dot r^2 &= E^2r^4-\left(1-\frac{2M}{r}\right)(m^2r^4+K^2r^2)\notag\\
+&= (E^2-m^2)r^4+2Mm^2r^3-K^2r^2+2MK^2r.
+\end{align}
+Esto coincide exactamente con evaluar \eqref{eq:A2-P5} en
+$\gamma=0,\,Q=0,\,q=0$ (obs\'ervese que ahora \emph{ambos} coeficientes
+extremos se anulan: $a_5=m^2\gamma\to0$ y $a_0=-K^2Q^2\to0$),
+\begin{equation}
+\mathcal{P}_5(r)\Big|_{Q=0,\gamma=0,q=0} = (E^2-m^2)r^4+2Mm^2r^3-K^2r^2+2MK^2r
+= r\,\mathcal{P}_3(r),
+\end{equation}
+con
+\begin{equation}
+\boxed{\,\mathcal{P}_3(r)\equiv(E^2-m^2)r^3+2Mm^2r^2-K^2r+2MK^2\,}.
+\label{eq:A2-P3-Schw}
+\end{equation}
+Es decir, el polinomio radial general de grado cinco degenera
+\emph{doblemente}: pierde su grado superior por $\gamma\to0$ (como en
+la secci\'on \ref{sec:A2-gamma0}) \textbf{y} adquiere una ra\'iz exacta
+en $r=0$ por $Q\to0$ (ya que $a_0=-K^2Q^2$ es precisamente el
+t\'ermino independiente, y se anula si y solo si $Q=0$ o $K=0$),
+factoriz\'andose exactamente como $r\cdot\mathcal{P}_3(r)$. F\'isicamente,
+la ra\'iz en $r=0$ es trivial (el origen no es un punto de retorno
+f\'isico; simplemente reflexiona que sin carga de fondo, $B(r)r^2\to r^2$
+en vez de $\to Q^2$ cuando $r\to0$), y el problema efectivamente
+neutro-Schwarzschild-quintaesencia queda descrito por el c\'ubico
+$\mathcal{P}_3(r)$, an\'alogo exacto -pero con quintaesencia- del que
+aparece para la ca\'ida radial pura ($K=0$) en la secci\'on
+Sec. 7.1.1 de esta misma tesina (ecuaci\'on (7.10)),
+solo que aqu\'i $K\neq0$ y en aquel caso $K=0$: son dos c\'ubicos
+distintos que provienen de degeneraciones diferentes del mismo
+qu\'intico general.
+
+\paragraph{Caso l\'imite $\gamma=0,Q=0$: geod\'esica de Schwarzschild pura.}
+En el caso doblemente reducido, con $\gamma=0$ tambi\'en en
+\eqref{eq:A2-P3-Schw}, el resultado
+\eqref{eq:A2-rdot-Schw}--\eqref{eq:A2-P3-Schw} es exactamente la
+forma can\'onica del problema de Kepler relativista neutro que se
+encuentra en cualquier texto est\'andar de relatividad general
+\citep{Chandrasekhar1983,Misner:1973,Schutz2009}: para $m=1$
+(normalizaci\'on temporal), $\dot r^2=E^2-(1-2M/r)(1+K^2/r^2)$, cuya
+forma polinomial (multiplicando por $r^2$)
+\begin{equation}
+r^2\dot r^2 = (E^2-1)r^2+2Mr-K^2+\frac{2MK^2}{r}
+\end{equation}
+reproduce -tras despejar $u\equiv1/r$ y diferenciar respecto del
+\'angulo $\varphi$- la ecuaci\'on de \'orbita de Binet relativista
+\begin{equation}
+\boxed{\,\frac{d^2u}{d\varphi^2}+u = \frac{M}{K^2}+3Mu^2\,},
+\label{eq:A2-binet}
+\end{equation}
+que es exactamente la ecuaci\'on (19) del cap\'itulo 3 de
+\citet{Chandrasekhar1983} (equivalentemente, la forma est\'andar
+citada en \citet{Misner:1973}, \S25.5, y en \citet{Schutz2009},
+cap. 11): el t\'ermino $3Mu^2$ es la correcci\'on relativista
+responsable de la precesi\'on del perihelio de Mercurio, ausente en el
+l\'imite newtoniano. Esta correspondencia cierra el caso l\'imite
+$Q\to0,\gamma\to0$: la din\'amica radial general de la tesina se
+reduce, sin ning\'un residuo, al problema geod\'esico cl\'asico de
+Schwarzschild.
+
+Todo lo anterior se verific\'o simb\'olicamente con \texttt{sympy}
+(script \texttt{verificacion\_limites.py}, secci\'on ``L\'IMITE 3''):
+la diferencia entre $\dot r^2|_{Q=0,\gamma=0}$ obtenida por
+sustituci\'on directa en la ecuaci\'on general y la forma esperada
+$E^2-(1-2M/r)(m^2+K^2/r^2)$ es id\'enticamente cero.
+
+% ---------------------------------------------------------------
+\subsection{Caso fot\'onico \texorpdfstring{$m\to0$}{m->0}: comparaci\'on
+con Jelvez, Olivares, Pincheira \& Villanueva (2026)}
+\label{sec:A2-fotones}
+
+\paragraph{Una sutileza importante: $m\to0$ con $q$ fijo no es a\'un
+el caso fot\'onico f\'isico.}
+El coeficiente principal del polinomio general \eqref{eq:A2-P5} es
+$a_5=m^2\gamma$, id\'entico en su dependencia de $m$ al que ya se
+anul\'o por $\gamma\to0$ en la secci\'on \ref{sec:A2-gamma0}. Esto
+significa que $m\to0$ produce, por el mismo mecanismo de
+Vieta descrito alli (una ra\'iz $e_5\to\infty$), la misma
+degeneraci\'on de grado quinto a cuarto:
+\begin{equation}
+a_5\Big|_{m=0}=0
+\quad\Longrightarrow\quad
+\mathcal{P}_5(r)\Big|_{m=0} = a_4r^4+a_3r^3+a_2r^2+a_1r+a_0\Big|_{m=0}.
+\label{eq:A2-P5-m0-generico}
+\end{equation}
+Evaluando expl\'icitamente los coeficientes \eqref{eq:A2-P5} en
+$m=0$ (con $q$ \emph{todav\'ia gen\'erico}, es decir, sin imponer
+a\'un $q\to0$):
+\begin{equation}
+\mathcal{P}_5(r)\Big|_{m=0} = E^2r^4+(K^2\gamma-2EqQ_e)r^3
++(q^2Q_e^2-K^2)r^2+2MK^2r-K^2Q^2.
+\label{eq:A2-P5-m0-qgen}
+\end{equation}
+Introduciendo $b\equiv K/E$ y factorizando $E^2$:
+\begin{align}
+\mathcal{P}_5(r)\Big|_{m=0} &= E^2\left[r^4+\gamma b^2r^3-b^2r^2+2Mb^2r-Q^2b^2\right]
++\underbrace{qQ_e\,r^2\,(qQ_e-2Er)}_{\text{residuo}\propto q}.
+\label{eq:A2-P5-m0-split}
+\end{align}
+La expresi\'on entre corchetes es id\'entica, t\'ermino a t\'ermino, al
+polinomio $\mathcal{P}_4(r)$ que aparece en la ecuaci\'on
+(7.35) del cap\'itulo Cap. 7 para el ``caso
+fotones''. Sin embargo, \eqref{eq:A2-P5-m0-split} muestra
+expl\'icitamente que esa identificaci\'on es exacta \textbf{solo si el
+t\'ermino residual $qQ_e\,r^2(qQ_e-2Er)$ tambi\'en se anula}, lo cual
+ocurre si y solo si $q\to0$ (o, trivialmente, si $Q_e=0$). Esto es
+f\'isicamente muy razonable y, de hecho, necesario: un fot\'on real es
+el\'ectricamente neutro, de modo que el l\'imite ultrarrelativista que
+describe la propagaci\'on de luz debe tomarse con \emph{ambos}
+$m\to0$ \textbf{y} $q\to0$ simult\'aneamente. El objeto que se obtiene
+tomando \'unicamente $m\to0$ con $q$ fijo y distinto de cero -que aqu\'i
+se deriva por primera vez de manera expl\'icita- es una part\'icula
+sin masa pero \emph{el\'ectricamente cargada} (un objeto matem\'aticamente
+bien definido dentro del formalismo de Hamilton-Jacobi, ya que el
+acoplamiento m\'inimo $qA_\mu\dot x^\mu$ no requiere masa, pero que no
+corresponde a un fot\'on f\'isico real).
+
+\paragraph{Los limites $q\to0$ y $m\to0$ conmutan.}
+Fijando ahora tambi\'en $q\to0$ en \eqref{eq:A2-P5-m0-split}, el
+t\'ermino residual se anula id\'enticamente ($qQ_e\cdot(\dots)\to0$
+para cualquier $Q_e$ finito) y se recupera exactamente
+\begin{equation}
+\boxed{\,\mathcal{P}_5(r)\Big|_{m=0,\,q=0} = E^2\Big[r^4+\gamma b^2r^3-b^2r^2+2Mb^2r-Q^2b^2\Big]
+\equiv \mathcal{P}_4(r)\,}, \qquad b\equiv\frac{K}{E},
+\label{eq:A2-P4-foton}
+\end{equation}
+que es id\'entica a la ecuaci\'on (7.35) de la tesina. Como
+adem\'as la secci\'on \ref{sec:A2-qneutro} mostr\'o que $q\to0$ implica
+$\mathcal{J}\to K=J$ y $\theta\equiv\pi/2$ (\'orbita ecuatorial exacta,
+ecuaciones \eqref{eq:A2-Theta-q0}--\eqref{eq:A2-phi-q0}), la
+identificaci\'on cinem\'atica $\dot\varphi=J/r^2=K/r^2$ usada en el
+cuerpo de la tesina para pasar de $(dr/d\lambda)^2=\mathcal{P}_5(r)$ a
+$(dr/d\varphi)^2=\mathcal{P}_4(r)/b^2$ (ecuaciones
+(7.36)--(7.38)) queda plenamente justificada
+\emph{solo} en el l\'imite doble $m\to0,\,q\to0$ -y no en el l\'imite
+$m\to0$ a secas-, ya que requiere precisamente la planaridad exacta de
+la \'orbita que solo se alcanza sin acoplamiento magn\'etico. Se
+concluye entonces que:
+\begin{itemize}
+\item Los dos l\'imites $q\to0$ (secci\'on \ref{sec:A2-qneutro}) y
+$m\to0$ (esta secci\'on) \textbf{conmutan}: aplicarlos en cualquier
+orden, o simult\'aneamente, produce exactamente el mismo resultado
+final \eqref{eq:A2-P4-foton}.
+\item La comparaci\'on del cap\'itulo Cap. 7, secci\'on
+Sec. 7.2, con el trabajo previo del autor sobre geod\'esicas
+nulas \citep{Villanueva} corresponde, en el lenguaje de este ap\'endice,
+precisamente a este l\'imite doble $m\to0,q=0$, y no a un l\'imite
+$m\to0$ aislado.
+\end{itemize}
+
+\paragraph{Comparaci\'on con las soluciones de Jacobi de
+\citet{Villanueva}: caso \'aureo $Q=M,\ \gamma=1/(8M)$.}
+Con $\mathcal{P}_4(r)$ dado por \eqref{eq:A2-P4-foton} y sus cuatro
+raices $r_D>r_F>r_f>r_4$ (ecuaciones (7.46)--(7.55),
+v\'ia el m\'etodo de Ferrari con resolvente c\'ubica), las soluciones
+cerradas del cap\'itulo Cap. 7 son exactamente las tres
+familias de \'orbitas fot\'onicas en funciones el\'ipticas de Jacobi:
+\begin{align}
+\text{OFK (primera especie):}\quad & r(\varphi)=\frac{r_D-r_F\Lambda\,\mathrm{sn}^2(\kappa\varphi)}
+{1-\Lambda\,\mathrm{sn}^2(\kappa\varphi)}, &&\text{(ecuaci\'on (7.56))}\\
+\text{OSK (segunda especie):}\quad & r(\varphi)=\frac{r_F-r_D\tilde\Lambda\,\mathrm{sn}^2(\kappa\varphi)}
+{1-\tilde\Lambda\,\mathrm{sn}^2(\kappa\varphi)}, &&\text{(ecuaci\'on (7.62))}\\
+\text{Zona de captura:}\quad & r(\varphi)=\frac{\tilde Ar_4-\tilde Br_f-(\tilde Ar_4+\tilde Br_f)\,\mathrm{cn}(\bar\kappa\varphi)}
+{\tilde A-\tilde B-(\tilde A+\tilde B)\,\mathrm{cn}(\bar\kappa\varphi)},
+&&\text{(ecuaci\'on (7.66))}
+\end{align}
+que son, por construcci\'on -al ser $\mathcal{P}_4(r)$ id\'entico a la
+ecuaci\'on (equivalente a (7.35)) usada por
+\citet{Villanueva}-, exactamente las mismas soluciones $\mathrm{sn}$ y
+$\mathrm{cn}$ de Jacobi que se obtienen en ese trabajo para el mismo
+fondo. En particular, para el ``caso \'aureo'' estudiado por
+\citet{Villanueva} ($Q=M$, $\gamma=1/(8M)$), la funci\'on lapso
+\eqref{eq:A2-B} adquiere la forma cerrada especialmente simple
+\begin{equation}
+B(r)\Big|_{Q=M,\,\gamma=1/(8M)} = 1-\frac{2M}{r}+\frac{M^2}{r^2}-\frac{r}{8M},
+\end{equation}
+y las ra\'ices de \eqref{eq:A2-P4-foton} adquieren valores num\'ericos
+cerrados que \citet{Villanueva} tabula expl\'icitamente; se verific\'o
+num\'ericamente (script \texttt{verificacion\_sn\_generico.py}) que la
+forma funcional (7.56) satisface id\'enticamente la ecuaci\'on
+de movimiento $(dr/d\varphi)^2=\mathcal{P}_4(r)/b^2$ (ecuaci\'on
+(7.38)) para un cu\'artico gen\'erico de cuatro ra\'ices
+reales, con error relativo $\lesssim10^{-5}$ (limitado por la
+diferenciaci\'on num\'erica, no por la f\'ormula), confirmando la
+consistencia estructural de (7.56)--(7.66) que se
+aplica directamente al caso \'aureo evaluando las ra\'ices con esos
+valores num\'ericos de $Q,\gamma$.
+
+\paragraph{Resumen del limite fot\'onico.}
+\begin{equation}
+\boxed{
+\begin{aligned}
+m\to0,\ q\ \text{fijo}\ \neq0:&\quad \mathcal{P}_5(r)\to E^2\big[\dots\big]
++qQ_e r^2(qQ_e-2Er)\ \ (\text{part\'icula sin masa, cargada;}\\
+&\qquad\qquad\text{no es un fot\'on f\'isico, no planar en general}).\\[4pt]
+m\to0\ \textbf{y}\ q\to0:&\quad \mathcal{P}_5(r)\to\mathcal{P}_4(r)\ \text{(ecuaci\'on (7.35))},
+\ \theta\equiv\pi/2,\\
+&\qquad\qquad\text{soluciones } r(\varphi)\ \text{en } sn,cn\ \text{de Jacobi},\\
+&\qquad\qquad\text{id\'enticas a \citet{Villanueva} (incl. caso \'aureo } Q=M,\gamma=1/8M).
+\end{aligned}}
+\label{eq:A2-resumen-foton}
+\end{equation}
+
+Todo lo anterior se verific\'o simb\'olicamente con \texttt{sympy}
+(script \texttt{verificacion\_limites.py}, secci\'on ``An\'alisis fino
+del l\'imite fot\'onico'') y num\'ericamente con
+\texttt{scipy.special.ellipj} (script
+\texttt{verificacion\_sn\_generico.py}): la descomposici\'on
+\eqref{eq:A2-P5-m0-split} es exacta (residuo simb\'olico id\'enticamente
+nulo), el t\'ermino residual se anula id\'enticamente al hacer $q\to0$,
+y la f\'ormula (7.56) satisface la ecuaci\'on de movimiento
+(7.38) con error relativo t\'ipico $\sim10^{-6}$ y m\'aximo
+$\sim2\times10^{-5}$ (consistente con el orden del paso de
+diferenciaci\'on num\'erica usado, $\Delta\varphi\approx3\times10^{-4}$).
+
+% ---------------------------------------------------------------
+\subsection{S\'intesis de los cuatro l\'imites}
+
+La tabla \ref{tab:A2-sintesis} resume la degeneraci\'on del polinomio
+radial general \eqref{eq:A2-P5} bajo cada uno de los cuatro l\'imites
+estudiados, dejando expl\'icito que dos mecanismos distintos de
+reducci\'on de grado -ra\'iz que escapa a infinito ($a_5\to0$, por
+$\gamma\to0$ \emph{o} por $m\to0$) y ra\'iz que colapsa al origen
+($a_0\to0$, por $Q\to0$)- son responsables de todas las
+simplificaciones observadas, y que el bloque angular
+(secciones \ref{sec:A2-qneutro} y \ref{sec:A2-fotones}) se rige
+enteramente por el par\'ametro $q$ a trav\'es del vector de
+Poincar\'e.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lllll}
+\hline
+L\'imite & Coef. afectado & Mecanismo & Resultado & Referencia \\
+\hline
+$q\to0$ & $a_3,a_2$ (t\'erminos en $q$) & anulaci\'on directa & geod\'esica neutra & \S\ref{sec:A2-qneutro} \\
+$\gamma\to0$ & $a_5=m^2\gamma\to0$ & ra\'iz $\to\infty$ & RN di\'onica pura & \citet{Pugliese11} \\
+$Q\to0$ & $a_0=-K^2Q^2\to0$ & ra\'iz $\to0$ & Schwarzschild(-quint.) & \citet{Chandrasekhar1983} \\
+$m\to0,q\to0$ & $a_5=m^2\gamma\to0$ & ra\'iz $\to\infty$ & fot\'on neutro & \citet{Villanueva} \\
+\hline
+\end{tabular}
+\caption{S\'intesis de los cuatro l\'imites de consistencia verificados
+en este ap\'endice.}
+\label{tab:A2-sintesis}
+\end{table}
+
+
+\bibliographystyle{apalike}
+\bibliography{referencias}
+
+\end{document}

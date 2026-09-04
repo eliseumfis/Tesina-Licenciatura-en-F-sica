@@ -1,0 +1,251 @@
+\documentclass[11pt]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\usepackage[round]{natbib}
+
+% Macros de abreviaturas de revista usadas por entradas .bib estilo ADS
+\newcommand{\prd}{Phys.\ Rev.\ D}
+\newcommand{\epjc}{Eur.\ Phys.\ J.\ C}
+
+\title{Apéndice C -- El monopolo de Dirac y su cuantización\\
+\large (documento independiente, para insertar como continuación\\
+de los Apéndices A y B de la tesina)}
+\author{Mauro Eliseo Jélvez Jélvez}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\textit{Nota de compilación:} este documento es autónomo (no
+forma parte del archivo maestro de la tesina), por lo que las citas a
+ecuaciones de los capítulos 2--7 se escriben en texto plano. Al integrar
+este archivo al documento maestro (\texttt{main.tex}), esas citas en
+texto plano deben reemplazarse por \verb|\eqref{}| a las etiquetas reales
+ya existentes en cada capítulo.
+
+\chapter*{Apéndice C -- El monopolo de Dirac y su cuantización}
+\addcontentsline{toc}{chapter}{Apéndice C -- El monopolo de Dirac y su cuantización}
+\label{apx:dirac}
+
+\noindent\textit{Nota de compilación:} apéndice autónomo; las citas a
+ecuaciones de los capítulos de la tesina se escriben en texto plano.
+
+\section*{C.1 Motivación: el potencial diónico de la tesina}
+
+El agujero negro estudiado en esta tesina no es un monopolo magnético
+puro, sino un objeto \emph{diónico}: posee simultáneamente carga
+eléctrica $Q_e$ y carga magnética $Q_m$. El potencial de norma completo
+usado en el Cap.~2 (ecuación 2.15) es
+\begin{equation}
+  A_\mu\,dx^\mu = \underbrace{-\frac{Q_e}{r}}_{A_t}\,dt
+  \;\underbrace{-\,Q_m\cos\theta}_{A_\varphi}\,d\varphi ,
+  \tag{C.1}
+\end{equation}
+es decir, a diferencia de la construcción original de Dirac/Wu--Yang
+--que exige \emph{dos} cartas $A_\varphi^{(\rm N,S)}=Q_m(\cos\theta\mp1)$,
+una para cada hemisferio-- la tesina emplea una \emph{única} expresión
+global $A_\varphi=-Q_m\cos\theta$, válida (fuera del eje polar) en toda
+la esfera. Es directo verificar que reproduce el campo radial correcto:
+con $B_r=(1/r^2\sin\theta)\,\partial_\theta A_\varphi$ (la componente
+radial del rotacional en esféricas para un potencial que depende solo de
+$\theta$), se obtiene $B_r=(1/r^2\sin\theta)\,\partial_\theta(-Q_m\cos\theta)
+=Q_m/r^2$, el campo de un monopolo de carga $Q_m$ (verificado
+simbólicamente en \texttt{verificacion\_dirac.py} / \texttt{.wls}). Nótese
+que, a diferencia de $A_\varphi^{(\rm N)}$ o $A_\varphi^{(\rm S)}$ por
+separado --cada una regular en un polo y singular en el otro--, la forma
+$A_\varphi=-Q_m\cos\theta$ \emph{no se anula en ninguno de los dos polos}
+($A_\varphi\to\mp Q_m$ cuando $\theta\to0,\pi$): es una elección de norma
+\emph{simétrica}, con la singularidad de cuerda repartida en ambas mitades
+del eje polar en vez de concentrada en una sola semirrecta. Como en
+cualquier norma del monopolo, \emph{solo el sector magnético} $A_\varphi$
+requiere esta estructura singular; el sector eléctrico $A_t=-Q_e/r$ es
+perfectamente regular en toda la esfera (para $r\neq0$). Este apéndice
+muestra que, pese a esta diferencia de convención respecto de las cartas
+de Dirac/Wu--Yang originales, la forma simétrica (C.1) codifica
+exactamente la misma física y conduce a la misma condición de
+cuantización, y que la presencia de $A_t$ (es decir, de $Q_e$) no la
+modifica.
+
+\section*{C.2 La cuerda de Dirac y la cuantización de la carga}
+
+Fijemos por simplicidad el monopolo puro (sin $Q_e$) para aislar el
+argumento topológico, y restituyamos $Q_e$ en la Sec.~C.4. El campo
+magnético de un monopolo de carga $g\equiv Q_m$ en el origen es
+\begin{equation}
+  \vec B(\vec r) = g\,\frac{\hat r}{r^2} , \qquad
+  \vec\nabla\cdot\vec B = 4\pi g\,\delta^3(\vec r) ,
+  \tag{C.2}
+\end{equation}
+que no puede escribirse globalmente como $\vec B=\vec\nabla\times\vec A$
+con $\vec A$ regular en toda la esfera --si existiera tal $\vec A$
+regular, el teorema de Stokes forzaría $\oint\vec B\cdot d\vec S=0$ sobre
+cualquier superficie cerrada, contradiciendo $\oint\vec B\cdot
+d\vec S=4\pi g\neq0$ (ley de Gauss magnética). Toda elección de norma
+para $\vec A$ --incluida la forma simétrica (C.1) de la tesina-- hereda
+entonces, inevitablemente, una \emph{cuerda de Dirac}.
+
+Para relacionar (C.1) con el argumento original de Dirac es útil notar
+que $A_\varphi=-Q_m\cos\theta$ es, exactamente, el \emph{promedio} de las
+dos cartas ``buenas'' de Wu--Yang que sí reproducen $B_r=+Q_m/r^2$,
+\begin{equation}
+  \tilde A_\varphi^{(1)}=Q_m(1-\cos\theta)\ \ (\text{regular en }\theta=0) ,
+  \qquad
+  \tilde A_\varphi^{(2)}=-Q_m(1+\cos\theta)\ \ (\text{regular en }\theta=\pi) ,
+  \tag{C.3}
+\end{equation}
+--ambas satisfacen también $B_r=Q_m/r^2$ (mismo cálculo que en C.1)-- ya
+que $\tfrac12(\tilde A_\varphi^{(1)}+\tilde A_\varphi^{(2)})=-Q_m\cos\theta
+=A_\varphi$ idénticamente. Más aún, cada carta difiere de la forma
+simétrica (C.1) por una \emph{constante}: $\tilde
+A_\varphi^{(1)}-A_\varphi=Q_m$ y $\tilde A_\varphi^{(2)}-A_\varphi=-Q_m$,
+de modo que $\tilde A_\varphi^{(1)}=A_\varphi+Q_m$ y $\tilde
+A_\varphi^{(2)}=A_\varphi-Q_m$ son, cada una, una transformación de norma
+local de (C.1) (sumar una constante a $A_\varphi$ equivale a sumar
+$d(c\,\varphi)$, un gradiente puro allí donde $c\varphi$ está bien
+definida). Es precisamente esta reformulación la que permite aplicar,
+sin ambigüedad, el argumento de Dirac: en la banda ecuatorial donde
+\emph{ambas} cartas (C.3) son regulares y describen el mismo campo
+físico, deben diferir entre sí por una transformación de norma,
+\begin{equation}
+  \tilde A_\varphi^{(1)}-\tilde A_\varphi^{(2)} = 2Q_m
+  \;\equiv\; \frac{d\Lambda}{d\varphi} , \qquad \Lambda=2Q_m\,\varphi ,
+  \tag{C.4}
+\end{equation}
+y la función de onda de una partícula de carga $q$ transforma como
+$\psi\to e^{iq\Lambda/\hbar c}\psi=e^{i\,2qQ_m\varphi/\hbar c}\psi$. Para
+que $\psi$ sea univaluada al recorrer $\varphi\to\varphi+2\pi$ --como debe
+serlo, pues las dos cartas describen el mismo estado físico-- se requiere
+$(2qQ_m/\hbar c)(2\pi)=2\pi n$ con $n\in\mathbb{Z}$, es decir
+\begin{equation}
+  \boxed{\; qQ_m = \frac{n\hbar c}{2} \;,\qquad n\in\mathbb{Z} \;}
+  \tag{C.5}
+\end{equation}
+la célebre \emph{condición de cuantización de Dirac} (Dirac, 1931): si
+existe \emph{un solo} monopolo magnético en el universo, con carga
+$Q_m$, entonces toda carga eléctrica $q$ debe ser un múltiplo entero de
+$\hbar c/(2Q_m)$ --un argumento explicativo, dentro del electromagnetismo
+clásico/semiclásico, de por qué la carga eléctrica está cuantizada en la
+naturaleza. Es importante remarcar que la condición (C.5) depende solo de
+la \emph{diferencia relativa} $2Q_m$ entre las dos cartas regulares (C.3)
+--una cantidad físicamente inequívoca, fijada por la carga magnética
+total del agujero negro-- y no de cómo se reparte esa cuerda entre los
+dos polos; por eso la forma simétrica (C.1), usada en toda la tesina,
+conduce exactamente a la misma condición (C.5) que la construcción
+tradicional en dos cartas separadas.
+
+\section*{C.3 Momento angular del campo carga--monopolo}
+
+Un segundo argumento --independiente del anterior y más directamente
+conectado con el vector conservado usado en el Cap.~3-- llega a la
+misma condición (C.5) a través del momento angular almacenado en el
+campo electromagnético. Considérese una carga eléctrica $q$ en la
+posición $\vec r$ y un monopolo magnético $g=Q_m$ en el origen. El
+momento angular del campo (en unidades gaussianas, $c=1$) es
+\begin{equation}
+  \vec L_{\rm campo} = \frac{1}{4\pi}\int \vec x\times(\vec E\times\vec B)\,d^3x .
+  \tag{C.6}
+\end{equation}
+Un cálculo clásico (Thomson 1904; \citet{Poincare:1896}) --verificado
+numéricamente para varias configuraciones $(q,g,\vec r)$ en el script
+\texttt{verificacion\_dirac.py}, con $L_z/(qg)\to-1$ independientemente
+de $q$, $g$ y de la distancia $d=|\vec r|$ (error relativo $\lesssim2\%$
+en la cuadratura numérica)-- da el resultado notablemente simple
+\begin{equation}
+  \boxed{\;\vec L_{\rm campo} = -qQ_m\,\hat r\;}
+  \tag{C.7}
+\end{equation}
+\emph{independiente de la distancia} entre la carga y el monopolo. Esta
+es exactamente la estructura del vector de Poincaré usado en el Cap.~3
+de la tesina, $\vec{\mathcal{J}}=\vec L_{\rm mec\acute{a}nica}-qQ_m\hat r$
+(ecuación 4.8): el término $-qQ_m\hat r$ que se resta del momento
+angular \emph{mecánico} de la partícula es, exactamente, el momento
+angular \emph{almacenado en el campo electromagnético}. Lo que Poincaré
+demostró en 1896 --sin saberlo aún como argumento de cuantización-- es
+que $\vec{\mathcal{J}}$, la suma del momento angular mecánico más el del
+campo, es la cantidad genuinamente conservada por el sistema
+carga-monopolo, precisamente porque $\vec L_{\rm campo}$ en (C.7) no
+depende de la posición relativa y por tanto no varía a lo largo de la
+trayectoria.
+
+Si además se exige --por consistencia con la mecánica cuántica, donde el
+momento angular total debe estar cuantizado en unidades semienteras de
+$\hbar$-- que la componente de $\vec L_{\rm campo}$ a lo largo del eje
+que une la carga y el monopolo tome valores semienteros de $\hbar$
+(argumento de Saha, 1936), se obtiene de (C.7)
+\begin{equation}
+  |qQ_m| = \frac{n\hbar}{2} ,\qquad n\in\mathbb{Z} ,
+  \tag{C.8}
+\end{equation}
+--la misma condición (C.5) (con $c=1$), derivada ahora sin invocar
+ninguna cuerda de Dirac ni elección de norma: es un argumento
+puramente físico sobre el momento angular total del sistema.
+
+\section*{C.4 El caso diónico: la condición de Schwinger--Zwanziger y el rol de \texorpdfstring{$A_t$}{A\_t}}
+
+La generalización de (C.5) a dos partículas que portan \emph{ambas}
+carga eléctrica y magnética (dyones) es la condición de
+Schwinger--Zwanziger: para dos dyones $(q_1,g_1)$ y $(q_2,g_2)$,
+consistencia cuántica exige
+\begin{equation}
+  q_1g_2-q_2g_1=\frac{n\hbar c}{2},\qquad n\in\mathbb{Z} .
+  \tag{C.9}
+\end{equation}
+En el sistema de esta tesina, el agujero negro es el dyón
+$(Q_e,\,Q_m)$ y la partícula de prueba es un dyón con carga eléctrica
+$q$ y \emph{sin} carga magnética propia, $(q,\,0)$ --hipótesis usada en
+toda la tesina, consistente con que no se han observado partículas con
+carga magnética--. Sustituyendo en (C.9) con (dyón 1)=partícula,
+(dyón 2)=agujero negro:
+\begin{equation}
+  q\,Q_m - Q_e\cdot0 = \frac{n\hbar c}{2}
+  \quad\Longrightarrow\quad
+  \boxed{\;qQ_m=\frac{n\hbar c}{2}\;}
+  \tag{C.10}
+\end{equation}
+--\emph{exactamente} la misma condición (C.5), y $Q_e$ desaparece
+idénticamente de la ecuación. Esto confirma, de manera explícita y
+general, algo que ya era intuitivamente claro en la Sec.~C.1 por la
+regularidad de $A_t$: la componente eléctrica del potencial diónico
+(C.1) participa activamente en la \emph{dinámica} de la partícula de
+prueba --a través del acoplamiento mínimo $q A_t$ en las ecuaciones de
+movimiento, ecuaciones 3.21 y 3.29 de la tesina, de donde provienen los
+términos $qQ_e/r$ y $qQ_e$ en el potencial efectivo y en $\dot t$-- pero
+\emph{no} participa en la condición topológica de cuantización, que
+depende únicamente del producto cruzado de cargas eléctrica-magnética
+entre los dos cuerpos, es decir, únicamente de $qQ_m$. Esta es la razón
+última, ahora justificada desde la electrodinámica cuántica
+semiclásica, de por qué el vector $\vec{\mathcal{J}}$ y su módulo
+$\mathcal{J}=\sqrt{K^2+q^2Q_m^2}$ (ecuación 4.20) --y con ellos, el
+rango permitido $|J-qQ_m|\leq\mathcal{J}$ usado repetidamente en los
+Caps.~5--7-- involucran exclusivamente el producto $qQ_m$ y jamás
+$qQ_e$ ni $Q_eQ_m$.
+
+\section*{C.5 Síntesis}
+
+\begin{itemize}
+\item El potencial magnético de un monopolo no puede ser regular en
+  toda la esfera; requiere una cuerda de Dirac, cuya inobservabilidad
+  física impone $qQ_m=n\hbar c/2$ (Sec.~C.2).
+\item Esa misma condición se obtiene, sin cuerdas ni elecciones de
+  norma, exigiendo que el momento angular del campo
+  electromagnético del sistema carga-monopolo, $\vec
+  L_{\rm campo}=-qQ_m\hat r$ (verificado numéricamente en
+  \texttt{verificacion\_dirac.py}), esté cuantizado en unidades
+  semienteras de $\hbar$ (Sec.~C.3) --y este es precisamente el término
+  que aparece en el vector conservado de Poincaré usado en el Cap.~3.
+\item La generalización diónica (Schwinger--Zwanziger, Sec.~C.4)
+  confirma que la presencia simultánea de $A_t$ (i.e., de $Q_e$) en el
+  potencial completo de la tesina no introduce ninguna condición de
+  cuantización adicional ni modifica (C.5)/(C.10): $Q_e$ entra en la
+  \emph{dinámica} (a través de $qA_t$) pero no en la
+  \emph{topología} de la cuantización, que depende solo de $qQ_m$.
+\end{itemize}
+
+
+\bibliographystyle{apalike}
+\bibliography{referencias}
+
+\end{document}

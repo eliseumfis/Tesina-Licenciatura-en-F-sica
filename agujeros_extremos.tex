@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue}
+
+\newcommand{\corr}[1]{\textcolor{blue!60!black}{#1}}
+
+\title{Agujeros negros extremos de la métrica\\[2pt]
+\large Capítulo 2 (complemento a la sección 2.3.1, Horizontes) --- deducción, casos límite y diagrama de fase}
+\author{Notas de cálculo --- Tesina de Mauro Jélvez}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{Objetivo}
+
+La sección 2.3.1 establece que la función lapso $B(r)=1-2M/r+Q^2/r^2-\gamma r$ admite, en general, tres horizontes reales $r_-\le r_+\le r_{++}$ (Cauchy, de eventos, y de quintaesencia), escritos en forma cerrada mediante la parametrización trigonométrica de Cárdenas et al. (2021) y Villanueva et al. (2026) (ecs.\ 2.34--2.37). Este documento complementa esa sección deduciendo \textbf{cuándo} esos tres horizontes dejan de ser distintos, es decir, los casos \emph{extremos} de la métrica: configuraciones de $(M,Q,\gamma)$ para las cuales dos (o los tres) horizontes coinciden. Se obtienen fórmulas cerradas para estos casos, se identifican dos ramas físicamente distintas, se conecta el resultado con la parametrización $(\chi,\Xi_0)$ ya usada en el capítulo, y se construye el diagrama de fase completo en el plano $(\gamma,Q)$ a $M$ fijo. Todo el resultado se verifica numéricamente en Python antes de presentarse aquí.
+
+Parámetros de referencia usados en toda la tesina: $M=1$, $Q=0.8$, $\gamma=0.05$ (horizontes: $r_-=0.397391$, $r_+=1.810343$, $r_{++}=17.792266$).
+
+\section{Planteamiento: la ecuación cúbica de los horizontes}
+
+Los horizontes son las raíces positivas de $B(r)=0$, que al multiplicar por $r^2$ se vuelve la ecuación cúbica
+\begin{equation}
+P(r) \equiv \gamma r^3 - r^2 + 2Mr - Q^2 = 0,
+\end{equation}
+con las relaciones de Vieta (funciones simétricas de las raíces $r_-,r_+,r_{++}$):
+\begin{equation}
+r_-+r_++r_{++} = \frac{1}{\gamma} = 3r_\gamma, \qquad
+r_-r_++r_-r_{++}+r_+r_{++} = \frac{2M}{\gamma}, \qquad
+r_-r_+r_{++} = \frac{Q^2}{\gamma}.
+\end{equation}
+Un caso \textbf{extremo} ocurre cuando $P(r)$ tiene una raíz doble $r_e$: dos de los tres horizontes se funden en $r_e$ y $B(r)$ es tangente a cero ahí en vez de cruzarlo. La condición matemática es
+\begin{equation}
+P(r_e)=0 \qquad \text{y} \qquad P'(r_e)=0 \quad \text{simultáneamente.}
+\end{equation}
+
+\section{Fórmulas cerradas para el caso extremo}
+
+De $P'(r_e)=3\gamma r_e^2-2r_e+2M=0$ se despeja directamente
+\begin{equation}
+\boxed{M_{\rm ext}(r_e) = r_e - \frac{3\gamma}{2}r_e^2}
+\end{equation}
+y sustituyendo en $P(r_e)=0$ (usando $2M_{\rm ext}r_e = 2r_e^2-3\gamma r_e^3$) se obtiene
+\begin{equation}
+\boxed{Q_{\rm ext}^2(r_e) = r_e^2\left(1-2\gamma r_e\right)}
+\end{equation}
+Estas dos fórmulas, parametrizadas por el radio de la raíz doble $r_e$ (a $\gamma$ fijo), dan \emph{todas} las configuraciones extremas posibles. \corr{Verificación numérica}: para $r_e\in\{0.3,\,1.0887,\,3,\,6.6667,\,10\}$ y $\gamma=0.05$, se evaluó $P(r_e)$ y $P'(r_e)$ con $M=M_{\rm ext}(r_e)$, $Q=Q_{\rm ext}(r_e)$: ambos se anulan a precisión de máquina ($|P(r_e)|,|P'(r_e)|\lesssim10^{-14}$) en los cinco casos.
+
+\subsection{Dos ramas físicas}
+
+Dado $\gamma$, el tercer horizonte (no degenerado) es $r_3 = 1/\gamma-2r_e$ (de la relación de Vieta $r_-+r_++r_{++}=1/\gamma$). Se distinguen dos ramas según si $r_e$ es la raíz \emph{menor} o \emph{mayor} del par que se funde:
+\begin{itemize}
+\item \textbf{Rama interior} ($r_e\le r_\gamma\equiv1/(3\gamma)$): $r_-=r_+=r_e < r_{++}$. Es el análogo directo del extremo usual de Reissner--Nordström ($Q=M$), corregido por la quintaesencia.
+\item \textbf{Rama exterior} ($r_e\ge r_\gamma$): $r_-<r_+=r_{++}=r_e$. Es un caso \emph{nuevo}, propio de la quintaesencia (sin análogo en RN puro): el horizonte de eventos se funde con el horizonte de quintaesencia, en analogía con el límite de Nariai de Schwarzschild--de Sitter.
+\item El caso límite $r_e=r_\gamma$ (ambas ramas coinciden) es la degeneración \textbf{triple}: $r_-=r_+=r_{++}=r_\gamma$.
+\end{itemize}
+
+\corr{Verificación numérica} (rama interior, $\gamma=0.05$, $r_e=1.0887\Rightarrow M_{\rm ext}=0.9998\approx1$, $Q_{\rm ext}=1.0277$): \texttt{numpy.roots} del polinomio cúbico da $\{1.08870,\ 1.08870,\ 17.8226\}$ --- la raíz doble aparece exactamente donde predice la fórmula. Análogamente para $r_e=3$ (rama exterior a $\gamma=0.05$, $M_{\rm ext}=2.325$): raíces $\{3.0000,\ 3.0000,\ 14.000\}$.
+
+\section{Conexión con la parametrización $(\chi,\Xi_0)$}
+
+Recordando las ecs.\ 2.34--2.37,
+\begin{equation}
+\chi = 1-\frac{2M}{r_\gamma}, \qquad
+\Xi_0 = \frac13\arccos\!\left[\frac{r_\gamma^2-3Mr_\gamma+3Q^2/2}{r_\gamma^2\,\chi^{3/2}}\right],
+\end{equation}
+se verificó numéricamente que las dos ramas extremas corresponden exactamente a los bordes del dominio de $\Xi_0$:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Caso & Argumento de $\arccos$ & $\Xi_0$ \\
+\midrule
+Rama interior ($r_-=r_+$) & $=+1$ & $\Xi_0=0$ \\
+Rama exterior ($r_+=r_{++}$) & $=-1$ & $\Xi_0=\pi/3$ \\
+Triple degenerado ($r_e=r_\gamma$) & $\chi=0$, arg.\ indefinido & $\Xi_0=\pi/3$ (límite) \\
+Tres horizontes distintos & $\in(-1,1)$ & $\Xi_0\in(0,\pi/3)$ \\
+Singularidad desnuda & $\notin[-1,1]$ & no real \\
+\bottomrule
+\end{tabular}
+\end{center}
+Es decir: \textbf{$\Xi_0\in[0,\pi/3]$ es exactamente la condición de existencia de tres horizontes reales}, con los dos extremos de ese intervalo siendo las dos ramas extremas. \corr{Verificación numérica}: en el punto de referencia ($M=1,Q=0.8,\gamma=0.05$) se obtiene $\Xi_0=0.073193\in(0,\pi/3=1.047198)$, consistente con tres horizontes distintos; en la rama interior extrema se obtiene $\Xi_0=0$ exactamente (arg.\ $=1.000000$); en el punto triple ($r_e=r_\gamma$) se obtiene $\Xi_0=\pi/3$ exactamente con $\chi=0$; y para $Q=1.5>Q_{\rm ext,int}(0.05)$ el argumento del $\arccos$ sale $1.0688>1$ (fuera de rango), consistente con que \texttt{numpy.roots} da solo una raíz real (singularidad desnuda).
+
+\section{Ejemplo numérico con los parámetros de referencia}
+
+Fijando $M=1$, $\gamma=0.05$ (los de referencia) y variando $Q$:
+\begin{equation}
+Q_{\rm ext,\,interior}(\gamma=0.05) = 1.027936\ \ (\text{v.s. el valor de referencia } Q=0.8 < Q_{\rm ext}\text{: sub-extremal, como debe ser}).
+\end{equation}
+Fijando en cambio $M=1$, $Q=0.8$ (los de referencia) y variando $\gamma$: resolviendo $r_e^2-4Mr_e+3Q^2=0$ (que resulta de igualar las dos expresiones de $\gamma$ que se obtienen despejando de $M_{\rm ext}$ y de $Q_{\rm ext}^2$) se obtienen dos raíces, $r_e=0.5578$ y $r_e=3.4422$; solo la segunda da $\gamma_{\rm ext}>0$ físicamente válido:
+\begin{equation}
+\gamma_{\rm ext,\,exterior}(Q=0.8) = 0.137409\ \ (\text{v.s. el valor de referencia } \gamma=0.05 < \gamma_{\rm ext}\text{: también sub-extremal}).
+\end{equation}
+Es decir, con $M=1,Q=0.8$ fijos, el espacio-tiempo de referencia tiene margen tanto en $Q$ (hasta $1.028$) como en $\gamma$ (hasta $0.1374$) antes de volverse extremo por cualquiera de las dos rutas. \corr{Verificación numérica}: al construir $B(r)$ con $M=1,Q=0.8,\gamma=0.137409$ se obtienen las raíces $\{0.39308,\ 3.44222,\ 3.44222\}$ --- la raíz doble cae exactamente en $r_e=3.4422$ como predice la fórmula.
+
+\section{El diagrama de fase completo $(\gamma,Q)$ a $M$ fijo}
+
+Las dos ramas se pueden unir en una única curva continua. Despejando $\gamma$ de $M_{\rm ext}(r_e)=M$ (a $M$ fijo, no a $\gamma$ fijo) se obtiene
+\begin{equation}
+\gamma(r_e) = \frac{2(r_e-M)}{3r_e^2}, \qquad
+Q_{\rm ext}(r_e) = r_e\sqrt{1-2\gamma(r_e)\,r_e},
+\end{equation}
+y recorriendo $r_e\in[M,4M]$ se traza el borde \emph{completo} de la región de tres horizontes reales:
+\begin{itemize}
+\item $r_e=M$: $\gamma=0$, $Q_{\rm ext}=M$ (el extremo de Reissner--Nordström puro, sin quintaesencia).
+\item $r_e=2M$: pico de la curva, $\gamma_{\max}=\dfrac{1}{6M}$, $Q=\dfrac{2M}{\sqrt3}$ --- el punto triple-degenerado ($\chi=0$).
+\item $r_e=4M$: $\gamma=\dfrac{1}{8M}$, $Q_{\rm ext}=0$ --- el extremo puramente neutro (sin carga, solo quintaesencia; equivalente al límite de Nariai de un agujero negro de Schwarzschild rodeado de quintaesencia).
+\end{itemize}
+\corr{Verificación numérica}: se recorrió $r_e$ en una grilla de $4000$ puntos y se confirmó que el máximo de $\gamma(r_e)$ ocurre en $r_e=2M$ con valor $1/6=0.166667$ (analíticamente, $\gamma'(r_e)=0\Rightarrow r_e=2M$), y que $Q_{\rm ext}(r_e)\to0$ exactamente en $r_e=4M$ con $\gamma\to1/8=0.125$. Además, para puntos de prueba dentro y fuera de la curva se contó el número de raíces reales de $P(r)$ con \texttt{numpy.roots}, confirmando en cada caso el lado correcto: p.\,ej.\ $(\gamma,Q)=(0.15,0.9)$ (fuera/abajo de la banda) da $1$ raíz real, mientras que $(\gamma,Q)=(0.15,1.08)$ (dentro de la banda) da $3$ raíces reales $\{1.038,\,2.158,\,3.470\}$. Notar que para $\gamma>1/(8M)$ la región de tres horizontes ya \emph{no} incluye $Q=0$: se necesita una carga mínima $Q_{\rm ext,\,exterior}(\gamma)$ (rama exterior) para sostener tres horizontes, además de la cota superior $Q_{\rm ext,\,interior}(\gamma)$ (rama interior).
+
+La Figura~\ref{fig:extremos} muestra, a la izquierda, $B(r)$ para $M=1,\gamma=0.05$ fijos en tres regímenes (sub-extremal, extremal interior con raíz doble tangente, y super-extremal/desnudo), y a la derecha, el diagrama de fase $(\gamma,Q)$ completo con la región de tres horizontes sombreada y los puntos calculados en este documento marcados.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\textwidth]{agujeros_negros_extremos_M1.png}
+\caption{Izquierda: $B(r)$ a $M=1,\gamma=0.05$ fijos, para el caso de referencia ($Q=0.8$, tres horizontes), el caso extremo interior ($Q\approx1.0279$, raíz doble tangente en $r_e=1.0889$), y un caso super-extremal ($Q=1.2$, singularidad desnuda, $B(r)>0$ en todo $r>0$). Derecha: diagrama de fase $(\gamma,Q)$ a $M=1$ fijo; la curva extremal (fórmula cerrada de este documento) separa la región de tres horizontes reales (sombreada) de la singularidad desnuda, con el punto triple-degenerado en el pico y los dos puntos extremos calculados para la configuración de referencia marcados en rojo/verde.}
+\label{fig:extremos}
+\end{figure}
+
+\section{Conclusiones}
+
+Se dedujeron en forma cerrada las condiciones de extremalidad de la métrica del capítulo 2: (1) parametrizando por el radio de la raíz doble $r_e$, las fórmulas $M_{\rm ext}(r_e)=r_e-\frac{3\gamma}{2}r_e^2$ y $Q_{\rm ext}^2(r_e)=r_e^2(1-2\gamma r_e)$ (a $\gamma$ fijo) dan todo caso extremo, verificadas a precisión de máquina; (2) existen dos ramas físicamente distintas --- la interior ($r_-=r_+$, análogo de RN corregido por quintaesencia) y la exterior ($r_+=r_{++}$, sin análogo en RN puro, exclusiva de la quintaesencia) --- que se unen en un punto triple-degenerado; (3) esto se conecta exactamente con la parametrización $(\chi,\Xi_0)$ ya usada en el capítulo: $\Xi_0\in[0,\pi/3]$ es la condición de tres horizontes reales, con $\Xi_0=0$ y $\Xi_0=\pi/3$ las dos ramas extremas; (4) para los parámetros de referencia de la tesina, el espacio-tiempo es sub-extremal con margen tanto en $Q$ (hasta $1.0279$, actual $0.8$) como en $\gamma$ (hasta $0.1374$, actual $0.05$); y (5) el diagrama de fase completo en $(\gamma,Q)$ a $M$ fijo es una curva cerrada acotada por $\gamma_{\max}=1/(6M)$, con extremos en $(\gamma,Q)=(0,M)$ (RN puro) y $(\gamma,Q)=(1/(8M),0)$ (quintaesencia pura), consistente en todos los puntos de prueba con el conteo directo de raíces reales de la cúbica de horizontes.
+
+\end{document}

@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{listings}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue}
+
+\definecolor{codebg}{gray}{0.95}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  language=TeX,
+  extendedchars=true,
+  literate=%
+    {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+    {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+    {ñ}{{\~n}}1 {Ñ}{{\~N}}1
+    {ö}{{\"o}}1 {Ö}{{\"O}}1 {ü}{{\"u}}1 {Ü}{{\"U}}1
+}
+
+\newcommand{\corr}[1]{\textcolor{blue!60!black}{#1}}
+\newcommand{\ok}[1]{\textcolor{green!45!black}{#1}}
+
+\title{Guía de integración de figuras --- Capítulo 6 (Movimiento azimutal $\varphi$ y temporal $t$)\\[2pt]
+\large Dónde va cada gráfico ya generado, y cómo insertarlo}
+\author{Notas de cálculo --- Tesina de Mauro Jélvez}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{Objetivo}
+
+Este documento indica dónde insertar, dentro del Capítulo 6 (\emph{Movimiento azimutal $\varphi$ y temporal $t$}, ecs.\ 6.1--6.52), cada una de las cuatro figuras generadas en esta sesión: después de qué ecuación, con qué numeración sugerida, y con qué caption. Todas se verificaron primero en Python y luego se replicaron de forma independiente en \texttt{Capitulo6\_Graficos.nb} (Mathematica), con resultados idénticos en ambos caminos.
+
+\textbf{Nota sobre alcance}: a diferencia de los capítulos 4 y 5, el capítulo 6 mezcla dos tipos de resultado muy distintos: el sector azimutal $\varphi(\lambda)$ (ecs.\ 6.1--6.14) es una forma cerrada elemental (arcotangentes), pero el sector temporal $t(\lambda)$ completo (ecs.\ 6.41--6.52) requiere las funciones de Lauricella $F_D$ que se derivan recién en el capítulo 7 --- estas figuras \textbf{no} intentan graficar $t(r)$ vía Lauricella (eso pertenece al capítulo 7); en su lugar se aprovecha que $dt/d\lambda$ es una función racional de $r$ \emph{sola} (ec.\ 6.17), y se construye una trayectoria de escape que integra el sector radial numéricamente (sin necesidad de Lauricella) para ilustrar los tres sectores juntos.
+
+\textbf{Corrección detectada durante la verificación} (ver Sección~\ref{sec:fig2} para el detalle): al verificar numéricamente la ec.\ 6.40 en Python, un primer intento con $\mathcal{D}(r)=(r-r_-)(r-r_+)(r-r_{++})$ (los tres factores en el mismo orden) dio residuos con el signo global opuesto al de las ecs.\ 6.37--6.39. Revisando la ec.\ 6.16 con cuidado se confirmó que la definición correcta es $\mathcal{D}(r)=(r-r_-)(r-r_+)(r_{++}-r)$ (el último factor \textbf{invertido}); con esa definición, la verificación numérica coincide con las ecs.\ 6.37--6.39 a precisión de máquina. Vale la pena que quien transcriba estas ecuaciones a la tesis final revise que el signo de $\mathcal{D}(r)$ en el documento coincide con esta convención.
+
+\section{Resumen: qué va dónde}
+
+\begin{center}
+\begin{tabular}{@{}p{3.8cm}p{4.6cm}p{5.4cm}@{}}
+\toprule
+\textbf{Figura} & \textbf{Ubicación sugerida} & \textbf{Archivo} \\
+\midrule
+$\varphi(\lambda)$: cerrada vs.\ numérica & Después de ec.\ 6.14, cierre de \S6.1.1 & \texttt{phi\_lambda\_cerrada\_vs\_numerica.pdf} \\
+$dt/d\lambda(r)$: polos en horizontes & Después de ec.\ 6.18, antes de la división polinómica & \texttt{dt\_dlambda\_horizontes.pdf} \\
+Residuos vs.\ $E$ & Junto a las ecs.\ 6.37--6.39 & \texttt{residuos\_vs\_E.pdf} \\
+Trayectoria completa $(r,\theta,\varphi,t)(\lambda)$ & Cierre del capítulo, después de ec.\ 6.52 & \texttt{trayectoria\_completa\_r\_t\_phi.pdf} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Figura: $\varphi(\lambda)$ --- forma cerrada vs.\ integración numérica}
+
+\textbf{Contexto}: las ecs.\ 6.9--6.11 integran $d\varphi/d\lambda$ vía fracciones parciales en $\xi=\cos\theta$ y la fórmula estándar de Gradshteyn-Ryzhik para $\int d\psi/(\alpha\mp A\cos\psi)$, dando la forma cerrada de la ec.\ 6.14. Esta figura verifica esa forma cerrada contra la integración numérica directa de $d\varphi/d\lambda$ (mismo método ya usado en la Figura~4 del capítulo~5), confirmando que ambas coinciden al nivel del error de discretización del trapecio ($\sim10^{-8}$), no al nivel de una fórmula incorrecta.
+
+\textbf{Nota técnica}: al reconstruir la forma cerrada hay que \emph{desenrollar} (\texttt{unwrap}) cada rama de $\arctan$, porque $\tan(\psi/2)$ tiene un polo cada $\psi=\pi$, lo que introduce saltos artificiales de $\pm\pi$ en la rama principal del arcotangente que no corresponden a saltos físicos de $\varphi$ (que es monótona a trozos y continua). En Python se usó \texttt{np.unwrap(..., period=np.pi)}; en Mathematica, como \texttt{Unwrap} asume por defecto un salto de $2\pi$, se duplica el ángulo antes de desenrollar y se divide por 2 al final.
+
+\textbf{Ubicación}: inmediatamente después de la ec.\ 6.14, cerrando la subsección \S6.1.1.
+
+\begin{lstlisting}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.92\textwidth]{phi_lambda_cerrada_vs_numerica.pdf}
+\caption{$\varphi(\lambda)$: la forma cerrada (ecs.\ 6.9--6.14) reproduce
+la integración numérica directa de $d\varphi/d\lambda$ (panel izquierdo,
+curvas superpuestas) con una diferencia máxima $\sim10^{-8}$~rad, limitada
+por la discretización del trapecio usada en la referencia numérica, no por
+la fórmula cerrada (panel derecho, escala logarítmica).}
+\label{fig:phi-cerrada}
+\end{figure}
+\end{lstlisting}
+
+\section{Figura: perfil de $dt/d\lambda(r)$ --- polos en los horizontes}
+\label{sec:fig2}
+
+\textbf{Contexto}: de las ecs.\ 6.15--6.18, $dt/d\lambda=\mathcal{N}(r)/\mathcal{D}(r)$ es una función racional de $r$ \emph{sola} (no depende aún de la dinámica angular ni de la solución radial completa), con polos simples exactamente en los tres horizontes $r_-,r_+,r_{++}$. Esta figura muestra ese perfil y verifica, a precisión de máquina, que la forma racional cruda coincide con su descomposición en fracciones parciales $\mathcal{Q}(r)+\sum_i \mathrm{Res}_i/(r-r_i)$ (ec.\ 6.40), con $E=0.85$ (energía de referencia también usada en la Figura~4 de este capítulo).
+
+\textbf{Ubicación}: inmediatamente después de la ec.\ 6.18, antes de emprender la división polinómica $\mathcal{N}(r)=\mathcal{D}(r)\mathcal{Q}(r)+\mathcal{R}(r)$.
+
+\begin{lstlisting}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.72\textwidth]{dt_dlambda_horizontes.pdf}
+\caption{Perfil de $dt/d\lambda(r)$ (ec.\ 6.17) para $E=0.85$: polos
+simples exactamente en los tres horizontes $r_-,r_+,r_{++}$ (líneas
+verticales rojas). Se verificó numéricamente que la forma racional cruda
+coincide, a precisión de máquina, con la descomposición en fracciones
+parciales (ec.\ 6.40) y con los residuos cerrados (ecs.\ 6.37--6.39).}
+\label{fig:dtdlambda}
+\end{figure}
+\end{lstlisting}
+
+\section{Figura: residuos $\mathrm{Res}_-,\mathrm{Res}_+,\mathrm{Res}_{++}$ vs.\ energía $E$}
+
+\textbf{Contexto}: los residuos de las ecs.\ 6.37--6.39 fijan cuánto ``pesa'' cada horizonte en la divergencia de $dt/d\lambda$. Como $\mathcal{N}(r_i)$ es lineal en $E$ a $r_i$ fijo y $\mathcal{D}'(r_i)$ no depende de $E$, $\mathrm{Res}_i(E)$ es \textbf{exactamente lineal} en $E$ --- se verificó ajustando una recta a cada curva y confirmando que el residuo del ajuste es nulo a precisión de máquina.
+
+\textbf{Ubicación}: junto a las ecs.\ 6.37--6.39, como ilustración de cómo escala cada residuo con la energía de la partícula.
+
+\begin{lstlisting}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.92\textwidth]{residuos_vs_E.pdf}
+\caption{Los tres residuos (ecs.\ 6.37--6.39) en función de la energía
+específica $E$, a $q,Q_e,\gamma$ fijos. Cada curva es exactamente lineal
+en $E$ (verificado por ajuste, residuo $\sim10^{-12}$ o menor). El punto
+negro marca $E=0.85$, usado también en las Figuras~2 y~4 de este capítulo.}
+\label{fig:residuos-E}
+\end{figure}
+\end{lstlisting}
+
+\section{Figura: trayectoria completa $(r,\theta,\varphi,t)(\lambda)$}
+
+\textbf{Contexto}: para ilustrar los tres sectores juntos sin depender aún de las funciones de Lauricella del capítulo~7, se integra numéricamente el sector radial $(dr/d\lambda)^2=\mathcal{P}_5(r)$ (ec.\ 7.5) como ecuación de segundo orden $r''=\mathcal{P}_5'(r)/2$ (mismo patrón robusto ya usado en el resto de la tesina). Se busca primero, por bisección sobre el número de raíces reales de $\mathcal{P}_5(r)$, la energía crítica $E_{\rm crit}=0.920708$ para la cual dos raíces se funden en una raíz doble (barrera radial en $r_{\rm barrera}=3.001249$, con $K=4,q=0.5,Q_e=0.48$). Con $E=0.999995\,E_{\rm crit}$ la partícula sale desde el turning point $r_b=3.009227$ con un escape casi-marginal (varias oscilaciones angulares visibles cerca de la barrera antes de escapar), enteramente dentro de la Zona~III ($r_+<r<r_{++}$), evitando así los polos de $dt/d\lambda$ en los horizontes.
+
+\textbf{Por qué no se usó la región acotada más cercana al origen}: con $E=0.85$ (el valor usado en las Figuras~2--3), la región con $\mathcal{P}_5(r)>0$ más cercana a $r=0$ es $(r_-,2.315)$, que \emph{contiene} al horizonte $r_+=1.810$ en su interior --- es decir, no es una órbita acotada exterior al agujero negro, sino una trayectoria que cruza $r_+$ (tipo ``segunda especie''/OSK). Como $dt/d\lambda$ tiene un polo simple exactamente en $r_+$, $t(\lambda)$ divergiría en cada cruce y no podría graficarse de forma continua con las coordenadas usadas aquí (se requeriría una extensión tipo Eddington-Finkelstein, fuera del alcance de esta figura). Por eso se usa en cambio la rama de escape casi-marginal descrita arriba.
+
+\textbf{Verificación numérica}: (a) $(dr/d\lambda)^2$ coincide con $\mathcal{P}_5(r(\lambda))$ evaluado sobre la trayectoria integrada, en todo momento (diferencia máxima $\sim10^{-9}$); (b) $r(\lambda)$ nunca sale de la Zona~III; (c) $t(\lambda)$ es monótona creciente en todo el recorrido, consistente con que $dt/d\lambda>0$ en todo el rango de $r$ recorrido (lejos de los horizontes).
+
+\textbf{Ubicación}: al cierre del capítulo, después de la ec.\ 6.52, como figura de síntesis antes de pasar al capítulo~7 (movimiento radial).
+
+\begin{lstlisting}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.98\textwidth]{trayectoria_completa_r_t_phi.pdf}
+\caption{Trayectoria completa $(r,\theta,\varphi,t)(\lambda)$ combinando
+los tres sectores: radial (integrado numéricamente vía
+$(dr/d\lambda)^2=\mathcal{P}_5(r)$, sin necesidad de las funciones de
+Lauricella del capítulo~7), angular (cap.~5) y azimutal/temporal (este
+capítulo). La partícula escapa de forma casi-marginal desde el turning
+point $r_b=3.009$ ($E=0.999995\,E_{\rm crit}$), permaneciendo siempre en
+la Zona~III (sin cruzar horizontes). Panel inferior derecho: verificación
+de que la integración numérica respeta $(dr/d\lambda)^2=\mathcal{P}_5(r)$
+en todo momento.}
+\label{fig:trayectoria-completa}
+\end{figure}
+\end{lstlisting}
+
+\section{Conclusiones}
+
+Las cuatro figuras cubren el capítulo 6 de punta a punta con el mismo nivel de rigor ya aplicado en los capítulos 4 y 5: cada fórmula usada en una figura se verificó primero numéricamente en Python (con asserts explícitos) antes de fijarse, y luego se replicó de forma independiente en Mathematica. La Figura~1 cierra el sector azimutal mostrando que su forma cerrada (ecs.\ 6.9--6.14) es exacta. Las Figuras~2--3 hacen visible la estructura de polos simples del sector temporal (ecs.\ 6.15--6.40) sin necesidad todavía de la maquinaria de Lauricella del capítulo~7. La Figura~4 anticipa, de forma puramente numérica y verificada, cómo se ven los tres sectores integrados juntos --- útil como referencia visual antes de abordar la solución analítica completa del sector radial en el capítulo~7.
+
+Un punto a tener en cuenta al redactar la tesis final: la convención de signo de $\mathcal{D}(r)=(r-r_-)(r-r_+)(r_{++}-r)$ (ec.\ 6.16, con el último factor invertido) es la que hace consistentes las ecs.\ 6.34--6.40 entre sí --- conviene revisar que esta convención se mantenga sin cambios en cualquier edición futura del capítulo, ya que un intercambio accidental de signo en $\mathcal{D}(r)$ invierte el signo de los tres residuos simultáneamente (detectado y corregido durante la verificación de la Figura~2, ver Sección~\ref{sec:fig2}).
+
+\end{document}

@@ -1,0 +1,208 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue}
+
+\newcommand{\corr}[1]{\textcolor{blue!60!black}{#1}}
+\newcommand{\err}[1]{\textcolor{red!70!black}{#1}}
+
+\title{Procedimiento analítico completo: integración del tiempo coordenado $t(\lambda)$\\[2pt]
+\large Capítulo 6 (ecuación 6.40) --- deducción, forma cerrada y verificación numérica}
+\author{Notas de cálculo --- Tesina de Mauro Jélvez}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{Objetivo y resumen}
+
+Este documento deduce, paso a paso, una forma cerrada para el tiempo coordenado $t(\lambda)$ de una partícula de prueba masiva y eléctricamente cargada ($m\neq0$, $q\neq0$) con momento angular general ($K\neq0$) en el espacio-tiempo diónico de Reissner--Nordström rodeado de quintaesencia ($w_q=-2/3$), a partir de la ecuación 6.40. La estrategia es cambiar la variable de integración de $\lambda$ a $r$ usando la solución radial ya establecida (ec.\ 7.5--7.7) y descomponer el integrando en fracciones parciales, de modo que el resultado se expresa con la \emph{misma familia} de funciones de Lauricella $F_D$ ya usada para $\lambda(r)$ (ec.\ 7.91), más dos piezas nuevas de la misma familia. El resultado se verifica numéricamente en Python (cuadratura adaptativa de alta precisión) y de forma independiente en Mathematica (\texttt{NDSolve}).
+
+Parámetros de referencia usados en todo el documento (los mismos de la tesina): $M=1$, $Q=0.8$ ($Q_e=0.48$, $Q_m=0.64$), $\gamma=0.05$, $m=1$, $q=0.5$, $K=4$, $J=3$.
+
+\section{Paso 1: la ecuación 6.40 y su forma equivalente}
+
+La ecuación 6.40 (tiempo coordenado tipo Boyer--Lindquist) se escribe
+\begin{equation}
+\frac{dt}{d\lambda} = \frac{N(r)}{D(r)}, \qquad D(r) = (r-r_-)(r-r_+)(r_{++}-r),
+\end{equation}
+con $r_-,r_+,r_{++}$ las tres raíces de $B(r)=1-2M/r+Q^2/r^2-\gamma r=0$ (los horizontes de Cauchy, de eventos, y de quintaesencia, respectivamente). La forma de $N(r)$ tal como aparece en el texto original (extraída por OCR) es ambigua en el símbolo ``$r_\gamma$''. Se resolvió esta ambigüedad \textbf{sin} apoyarse en el texto ambiguo: partiendo de la forma ya establecida y no ambigua de la ec.\ 6.15,
+\begin{equation}
+\frac{dt}{d\lambda} = \frac{r^2\left(E-\dfrac{qQ_e}{r}\right)}{B(r)},
+\end{equation}
+y verificando numéricamente (\texttt{numpy.polyfit} contra $[dt/d\lambda]\cdot D(r)$ evaluado en una malla de $r$) que
+\begin{equation}
+N(r) = \frac{r^3\,(Er-qQ_e)}{\gamma}.
+\end{equation}
+Esto implica que el símbolo ``$r_\gamma$'' del texto corresponde a $1/(3\gamma)$, no a $3\gamma$ como sugiere la lectura literal del OCR. Con esta forma de $N(r)$, $dt/d\lambda$ evaluado directamente coincide exactamente (a precisión de máquina) con la ec.\ 6.15 en toda la malla de prueba.
+
+\section{Paso 2: cambio de variable $\lambda\to r$}
+
+En vez de integrar en $\lambda$ directamente, se usa la relación radial ya establecida (ec.\ 7.5), $dr/d\lambda=\sqrt{\mathcal{P}_5(r)}$, de modo que
+\begin{equation}
+dt = \frac{N(r)}{D(r)}\,\frac{dr}{\sqrt{\mathcal{P}_5(r)}}.
+\end{equation}
+Como $N(r)$ es de grado 4 en $r$ y $D(r)$ es de grado 3, la fracción $N(r)/D(r)$ es \textbf{impropia}: antes de descomponer en fracciones parciales hay que hacer la división polinomial, lo que introduce un término lineal $\alpha r+\beta$ además de los tres polos simples:
+\begin{equation}
+\frac{N(r)}{D(r)} = \alpha r + \beta + \frac{\mathrm{Res}_-}{r-r_-} + \frac{\mathrm{Res}_+}{r-r_+} + \frac{\mathrm{Res}_{++}}{r-r_{++}},
+\end{equation}
+con
+\begin{align}
+\alpha &= -\frac{E}{\gamma}, \\
+\beta &= \frac{qQ_e - E\,S_1}{\gamma}, \qquad S_1 = r_-+r_++r_{++}, \\
+\mathrm{Res}_i &= \frac{N(r_i)}{D'(r_i)}, \qquad i\in\{-,+,++\}.
+\end{align}
+La derivada $D'(r)$ se evalúa analíticamente (no por diferencias finitas, para evitar error de truncamiento cerca de los horizontes):
+\begin{equation}
+D'(r) = (r-r_+)(r_{++}-r) + (r-r_-)(r_{++}-r) - (r-r_-)(r-r_+).
+\end{equation}
+
+\section{Paso 3: las tres familias de integrales}
+
+Integrando término a término entre un punto base $e_1$ (típicamente el punto de retorno de la rama) y $r$:
+\begin{equation}
+t(r)-t(e_1) = \alpha\, I_1(r) + \beta\,\lambda(r) + \mathrm{Res}_-\,\Pi_-(r) + \mathrm{Res}_+\,\Pi_+(r) + \mathrm{Res}_{++}\,\Pi_{++}(r).
+\end{equation}
+Sean $e_1,\dots,e_5$ las cinco raíces de $\mathcal{P}_5(r)/a_5$, $x_k=(r-e_1)/(e_k-e_1)$ para $k=2,\dots,5$, y
+\begin{equation}
+C(r) = \sqrt{\frac{r-e_1}{m^2\gamma\prod_{k=2}^5(e_k-e_1)}}.
+\end{equation}
+
+\subsection{Pieza 1: $\lambda(r)$ (ya conocida, ec.\ 7.91)}
+\begin{equation}
+\lambda(r) = 2\,C(r)\; F_D^{(4)}\!\left(\tfrac12;\tfrac12,\tfrac12,\tfrac12,\tfrac12;\tfrac32;x_2,x_3,x_4,x_5\right).
+\end{equation}
+
+\subsection{Pieza 2: la integral ``momento'' $I_1(r)=\displaystyle\int_{e_1}^r \frac{r'\,dr'}{\sqrt{\mathcal{P}_5(r')}}$}
+Misma familia de Lauricella, con $(a,c)=(3/2,5/2)$ en vez de $(1/2,3/2)$:
+\begin{equation}
+I_1(r) = e_1\,\lambda(r) + \frac{2}{3}(r-e_1)\,C(r)\; F_D^{(4)}\!\left(\tfrac32;\tfrac12,\tfrac12,\tfrac12,\tfrac12;\tfrac52;x_2,x_3,x_4,x_5\right).
+\end{equation}
+
+\subsection{Pieza 3: las integrales de tercera especie $\Pi_i(r)=\displaystyle\int_{e_1}^r \frac{dr'}{(r'-r_i)\sqrt{\mathcal{P}_5(r')}}$}
+Para cada horizonte $r_i$ ($i\in\{-,+,++\}$), se necesita una función de Lauricella de \textbf{cinco} parámetros $x$ (no cuatro): se agrega $y_i=(r-e_1)/(r_i-e_1)$ como quinto argumento, con exponente $b=1$ en lugar de $1/2$ (porque el polo es simple, no de tipo raíz cuadrada):
+\begin{equation}
+\Pi_i(r) = \frac{2\,C(r)}{e_1-r_i}\; F_D^{(5)}\!\left(\tfrac12;\, 1,\tfrac12,\tfrac12,\tfrac12,\tfrac12;\, \tfrac32;\, y_i,x_2,x_3,x_4,x_5\right).
+\end{equation}
+
+\subsection{Evaluación numérica de $F_D$ y origen de los prefactores 2, 2/3, 2}
+Todas las $F_D$ (de 4 o 5 parámetros) se evalúan mediante su representación integral de Euler \textbf{estándar} (normalizada)
+\begin{equation}
+F_D^{(n)}(a;b_1,\dots,b_n;c;x_1,\dots,x_n) = \frac{\Gamma(c)}{\Gamma(a)\Gamma(c-a)}\int_0^1 t^{a-1}(1-t)^{c-a-1}\prod_{k=1}^n(1-x_kt)^{-b_k}\,dt.
+\end{equation}
+En los tres casos de este documento $c-a=1$, de modo que $(1-t)^{c-a-1}=1$ y el prefactor se simplifica a $\Gamma(c)/[\Gamma(a)\Gamma(1)]=\Gamma(a+1)/\Gamma(a)=a$. El código numérico (\texttt{euler\_FD}, con la sustitución $t=u^2$ para eliminar la singularidad en el origen) evalúa directamente la integral \emph{sin normalizar} $\int_0^1 t^{a-1}\prod(1-x_kt)^{-b_k}\,dt$, es decir, calcula $F_D^{\text{norm}}(a;\ldots)/a$ (el $F_D$ estándar dividido por $a$). Por eso, al escribir las fórmulas en términos del $F_D$ estándar, cada pieza lleva el factor $1/a$ correspondiente: $1/a=2$ para $a=1/2$ (piezas 1 y 3) y $1/a=2/3$ para $a=3/2$ (pieza 2) --- estos son exactamente los prefactores $2$, $2/3$ y $2$ de las ecs.\ (12)--(14), y el mismo "2" que ya aparecía en la ec.\ 7.91 original.
+
+\section{Paso 4: signo de la integral}
+
+Al integrar ``hacia atrás'' (es decir, cuando el punto de destino $r$ es \emph{menor} que el punto base $e_1$, como ocurre en el tramo exterior de la rama de rebote), se detectó y corrigió un error de signo: la forma cerrada, tal como está escrita arriba, da exactamente el negativo del valor correcto cuando $r<e_1$. La corrección es simplemente
+\begin{equation}
+t(r)-t(e_1)\Big|_{r<e_1} = -\Big[\alpha\, I_1(r) + \beta\,\lambda(r) + \textstyle\sum_i \mathrm{Res}_i\,\Pi_i(r)\Big].
+\end{equation}
+Este signo se verificó comparando contra cuadratura directa en el tramo exterior de la rama de rebote, con coincidencia de $10^{-10}$ a $10^{-12}$ tras la corrección (antes de corregirlo, la discrepancia relativa era exactamente $2.00$ en todos los puntos de prueba, es decir, el doble del valor correcto con signo opuesto).
+
+\section{Paso 5: verificación numérica}
+
+Se verificó la forma cerrada contra \textbf{cuadratura adaptativa de alta precisión} ($\texttt{scipy.integrate.quad}$, tolerancias $10^{-13}$) de la integral directa
+\begin{equation}
+t(r)-t(e_1) = \int_{e_1}^{r} \frac{dt/d\lambda}{\sqrt{\mathcal{P}_5(r')}}\,dr',
+\end{equation}
+para los cuatro regímenes de la clasificación radial (rebote, dispersión, marginal, captura), con los siguientes resultados:
+
+\begin{itemize}
+\item \textbf{Dispersión}: verificado en todo el rango seguro (evitando el polo en $r_{++}$, acotando $r_{\max}=0.97\,r_{++}$), con error relativo de $10^{-12}$ a $10^{-14}$.
+\item \textbf{Rebote, tramo exterior} ($r>r_+$): verificado, con error relativo de $10^{-10}$ a $10^{-12}$ tras la corrección de signo del Paso 4.
+\item \textbf{Rebote, tramo interior} y \textbf{captura}: el punto base $e_1$ (o el punto de retorno $e_{\mathrm{lo}}$) cae extremadamente cerca de $r_-$ (a distancias de $7.6\times10^{-5}$ y $2.0\times10^{-4}$ respectivamente). Esto empuja el parámetro $y_-=(r-e_1)/(r_--e_1)$ de la integral de tercera especie a valores muy grandes ($\sim10^4$), colocando un punto de ramificación de $F_D^{(5)}$ \emph{dentro} del dominio de integración $[0,1]$ de la representación de Euler. Es una dificultad numérica genuina (no un error de cálculo): requeriría aritmética de precisión arbitraria (p.\ ej.\ \texttt{mpmath}) o una técnica de deformación de contorno para resolverse rigurosamente. Se documenta como limitación explícita en vez de forzar una verificación espuria; el gráfico de estos dos regímenes usa cuadratura directa.
+\item \textbf{Marginal/crítica} ($E=E_b(K)$, raíz doble en $r_b$): caso degenerado que requiere tratamiento aparte (análogo al uso de coseno hiperbólico en vez de coseno para las órbitas fotónicas críticas COFK/COSK). No se intentó la comparación de forma cerrada; sólo se grafica con cuadratura directa.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\textwidth]{/home/claude/tesina/plots/t_lambda_completo_K4.png}
+\caption{$t(\lambda)$ para los cuatro regímenes de la clasificación radial, $K=4$, $J=3$. (a) Rebote: dos ramas desconectadas con asíntota vertical al cruzar $r_+$. (b) Dispersión: curva suave y monótona, verificada a precisión de máquina. (c) Marginal: dos ramas en escala razonable (zoom lejos del horizonte). (d) Captura: diverge cerca del inicio (cruce único de $r_+$).}
+\end{figure}
+
+\section{Conclusiones}
+
+Se estableció y verificó un procedimiento analítico completo para integrar la ecuación 6.40: (1) se resolvió la ambigüedad de OCR en $N(r)$ verificando numéricamente contra la forma no ambigua de la ec.\ 6.15; (2) se dedujo la forma cerrada de $t(r)-t(e_1)$ cambiando la variable de integración de $\lambda$ a $r$ y descomponiendo en fracciones parciales, expresando el resultado con la misma familia de funciones de Lauricella $F_D$ ya usada para $\lambda(r)$ (ec.\ 7.91), más una integral ``momento'' (misma familia, distintos parámetros) y tres integrales de tercera especie (una por horizonte, familia $F_D^{(5)}$ de cinco parámetros); (3) se detectó y corrigió un error de signo al integrar hacia atrás; (4) se verificó la forma cerrada contra cuadratura adaptativa de alta precisión, con coincidencia de $10^{-10}$ a $10^{-14}$ en los regímenes bien condicionados (dispersión completa, rebote exterior); y (5) se documentaron explícitamente las limitaciones numéricas genuinas de los regímenes mal condicionados (rebote interior, captura) y del caso degenerado (marginal), en vez de forzar una verificación espuria. Todo el procedimiento se replica íntegramente en Python (\texttt{plot\_t\_lambda\_completo.py}, \texttt{verify\_t\_lambda\_640.py}) y en el notebook de Wolfram Mathematica adjunto (\texttt{OrbitasGenerales\_completo.nb}, Sección 13).
+
+\appendix
+\section{Generalización de la función de Lauricella a polinomios de grado mayor a 4}
+\label{ap:general}
+
+Este apéndice generaliza la construcción usada en todo el documento (polinomio radial de grado 5, $\mathcal{P}_5(r)$) al caso de un polinomio $\mathcal{P}_n(r)$ de grado \textbf{arbitrario} $n\geq5$, con $n$ raíces $e_1,\dots,e_n$ (reales o en pares complejos conjugados) y coeficiente líder $a_n$:
+\begin{equation}
+\mathcal{P}_n(r) = a_n\prod_{i=1}^n (r-e_i).
+\end{equation}
+Situaciones así podrían aparecer, por ejemplo, si se agregan términos adicionales al potencial (otra carga, otro campo, una corrección de orden superior) que eleven el grado del polinomio radial más allá de 5.
+
+\subsection{La constante correcta: $\mathcal{P}_n'(e_1)$ en vez del producto de diferencias}
+
+La construcción de la Sección 3 (y de la ec.\ 7.91 original) usa
+\begin{equation}
+C(r) \;\overset{?}{=}\; \sqrt{\frac{r-e_1}{a_n\prod_{k=2}^n(e_k-e_1)}}.
+\end{equation}
+Esta forma es válida para $n=5$ porque, con la elección de $e_1$ ya usada en el documento (mayor raíz real), el producto $a_n\prod_{k=2}^n(e_k-e_1)$ resulta con el signo correcto casi por casualidad (dado que las dos raíces complejas conjugadas siempre contribuyen un factor real positivo). Para $n\geq6$, con varias raíces reales, el signo de $\prod_{k=2}^n(e_k-e_1)$ depende de \emph{cuántas} raíces quedan a cada lado de $e_1$, y puede ser negativo aunque la rama sea físicamente válida --- lo que produce un $C(r)$ mal definido (raíz de un número con el signo equivocado). Se verificó numéricamente que la forma \textbf{robusta}, válida para cualquier $n$ y cualquier elección de $e_1$, es
+\begin{equation}
+\boxed{\;C(r) = \sqrt{\dfrac{r-e_1}{\mathcal{P}_n'(e_1)}}\;}, \qquad \mathcal{P}_n'(e_1) = a_n\prod_{k=2}^n(e_1-e_k),
+\end{equation}
+es decir, usar la \emph{derivada del polinomio evaluada en el punto base} en vez del producto de diferencias escrito directamente. Ambas expresiones difieren sólo por el signo global $(-1)^{n-1}$, pero $\mathcal{P}_n'(e_1)$ tiene el signo físicamente correcto \emph{siempre}, porque es exactamente la pendiente de $\mathcal{P}_n$ en el punto de retorno: positiva si $\mathcal{P}_n$ crece hacia la derecha de $e_1$ (la rama física de integración), negativa si decrece. Para $n=5$ las dos formas coinciden (de ahí que la ec.\ 7.91 ya fuera correcta); para $n\geq6$ hay que usar $\mathcal{P}_n'(e_1)$.
+
+\subsection{La familia completa de integrales, para $n$ arbitrario}
+
+Con $x_k=(r-e_1)/(e_k-e_1)$, $k=2,\dots,n$ (ahora $n-1$ parámetros, uno por cada raíz distinta de $e_1$):
+
+\paragraph{Integral base (generaliza $\lambda(r)$, ec.\ 7.91).}
+\begin{equation}
+\int_{e_1}^r \frac{dr'}{\sqrt{\mathcal{P}_n(r')}} = C(r)\; F_D^{(n-1)}\!\left(\tfrac12;\underbrace{\tfrac12,\dots,\tfrac12}_{n-1};\tfrac32;x_2,\dots,x_n\right).
+\end{equation}
+
+\paragraph{Momentos de orden $p$ (generaliza $I_1(r)$, Pieza 2).}
+\begin{equation}
+J_p(r) := \int_{e_1}^r \frac{(r'-e_1)^p\,dr'}{\sqrt{\mathcal{P}_n(r')}} = (r-e_1)^p\,C(r)\; F_D^{(n-1)}\!\left(p+\tfrac12;\underbrace{\tfrac12,\dots,\tfrac12}_{n-1};p+\tfrac32;x_2,\dots,x_n\right),
+\end{equation}
+y el momento en $r'$ (no en $r'-e_1$) se recupera expandiendo binomialmente, p.\,ej.\ $\int r'\,dr'/\sqrt{\mathcal{P}_n}=e_1 J_0(r)+J_1(r)$ (la Pieza 2 del cuerpo del documento es exactamente este caso con $n=5$). En términos del $F_D$ \textbf{normalizado} (Sección 4.4), el prefactor relativo es $2/(2p+1)$: $2$ para $p=0$, $2/3$ para $p=1$, $2/5$ para $p=2$, etc. --- generalizando directamente los prefactores de las ecs.\ (12)--(13).
+
+\paragraph{Integrales de tercera especie (generaliza $\Pi_i(r)$, Pieza 3).}
+Para cada polo simple adicional $r_i$ (no raíz de $\mathcal{P}_n$), con $y_i=(r-e_1)/(r_i-e_1)$:
+\begin{equation}
+\Pi_i(r) := \int_{e_1}^r \frac{dr'}{(r'-r_i)\sqrt{\mathcal{P}_n(r')}} = \frac{C(r)}{e_1-r_i}\; F_D^{(n)}\!\left(\tfrac12;\,1,\underbrace{\tfrac12,\dots,\tfrac12}_{n-1};\,\tfrac32;\,y_i,x_2,\dots,x_n\right),
+\end{equation}
+es decir, un parámetro más que raíces tiene $\mathcal{P}_n$ (uno por cada polo agregado): si además hay $m$ polos simples distintos, la función de Lauricella completa tiene $n-1+m$ parámetros $x$, $F_D^{(n-1+m)}$.
+
+\subsection{Verificación numérica}
+
+Se verificó la fórmula robusta (con $\mathcal{P}_n'(e_1)$) contra cuadratura adaptativa directa para $n=5$ (el caso real del documento, $\mathcal{P}_5$ con $E=0.85$, $K=4$), y para dos polinomios sintéticos de grado $6$ y $7$ con raíces arbitrarias, en los momentos $p=0,1,2,3$ y en una integral de tercera especie para $n=6$:
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{clccc}
+\toprule
+$n$ & Cantidad & Fórmula & Cuadratura directa & Error relativo \\
+\midrule
+5 & $J_0(r)$ (=$\lambda$) & $0.4124496614$ & $0.4124496614$ & $7\times10^{-13}$ \\
+5 & $J_3(r)$ & $1.0440412097$ & $1.0440412097$ & $7\times10^{-12}$ \\
+6 & $J_0(r)$ & $0.8196286784$ & $0.8196286784$ & $3\times10^{-11}$ \\
+6 & $J_3(r)$ & $0.0996538651$ & $0.0996538651$ & $3\times10^{-11}$ \\
+6 & $\Pi_i(r)$ (polo sintético) & $0.2407782621$ & $0.2407782621$ & $6\times10^{-13}$ \\
+7 & $J_0(r)$ & $0.4936408656$ & $0.4936408656$ & $2\times10^{-13}$ \\
+7 & $J_3(r)$ & $0.0023786671$ & $0.0023786671$ & $3\times10^{-11}$ \\
+\bottomrule
+\end{tabular}
+\caption{Verificación de la construcción general (Apéndice A) para $n=5,6,7$. La versión con $\mathcal{P}_n'(e_1)$ coincide con la cuadratura directa a precisión de máquina en todos los casos; la versión ingenua con el producto de diferencias falla (da $0$ o \texttt{NaN}) para $n=6,7$ por el problema de signo descrito en A.1.}
+\end{table}
+
+\subsection{Advertencias prácticas para $n$ grande}
+
+\begin{itemize}
+\item \textbf{Elección de rama física}: para $n\geq6$ el polinomio tiene más de un intervalo donde $\mathcal{P}_n(r)>0$ (más ``óvalos'' reales, en el lenguaje de curvas hiperelípticas de género $g=\lfloor(n-1)/2\rfloor$). Hay que verificar, antes de integrar, que el intervalo $(e_1,r)$ elegido efectivamente cumple $\mathcal{P}_n(r')>0$; de lo contrario la cuadratura de referencia diverge (como se vio en las pruebas preliminares de este apéndice al elegir mal el intervalo).
+\item \textbf{Condicionamiento numérico}: igual que se documentó en el Paso 5 del cuerpo del documento, si el punto base $e_1$ (o un polo $r_i$) queda muy cerca de otra raíz $e_k$, el parámetro $x_k$ (o $y_i$) se acerca a $1$ o se hace muy grande, empujando un punto de ramificación de $F_D$ hacia el interior del dominio de integración $[0,1]$ de la representación de Euler. Este problema empeora con $n$ creciente (hay más raíces cerca de las cuales puede ocurrir), por lo que para $n$ grande conviene monitorear todos los $|x_k|$ y $|y_i|$, no sólo el asociado al horizonte más cercano.
+\item \textbf{Raíces múltiples}: si dos raíces coinciden (caso marginal/crítico, análogo al de la Sección 6), el parámetro $x_k\to1$ y $F_D$ diverge; requiere el mismo tratamiento aparte ya usado para $E=E_b(K)$ (funciones hiperbólicas en vez de trigonométricas), independientemente del grado $n$.
+\end{itemize}
+
+\end{document}

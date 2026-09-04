@@ -1,0 +1,358 @@
+\documentclass[11pt]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\usepackage[round]{natbib}
+
+% Macros de abreviaturas de revista usadas por entradas .bib estilo ADS
+\newcommand{\prd}{Phys.\ Rev.\ D}
+\newcommand{\epjc}{Eur.\ Phys.\ J.\ C}
+
+\title{Capítulo -- Observables y pruebas astrofísicas\\
+\large (documento independiente, para insertar como continuación\\
+de los Capítulos 2--7 de la tesina)}
+\author{Mauro Eliseo Jélvez Jélvez}
+\date{}
+
+\renewcommand{\thechapter}{8}
+\renewcommand{\theequation}{8.\arabic{equation}}
+\renewcommand{\thefigure}{8.\arabic{figure}}
+\renewcommand{\thetable}{8.\arabic{table}}
+\renewcommand{\thesection}{8.\arabic{section}}
+
+\begin{document}
+\setcounter{chapter}{7}
+\maketitle
+
+\noindent\textit{Nota de compilación:} este documento es autónomo (no
+forma parte del archivo maestro de la tesina), por lo que las citas a
+ecuaciones de los capítulos 2--7 se escriben en texto plano, p.ej.
+``(ecuación 7.35)'', en vez de como hipervínculos internos. Al integrar
+este archivo al documento maestro (\texttt{main.tex}), esas citas en
+texto plano deben reemplazarse por \verb|\eqref{}| a las etiquetas reales
+ya existentes en cada capítulo. Las ecuaciones \emph{nuevas} de este
+capítulo sí llevan numeración propia (8.1, 8.2, \ldots) y referencias
+cruzadas internas funcionales.
+
+\chapter{Observables y pruebas astrofísicas}
+\label{cap:observables}
+
+\noindent\textit{Nota de compilación:} este capítulo es autónomo (no forma
+parte del archivo maestro de la tesina); las citas a ecuaciones de los
+Caps.~2--7 se escriben en texto plano. Al integrarlo al documento maestro,
+reemplazar por \verb|\eqref{}| a las etiquetas reales. Las ecuaciones
+nuevas llevan numeración propia (8.1, 8.2, \ldots).
+
+\section{Introducción}
+
+Los capítulos anteriores construyeron la dinámica exacta (angular, azimutal,
+temporal y radial) de una partícula de prueba masiva y eléctricamente
+cargada en el fondo de Reissner--Nordström rodeado de quintaesencia. Este
+capítulo traduce esas fórmulas generales al lenguaje de cuatro pruebas
+astrofísicas clásicas --precesión del periastro, deflexión de luz,
+radio de la esfera de fotones/órbita circular estable, y retardo de
+Shapiro-- generalizándolas para incluir la carga eléctrica $q$ de la
+partícula de prueba, en la línea de lo hecho por
+\citet{Cardenas2021} para el caso neutro de Schwarzschild rodeado de
+quintaesencia y nube de cuerdas.
+
+\paragraph{Restricción al plano ecuatorial.} Como se estableció en el
+Apéndice B.1.1, el movimiento permanece exactamente confinado al plano
+ecuatorial ($\theta_c=\pi/2$) para \emph{cualquier} valor de $q$ siempre
+que el agujero negro no tenga carga magnética de fondo, $Q_m=0$ (en ese
+caso $\mathcal{J}=K$ y no hay acoplamiento entre los sectores $\theta$ y
+$\varphi$). Adoptamos esta restricción en todo el capítulo, escribiendo
+$Q\equiv Q_e$ y usando la identificación natural $K=J$. Bajo esta
+restricción, de (6.14) con $Q_m=0$ se obtiene, para cualquier $q$,
+\begin{equation}
+  \frac{d\varphi}{d\lambda} = J ,
+  \tag{8.1}\label{eq:8.1}
+\end{equation}
+exactamente como en el sector azimutal reducido del Apéndice B.1.3, pero
+aquí sin necesidad de tomar $q\to0$.
+
+\section{Marco general: órbitas ecuatoriales casi-circulares}
+\label{sec:obs-marco}
+
+La ecuación radial general (7.2), especializada a $Q_m=0$, $K=J$, se
+escribe como $\dot r^2=\mathcal{R}(r)$ con
+\begin{equation}
+  \mathcal{R}(r) \equiv \left(E-\frac{qQ}{r}\right)^2
+    - B(r)\left(m^2+\frac{J^2}{r^2}\right), \qquad
+  B(r)=1-\frac{2M}{r}+\frac{Q^2}{r^2}-\gamma r .
+  \tag{8.2}\label{eq:8.2}
+\end{equation}
+Una órbita circular de radio $r_0$ requiere simultáneamente
+\begin{equation}
+  \boxed{\,\mathcal{R}(r_0)=0\,,\qquad \mathcal{R}'(r_0)=0\,}
+  \tag{8.3}\label{eq:8.3}
+\end{equation}
+--equivalentemente, $r_0$ es un extremo del potencial efectivo
+$V_+(r)=qQ/r+\sqrt{B(r)(m^2+J^2/r^2)}$ de (3.21), con $E_0=V_+(r_0)$.
+La órbita es estable si $\mathcal{R}''(r_0)<0$ e inestable si
+$\mathcal{R}''(r_0)>0$. Explícitamente,
+\begin{equation}
+  \mathcal{R}'(r)=\frac{2EqQr^3-2M m^2r^3+\gamma m^2r^5
+    +2Q^2(q^2-m^2)r^2-2J^2(3Mr-2Q^2+\gamma r^3-r^2)}{r^5} ,
+  \tag{8.4}\label{eq:8.4}
+\end{equation}
+(forma reordenada de $\partial_r\mathcal{R}$) y análogamente para
+$\mathcal{R}''(r)$. Para $r_0$ estable, definimos las frecuencias
+angulares respecto al tiempo coordenado $t$ (usando
+$\dot\varphi=J/r^2$, $\dot t=(E-qQ/r)/B(r)$ del sector temporal,
+Apéndice B.1.2/B.1.4):
+\begin{align}
+  \Omega_\varphi &\equiv \frac{d\varphi}{dt}\bigg|_{r_0}
+    = \frac{J\,B(r_0)}{r_0^2\big(E_0-qQ/r_0\big)} ,
+  \tag{8.5}\label{eq:8.5}\\
+  \Omega_r &\equiv \frac{B(r_0)}{E_0-qQ/r_0}\sqrt{-\tfrac12\mathcal{R}''(r_0)} .
+  \tag{8.6}\label{eq:8.6}
+\end{align}
+Estas son las frecuencias epicíclicas orbital y radial generalizadas con
+carga eléctrica, análogas a las usadas en la fenomenología de discos de
+acreción y QPOs.
+
+\section{Precesión del periastro}
+\label{sec:obs-precesion}
+
+Para una órbita ligeramente excéntrica alrededor de $r_0$, el corrimiento
+del periastro por período radial es, al orden cuadrático en la
+perturbación (fórmula epicíclica estándar),
+\begin{equation}
+  \boxed{\;\Delta\varphi = 2\pi\left(\frac{\Omega_\varphi}{\Omega_r}-1\right)
+  = 2\pi\left(\frac{J}{r_0^2\sqrt{-\tfrac12\mathcal{R}''(r_0)}}-1\right)\;}
+  \tag{8.7}\label{eq:8.7}
+\end{equation}
+donde el factor $B(r_0)/(E_0-qQ/r_0)$ se cancela exactamente entre
+\eqref{eq:8.5} y \eqref{eq:8.6} --una simplificación notable que persiste aun
+con $q\neq0$.
+
+\paragraph{Verificación numérica.} Para $M=1$, $Q=0.3$, $\gamma=0.001$,
+$q=0$ y $J=3.6$ se encuentran tres órbitas circulares en
+$r_0\in\{4.454,\,9.156,\,36.918\}$, de las cuales solo la intermedia es
+estable ($\mathcal{R}''(r_0)=-1.102\times10^{-3}<0$; las otras dos tienen
+$\mathcal{R}''>0$). La fórmula \eqref{eq:8.7} da $\Delta\varphi=5.2106$~rad
+por órbita, que coincide con la integración numérica directa de las
+ecuaciones de movimiento (promedio sobre 74 períodos radiales) con un
+error relativo de $1.3\times10^{-6}$ (script
+\texttt{verificacion\_observables.py}). Es interesante notar que, a
+diferencia de Schwarzschild puro (donde existen órbitas circulares
+estables para todo $r_0>6M$), la quintaesencia acota la región de
+estabilidad entre dos radios inestables --fenómeno ya señalado en la
+literatura de agujeros negros con quintaesencia
+\citep{Kiselev03,Cardenas2021}.
+
+\paragraph{Límite clásico.} Tomando además $q=Q=\gamma=0$ y $r_0\gg M$,
+\eqref{eq:8.7} se reduce, comprobado numéricamente a $\sim\!10^{-4}$ para
+$r_0\sim400M$ y mejorando como $\mathcal{O}(M/r_0)$ hacia $r_0\to\infty$,
+al resultado post-newtoniano estándar
+\begin{equation}
+  \Delta\varphi \xrightarrow{q,Q,\gamma\to0,\ r_0\gg M} \frac{6\pi M}{r_0} ,
+  \tag{8.8}\label{eq:8.8}
+\end{equation}
+que es la fórmula clásica de precesión del perihelio de Einstein
+(cf.\ \citet{Chandrasekhar1983}, y el límite ya verificado en el Apéndice
+A.2.3).
+
+La Figura~\ref{fig:precesion} muestra $\Delta\varphi(r_0)$ para
+$M=1,\,Q=0.3,\,\gamma=0.001$ y $q\in\{-0.3,0,0.3\}$: la carga desplaza
+ligeramente la ventana de estabilidad y el valor de la precesión, sin
+alterar su comportamiento cualitativo (mínimo en $r_0\sim14M$, divergencia
+al acercarse a los bordes inestables de la ventana).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth]{fig_precesion_periastro.pdf}
+  \caption{Precesión del periastro $\Delta\varphi$ en función del radio
+    de la órbita circular estable $r_0$, para $M=1$, $Q_e=0.3$,
+    $\gamma=0.001$ y tres valores de la carga $q$.}
+  \label{fig:precesion}
+\end{figure}
+
+\section{Deflexión de una partícula ultrarelativista}
+\label{sec:obs-deflexion}
+
+En el límite ultrarelativista $m\to0$ con $q$ fijo (Apéndice A.2.4),
+usando $u=1/r$ y $b\equiv J/E$ (parámetro de impacto), la ecuación de
+órbita (7.35)/(7.38) generalizada toma la forma cerrada
+\begin{equation}
+  \boxed{\;\left(\frac{du}{d\varphi}\right)^2 = \frac{1}{b^2}
+    + \left(\gamma-\frac{2EqQ}{J^2}\right)u
+    + \left(\frac{q^2Q^2}{J^2}-1\right)u^2 + 2Mu^3 - Q^2u^4\;}
+  \tag{8.9}\label{eq:8.9}
+\end{equation}
+que para $q=0$ se reduce exactamente a la ecuación fotónica estándar
+$(du/d\varphi)^2=1/b^2-u^2+2Mu^3-Q^2u^4+\gamma u$ usada en
+\citet{Kiselev03} y en el trabajo propio del autor sobre geodésicas
+nulas \citep{Villanueva}. El ángulo de deflexión, definido como la
+desviación respecto de $\pi$ del ángulo total recorrido entre las dos
+asíntotas, es
+\begin{equation}
+  \boxed{\;\delta\varphi = 2\int_0^{u_{\max}}
+    \frac{du}{\sqrt{\dfrac{1}{b^2}+\left(\gamma-\dfrac{2EqQ}{J^2}\right)u
+      +\left(\dfrac{q^2Q^2}{J^2}-1\right)u^2+2Mu^3-Q^2u^4}} - \pi\;}
+  \tag{8.10}\label{eq:8.10}
+\end{equation}
+donde $u_{\max}$ es la primera raíz positiva del integrando (punto de
+retorno). Esta integral es en general elíptica y se evalúa numéricamente.
+
+\paragraph{Verificación.} Para $q=Q=\gamma=0$, la evaluación numérica de
+\eqref{eq:8.10} converge a $4M/b$ (razón $\delta\varphi/(4M/b)\to1$ con
+error $<0.4\%$ ya en $b=800M$, y decreciendo como $\mathcal{O}(M/b)$).
+Para $Q\neq0$, $\gamma=q=0$, se recupera la corrección estándar de
+segundo orden post-newtoniano de Reissner--Nordström: numéricamente,
+$(\delta\varphi-4M/b)\,b^2\to \tfrac{15\pi}{4}M^2-4Q^2$ conforme
+$b\to\infty$ (verificado a $\sim\!5\%$ en $b=1600M$, consistente con la
+convergencia esperada $\mathcal{O}(M/b)$ del siguiente orden).
+
+La Figura~\ref{fig:deflexion} muestra $\delta\varphi(b)$ para
+$M=1,\,Q=0.3,\,\gamma=0.001$ y $q\in\{-0.3,0,0.3\}$, junto con la
+asíntota clásica $4M/b$: la carga de la partícula desplaza ligeramente la
+curva pero preserva el comportamiento asintótico $\delta\varphi\to4M/b$
+en el límite de campo débil, como es de esperar ya que el término
+electromagnético en \eqref{eq:8.9} entra dividido por $J^2\propto b^2$ y por
+lo tanto es subdominante frente al término de masa $2Mu^3$ para $b$
+grande.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth]{fig_deflexion.pdf}
+  \caption{Ángulo de deflexión $\delta\varphi$ de una partícula
+    ultrarelativista en función del parámetro de impacto $b$, para
+    $M=1$, $Q_e=0.3$, $\gamma=0.001$ y tres valores de $q$, comparado con
+    el límite de campo débil $4M/b$.}
+  \label{fig:deflexion}
+\end{figure}
+
+\section{Esfera de fotones y órbitas circulares}
+\label{sec:obs-isco}
+
+\subsection{Esfera de fotones}
+
+Una órbita fotónica circular ($q=0$, $m=0$) requiere que \eqref{eq:8.9} y
+su derivada respecto de $u$ se anulen simultáneamente. Eliminando
+$1/b^2$ entre ambas condiciones se obtiene una ecuación puramente
+algebraica para el radio crítico $u_{\rm ph}=1/r_{\rm ph}$,
+\emph{independiente de $b$}:
+\begin{equation}
+  \boxed{\,4Q^2u_{\rm ph}^3-6Mu_{\rm ph}^2+2u_{\rm ph}-\gamma=0\,}
+  \tag{8.11}\label{eq:8.11}
+\end{equation}
+que para $Q=\gamma=0$ da exactamente $u_{\rm ph}=1/(3M)$, es decir
+$r_{\rm ph}=3M$ (resultado clásico de Schwarzschild,
+\citet{Chandrasekhar1983}), y para $\gamma=0$, $Q\neq0$ se reduce a la
+ecuación cuadrática $4Q^2u_{\rm ph}^2-6Mu_{\rm ph}+2=0$ cuya raíz física
+reproduce el radio de la esfera de fotones de Reissner--Nordström puro
+$r_{\rm ph}=\big(3M+\sqrt{9M^2-8Q^2}\big)/2$ (verificado numéricamente a
+4 cifras para $Q=0.3M$). El radio crítico de captura (sombra) es
+\begin{equation}
+  \boxed{\,b_{\rm sh} = \frac{r_{\rm ph}}{\sqrt{B(r_{\rm ph})}}\,}
+  \tag{8.12}\label{eq:8.12}
+\end{equation}
+La Figura~\ref{fig:esferafotones} muestra $r_{\rm ph}(Q_e)$ para tres
+valores de $\gamma$: la carga reduce monótonamente el radio de la esfera
+de fotones (como en RN puro), mientras que la quintaesencia lo agranda
+ligeramente para el mismo $Q_e$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth]{fig_esfera_fotones.pdf}
+  \caption{Radio de la esfera de fotones $r_{\rm ph}$ en función de
+    $Q_e/M$, para tres valores de $\gamma$.}
+  \label{fig:esferafotones}
+\end{figure}
+
+\subsection{Última órbita circular estable (ISCO)}
+
+Para la partícula masiva ($m\neq0$), la ISCO se define agregando a
+\eqref{eq:8.3} la condición de marginal estabilidad $\mathcal{R}''(r_0)=0$,
+es decir, resolviendo simultáneamente
+\begin{equation}
+  \boxed{\,\mathcal{R}(r_{\rm isco})=0,\quad
+  \mathcal{R}'(r_{\rm isco})=0,\quad \mathcal{R}''(r_{\rm isco})=0\,}
+  \tag{8.13}\label{eq:8.13}
+\end{equation}
+para $(E,J,r_{\rm isco})$. A diferencia de Schwarzschild --donde
+$r_{\rm isco}=6M$ es el único radio marginal y todas las órbitas con
+$r_0>6M$ son estables--, la quintaesencia introduce una \emph{ventana
+acotada} de estabilidad: existen dos soluciones de \eqref{eq:8.13} (una
+ISCO interior y una exterior), fuera de las cuales las órbitas
+circulares son inestables. Para los parámetros de la
+Sec.~\ref{sec:obs-precesion} ($M=1,\,Q=0.3,\,\gamma=0.001,\,q=0$) se
+verificó numéricamente $J_{\rm isco}\approx3.395$ con las dos raíces
+marginales fusionándose en $r_{\rm isco}\approx6.0M$, consistente con el
+hecho de que para $J<J_{\rm isco}$ no existe ninguna órbita circular
+estable, tal como fue verificado directamente escaneando $\mathcal{R}'(r)=0$
+para $J$ decreciente hasta la fusión de las raíces (script
+\texttt{verificacion\_observables.py}, Sec.~4).
+
+\section{Retardo de Shapiro}
+\label{sec:obs-shapiro}
+
+Combinando el sector radial y el sector temporal (Apéndice B.1.2 y
+B.1.4) para una señal ultrarelativista ($m=0$) con radio de máximo
+acercamiento $r_0$ y parámetro de impacto asociado
+$b=(Er_0-qQ)/(E\sqrt{B(r_0)})$ (condición de punto de retorno
+$\mathcal{R}(r_0)=0$ con $m=0$), el tiempo coordenado que tarda la señal
+en recorrer un tramo entre $r_0$ y un radio de observación $R\gg r_0$ es
+\begin{equation}
+  \boxed{\;t(R)-t(r_0) = \int_{r_0}^{R}\frac{dt}{dr}\,dr
+  = \int_{r_0}^{R}\frac{E-qQ/r}
+    {B(r)\sqrt{(E-qQ/r)^2-B(r)J^2/r^2}}\,dr\;}
+  \tag{8.14}\label{eq:8.14}
+\end{equation}
+El retardo de Shapiro se define restando el tiempo de propagación en
+línea recta, $\Delta t\equiv[t(R)-t(r_0)]-\sqrt{R^2-r_0^2}$. Para $q=Q=
+\gamma=0$ y $r_0\ll R$, \eqref{eq:8.14} reproduce numéricamente (a
+$\sim\!3\%$ para $r_0=30M$, mejorando para $r_0/M$ mayor) la fórmula
+clásica logarítmica $\Delta t\approx 2M\ln(2R/r_0)+2M$
+\citep{Chandrasekhar1983,Schutz2009}.
+
+La Figura~\ref{fig:shapiro} muestra $\Delta t(r_0)$ (con $Q=0.3,\,
+\gamma=0.001,\,q=0$, panel izquierdo) y $\Delta t(q)$ a $r_0=30M$ fijo
+(panel derecho): el retardo decrece suavemente al aumentar el radio de
+máximo acercamiento (menor curvatura efectiva sentida por la señal), y
+depende débilmente y de forma monótona decreciente de la carga $q$
+--consistente con que un valor de $q$ del mismo signo que $Q$ acelera
+la señal vía repulsión electrostática ($\dot t=(E-qQ/r)/B(r)$
+disminuye con $qQ>0$ fijo $r$--.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig_shapiro.pdf}
+  \caption{Retardo de Shapiro (un tramo, $R=300M$) en función del radio
+    de máximo acercamiento $r_0$ (izquierda, $q=0$) y de la carga $q$ a
+    $r_0=30M$ fijo (derecha), para $M=1$, $Q_e=0.3$, $\gamma=0.001$.}
+  \label{fig:shapiro}
+\end{figure}
+
+\section{Síntesis}
+
+La Tabla~\ref{tab:obs-sintesis} resume las cuatro pruebas, su ecuación
+definitoria y el límite de consistencia verificado.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\hline
+Prueba & Ecuación clave & Límite verificado \\
+\hline
+Precesión del periastro & \eqref{eq:8.7} & $6\pi M/r_0$ (PPN, $q=Q=\gamma=0$) \\
+Deflexión ultrarelativista & \eqref{eq:8.10} & $4M/b + \tfrac{15\pi}{4}M^2/b^2-4Q^2/b^2$ \\
+Esfera de fotones & \eqref{eq:8.11} & $r_{\rm ph}=3M$ (Schwarzschild) \\
+Retardo de Shapiro & \eqref{eq:8.14} & $2M\ln(2R/r_0)+2M$ \\
+\hline
+\end{tabular}
+\caption{Síntesis de las cuatro pruebas astrofísicas generalizadas con
+  carga eléctrica $q$, y su límite clásico/RN de verificación.}
+\label{tab:obs-sintesis}
+\end{table}
+
+
+\bibliographystyle{apalike}
+\bibliography{referencias}
+
+\end{document}

@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{listings}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue}
+
+\definecolor{codebg}{gray}{0.95}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  language=TeX,
+  extendedchars=true,
+  literate=%
+    {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+    {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+    {ñ}{{\~n}}1 {Ñ}{{\~N}}1
+    {ö}{{\"o}}1 {Ö}{{\"O}}1 {ü}{{\"u}}1 {Ü}{{\"U}}1
+}
+
+\newcommand{\corr}[1]{\textcolor{blue!60!black}{#1}}
+\newcommand{\ok}[1]{\textcolor{green!45!black}{#1}}
+
+\title{Guía de integración de figuras --- Capítulo 2 (Geometría de Fondo)\\[2pt]
+\large Dónde va cada gráfico ya generado, y cómo insertarlo}
+\author{Notas de cálculo --- Tesina de Mauro Jélvez}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{Objetivo}
+
+Este documento indica, en base a la estructura \textbf{actual} del Capítulo 2 (\emph{Geometría de Fondo}) tal como aparece en \texttt{Tesina\_Mauro\_Jelvez (3).pdf}, exactamente dónde insertar cada uno de los gráficos generados en las últimas sesiones de trabajo: después de qué ecuación, antes de qué sección, y con qué numeración de figura sugerida. Incluye el bloque de código \LaTeX{} listo para copiar y pegar en cada caso.
+
+\textbf{Nota importante}: al revisar la versión más reciente de la tesis se encontró que la sección de agujeros negros extremos \textbf{ya fue incorporada} de forma independiente (ecuaciones 2.39 y 2.40, y Figura 2.2), con resultados que se verificaron numéricamente idénticos --- hasta $\sim10^{-10}$ --- a los que se habían deducido por separado en \texttt{agujeros\_extremos.pdf}. No hace falta agregar nada ahí; ver la Sección~\ref{sec:extremos} de este documento para el detalle de esa verificación cruzada, y la Sección~\ref{sec:fase} para una figura complementaria (opcional).
+
+\section{Resumen: qué va dónde}
+
+\begin{center}
+\begin{tabular}{@{}p{3.6cm}p{4.6cm}p{5.8cm}@{}}
+\toprule
+\textbf{Figura} & \textbf{Ubicación sugerida} & \textbf{Archivo} \\
+\midrule
+Descomposición de $m(r)$ & Sec.\ 2.2.4, entre ecs.\ 2.28 y 2.29 (p.\ 11) & \texttt{mr\_decomposicion\_M1\_Q08\_gam005.pdf} \\
+$\rho_q,p_r,p_\theta$ & Sec.\ 2.2.5, después de ec.\ 2.33, antes de Sec.\ 2.3 (p.\ 12) & \texttt{quintaesencia\_densidad\_presiones\_gam005.pdf} \\
+Diagrama de encaje (perfil + superficie) & Sec.\ 2.3.1, entre ec.\ 2.38 y ec.\ 2.39 (p.\ 13) & \texttt{embedding\_perfil\_...pdf}, \texttt{embedding\_superficie\_...pdf} \\
+Diagrama de fase $(\gamma,Q)$ & \emph{Opcional}: al final de Sec.\ 2.3.1, después de la Fig.\ 2.2 (p.\ 14) & \texttt{agujeros\_negros\_extremos\_M1.png} (panel derecho) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Los cuatro archivos (excepto el último, que solo existe combinado con el panel de $B(r)$) están disponibles en \texttt{.png} y \texttt{.pdf} vectorial --- usar el \texttt{.pdf} para la tesis, ya que \LaTeX{}/pdflatex lo incrusta sin pérdida de calidad y además queda editable en Illustrator si hace falta un retoque.
+
+\section{Figura: descomposición de $m(r)$}
+
+\textbf{Contexto}: la subsección 2.2.4 deduce $m_{EM}(r)=-Q^2/(2r)$ (ec.\ 2.26), luego $m_q(r)$ (ec.\ 2.27), y las une en $m(r)=M+m_{EM}(r)+m_q(r)$ (ec.\ 2.28), justo antes de escribir la función lapso general (ec.\ 2.29). Ese es el punto exacto donde la figura aporta más: sintetiza visualmente por qué $m(r)\not\to M$ (a diferencia de Reissner--Nordström puro), motivando la ec.\ 2.29 que sigue.
+
+\textbf{Ubicación}: inmediatamente después de la ec.\ 2.28, antes de \emph{``por lo que la función lapso:''} (ec.\ 2.29).
+
+\begin{lstlisting}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.75\textwidth]{mr_decomposicion_M1_Q08_gam005.pdf}
+\caption{Descomposición de la función de masa $m(r)=M+m_{EM}(r)+m_q(r)$ en su
+parte electromagnética (que recupera Reissner--Nordström, $M+m_{EM}(r)\to M$
+cuando $r\to\infty$) y su parte de quintaesencia ($m_q(r)=\frac{\gamma}{2}r^2$,
+$w_q=-2/3$), que crece sin cota y domina a grandes $r$ --- por eso $m(r)\not\to
+M$, consistente con $\lim_{r\to\infty}[m(r)-m_q(r)]=M$.}
+\label{fig:mr-decomposicion}
+\end{figure}
+\end{lstlisting}
+
+\begin{center}
+\includegraphics[width=0.62\textwidth]{mr_decomposicion_M1_Q08_gam005.png}
+\end{center}
+
+\section{Figura: densidad y presiones de quintaesencia}
+
+\textbf{Contexto}: la ec.\ 2.33 (final de la subsección 2.2.5) da $\rho_q(r)$, $p_r(r)$ y $p_\theta(r)$ explícitamente para $w_q=-2/3$. Es el lugar natural para mostrar las tres curvas juntas: ilustra de inmediato la anisotropía del fluido de Kiselev ($p_r=-\rho_q$, tensión pura; $p_\theta$ es la mitad) antes de pasar a la Sec.\ 2.3.
+
+\textbf{Ubicación}: inmediatamente después de la ec.\ 2.33, antes del encabezado \emph{``2.3 Función Lapso $B(r)$ para $w_q=-2/3$''}.
+
+\begin{lstlisting}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.75\textwidth]{quintaesencia_densidad_presiones_gam005.pdf}
+\caption{Densidad $\rho_q(r)$ y presiones radial/tangencial $p_r(r),p_\theta(r)$
+de la quintaesencia (ec.\ 2.33, $w_q=-2/3$). Se verifica $p_r+2p_\theta=3w_q\rho_q$
+en todo $r$: $p_r=-\rho_q$ es tensión pura, y $p_\theta=-\rho_q/2$ es la mitad
+en magnitud y del mismo signo, evidenciando la anisotropía del fluido.}
+\label{fig:quintaesencia-densidad}
+\end{figure}
+\end{lstlisting}
+
+\begin{center}
+\includegraphics[width=0.62\textwidth]{quintaesencia_densidad_presiones_gam005.png}
+\end{center}
+
+\section{Figuras: diagrama de encaje}
+
+\textbf{Contexto}: la subsección 2.3.1 (Horizontes) establece $B(r)$ en forma factorizada (ec.\ 2.38) y define $r_-,r_+,r_{++}$ explícitamente --- exactamente lo que necesita el diagrama de encaje ($z'(r)=\sqrt{1/B(r)-1}$, definido entre $r_+$ y $r_{++}$). Por eso la ubicación natural es \emph{después} de la ec.\ 2.38 (y no junto a la Fig.\ 2.1, que es anterior a la definición formal de los horizontes), y \emph{antes} de que arranque la discusión de agujeros negros extremos (ec.\ 2.39), para no interrumpir esa segunda discusión una vez iniciada.
+
+\textbf{Ubicación}: inmediatamente después de la ec.\ 2.38, antes de \emph{``para los agujeros negros extremos se tiene:''}.
+
+\begin{lstlisting}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.47\textwidth]{embedding_perfil_M1_Q08_gam005.pdf}
+\hfill
+\includegraphics[width=0.47\textwidth]{embedding_superficie_M1_Q08_gam005.pdf}
+\caption{Diagrama de encaje de la tajada $t=$const, $\theta=\pi/2$ (ec.\ 2.4),
+como superficie de revolución $z(r)=\int\sqrt{1/B(r)-1}\,dr$ entre el
+horizonte de eventos $r_+$ (rojo) y el horizonte de quintaesencia $r_{++}$
+(azul). $B(r)<1$ en todo ese intervalo y $B\to0$ en ambos bordes, por lo que
+la superficie tiene tangente vertical en los dos extremos --- forma de
+``vasija'' cerrada, característica de este espacio-tiempo no
+asintóticamente plano.}
+\label{fig:embedding}
+\end{figure}
+\end{lstlisting}
+
+\begin{center}
+\includegraphics[width=0.44\textwidth]{embedding_perfil_M1_Q08_gam005.png}\hfill
+\includegraphics[width=0.44\textwidth]{embedding_superficie_M1_Q08_gam005.png}
+\end{center}
+
+\section{Verificación: la sección de agujeros negros extremos ya incorporada}
+\label{sec:extremos}
+
+Las ecs.\ 2.39--2.40 y la Figura 2.2 de la tesis ya cubren, con notación propia, exactamente lo que se había deducido por separado en \texttt{agujeros\_extremos.pdf}. Se verificó numéricamente la equivalencia:
+
+\begin{center}
+\begin{tabular}{@{}p{2.6cm}p{5.2cm}p{5.6cm}@{}}
+\toprule
+& \textbf{Notación equivalente} & \textbf{Valor} ($M=1,Q=0.8$) \\
+\midrule
+Ec.\ 2.39 ($Q_e=2\sqrt3M/3$) & $2M/\sqrt3$ & $1.154701$ (ambas fórmulas, idéntico) \\
+Ec.\ 2.40 ($\gamma_e(Q)$) & $\gamma_{\rm ext,exterior}(r_e)$, $r_e=2M+\sqrt{4M^2-3Q^2}$ & $0.137409$ (ambas fórmulas, idénticas a $10^{-10}$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\corr{Verificación numérica}: se evaluó la ec.\ 2.40 de la tesis y la fórmula equivalente deducida independientemente ($\gamma_{\rm ext}=(r_e^2-Q^2)/(2r_e^3)$ con $r_e=2M+\sqrt{4M^2-3Q^2}$) para $M=1,Q=0.8$: ambas dan $\gamma_e=0.13740933542860\ldots$, coincidiendo en las primeras $13$ cifras significativas. Además, \texttt{numpy.roots} del polinomio cúbico de horizontes con ese $\gamma_e$ da la raíz doble exactamente en $r_e=3.442220\ldots$, como predicen ambas fórmulas. \textbf{No es necesario modificar ni agregar nada a esta parte de la tesis} --- ya está completa y correcta.
+
+\section{Figura opcional: diagrama de fase $(\gamma,Q)$}
+\label{sec:fase}
+
+La Figura 2.2 de la tesis ya muestra los horizontes en función de $Q$ y de $\gamma$ por separado (dos paneles, $M=1$ fijo). El panel derecho de \texttt{agujeros\_negros\_extremos\_M1.png} (ver figura abajo) ofrece una vista \emph{complementaria y opcional}: la curva extremal completa en el plano $(\gamma,Q)$ simultáneamente, con la región de tres horizontes reales sombreada y el punto triple-degenerado marcado. No es indispensable --- la Fig.\ 2.2 ya transmite la información esencial --- pero puede agregarse como Figura 2.3 al final de la Sec.\ 2.3.1 si se quiere una vista de conjunto en un solo gráfico.
+
+\begin{lstlisting}
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.55\textwidth]{agujeros_negros_extremos_M1.png}
+\caption{(Opcional, complementaria a la Fig.\ 2.2) Diagrama de fase
+$(\gamma,Q)$ a $M=1$ fijo: la curva extremal separa la región de tres
+horizontes reales (sombreada) de la singularidad desnuda.}
+\label{fig:fase-gamma-Q}
+\end{figure}
+\end{lstlisting}
+
+Nota: esta imagen está recortada del archivo combinado (panel B(r) + diagrama de fase); si se decide usar, conviene regenerar solo el panel derecho como figura independiente (el script \texttt{plot\_agujeros\_extremos.py} ya separa la lógica de ambos paneles, así que es un cambio menor).
+
+\section{Conclusiones}
+
+Se mapearon los cuatro gráficos generados a ubicaciones concretas dentro de la estructura actual del Capítulo 2: la descomposición de $m(r)$ entre las ecs.\ 2.28--2.29, la densidad/presiones de quintaesencia justo después de la ec.\ 2.33, y el diagrama de encaje entre las ecs.\ 2.38--2.39. Se confirmó además que la sección de agujeros negros extremos que el usuario ya incorporó a la tesis (ecs.\ 2.39--2.40, Fig.\ 2.2) es numéricamente idéntica a la derivación hecha por separado, por lo que no requiere cambios; solo se deja como sugerencia opcional el diagrama de fase $(\gamma,Q)$ complementario.
+
+\end{document}
