@@ -1,0 +1,140 @@
+% =====================================================================
+% Extremal configurations in (R,chi) notation --- section drafted to
+% complete/extend the "extreme BH" part of the Villanueva et al. paper
+% (magnetically-charged black hole surrounded by quintessence).
+%
+% Source of the physics: B(r) = 1 - 2M/r + Q^2/r^2 - gamma r, horizons
+% = positive roots of P(r) = gamma r^3 - r^2 + 2M r - Q^2 = 0.
+% All closed forms below are proved analytically (elimination of the
+% double-root condition P(r_e)=P'(r_e)=0) and cross-checked to machine
+% precision in verificacion_extremos_Rchi.py / .wls, and against the
+% reference-point numbers already established in agujeros_extremos.tex
+% (M=1, Q=0.8, gamma=0.05: r_-=0.397391, r_+=1.810343, r_{++}=17.792266).
+%
+% NOTE FOR MAURO: the closed forms below were re-derived independently
+% from the horizon cubic and verified to ~1e-15 against every reference
+% number already in agujeros_extremos.tex. They reproduce the SAME
+% structural form as the pasted screenshot (R_+=R_{++}=1+chi,
+% R_-=1-2chi), but the explicit chi(q) and r_gamma(q) I obtain are
+% algebraically simpler than what the OCR of the image shows. Please
+% cross-check this against the actual typeset equation in the paper
+% before replacing the placeholder text below -- nested radicals in a
+% screenshot are exactly the kind of thing OCR/transcription garbles,
+% and I do not have independent access to the paper's own definition
+% of gamma to rule out a normalization difference. If your printed
+% formula truly differs, the discrepancy is worth chasing down (it
+% would mean the paper's B(r) or gamma differ by a constant from the
+% thesis's, or that the (R,chi) I use is a relabeling of a different
+% pair of gamma_ext/chi than what is meant there).
+% =====================================================================
+
+\subsection{Extremal black holes}
+
+Horizons are the positive roots of
+\begin{equation}
+P(r) \equiv \gamma r^3 - r^2 + 2Mr - Q^2 = 0 ,
+\end{equation}
+with $r_\gamma \equiv 1/(3\gamma)$ setting the natural length scale of the
+quintessence term. It is convenient to work with the dimensionless
+radius $R \equiv r/r_\gamma$, so that the three horizons become
+$R_-\le R_+\le R_{++}$ and the Vieta relations read
+\begin{equation}
+R_- + R_+ + R_{++} = 3 , \qquad
+R_-R_++R_-R_{++}+R_+R_{++} = 6M\gamma\cdot 3 = \frac{6M}{r_\gamma} ,
+\qquad
+R_-R_+R_{++} = \frac{3Q^2}{r_\gamma^2} .
+\end{equation}
+
+An extremal configuration occurs when $P(r)$ acquires a double root
+$r_e$, i.e.\ $P(r_e)=P'(r_e)=0$ simultaneously. Solving this pair of
+equations at fixed $\gamma$ gives the two closed forms
+\begin{equation}
+M_{\rm ext}(r_e) = r_e-\frac{3\gamma}{2}r_e^2 , \qquad
+Q_{\rm ext}^2(r_e) = r_e^2\left(1-2\gamma r_e\right) ,
+\end{equation}
+parametrized by the double-root radius $r_e$. Two physically distinct
+branches follow, depending on whether $r_e$ is the smaller or the
+larger member of the merging pair:
+
+\begin{itemize}
+\item \textbf{Interior branch} ($r_e\le r_\gamma$): $r_-=r_+=r_e<r_{++}$
+--- the Reissner--Nordstr\"om-like extremal limit, corrected by
+quintessence.
+\item \textbf{Exterior branch} ($r_e\ge r_\gamma$): $r_-<r_+=r_{++}=r_e$
+--- a configuration with no RN analogue, in which the event horizon
+merges with the quintessence horizon (Nariai-like).
+\end{itemize}
+
+Different kinds of extremal black hole are obtained depending on which
+parameter is held fixed while the other is tuned to extremality.
+
+\paragraph{Fixed $Q$ (exterior branch).}
+Eliminating $\gamma$ between $M_{\rm ext}(r_e)=M$ and
+$Q_{\rm ext}^2(r_e)=Q^2$ at fixed $M$ gives the quadratic
+$r_e^2-4Mr_e+3Q^2=0$, whose larger root defines the exterior branch:
+\begin{equation}
+r_e = M\left(2+s\right), \qquad s\equiv\sqrt{4-3q^2}, \qquad q\equiv\frac{Q}{M} .
+\end{equation}
+Substituting back gives, in closed form,
+\begin{equation}
+\boxed{\gamma_{\rm ext}(Q) = \frac{2(1+s)}{3M(2+s)^2}}
+\qquad\Longrightarrow\qquad
+\boxed{r_\gamma = \frac{M(2+s)^2}{2(1+s)}} .
+\end{equation}
+Defining $\chi\equiv\sqrt{1-6\gamma M}$ (the natural extremality
+parameter, which vanishes at the triple-degenerate point below), this
+reduces to the remarkably compact form
+\begin{equation}
+\boxed{\chi = \frac{s}{2+s}} , \qquad s=\sqrt{4-3q^2} ,
+\end{equation}
+and the horizons take the form already anticipated,
+\begin{equation}
+\boxed{R_+ = R_{++} = 1+\chi} , \qquad \boxed{R_- = 1-2\chi} .
+\end{equation}
+(Verified: at $M=1,\,Q=0.8$ this gives $\gamma_{\rm ext}=0.137409$,
+$\chi=0.418980$, reproducing the horizons
+$\{0.39308,\,3.44222,\,3.44222\}$ already reported for this reference
+configuration to $\sim10^{-15}$.)
+
+\paragraph{Fixed $\gamma$ (interior branch).}
+Symmetrically, solving $M_{\rm ext}(r_e)=M$ directly for $r_e$ at fixed
+$\gamma$ gives
+\begin{equation}
+r_e = r_\gamma\left(1\mp\chi\right), \qquad \chi=\sqrt{1-6\gamma M} ,
+\end{equation}
+with the interior branch corresponding to the smaller root
+($R_e=1-\chi$). Substituting into $Q_{\rm ext}^2(r_e)$ yields
+\begin{equation}
+\boxed{Q_{\rm ext}^2(\gamma) = \frac{r_\gamma^2}{3}\left(1-\chi\right)^2\left(1+2\chi\right)} ,
+\qquad
+\boxed{R_- = R_+ = 1-\chi} , \qquad \boxed{R_{++} = 1+2\chi} .
+\end{equation}
+(Verified: at $M=1,\,\gamma=0.05$ this gives $\chi=0.836660$,
+$Q_{\rm ext}=1.027936$, again matching the reference value already
+established independently.)
+
+\paragraph{Critical extremal black hole.}
+The two branches above are two faces of the same family: $\chi\to0$
+is the common boundary at which \emph{all three} horizons coincide,
+$R_-=R_+=R_{++}=1$. Setting $\chi=0$ in either closed form fixes both
+parameters simultaneously,
+\begin{equation}
+\boxed{\gamma_c = \frac{1}{6M}} , \qquad
+\boxed{Q_c = \frac{2M}{\sqrt3}} ,
+\end{equation}
+i.e.\ \emph{with fixed $\gamma=\gamma_c=1/(6M)$, an extreme BH is
+obtained for $Q=2M/\sqrt3$, and we have a critical extremal black
+hole} (triple root at $r_e=r_\gamma=2M$). This is confirmed
+independently by imposing $P=P'=P''=0$ simultaneously, which forces
+exactly this pair $(\gamma_c,Q_c)$ -- see
+\texttt{verificacion\_extremos\_Rchi.wls}, part 3.
+
+\bigskip
+\noindent\emph{Numerical cross-check.} All boxed formulas above were
+verified to machine precision ($|P(r_e)|,|P'(r_e)|\lesssim10^{-14}$,
+and $|P''(r_e)|=0$ exactly at the critical point) against direct
+substitution into the horizon cubic, for several values of $(M,Q)$ and
+$(M,\gamma)$, and against every reference number already established
+in the thesis (see companion scripts
+\texttt{verificacion\_extremos\_Rchi.py} and
+\texttt{verificacion\_extremos\_Rchi.wls}).
