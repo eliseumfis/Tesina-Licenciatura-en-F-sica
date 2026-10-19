@@ -1,0 +1,870 @@
+<title>Árbol conceptual de la tesina</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: cabecera con la portada y los parámetros de referencia; debajo, árbol navegable (izquierda) + ficha del concepto (derecha). En teléfono se apilan. */
+:root {
+  --bg: #f1f3f6;
+  --surface: #ffffff;
+  --ink: #18202f;
+  --muted: #5d6676;
+  --line: #c9cfd9;
+  --accent: #b5372a;
+  /* ramas: tomadas de los colores de horizontes de las figuras (r− verde, r+ rojo, r++ azul) y extendidas */
+  --g-F: #2f55b8;
+  --g-D: #127a6c;
+  --g-S: #b5372a;
+  --g-O: #a86a12;
+  --g-V: #6a4bb0;
+  --g-M: #4c5b70;
+  --font-text: "EB Garamond", "Garamond", "Georgia", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Consolas", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141d; --surface: #161d29; --ink: #e5e9f0; --muted: #98a2b3; --line: #2c3646; --accent: #ef7a68;
+    --g-F: #7c9bf0; --g-D: #4fc2ae; --g-S: #ef7a68; --g-O: #e0a64a; --g-V: #a98be8; --g-M: #9aa8bc;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141d; --surface: #161d29; --ink: #e5e9f0; --muted: #98a2b3; --line: #2c3646; --accent: #ef7a68;
+  --g-F: #7c9bf0; --g-D: #4fc2ae; --g-S: #ef7a68; --g-O: #e0a64a; --g-V: #a98be8; --g-M: #9aa8bc;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-text); font-size: 17px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 28px;
+}
+.wrap { max-width: 1480px; margin: 0 auto; display: grid; gap: 16px; }
+header { display: grid; gap: 6px; }
+.eyebrow { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: clamp(24px, 3.2vw, 36px); font-weight: 500; line-height: 1.12; margin: 0; text-wrap: balance; max-width: 34ch; }
+h1 em { font-style: italic; }
+.byline { color: var(--muted); font-size: 16px; }
+.params { display: flex; flex-wrap: wrap; gap: 6px 14px; font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 6px; border-top: 1px solid var(--line); margin-top: 6px; }
+.params b { color: var(--ink); font-weight: 500; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.search { position: relative; flex: 1 1 260px; min-width: 0; max-width: 420px; }
+.search input {
+  width: 100%; font: inherit; font-size: 16px; padding: 8px 12px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.search input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.results { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px; display: grid; gap: 2px; box-shadow: 0 8px 24px rgb(0 0 0 / .12); max-height: 320px; overflow: auto; }
+.results button { text-align: left; }
+button {
+  font: inherit; font-size: 15px; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 11px; cursor: pointer;
+}
+button:hover { border-color: var(--muted); }
+.ghost { border-color: transparent; background: transparent; padding: 5px 8px; }
+.ghost:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); border-color: transparent; }
+.res-item small { display: block; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; padding: 4px 10px 4px 8px; border-radius: 999px; }
+.chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+.chip[aria-pressed="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) 12%, var(--surface)); }
+
+.main { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 960px) { .main { grid-template-columns: minmax(0, 1fr) 420px; } }
+
+.treebox {
+  position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  height: clamp(460px, 74vh, 920px); overflow: hidden; min-width: 0;
+}
+.treebox svg { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.treebox svg:active { cursor: grabbing; }
+.hint { position: absolute; left: 12px; bottom: 10px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); pointer-events: none; }
+.link { fill: none; stroke: var(--line); stroke-width: 1.3px; }
+.xlink { fill: none; stroke: var(--accent); stroke-width: 1.4px; stroke-dasharray: 4 4; opacity: .85; }
+.node { cursor: pointer; }
+.node text { font-family: var(--font-text); font-size: 15px; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.node.d1 text { font-size: 16.5px; font-weight: 600; }
+.node.d0 text { font-size: 18px; font-weight: 600; font-style: italic; }
+.node .count { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); font-weight: 400; }
+.node.sel text { fill: var(--accent); }
+.node.sel circle { stroke-width: 3px; }
+.node.linked text { fill: var(--accent); font-style: italic; }
+.node:focus-visible { outline: none; }
+.node:focus-visible circle { stroke: var(--accent); stroke-width: 3px; }
+
+.panel {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px 20px;
+  display: grid; gap: 12px; align-content: start; min-width: 0;
+  max-height: clamp(460px, 74vh, 920px); overflow: auto;
+}
+@media (max-width: 959px) { .panel { max-height: none; } }
+.kicker { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.kicker .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.kicker .ref { color: var(--ink); text-transform: none; letter-spacing: 0; background: color-mix(in srgb, var(--c) 12%, transparent); padding: 1px 7px; border-radius: 4px; }
+.panel h2 { margin: 0; font-size: 26px; font-weight: 500; line-height: 1.15; text-wrap: balance; }
+.eq { border-left: 3px solid var(--c); padding: 6px 0 6px 14px; overflow-x: auto; overflow-y: hidden; font-size: 15px; }
+.eq mjx-container { margin: 0 !important; }
+.desc { display: grid; gap: 8px; }
+.desc p { margin: 0; max-width: 62ch; }
+.sub { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 6px 0 0; }
+.btnlist { display: flex; flex-wrap: wrap; gap: 6px; }
+.btnlist button { font-size: 14.5px; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: center; }
+.btnlist button i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 2px 4px; font-size: 14.5px; color: var(--muted); align-items: center; }
+.crumbs button { border: none; background: none; padding: 0 2px; color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; font-size: 14.5px; }
+.crumbs button:hover { color: var(--ink); }
+.footnote { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Licenciatura en Física · Universidad de Valparaíso · Tesina 2026</div>
+    <h1>Movimiento de partículas cargadas en un agujero negro <em>diónico</em> rodeado por quintaesencia</h1>
+    <div class="byline">Mauro Jélvez · mapa de conceptos de la versión de trabajo (oficial, octubre 2026)</div>
+    <div class="params" aria-label="Parámetros de referencia de las figuras">
+      <span>M=<b>1</b></span><span>Q=<b>0.8</b> (Q<sub>e</sub>=0.48, Q<sub>m</sub>=0.64)</span><span>γ=<b>0.05</b></span><span>m=<b>1</b></span><span>q=<b>0.5</b></span><span>K=<b>4</b></span><span>J=<b>3</b></span>
+      <span>r<sub>−</sub>=<b>0.397</b></span><span>r<sub>+</sub>=<b>1.810</b></span><span>r<sub>++</sub>=<b>17.792</b></span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="search">
+      <input id="q" type="search" placeholder="Buscar concepto, autor o ecuación (p. ej. Lauricella, 4.23, Mino)…" autocomplete="off" aria-label="Buscar en el árbol">
+      <div class="results" id="results" hidden></div>
+    </div>
+    <button id="btn-expand" type="button">Expandir todo</button>
+    <button id="btn-collapse" type="button">Contraer</button>
+    <button id="btn-fit" type="button">Encuadrar</button>
+  </div>
+  <div class="legend" id="legend" aria-label="Partes de la tesina"></div>
+
+  <div class="main">
+    <div class="treebox">
+      <svg id="tree" role="tree" aria-label="Árbol de conceptos de la tesina"></svg>
+      <div class="hint">clic: abrir/cerrar · arrastrar: mover · rueda: zoom</div>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+</div>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'local' },
+  startup: { typeset: false }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async id="mj"></script>
+<script>
+const R = String.raw;
+
+/* Partes (colores de rama). */
+const GROUPS = {
+  F: { name: 'Fundamentos', v: '--g-F' },
+  D: { name: 'Dinámica', v: '--g-D' },
+  S: { name: 'Soluciones exactas', v: '--g-S' },
+  O: { name: 'Observables', v: '--g-O' },
+  V: { name: 'Límites de consistencia', v: '--g-V' },
+  M: { name: 'Herramientas matemáticas', v: '--g-M' }
+};
+const KINDS = { tesis: 'Tesina', cap: 'Capítulo', ap: 'Apéndice', con: 'Concepto', res: 'Resultado', lim: 'Límite', ant: 'Antecedente', fig: 'Figura' };
+
+/* ---------- Contenido de la tesina ----------
+   Campos: id, n (nombre), k (tipo), r (capítulo · ecuación), t (ecuación clave en TeX),
+   d (descripción, admite \( \) ), s (ids relacionados), ch (hijos). */
+const DATA = {
+  id: 'root', k: 'tesis', n: 'Tesina',
+  r: 'Diciembre 2026',
+  t: R`ds^2=-B(r)\,dt^2+\frac{dr^2}{B(r)}+r^2\left(d\theta^2+\sin^2\theta\,d\phi^2\right)`,
+  d: R`Caracterización completa del movimiento de una partícula de prueba masiva y cargada en el espacio-tiempo de Reissner–Nordström diónico rodeado de quintaesencia con \(w_q=-2/3\).
+Se separa Hamilton–Jacobi (Carter), se construye el vector de Poincaré y se resuelven en forma cerrada los sectores angular, azimutal, temporal y radial (Weierstrass y Lauricella). Los resultados se aplican a órbitas casi circulares, precesión del periastro y deflexión, y se verifican en los límites \(q\to0\), \(\gamma\to0\), \(Q\to0\) y \(m\to0\).`,
+  ch: [
+  /* ===== Capítulo 1 ===== */
+  { id: 'c1', g: 'F', k: 'cap', n: '1 · Introducción', r: 'Cap. 1',
+    d: R`Motiva el problema y ubica la tesina en la literatura: partículas cargadas en Reissner–Nordström, agujeros negros diónicos y la quintaesencia de Kiselev. La tesina extiende al caso masivo y cargado el estudio fotónico de Villanueva et al. (2026).`,
+    ch: [
+      { id: 'c1-ctx', k: 'con', n: 'Contexto astrofísico', r: '§1.1',
+        d: R`Reissner–Nordström es un modelo exactamente resoluble para ver cómo la carga modifica órbitas, horizontes y estructura causal. Sirve de base para aceleración de partículas, magnetosferas y discos de acreción. Ningún agujero negro real está en vacío: vive en un universo en expansión acelerada.` },
+      { id: 'c1-rn', k: 'con', n: 'Antecedentes en Reissner–Nordström', r: '§1.2',
+        d: R`Estos trabajos fijan el comportamiento de referencia del movimiento cargado sin campos magnéticos ni componente cosmológica; la tesina los generaliza al caso diónico con quintaesencia.`,
+        ch: [
+          { id: 'ref-pug', k: 'ant', n: 'Pugliese et al. (2011)', r: 'Phys. Rev. D 83', d: R`Clasificación exhaustiva de las órbitas de una partícula cargada en Reissner–Nordström según carga y energía.`, s: ['a1'] },
+          { id: 'ref-oli', k: 'ant', n: 'Olivares et al. (2011)', r: 'Mod. Phys. Lett. A 26', d: R`Extensión a (Anti)-de Sitter. Su formalismo (completar el cuadrado en \(E\)) es el que se sigue en el Cap. 3.`, s: ['c3-V', 'c3-rad'] },
+          { id: 'ref-bini', k: 'ant', n: 'Bini et al. (2008)', r: 'Phys. Rev. D 77', d: R`Partícula cargada en reposo: líneas de campo y efecto Meissner eléctrico del horizonte.` },
+          { id: 'ref-das', k: 'ant', n: 'Das et al. (2017)', r: 'EPJC 77', d: R`Reformulación con la métrica de Jacobi: la dinámica relativista como problema geodésico riemanniano efectivo.` }
+        ] },
+      { id: 'c1-dio', k: 'con', n: 'Diónicos y monopolos', r: '§1.3',
+        d: R`Agujeros negros magnetizados (campo externo uniforme sobre una métrica intacta) frente a diónicos, donde la propia fuente porta \(Q_e\) y \(Q_m\) y \(Q^2=Q_e^2+Q_m^2\) entra en la función lapso.`,
+        ch: [
+          { id: 'ref-poinc', k: 'ant', n: 'Poincaré (1896)', r: 'Birkeland–Poincaré', d: R`Una carga en el campo de un polo magnético puntual no se mueve en un plano sino sobre un cono. Es el antecedente directo del vector conservado del Cap. 4 (sistematizado por McDonald, 2015).`, s: ['c4-J', 'c3-el-th'] },
+          { id: 'ref-dirac', k: 'ant', n: 'Dirac (1931)', r: 'Proc. R. Soc. A 133', d: R`La existencia de un monopolo magnético obliga a que la carga eléctrica esté cuantizada. Ver Apéndice C.`, s: ['cC-q'] },
+          { id: 'ref-bron', k: 'ant', n: 'Bronnikov (2001)', r: 'Phys. Rev. D 63', d: R`Una carga magnética efectiva puede surgir de forma regular desde electrodinámica no lineal: motivación independiente para el término \(Q_m\).` }
+        ] },
+      { id: 'c1-q', k: 'con', n: 'Quintaesencia de Kiselev', r: '§1.4',
+        t: R`-\,c\,r^{-(3w_q+1)}`,
+        d: R`La energía oscura se modela como un fluido anisotrópico con parámetro de estado \(w_q\), que añade a la función lapso un término de potencia en \(r\). La tesina usa \(w_q=-2/3\), donde el término es lineal: \(-\gamma r\).`,
+        ch: [
+          { id: 'ref-kis', k: 'ant', n: 'Kiselev (2003)', r: 'Class. Quant. Grav. 20', d: R`Modelo fenomenológico de quintaesencia alrededor de agujeros negros, vía su tensor energía-momento.`, s: ['c2-q'] },
+          { id: 'ref-bena', k: 'ant', n: 'Benavides-Gallego et al. (2020)', r: 'Phys. Rev. D 101', d: R`Agujeros negros con carga magnética no lineal y quintaesencia, usando el mismo \(w_q=-2/3\).` },
+          { id: 'ref-car', k: 'ant', n: 'Cárdenas et al. (2021)', r: 'EPJC 81', d: R`Schwarzschild con quintaesencia y nube de cuerdas sometido a las cuatro pruebas clásicas. Modelo para el Cap. 8 y para la parametrización de horizontes.`, s: ['c8', 'a3', 'c2-hor'] },
+          { id: 'ref-vil', k: 'ant', n: 'Villanueva et al. (2026)', r: 'coautoría', d: R`Fotones (\(m=0\)) en exactamente la misma geometría. Es el antecedente más directo: la tesina es su extensión a partículas masivas y cargadas.`, s: ['a5', 'c2-B'] }
+        ] },
+      { id: 'c1-obj', k: 'con', n: 'Objetivos', r: '§1.5',
+        d: R`(1) Derivar \(B(r)\) y sus horizontes. (2) Separar Hamilton–Jacobi en cuatro ecuaciones desacopladas. (3) Construir el vector de Poincaré y el cono invariante. (4) Resolver \(\theta(\lambda)\), \(\phi(\lambda)\) y \(t(r)\) en forma cerrada. (5) Caracterizar el movimiento radial completo. (6) Aplicar a observables y verificar los límites conocidos.`,
+        s: ['c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'apA'] }
+    ] },
+
+  /* ===== Capítulo 2 ===== */
+  { id: 'c2', g: 'F', k: 'cap', n: '2 · Geometría de fondo', r: 'Cap. 2',
+    t: R`B(r)=1-\frac{2M}{r}+\frac{Q^2}{r^2}-\gamma r`,
+    d: R`Construye desde primeros principios la métrica: acción de Einstein–Maxwell más quintaesencia, ansatz estático y esféricamente simétrico, fuente diónica y fluido de Kiselev. El resultado admite hasta tres horizontes reales.`,
+    ch: [
+      { id: 'c2-acc', k: 'con', n: 'Acción de Einstein–Maxwell', r: 'ec. 2.1–2.3',
+        t: R`S=\int d^4x\sqrt{-g}\left[\frac{R}{16\pi}-\frac{1}{16\pi}F_{\mu\nu}F^{\mu\nu}\right]+S_{\text{quint}}`,
+        d: R`Unidades gaussianas geometrizadas \(G=c=1\). Variando respecto a \(g_{\mu\nu}\) se obtiene \(G_{\mu\nu}=8\pi(T^{EM}_{\mu\nu}+T^{q}_{\mu\nu})\); respecto a \(A_\mu\), \(\nabla_\mu F^{\mu\nu}=0\). No hay dilatón, a diferencia de Gonzalez et al. (2018).` },
+      { id: 'c2-ans', k: 'con', n: 'Ansatz g_tt g_rr = −1', r: 'ec. 2.4–2.13',
+        t: R`G^t{}_t=G^r{}_r=\frac{B+rB'-1}{r^2}=-\frac{2m'(r)}{r^2}`,
+        d: R`Con \(B=1-2m(r)/r\), los Christoffel y el tensor de Ricci cumplen \(R^t{}_t=R^r{}_r\) para cualquier \(B\). Eso exige que la fuente cumpla \(T^t{}_t=T^r{}_r\): es la justificación geométrica del ansatz de Kiselev.`,
+        s: ['c2-q'] },
+      { id: 'c2-em', k: 'con', n: 'Fuente electromagnética diónica', r: 'ec. 2.14–2.19',
+        t: R`A_t=-\frac{Q_e}{r},\quad A_\phi=-Q_m\cos\theta,\qquad T^{t}{}_{t}=-\frac{Q_e^2+Q_m^2}{8\pi r^4}`,
+        d: R`Convención final de la tesina: \(A_t=-Q_e/r\). Las componentes no nulas son \(F_{tr}\) y \(F_{\theta\phi}=Q_m\sin\theta\). El tensor de Maxwell sólo ve \(Q^2=Q_e^2+Q_m^2\).`,
+        s: ['c3-lag', 'cC-pot'] },
+      { id: 'c2-q', k: 'con', n: 'Fluido de quintaesencia', r: 'ec. 2.20–2.24, 2.33',
+        t: R`\rho_q(r)=N_q\,r^{-3(1+w_q)},\qquad p_r=-\rho_q,\quad p_\perp=\tfrac12(1+3w_q)\rho_q`,
+        d: R`La ley de potencias de Kiselev se obtiene aquí integrando directamente \(\nabla_\mu T^{\mu\nu}=0\). Para \(w_q=-2/3\): \(\rho_q=\gamma/(4\pi r)\), \(p_r=-\rho_q\) (tensión pura) y \(p_\perp=-\rho_q/2\) (Fig. 2.2).`,
+        s: ['ref-kis'] },
+      { id: 'c2-m', k: 'res', n: 'Función de masa m(r)', r: 'ec. 2.26–2.28 · Fig. 2.1',
+        t: R`m(r)=M-\frac{Q^2}{2r}+\frac{\gamma}{2}r^2\qquad(w_q=-2/3)`,
+        d: R`Suma de la masa asintótica, el sector electromagnético y el de quintaesencia. El término de quintaesencia crece sin cota, así que \(m(r)\not\to M\); lo que se cumple es \(\lim_{r\to\infty}[m-m_q]=M\).` },
+      { id: 'c2-Bg', k: 'res', n: 'B(r) para w_q general', r: 'ec. 2.31',
+        t: R`B(r)=1-\frac{2M}{r}+\frac{Q^2}{r^2}-\frac{\gamma}{r^{3w_q+1}},\qquad w_q\in(-1,-\tfrac13)`,
+        d: R`Coincide con la forma citada por Nam (2018) y Khan et al. (2021).` },
+      { id: 'c2-B', k: 'res', n: 'Función lapso (w_q = −2/3)', r: 'ec. 2.32 · Fig. 2.3',
+        t: R`B(r)=1-\frac{2M}{r}+\frac{Q^2}{r^2}-\gamma r`,
+        d: R`Es la métrica de toda la tesina y la misma de Villanueva et al. (2026). Cerca del origen domina \(Q^2/r^2\) (\(B\to+\infty\)); lejos domina \(-\gamma r\) (\(B\to-\infty\)), a diferencia del límite plano \(B\to1\) de Reissner–Nordström. Esa competencia permite tres raíces.`,
+        s: ['ref-vil', 'a2', 'a3'] },
+      { id: 'c2-hor', k: 'res', n: 'Tres horizontes', r: 'ec. 2.36–2.40',
+        t: R`B(r)=\frac{(r-r_-)(r-r_+)(r_{++}-r)}{3r_\gamma\,r^2},\qquad r_\gamma\equiv\frac{1}{3\gamma}`,
+        d: R`Cauchy \(r_-\), eventos \(r_+\) y cosmológico \(r_{++}\), obtenidos con la forma trigonométrica de Cardano (Cárdenas et al. 2021; Villanueva et al. 2026). Con los parámetros de referencia: \(r_-=0.397\), \(r_+=1.810\), \(r_{++}=17.792\).
+Esta factorización reaparece en los residuos de \(t(r)\) y en el potencial fotónico.`,
+        s: ['c6-res', 'a5-V'] },
+      { id: 'c2-ext', k: 'res', n: 'Casos extremos', r: 'ec. 2.41–2.43 · Figs. 2.5–2.6',
+        t: R`\gamma=\frac{1}{6M},\quad Q=\frac{2M}{\sqrt3}\ \Rightarrow\ r_-=r_+=r_{++}=2M`,
+        d: R`Punto ultraextremal: los tres horizontes coinciden. Con \(Q=0.8\) fijo, \(r_+\) y \(r_{++}\) se funden en \(\gamma\approx0.137\); con \(\gamma=0.05\) fijo, \(r_-\) y \(r_+\) se funden en \(Q\approx1.028\).` },
+      { id: 'c2-emb', k: 'fig', n: 'Diagrama de encaje', r: 'Fig. 2.4',
+        t: R`z(r)=\int\sqrt{1/B(r)-1}\,dr`,
+        d: R`Corte \(t=\)cte, \(\theta=\pi/2\) entre \(r_+\) y \(r_{++}\). Como \(B\to0\) en ambos bordes, la superficie tiene tangente vertical en los dos extremos: una “vasija” cerrada, propia de un espacio-tiempo no asintóticamente plano.` }
+    ] },
+
+  /* ===== Capítulo 3 ===== */
+  { id: 'c3', g: 'D', k: 'cap', n: '3 · Dinámica de partículas cargadas', r: 'Cap. 3',
+    t: R`\mathcal L=\tfrac12 g_{\mu\nu}\dot x^\mu\dot x^\nu+qA_\mu\dot x^\mu`,
+    d: R`Obtiene las cuatro ecuaciones de movimiento desacopladas por Hamilton–Jacobi y las verifica de forma independiente con Euler–Lagrange.`,
+    ch: [
+      { id: 'c3-lag', k: 'con', n: 'Lagrangiano con acoplamiento mínimo', r: 'ec. 3.1–3.2',
+        t: R`\mathcal L=\tfrac12\!\left[-B\dot t^2+\frac{\dot r^2}{B}+r^2\dot\theta^2+r^2\sin^2\!\theta\,\dot\phi^2\right]-\frac{qQ_e}{r}\dot t-qQ_m\cos\theta\,\dot\phi`,
+        d: R`\(m\in\{0,1\}\) normaliza la cuadrivelocidad (temporal o nula); \(E\), \(J\) y \(K\) son por unidad de masa. El primer término de acoplamiento liga \(Q_e\) con \(\dot t\); el segundo liga \(Q_m\) con \(\dot\phi\) (el término de Poincaré).`,
+        s: ['c2-em', 'a1'] },
+      { id: 'c3-hj', k: 'con', n: 'Separación de Hamilton–Jacobi', r: '§3.1',
+        d: R`Siguiendo a Carter (1968) y Olivares et al. (2011). \(t\) y \(\phi\) son cíclicas porque ni la métrica ni \(A_\mu\) dependen de ellas.`,
+        ch: [
+          { id: 'c3-shell', k: 'con', n: 'Condición de capa de masa', r: 'ec. 3.5–3.8',
+            t: R`g^{\mu\nu}\left(\partial_\mu S-qA_\mu\right)\left(\partial_\nu S-qA_\nu\right)+m^2=0`,
+            d: R`Distingue el momento canónico \(\Pi_\mu=u_\mu+qA_\mu\) del cinético \(\pi_\mu=\Pi_\mu-qA_\mu\), que es el que satisface \(g^{\mu\nu}\pi_\mu\pi_\nu=-m^2\).` },
+          { id: 'c3-sep', k: 'con', n: 'Ansatz separable', r: 'ec. 3.10',
+            t: R`S(t,r,\theta,\phi)=-Et+S_r(r)+S_\theta(\theta)+J\phi` },
+          { id: 'c3-K', k: 'res', n: 'Constante tipo Carter K', r: 'ec. 3.13–3.14',
+            t: R`\left(\partial_\theta S\right)^2+\csc^2\theta\left[J+qQ_m\cos\theta\right]^2=K^2`,
+            d: R`El lado radial no depende de \(\theta\) y el angular no depende de \(r\): ambos son iguales a una misma constante. En el Cap. 4 se muestra que \(K=|\vec L|\).`,
+            s: ['c4-K', 'c3-el-K'] }
+        ] },
+      { id: 'c3-rad', k: 'res', n: 'Ecuación radial', r: 'ec. 3.16–3.17',
+        t: R`\dot r^2=\left(E-\frac{qQ_e}{r}\right)^2-B(r)\left(m^2+\frac{K^2}{r^2}\right)=[E-V_+][E-V_-]`,
+        d: R`Formalmente análoga a Olivares et al. (2011). Es el punto de partida del Cap. 7.`,
+        s: ['c7-P5'] },
+      { id: 'c3-V', k: 'res', n: 'Potencial efectivo V±', r: 'ec. 3.21 · Fig. 3.1',
+        t: R`V_\pm(r)=\frac{qQ_e}{r}\pm\sqrt{B(r)\left(m^2+\frac{K^2}{r^2}\right)}`,
+        d: R`\(Q_m\) no aparece en el acoplamiento: sólo entra gravitacionalmente vía \(Q^2\) en \(B\). La fuerza de Lorentz del monopolo actúa sobre el sector angular, a través de \(K\).
+Con \(K=4\): barrera en \(r_U\approx3.0012\), \(E_U\approx0.92\) (órbita circular inestable). Para \(E=0.85\), puntos de retorno \(r_1\approx2.315\), \(r_2\approx4.664\); para \(E=1.02\), captura.`,
+        s: ['c7-Vg', 'c7-VK0', 'c8-circ'] },
+      { id: 'c3-pol', k: 'res', n: 'Ecuación polar Θ(θ)', r: 'ec. 3.24 · Fig. 3.2',
+        t: R`\Theta(\theta)\equiv r^4\dot\theta^2=K^2-\csc^2\theta\left[J+qQ_m\cos\theta\right]^2`,
+        d: R`En el límite neutro con \(K=J\), \(\Theta\le0\) salvo en \(\pi/2\): sólo el plano ecuatorial. Con \(q\neq0\), \(\Theta\ge0\) en una banda genuina (\(\theta\in[53.0^\circ,136.2^\circ]\) para \(q=0.5\), \(K=4\), \(J=3\)): movimiento fuera del plano, el fenómeno de Poincaré.`,
+        s: ['c5-xi', 'a1'] },
+      { id: 'c3-azt', k: 'res', n: 'Ecuaciones azimutal y temporal', r: 'ec. 3.25–3.26',
+        t: R`\dot\phi=\frac{\csc^2\theta\,[J+qQ_m\cos\theta]}{r^2},\qquad \dot t=\frac{E-qQ_e/r}{B(r)}`,
+        s: ['c6-phi', 'c6-t'] },
+      { id: 'c3-el', k: 'con', n: 'Verificación por Euler–Lagrange', r: '§3.2',
+        d: R`Dos formalismos matemáticamente independientes dan exactamente las mismas cuatro ecuaciones: verificación cruzada no trivial.`,
+        ch: [
+          { id: 'c3-el-EJ', k: 'res', n: 'Cantidades conservadas E y J', r: 'ec. 3.27–3.28',
+            t: R`\Pi_\phi=r^2\sin^2\theta\,\dot\phi-qQ_m\cos\theta=J`,
+            d: R`\(J\) ya no es el momento angular geométrico puro: incluye el acoplamiento con el monopolo (Gonzalez et al. 2018; Khan et al. 2021).`,
+            s: ['c4-L'] },
+          { id: 'c3-el-th', k: 'res', n: 'Ecuación θ y fuerza de Lorentz', r: 'ec. 3.30',
+            t: R`\frac{d}{d\tau}\left(r^2\dot\theta\right)=r^2\sin\theta\cos\theta\,\dot\phi^2+qQ_m\sin\theta\,\dot\phi`,
+            d: R`El término fuente no se anula en \(\theta=\pi/2\): la fuerza \(q\vec v\times\vec B\) del monopolo radial empuja a la partícula fuera del plano. El movimiento es cónico, no plano.`,
+            s: ['ref-poinc', 'c4-J'] },
+          { id: 'c3-el-K', k: 'res', n: 'Conservación de K', r: 'ec. 3.31–3.37',
+            t: R`\frac{dK^2}{d\tau}=0`,
+            d: R`Derivando \(K^2=r^4\dot\theta^2+\csc^2\theta\,u^2\) y usando la ecuación de \(\theta\), todos los términos se cancelan idénticamente.` },
+          { id: 'c3-el-r', k: 'res', n: 'Radial idéntica a Hamilton–Jacobi', r: 'ec. 3.38–3.40',
+            d: R`De \(g_{\mu\nu}\dot x^\mu\dot x^\nu=-m^2\) y \(r^2\dot\theta^2+r^2\sin^2\theta\,\dot\phi^2=K^2/r^2\) se recupera exactamente la ec. 3.16.` }
+        ] }
+    ] },
+
+  /* ===== Capítulo 4 ===== */
+  { id: 'c4', g: 'D', k: 'cap', n: '4 · Vector conservado de Poincaré', r: 'Cap. 4',
+    t: R`\vec{\mathcal J}=\vec L-qQ_m\,\hat r`,
+    d: R`La fuerza de Lorentz del monopolo no conserva \(\vec L\), pero sí \(\vec L-qQ_m\hat r\): el momento angular mecánico más el almacenado en el campo cruzado carga–monopolo. Generalización relativista del problema de Birkeland–Poincaré.`,
+    ch: [
+      { id: 'c4-L', k: 'con', n: 'Momento angular orbital L', r: 'ec. 4.7–4.9',
+        t: R`\vec L=r^2\dot\theta\,\hat\phi-r^2\sin\theta\,\dot\phi\,\hat\theta,\qquad L_z=J+qQ_m\cos\theta`,
+        d: R`\(\vec L\perp\hat r\). \(L_z\) no es constante porque depende de \(\theta(\tau)\).` },
+      { id: 'c4-K', k: 'res', n: 'Interpretación de Carter: |L| = K', r: 'ec. 4.10–4.12',
+        t: R`|\vec L|^2=r^4\dot\theta^2+\frac{[J+qQ_m\cos\theta]^2}{\sin^2\theta}=K^2`,
+        d: R`La constante de separación de Hamilton–Jacobi es la magnitud del momento angular orbital ordinario.`,
+        s: ['c3-K'] },
+      { id: 'c4-J', k: 'res', n: 'Vector de Poincaré', r: 'ec. 4.13–4.16',
+        t: R`\frac{d\vec L}{d\tau}=qQ_m\frac{d\hat r}{d\tau}\ \Rightarrow\ \vec{\mathcal J}\equiv\vec L-qQ_m\hat r=\text{cte.}`,
+        d: R`Aparece también en la revisión técnica de McDonald (2015).`,
+        s: ['ref-poinc', 'c3-el-th'] },
+      { id: 'c4-Jm', k: 'res', n: 'Forma cerrada de 𝒥; 𝒥z = J', r: 'ec. 4.17–4.20',
+        t: R`\mathcal J=\sqrt{K^2+q^2Q_m^2},\qquad \mathcal J_z=J`,
+        d: R`La componente \(z\) coincide con el momento canónico \(J\) para cualquier trayectoria: a diferencia de \(\vec L\), \(\vec{\mathcal J}\) se conserva componente a componente.`,
+        s: ['c5-T'] },
+      { id: 'c4-cone', k: 'res', n: 'Cono invariante θc', r: 'ec. 4.21–4.24 · Figs. 4.1–4.2',
+        t: R`\cos\theta_c=\frac{\hat r\cdot\vec{\mathcal J}}{\mathcal J}=-\frac{qQ_m}{\sqrt{K^2+q^2Q_m^2}}`,
+        d: R`La partícula se mueve sobre un cono de semiángulo \(\theta_c\) alrededor de \(\vec{\mathcal J}\), no del eje \(z\). Para \(q=0.5\), \(K=4\): \(\theta_c=94.574^\circ\). Visto desde el eje \(z\) original, el mismo movimiento nuta entre \(52.96^\circ\) y \(136.19^\circ\).`,
+        s: ['c5-dbl'] },
+      { id: 'c4-reg', k: 'con', n: 'Regímenes de ε = qQm/K', r: '§4.3.1–4.3.2',
+        d: R`La apertura del cono depende de un único parámetro adimensional. La transición entre “casi ecuatorial” y “casi axial” ocurre en \(|K|\sim|qQ_m|\).`,
+        ch: [
+          { id: 'c4-eq', k: 'lim', n: '|K| ≫ |qQm|: casi ecuatorial', r: 'ec. 4.25–4.26',
+            t: R`\theta_c\approx\frac{\pi}{2}+\frac{qQ_m}{K}-\frac13\left(\frac{qQ_m}{K}\right)^3`,
+            d: R`Partícula rápida o acoplamiento débil. Recupera de forma continua el límite neutro \(q\to0\).`, s: ['a1'] },
+          { id: 'c4-ax', k: 'lim', n: '|K| ≪ |qQm|: casi axial', r: 'ec. 4.27',
+            t: R`\cos\theta_c\approx-\operatorname{sgn}(qQ_m)\left[1-\frac12\left(\frac{K}{qQ_m}\right)^2\right]`,
+            d: R`El cono colapsa sobre el eje \(\vec{\mathcal J}\). El orden cero reproduce exactamente la caída radial pura \(K=0\).`, s: ['c7-K0'] }
+        ] }
+    ] },
+
+  /* ===== Capítulo 5 ===== */
+  { id: 'c5', g: 'S', k: 'cap', n: '5 · Movimiento angular θ', r: 'Cap. 5',
+    t: R`\cos\theta(\lambda)=\xi_0+A\cos\!\left[\mathcal J(\lambda-\lambda_0)\right]`,
+    d: R`La libración polar entre dos ángulos de retorno es, en tiempo de Mino, un oscilador armónico disfrazado con solución cerrada y período que sólo depende de \(\mathcal J\).`,
+    ch: [
+      { id: 'c5-xi', k: 'con', n: 'Forma cuadrática Ξ(ξ)', r: 'ec. 5.1–5.5',
+        t: R`\Xi(\xi)=r^4\dot\xi^2=-\mathcal J^2\xi^2-2qQ_mJ\,\xi+(K^2-J^2),\qquad \xi=\cos\theta`,
+        s: ['c3-pol'] },
+      { id: 'c5-th', k: 'res', n: 'Ángulos de retorno θ₁,₂', r: 'ec. 5.6–5.7',
+        t: R`\xi_\pm=\frac{-qQ_mJ\pm K\sqrt{\mathcal J^2-J^2}}{\mathcal J^2},\qquad \theta_{1,2}=\arccos\xi_\pm`,
+        d: R`Si \(\xi_+\neq\xi_-\) la órbita oscila entre dos conos; si coinciden, órbita degenerada sobre un único cono.` },
+      { id: 'c5-dbl', k: 'res', n: 'Condición de raíz doble', r: 'ec. 5.8',
+        t: R`\mathcal J^2=J^2\ \Rightarrow\ \xi_c=-\frac{qQ_m}{\mathcal J}`,
+        d: R`Idéntico al cono invariante de la ec. 4.23.`, s: ['c4-cone'] },
+      { id: 'c5-mino', k: 'con', n: 'Tiempo de Mino λ', r: 'ec. 5.9',
+        t: R`d\lambda\equiv\frac{d\tau}{r^2},\qquad \left(\frac{d\xi}{d\lambda}\right)^2=\Xi(\xi)`,
+        d: R`Desacopla \(\theta\) de \(r\). Se usa también para \(\phi\), \(t\) y \(r\) en los Caps. 6 y 7.`,
+        s: ['c6-phi', 'c6-t', 'c7-lam'] },
+      { id: 'c5-sol', k: 'res', n: 'Solución exacta θ(λ)', r: 'ec. 5.10–5.16 · Fig. 5.1',
+        t: R`\theta(\lambda)=\arccos\!\left[-\frac{qQ_mJ}{\mathcal J^2}+\frac{K\sqrt{\mathcal J^2-J^2}}{\mathcal J^2}\cos\!\left(\mathcal J(\lambda-\lambda_0)\right)\right]`,
+        d: R`Completando el cuadrado, \(\Xi=\mathcal J^2[A^2-(\xi-\xi_0)^2]\): un oscilador armónico. La sustitución \(\xi-\xi_0=A\cos\psi\) da \(\psi=\mathcal J(\lambda-\lambda_0)\).` },
+      { id: 'c5-T', k: 'res', n: 'Período isócrono', r: 'ec. 5.18',
+        t: R`T_\theta=\frac{2\pi}{\mathcal J}=\frac{2\pi}{\sqrt{K^2+q^2Q_m^2}}`,
+        d: R`No depende de la amplitud ni del centro de la libración. Depende sólo de \(|\vec{\mathcal J}|\): partículas con distinto \(K\) y \(q\) pero igual \(\mathcal J\) oscilan con el mismo período. Es un período en \(\lambda\), no en \(\tau\) ni en \(t\).`,
+        s: ['c4-Jm'] }
+    ] },
+
+  /* ===== Capítulo 6 ===== */
+  { id: 'c6', g: 'S', k: 'cap', n: '6 · Movimiento azimutal φ y temporal t', r: 'Cap. 6',
+    d: R`Con \(\theta(\lambda)\) resuelto, se integran \(\phi\) y \(t\). El sector temporal, por el denominador cúbico de \(B(r)\), lleva naturalmente a funciones de Lauricella.`,
+    ch: [
+      { id: 'c6-phi', k: 'con', n: 'Movimiento azimutal', r: '§6.1',
+        t: R`\frac{d\phi}{d\lambda}=\frac{J+qQ_m\xi}{1-\xi^2}=\frac{(J+qQ_m)/2}{1-\xi}+\frac{(J-qQ_m)/2}{1+\xi}`,
+        d: R`Sólo depende de \(\xi(\lambda)\), ya conocido: es una función explícita y acotada de \(\lambda\).`,
+        ch: [
+          { id: 'c6-phis', k: 'res', n: 'Solución exacta φ(λ)', r: 'ec. 6.12–6.14 · Fig. 6.1',
+            t: R`\phi(\lambda)-\phi_0=\sum_\pm\operatorname{sgn}(J\pm qQ_m)\arctan\!\left[\sqrt{\frac{\alpha_\mp\pm A}{\alpha_\mp\mp A}}\tan\frac{\psi}{2}\right]`,
+            d: R`Con \(\alpha_\mp=1\pm qQ_mJ/\mathcal J^2\) y la integral estándar de Gradshteyn y Ryzhik (2.553). Cada arcotangente se continúa de rama (sumando \(\pi\)) para que \(\phi\) sea continua.` },
+          { id: 'c6-adv', k: 'res', n: 'Avance de φ por período', r: '§6.1.1',
+            t: R`\Delta\phi=\pi\left[\operatorname{sgn}(J+qQ_m)+\operatorname{sgn}(J-qQ_m)\right]`,
+            d: R`\(2\pi\) si \(|J|>|qQ_m|\) (la curva \(\hat r(\lambda)\) se cierra tras un período) y \(0\) si \(|J|<|qQ_m|\).` }
+        ] },
+      { id: 'c6-t', k: 'con', n: 'Movimiento temporal', r: '§6.2',
+        t: R`\frac{dt}{d\lambda}=\frac{r^2}{B(r)}\left(E-\frac{qQ_e}{r}\right)=\frac{N(r)}{D(r)}`,
+        d: R`\(N(r)=3r_\gamma r^2(Er^2-qQ_er)\) es de grado 4 y \(D(r)=(r-r_-)(r-r_+)(r_{++}-r)\) de grado 3: hace falta división polinómica.`,
+        ch: [
+          { id: 'c6-res', k: 'res', n: 'División polinómica y residuos', r: 'ec. 6.19–6.39',
+            t: R`\frac{N(r)}{D(r)}=Q(r)+\sum_{i\in\{-,+,++\}}\frac{\mathrm{Res}_i}{r-r_i},\qquad \mathrm{Res}_i=\frac{N(r_i)}{D'(r_i)}`,
+            d: R`Un polo simple en cada horizonte. El cociente es \(Q(r)=-3r_\gamma[Er+ES_1-qQ_e]\) con \(S_1=r_-+r_++r_{++}\).`,
+            s: ['c2-hor'] },
+          { id: 'c6-ts', k: 'res', n: 'Solución exacta t(r)', r: 'ec. 6.40–6.51',
+            t: R`t(r)-t(e_1)=-3r_\gamma\left[E\,I_1(r)+(ES_1-qQ_e)\,\lambda(r)\right]+\sum_i\mathrm{Res}_i\,\Pi_i(r)`,
+            d: R`\(\lambda(r)\) e \(I_1(r)\) son \(F_D^{(4)}\) con \((a,c)=(1/2,3/2)\) y \((3/2,5/2)\); cada \(\Pi_i(r)\) es una \(F_D^{(5)}\) con un quinto argumento \(y_i=(r-e_1)/(r_i-e_1)\) y exponente \(b=1\).`,
+            s: ['cB-tab', 'c7-lam'] },
+          { id: 'c6-tfig', k: 'fig', n: 't retrocede entre r− y r+', r: 'Fig. 6.2',
+            d: R`Régimen de rebote, \(E=0.8\). En la franja \(r_-<r<r_+\), \(B<0\) y \(\dot t\) cambia de signo: \(t(\lambda)\) retrocede localmente. Los polos simples de \(dt/d\lambda\) en cada cruce de horizonte dan divergencias logarítmicas.` }
+        ] }
+    ] },
+
+  /* ===== Capítulo 7 ===== */
+  { id: 'c7', g: 'S', k: 'cap', n: '7 · Movimiento radial r', r: 'Cap. 7',
+    t: R`\left(\frac{dr}{d\lambda}\right)^2=P_5(r)`,
+    d: R`La estructura de \(P_5\) decide el tipo de órbita. Primero la caída radial pura (\(K=0\), Weierstrass); luego el caso general hiperelíptico, resuelto con Lauricella.`,
+    ch: [
+      { id: 'c7-P5', k: 'res', n: 'Polinomio radial P₅(r)', r: 'ec. 7.1–7.7',
+        t: R`P_5=m^2\gamma r^5+(E^2-m^2)r^4+(2m^2M+K^2\gamma-2EqQ_e)r^3-(m^2Q^2+K^2-q^2Q_e^2)r^2+2MK^2r-K^2Q^2`,
+        d: R`Se obtiene multiplicando la ecuación radial por \(r^4\) (tiempo de Mino).`,
+        s: ['c3-rad', 'a2-P4', 'a5'] },
+      { id: 'c7-K0', k: 'con', n: 'Caída radial K = 0', r: '§7.2',
+        t: R`r^2\dot r^2=P_3(r)=m^2\gamma r^3+(E^2-m^2)r^2+(2m^2M-2EqQ_e)r-m^2Q^2+q^2Q_e^2`,
+        d: R`Sin momento angular: el factor \(r^2\) global de \(P_5\) se cancela y queda un cúbico.`,
+        s: ['c4-ax'],
+        ch: [
+          { id: 'c7-wei', k: 'res', n: 'Reducción a Weierstrass', r: 'ec. 7.11–7.24',
+            t: R`\left(\frac{dx}{ds}\right)^2=4x^3-g_2x-g_3,\qquad r(\epsilon)=k\,\wp\!\left(\frac{\epsilon-\epsilon_0}{k};g_2,g_3\right)-\frac{a_2}{3a_3}`,
+            d: R`Con el tiempo radial \(d\epsilon=d\tau/r\) y \(k=(4/m^2\gamma)^{1/3}\). Misma estrategia que Gonzalez et al. (2018). Para fotones el caso es trivial (\(\dot r=\pm E\)); aquí, con \(m\neq0\), la caída es literalmente una función \(\wp\).` },
+          { id: 'c7-roots', k: 'res', n: 'Puntos de retorno y discriminante', r: 'ec. 7.25–7.33 · Fig. 7.1',
+            t: R`\Delta=-4Y'^3-27Z'^2`,
+            d: R`Para \(E<E_1\approx0.662\): tres raíces reales; órbita acotada \([r_1,r_2]\) cerca de \(r_-\) y dispersión en \(r>r_3\). Para \(E_1<E<E_2\approx1.244\): una sola raíz positiva (caída directa). En \(E_2\) aparecen raíces reales, pero negativas: sin evento físico.` },
+          { id: 'c7-VK0', k: 'res', n: 'Barrera de V₊ con K = 0', r: 'ec. 7.34–7.35 · Fig. 7.2',
+            t: R`V_+(r)=\frac{qQ_e}{r}+m\sqrt{1-\frac{2M}{r}+\frac{Q^2}{r^2}-\gamma r}`,
+            d: R`El máximo sale de un polinomio de sexto grado: \(r_U\approx5.417\), \(V_+(r_U)\approx0.662\). Equilibrio radial inestable, análogo a la órbita fotónica circular inestable.`,
+            s: ['c3-V', 'a5-V'] }
+        ] },
+      { id: 'c7-gen', k: 'con', n: 'Caso general m ≠ 0, K ≠ 0', r: '§7.3',
+        ch: [
+          { id: 'c7-Vg', k: 'res', n: 'Potencial efectivo generalizado', r: 'ec. 7.36 · Fig. 7.3',
+            t: R`V_{\text{eff}}(r)=\frac{qQ_e}{r}+\sqrt{B(r)\left(m^2+\frac{K^2}{r^2}\right)}`,
+            d: R`Con \(K=4\): barrera en \(r_U\approx3.0012\), \(E_U\approx0.9207\); a \(E=0.85\), puntos de retorno \(r_1\approx2.31\) y \(r_2\approx4.66\).`,
+            s: ['c3-V'] },
+          { id: 'c7-cls', k: 'res', n: 'Clasificación de órbitas', r: '§7.3.1 · Fig. 7.4',
+            d: R`(a) \(E<E_U\), rama interior: rebote/ligada, periódica, cruza \(r_+\). (b) \(E<E_U\), rama exterior: dispersión (flyby). (c) \(E=E_U\): marginal, se asintotiza a \(r_U\). (d) \(E>E_U\): captura, sin punto de retorno entre \(r_+\) y \(r_{++}\).` },
+          { id: 'c7-lam', k: 'res', n: 'Solución λ(r) con Lauricella', r: 'ec. 7.37–7.57',
+            t: R`\lambda(r)-\lambda(e_1)=\frac{2}{\sqrt{m^2\gamma}}\sqrt{\frac{r-e_1}{\prod_{j=2}^5(e_j-e_1)}}\;F_D^{(4)}\!\left(\tfrac12;\tfrac12,\tfrac12,\tfrac12,\tfrac12;\tfrac32;x_2,\dots,x_5\right)`,
+            d: R`Sustitución afín \(\varrho=e_1+(r-e_1)s\) con \(x_j=(r-e_1)/(e_j-e_1)\). La trayectoria \(r(\lambda)\) se obtiene invirtiendo numéricamente esta relación monótona entre dos puntos de retorno.`,
+            s: ['cB-def', 'cB-N'] },
+          { id: 'c7-proj', k: 'fig', n: 'Órbitas proyectadas', r: 'Fig. 7.5',
+            t: R`(x,y)=\left(r(\lambda)\cos\phi(\lambda),\;r(\lambda)\sin\phi(\lambda)\right)`,
+            d: R`Combina \(r(\lambda)\) con la \(\phi(\lambda)\) del Cap. 6. La órbita de rebote precesa y cubre densamente su anillo; la de dispersión es la única que queda entera entre \(r_+\) y \(r_{++}\).`,
+            s: ['c6-phis'] },
+          { id: 'c7-kinds', k: 'res', n: 'OFK, OSK, COFK y COSK', r: 'Fig. 7.6',
+            d: R`Primera especie (OFK): llegan desde fuera, rebotan y vuelven sin cruzar horizontes. Segunda especie (OSK): parten de \(r_1(E)<r_U\) y caen a \(r_+\). Críticas (COFK, COSK): se enrollan en torno a la órbita circular inestable \(r_U\) desde fuera o desde dentro.`,
+            s: ['a5-kinds'] }
+        ] }
+    ] },
+
+  /* ===== Capítulo 8 ===== */
+  { id: 'c8', g: 'O', k: 'cap', n: '8 · Observables y pruebas astrofísicas', r: 'Cap. 8',
+    d: R`Traduce la dinámica exacta a dos pruebas clásicas, precesión del periastro y deflexión, incluyendo la carga \(q\) de la partícula. En la línea de Cárdenas et al. (2021). Parámetros del capítulo: \(Q=0.3\), \(\gamma=0.001\); con \(\gamma=0.05\) no existen órbitas circulares estables.`,
+    ch: [
+      { id: 'c8-qm0', k: 'con', n: 'Restricción Q_m = 0', r: 'ec. 8.1',
+        t: R`\frac{d\phi}{d\lambda}=J\qquad(Q_m=0,\ K=J,\ Q\equiv Q_e)`,
+        d: R`Sin carga magnética de fondo el movimiento queda exactamente en el plano ecuatorial para cualquier \(q\), sin tomar \(q\to0\).`,
+        s: ['a3'] },
+      { id: 'c8-circ', k: 'res', n: 'Órbitas casi circulares', r: 'ec. 8.2–8.3 · Fig. 8.2',
+        t: R`R(r_0)=0,\quad R'(r_0)=0,\qquad \text{estable si } R''(r_0)<0`,
+        d: R`Con \(q=0\), \(J=3.6\): tres órbitas circulares en \(r_0\in\{4.45,\,9.16,\,36.92\}\); sólo la intermedia es estable (\(R''=-1.10\times10^{-3}\)). La quintaesencia acota la ventana de estabilidad por ambos lados, mientras que en Schwarzschild toda \(r_0>6M\) es estable.`,
+        s: ['c3-V', 'a4-isco'] },
+      { id: 'c8-freq', k: 'res', n: 'Frecuencias epicíclicas', r: 'ec. 8.4–8.5 · Fig. 8.1',
+        t: R`\Omega_\phi=\frac{J\,B(r_0)}{r_0^2(E_0-qQ/r_0)},\qquad \Omega_r=\frac{B(r_0)}{E_0-qQ/r_0}\sqrt{-\tfrac12R''(r_0)}`,
+        d: R`Análogo con carga de las frecuencias usadas en discos de acreción y oscilaciones cuasi-periódicas (QPOs). \(\Omega_r\) sólo existe dentro de la ventana de estabilidad.` },
+      { id: 'c8-prec', k: 'res', n: 'Precesión del periastro', r: 'ec. 8.6–8.7 · Fig. 8.3',
+        t: R`\Delta\phi=2\pi\left(\frac{\Omega_\phi}{\Omega_r}-1\right)=2\pi\left(\frac{J}{r_0^2\sqrt{-R''(r_0)/2}}-1\right)`,
+        d: R`Para \(r_0=9.16\): \(\Delta\phi=5.2106\) rad por órbita. La fórmula epicíclica coincide con la integración numérica directa con un acuerdo de \(\sim0.03\%\) en toda la ventana.`,
+        s: ['a4-prec'] },
+      { id: 'c8-defl', k: 'con', n: 'Deflexión ultrarrelativista', r: '§8.3',
+        d: R`Límite \(m\to0\) con \(q\) fijo y parámetro de impacto \(b=J/E\).`,
+        ch: [
+          { id: 'c8-orb', k: 'res', n: 'Ecuación de órbita con carga', r: 'ec. 8.8–8.11',
+            t: R`\left(\frac{du}{d\phi}\right)^2=-Q^2u^4+2Mu^3+\left(\frac{q^2Q^2}{J^2}-1\right)u^2+\left(\gamma-\frac{2EqQ}{J^2}\right)u+\frac{1}{b^2}`,
+            d: R`Para \(q=0\) es exactamente la ecuación fotónica de Kiselev (2003) y Villanueva et al. (2026).`,
+            s: ['a5'] },
+          { id: 'c8-card', k: 'res', n: 'Cuártica deprimida y ramas de Cardano', r: 'ec. 8.12–8.45',
+            t: R`U^3-\eta_2U-\eta_3=0,\qquad \Lambda=\frac{3\sqrt3}{2}\frac{\eta_3}{\eta_2^{3/2}}`,
+            d: R`\(\Lambda>1\) (\(b<b_C\)): captura. \(|\Lambda|<1\) (\(b>b_C\)): dispersión con cuatro raíces reales \(r_D>r_F>r_f>r_4\). \(\Lambda=1\) define el parámetro de impacto crítico \(b_C\). Sigue el apéndice de raíces cuárticas de Villanueva et al. (2026).` },
+          { id: 'c8-dphi', k: 'res', n: 'Ángulo de deflexión δφ', r: 'ec. 8.46–8.70 · Fig. 8.4',
+            t: R`\delta\phi=\frac{4b}{\sqrt{(r_D-r_f)(r_F-r_4)}}\,F(\psi,k)-\pi`,
+            d: R`\(F\) es la integral elíptica de primera especie, con \(k^2=\frac{(r_F-r_f)(r_D-r_4)}{(r_F-r_4)(r_D-r_f)}\) y \(\sin^2\psi=\frac{r_F-r_4}{r_D-r_4}\). Diverge cuando \(b\to b_C^+\) y tiende a \(\propto1/b\) en campo débil.`,
+            s: ['a4-defl'] },
+          { id: 'c8-sign', k: 'fig', n: 'Efecto del signo de q', r: 'Fig. 8.5',
+            d: R`Con \(Q=+0.3\) y a igual \(b\): \(\delta\phi(q=-0.15)>\delta\phi(0)>\delta\phi(+0.15)\). La fuerza de Coulomb atractiva o repulsiva desplaza la deflexión respecto al caso neutro.` }
+        ] }
+    ] },
+
+  /* ===== Apéndice A ===== */
+  { id: 'apA', g: 'V', k: 'ap', n: 'A · Límites de consistencia', r: 'Apéndice A',
+    d: R`Las fórmulas generales recuperan de forma exacta los casos conocidos: Olivares et al. (2011), Pugliese et al. (2011), Chandrasekhar (1983), Misner et al. (2017) y Villanueva et al. (2026).`,
+    ch: [
+      { id: 'a1', k: 'lim', n: 'q → 0: partícula neutra', r: '§A.1',
+        t: R`\mathcal L\big|_{q=0}=\tfrac12\left[-B\dot t^2+\frac{\dot r^2}{B}+r^2\dot\theta^2+r^2\sin^2\theta\,\dot\phi^2\right]`,
+        d: R`Lagrangiano geodésico estándar: \(Q_e\) y \(Q_m\) sólo sobreviven dentro de \(Q^2\) en \(B(r)\). Sector angular: \(\Theta\to-J^2\cot^2\theta\) con \(K=J\), sólo el plano ecuatorial. Sector azimutal: conservación kepleriana del momento angular. Sector temporal: mismos horizontes.`,
+        s: ['c3-lag', 'c3-pol', 'c4-eq'] },
+      { id: 'a2', k: 'lim', n: 'γ → 0: Reissner–Nordström diónico', r: '§A.2',
+        t: R`B(r)\big|_{\gamma=0}=1-\frac{2M}{r}+\frac{Q^2}{r^2}`,
+        d: R`Se apaga la densidad \(\rho_q=\gamma/4\pi r\): agujero negro aislado en un espacio-tiempo asintóticamente plano.`,
+        ch: [
+          { id: 'a2-P4', k: 'res', n: 'P₅ → P₄', r: 'ec. A.18',
+            t: R`P_5(r)\big|_{\gamma=0}=P_4(r)=a_4r^4+a_3r^3+a_2r^2+a_1r+a_0`,
+            d: R`Una raíz escapa al infinito. El diónico es gravitacionalmente indistinguible de un Reissner–Nordström eléctrico con la misma \(Q\); la diferencia sólo aparece en el sector angular, a través del cono de Poincaré.`,
+            s: ['c7-P5', 'cC-pot'] }
+        ] },
+      { id: 'a3', k: 'lim', n: 'Q → 0: Schwarzschild–quintaesencia', r: '§A.3',
+        t: R`B(r)\big|_{Q=0}=1-\frac{2M}{r}-\gamma r,\qquad \Theta\big|_{Q=0,K=J}=-J^2\cot^2\theta`,
+        d: R`\(Q\to0\) implica \(Q_m=0\): sin monopolo no hay fuerza de Lorentz que saque la partícula del plano, para cualquier \(q\). Coincide con Cárdenas et al. (2021).`,
+        s: ['ref-car', 'c8-qm0'] },
+      { id: 'a4', k: 'lim', n: 'Schwarzschild clásico', r: '§A.4',
+        t: R`B(r)\big|_{Q=0,\gamma=0}=1-\frac{2M}{r}`,
+        ch: [
+          { id: 'a4-isco', k: 'res', n: 'ISCO en r₀ = 6M', r: 'ec. A.41–A.44',
+            t: R`R''(r_0)=-\frac{2M(r_0-6M)}{r_0^3(r_0-3M)}`, s: ['c8-circ'] },
+          { id: 'a4-prec', k: 'res', n: 'Precesión de Einstein', r: 'ec. A.45–A.48',
+            t: R`\frac{\Omega_\phi}{\Omega_r}=\frac{1}{\sqrt{1-6M/r_0}},\qquad \Delta\phi\approx\frac{6\pi M}{r_0}`,
+            d: R`Resultado clásico del perihelio (Chandrasekhar 1983).`, s: ['c8-prec'] },
+          { id: 'a4-defl', k: 'res', n: 'Deflexión de Einstein', r: 'ec. A.39',
+            t: R`\delta\phi\simeq\frac{4M}{b}`,
+            d: R`Los términos \(\propto\pi M/b\) se cancelan y sobrevive \(6M/b-2M/b=4M/b\).`, s: ['c8-dphi'] }
+        ] },
+      { id: 'a5', k: 'lim', n: 'm → 0, q → 0: fotones', r: '§A.5',
+        t: R`P_5\big|_{m=0,q=0}=E^2\left[r^4+\gamma b^2r^3-b^2r^2+2Mb^2r-Q^2b^2\right],\qquad b\equiv\frac{K}{E}`,
+        d: R`El límite más exigente: el problema deja de ser hiperelíptico de género dos y colapsa a uno elíptico ordinario (funciones de Jacobi). Reproduce el tratamiento de Villanueva et al. (2026).`,
+        s: ['ref-vil', 'c7-P5', 'c8-orb'],
+        ch: [
+          { id: 'a5-V', k: 'res', n: 'Potencial nulo en base de horizontes', r: 'ec. A.53 · Fig. A.1',
+            t: R`V(r)=\frac{K^2B(r)}{r^2}=\frac{\gamma K^2}{r^4}(r-r_-)(r-r_+)(r_{++}-r)`,
+            d: R`Con \(K=10\): máximo único en \(r_U\approx2.71\) (órbita circular inestable de fotones), \(E_U^2\approx2.91\).`,
+            s: ['c2-hor', 'c7-VK0'] },
+          { id: 'a5-kinds', k: 'res', n: 'Primera y segunda especie', r: '§A.5.3–A.5.4 · Figs. A.2–A.3',
+            d: R`Las OFK sirven para obtener la ecuación de lente; las OSK existen para \(b_U<b<\infty\) y caen hacia el agujero negro.`,
+            s: ['c7-kinds'] },
+          { id: 'a5-crit', k: 'res', n: 'Órbitas críticas y zona de captura', r: '§A.5.5–A.5.6 · Figs. A.4–A.5',
+            d: R`En \(b=b_U\), \(P_4\) tiene la raíz doble \(r_U\). Para \(b<b_U\) las raíces \(r_D\), \(r_F\) se vuelven complejas: todo fotón entrante es capturado y uno saliente escapa hacia \(r_{++}\).` }
+        ] }
+    ] },
+
+  /* ===== Apéndice B ===== */
+  { id: 'apB', g: 'M', k: 'ap', n: 'B · Funciones de Lauricella', r: 'Apéndice B',
+    d: R`Reúne la maquinaria para reducir cualquier integral \(\int d\varrho/\sqrt{P_N(\varrho)}\) a una \(F_D^{(n)}\). Muestra que \(\lambda(r)\), \(I_1(r)\) y \(\Pi_i(r)\) son tres instancias del mismo procedimiento.`,
+    ch: [
+      { id: 'cB-def', k: 'con', n: 'Definición de F_D', r: '§B.1 · ec. 7.53',
+        t: R`F_D^{(n)}(a;b_1,\dots,b_n;c;x_1,\dots,x_n)=\frac{\Gamma(c)}{\Gamma(a)\Gamma(c-a)}\int_0^1\varrho^{a-1}(1-\varrho)^{c-a-1}\prod_{i=1}^n(1-x_i\varrho)^{-b_i}\,d\varrho`,
+        d: R`Serie múltiple convergente para \(|x_i|<1\). Para \(n=1\) es la hipergeométrica de Gauss \({}_2F_1\).` },
+      { id: 'cB-N', k: 'res', n: 'Integral radial de grado N', r: '§B.2',
+        d: R`Sustitución afín \(\varrho=e_1+(r-e_1)s\): el producto de raíces se factoriza y aparece la representación integral con \(a=1/2\), \(c=3/2\), \(b_i=1/2\).`, s: ['c7-lam'] },
+      { id: 'cB-pow', k: 'res', n: 'Potencias de ϱ en el numerador', r: '§B.3',
+        d: R`Da \(I_1(r)=\int r\,dr/\sqrt{P_5}\), con \((a,c)=(3/2,5/2)\).`, s: ['c6-ts'] },
+      { id: 'cB-pole', k: 'res', n: 'Polo simple', r: '§B.4',
+        d: R`Un factor \(1/(r-r_i)\) agrega una variable con exponente \(b=1\): para \(N=5\) reproduce los \(\Pi_i(r)\), uno por horizonte.`, s: ['c6-ts'] },
+      { id: 'cB-tab', k: 'res', n: 'Casos N pequeño y tabla B.1', r: '§B.5',
+        d: R`\(N=1\) a \(4\) colapsan a funciones elementales o elípticas (los límites del Apéndice A). En la tesina se evalúan tres instancias con \(N=5\): \(\lambda(r)\) [\(n=4\), \((1/2,3/2)\)], \(I_1(r)\) [\(n=4\), \((3/2,5/2)\)] y \(\Pi_i(r)\) [\(n=5\), \((1/2,3/2)\), \(b=(1,\tfrac12,\tfrac12,\tfrac12,\tfrac12)\)].`,
+        s: ['apA'] }
+    ] },
+
+  /* ===== Apéndice C ===== */
+  { id: 'apC', g: 'M', k: 'ap', n: 'C · Potencial diónico y monopolo de Dirac', r: 'Apéndice C',
+    t: R`A_\mu dx^\mu=-\frac{Q_e}{r}\,dt-Q_m\cos\theta\,d\phi`,
+    d: R`Justifica desde primeros principios la norma diónica del Cap. 2 y su condición de cuantización.`,
+    ch: [
+      { id: 'cC-pot', k: 'con', n: 'Forma global simétrica', r: 'ec. C.1',
+        d: R`En lugar de las dos cartas de Wu y Yang (1975), \(A_\phi^{N,S}=Q_m(\pm1-\cos\theta)\), se usa una única expresión válida fuera del eje. El tensor de Maxwell es invariante bajo dualidad eléctrico-magnética, por eso \(B(r)\) sólo ve \(Q_e^2+Q_m^2\).`,
+        s: ['c2-em', 'a2-P4'] },
+      { id: 'cC-str', k: 'con', n: 'Monopolo y cuerda de Dirac', r: '§C.1 · ec. C.6',
+        t: R`\tilde A^{(1)}_\phi-\tilde A^{(2)}_\phi=2Q_m=\frac{d\Lambda}{d\phi},\qquad \Lambda=2Q_m\phi`,
+        d: R`Las dos cartas regulares difieren de la forma simétrica por una constante: una transformación de norma en la banda ecuatorial donde ambas son válidas.` },
+      { id: 'cC-q', k: 'res', n: 'Cuantización de Dirac', r: 'ec. C.7–C.9',
+        t: R`qQ_m=\frac{n\hbar c}{2},\qquad n\in\mathbb Z`,
+        d: R`La univocidad de la función de onda al dar una vuelta en \(\phi\) exige \(e^{i4\pi qQ_m/\hbar c}=1\). Depende sólo de la diferencia \(2Q_m\) entre cartas, no de cómo se reparte la cuerda.`,
+        s: ['ref-dirac'] },
+      { id: 'cC-sz', k: 'res', n: 'Condición de Schwinger–Zwanziger', r: 'ec. C.10–C.11',
+        t: R`q_1g_2-q_2g_1=\frac{n\hbar c}{2}\ \Rightarrow\ qQ_m-Q_e\cdot0=\frac{n\hbar c}{2}`,
+        d: R`Agujero negro \((Q_e,Q_m)\) y partícula \((q,0)\): \(Q_e\) desaparece. La parte eléctrica actúa en la dinámica vía \(qA_t\), pero no en la condición topológica, que sólo depende de \(qQ_m\).` }
+    ] }
+  ]
+};
+
+/* ---------- Índice, colores y relaciones ---------- */
+const css = getComputedStyle(document.documentElement);
+const colorOf = g => `var(${GROUPS[g].v})`;
+const byId = new Map();
+(function index(n, parent, g) {
+  n.g = n.g || g; n.parent = parent || null; byId.set(n.id, n);
+  (n.ch || []).forEach(c => index(c, n, n.g));
+})(DATA, null, null);
+const back = new Map();
+byId.forEach(n => (n.s || []).forEach(t => {
+  if (!byId.has(t)) return;
+  if (!back.has(t)) back.set(t, new Set());
+  back.get(t).add(n.id);
+}));
+function related(id) {
+  const out = new Set(byId.get(id).s || []);
+  (back.get(id) || []).forEach(x => out.add(x));
+  out.delete(id);
+  return [...out].filter(x => byId.has(x));
+}
+const plain = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+/* ---------- Árbol (D3) ---------- */
+const svg = d3.select('#tree');
+const gRoot = svg.append('g');
+const gLinks = gRoot.append('g');
+const gX = gRoot.append('g');
+const gNodes = gRoot.append('g');
+const zoom = d3.zoom().scaleExtent([0.25, 2.5]).on('zoom', e => gRoot.attr('transform', e.transform));
+svg.call(zoom).on('dblclick.zoom', null);
+
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DUR = reduce ? 0 : 280;
+const DX = 30, DY = 300;
+
+const root = d3.hierarchy(DATA, d => d.ch);
+root.x0 = 0; root.y0 = 0;
+const hNode = new Map();
+root.descendants().forEach(d => { d._children = d.children; hNode.set(d.data.id, d); });
+const OPEN = new Set(['root']);
+root.descendants().forEach(d => { if (!OPEN.has(d.data.id)) d.children = null; });
+
+let selected = 'root';
+
+function update(source) {
+  d3.tree().nodeSize([DX, DY]).separation((a, b) => a.parent === b.parent ? 1 : 1.25)(root);
+  const nodes = root.descendants();
+  const links = root.links();
+  const t = svg.transition().duration(DUR);
+  const lnk = d3.linkHorizontal().x(d => d.y).y(d => d.x);
+
+  const node = gNodes.selectAll('g.node').data(nodes, d => d.data.id);
+  const enter = node.enter().append('g')
+    .attr('class', d => `node d${Math.min(d.depth, 2)}`)
+    .attr('transform', `translate(${source.y0},${source.x0})`)
+    .attr('tabindex', 0).attr('role', 'treeitem')
+    .on('click', (e, d) => onClick(d))
+    .on('keydown', (e, d) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(d); } });
+  enter.append('circle');
+  const tx = enter.append('text').attr('dy', '0.32em');
+  tx.append('tspan').attr('class', 'lbl');
+  tx.append('tspan').attr('class', 'count');
+
+  const all = enter.merge(node);
+  all.classed('sel', d => d.data.id === selected)
+     .classed('linked', d => selected && related(selected).includes(d.data.id))
+     .attr('aria-expanded', d => d._children ? !!d.children : null);
+  all.select('circle')
+    .attr('r', d => d.depth === 0 ? 9 : d.depth === 1 ? 7 : 5)
+    .attr('stroke', d => d.depth === 0 ? 'var(--ink)' : colorOf(d.data.g))
+    .attr('stroke-width', 2)
+    .attr('fill', d => {
+      const c = d.depth === 0 ? 'var(--ink)' : colorOf(d.data.g);
+      if (!d._children) return c;            // hoja
+      return d.children ? 'var(--surface)' : c; // abierto: hueco; cerrado: lleno
+    });
+  all.select('text')
+    .attr('x', d => d.children ? -13 : 13)
+    .attr('text-anchor', d => d.children ? 'end' : 'start');
+  all.select('.lbl').text(d => d.data.n);
+  all.select('.count').text(d => (d._children && !d.children) ? `  +${d._children.length}` : '');
+
+  all.transition(t).attr('transform', d => `translate(${d.y},${d.x})`);
+  node.exit().transition(t).remove().attr('transform', `translate(${source.y},${source.x})`).style('opacity', 0);
+
+  const link = gLinks.selectAll('path.link').data(links, d => d.target.data.id);
+  const o = { x: source.x0, y: source.y0 };
+  link.enter().append('path').attr('class', 'link').attr('d', () => lnk({ source: o, target: o }))
+    .merge(link).transition(t).attr('d', lnk);
+  link.exit().transition(t).remove().attr('d', () => { const p = { x: source.x, y: source.y }; return lnk({ source: p, target: p }); });
+
+  nodes.forEach(d => { d.x0 = d.x; d.y0 = d.y; });
+  drawCross(t);
+}
+
+function drawCross(t) {
+  const s = hNode.get(selected);
+  const visible = new Set(root.descendants().map(d => d.data.id));
+  const pairs = (s && visible.has(selected)) ? related(selected).filter(id => visible.has(id)).map(id => [s, hNode.get(id)]) : [];
+  const path = ([a, b]) => {
+    const mx = (a.y + b.y) / 2 + Math.max(60, Math.abs(a.x - b.x) * 0.25), my = (a.x + b.x) / 2;
+    return `M${a.y},${a.x} Q${mx},${my} ${b.y},${b.x}`;
+  };
+  const x = gX.selectAll('path.xlink').data(pairs, p => p[1].data.id);
+  x.enter().append('path').attr('class', 'xlink').style('opacity', 0)
+    .merge(x).transition(t).style('opacity', 0.85).attr('d', path);
+  x.exit().remove();
+}
+
+function onClick(d) {
+  if (selected !== d.data.id) {
+    select(d.data.id);
+    if (d._children && !d.children) { d.children = d._children; update(d); }
+  } else if (d._children) {
+    d.children = d.children ? null : d._children;
+    update(d);
+  }
+}
+
+function expandTo(id) {
+  let n = hNode.get(id);
+  while (n) { if (n._children) n.children = n._children; n = n.parent; }
+  // dejar cerrado el nodo destino si tiene hijos, salvo que ya estuviera abierto
+}
+
+function center(id, k) {
+  const d = hNode.get(id);
+  if (!d) return;
+  const box = svg.node().getBoundingClientRect();
+  const cur = d3.zoomTransform(svg.node());
+  const scale = k || Math.max(cur.k, 0.9);
+  const tr = d3.zoomIdentity.translate(box.width * 0.38 - d.y * scale, box.height / 2 - d.x * scale).scale(scale);
+  svg.transition().duration(DUR + 120).call(zoom.transform, tr);
+}
+
+function focusNode(id) {
+  const target = hNode.get(id);
+  if (!target) return;
+  const p = target.parent;
+  if (p) { let a = p; while (a) { if (a._children) a.children = a._children; a = a.parent; } }
+  select(id, false);
+  update(target);
+  center(id);
+}
+
+function fit() {
+  const nodes = root.descendants();
+  const box = svg.node().getBoundingClientRect();
+  const x0 = d3.min(nodes, d => d.x) - 30, x1 = d3.max(nodes, d => d.x) + 30;
+  const y0 = d3.min(nodes, d => d.y) - 200, y1 = d3.max(nodes, d => d.y) + 290;
+  const kFit = Math.min(1.1, box.width / (y1 - y0), box.height / (x1 - x0));
+  const k = Math.max(0.6, kFit);
+  // si no cabe a un tamaño legible, se alinea a la izquierda y se deja el resto para arrastrar
+  const tx = kFit < 0.6 ? 16 - k * y0 : box.width / 2 - k * (y0 + y1) / 2;
+  const tr = d3.zoomIdentity.translate(tx, box.height / 2 - k * (x0 + x1) / 2).scale(k);
+  svg.transition().duration(DUR + 120).call(zoom.transform, tr);
+}
+
+/* ---------- Ficha del concepto ---------- */
+const panel = document.getElementById('panel');
+function esc(s) { return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function chipBtn(id) {
+  const n = byId.get(id);
+  return `<button type="button" data-go="${id}" style="--c:${n.g ? colorOf(n.g) : 'var(--ink)'}"><i></i>${esc(n.n)}</button>`;
+}
+function select(id, redraw = true) {
+  selected = id;
+  const n = byId.get(id);
+  const c = n.g ? colorOf(n.g) : 'var(--ink)';
+  const path = []; let a = n.parent; while (a) { path.unshift(a); a = a.parent; }
+  const rel = related(id);
+  const paras = (n.d || '').split('\n').map(p => `<p>${esc(p)}</p>`).join('');
+  panel.style.setProperty('--c', c);
+  panel.innerHTML = `
+    <div class="kicker"><span class="dot"></span><span>${n.g ? GROUPS[n.g].name : 'Tesina completa'} · ${KINDS[n.k] || ''}</span>${n.r ? `<span class="ref">${esc(n.r)}</span>` : ''}</div>
+    ${path.length ? `<div class="crumbs">${path.map(p => `<button type="button" data-go="${p.id}">${esc(p.n)}</button>`).join('<span>›</span>')}</div>` : ''}
+    <h2>${n.id === 'root' ? 'Movimiento de partículas cargadas en un agujero negro diónico rodeado por quintaesencia' : esc(n.n)}</h2>
+    ${n.t ? `<div class="eq">\\[${esc(n.t)}\\]</div>` : ''}
+    ${paras ? `<div class="desc">${paras}</div>` : ''}
+    ${n.ch ? `<div><div class="sub">Contiene</div><div class="btnlist">${n.ch.map(x => chipBtn(x.id)).join('')}</div></div>` : ''}
+    ${rel.length ? `<div><div class="sub">Se conecta con</div><div class="btnlist">${rel.map(chipBtn).join('')}</div></div>` : ''}
+    ${n.id === 'root' ? `<div class="footnote">Cada nodo indica su capítulo y número de ecuación o figura en la tesina. Las líneas rojas punteadas del árbol muestran las conexiones del concepto seleccionado con otros capítulos.</div>` : ''}
+  `;
+  panel.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => focusNode(b.dataset.go)));
+  typeset();
+  if (redraw) update(hNode.get(id) || root);
+}
+function typeset() {
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetClear && MathJax.typesetClear([panel]);
+    MathJax.typesetPromise([panel]).catch(() => {});
+  }
+}
+document.getElementById('mj').addEventListener('load', () => {
+  const wait = () => (MathJax.startup && MathJax.startup.promise) ? MathJax.startup.promise.then(typeset) : setTimeout(wait, 50);
+  wait();
+});
+
+/* ---------- Búsqueda ---------- */
+const q = document.getElementById('q'), resBox = document.getElementById('results');
+const allNodes = [...byId.values()];
+/* Un número de ecuación buscado ("4.23") también encuentra los rangos que lo contienen ("ec. 4.21–4.24"). */
+function inRange(t, ref) {
+  const m = /^([0-9a-c]+)\.(\d+)$/.exec(t);
+  if (!m) return false;
+  const re = /([0-9a-c]+)\.(\d+)\s*[–-]\s*(?:[0-9a-c]+\.)?(\d+)/g;
+  let r;
+  while ((r = re.exec(ref))) {
+    if (r[1] === m[1] && +m[2] >= +r[2] && +m[2] <= +r[3]) return true;
+  }
+  return false;
+}
+function search(term) {
+  const t = plain(term).trim();
+  if (!t) return [];
+  const scored = [];
+  for (const n of allNodes) {
+    const name = plain(n.n), ref = plain(n.r), desc = plain(n.d);
+    let s = 0;
+    if (name.includes(t)) s += name.startsWith(t) ? 6 : 4;
+    if (ref.includes(t)) s += 3;
+    else if (inRange(t, ref)) s += 5;
+    if (desc.includes(t)) s += 1;
+    if (s) scored.push([s, n]);
+  }
+  return scored.sort((a, b) => b[0] - a[0]).slice(0, 9).map(x => x[1]);
+}
+q.addEventListener('input', () => {
+  const r = search(q.value);
+  if (!r.length) { resBox.hidden = true; resBox.innerHTML = ''; return; }
+  resBox.innerHTML = r.map(n => `<button type="button" class="ghost res-item" data-go="${n.id}">${esc(n.n)}<small>${esc((n.g ? GROUPS[n.g].name + ' · ' : '') + (n.r || ''))}</small></button>`).join('');
+  resBox.hidden = false;
+  resBox.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { focusNode(b.dataset.go); resBox.hidden = true; }));
+});
+q.addEventListener('keydown', e => {
+  if (e.key === 'Enter') { const r = search(q.value); if (r[0]) { focusNode(r[0].id); resBox.hidden = true; } }
+  if (e.key === 'Escape') { resBox.hidden = true; }
+});
+document.addEventListener('click', e => { if (!e.target.closest('.search')) resBox.hidden = true; });
+
+/* ---------- Leyenda: abrir sólo una parte ---------- */
+const legend = document.getElementById('legend');
+legend.innerHTML = Object.entries(GROUPS).map(([k, g]) => `<button type="button" class="chip" data-g="${k}" aria-pressed="false" style="--c:var(${g.v})"><i></i>${g.name}</button>`).join('');
+legend.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+  const g = b.dataset.g, on = b.getAttribute('aria-pressed') !== 'true';
+  legend.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  root.children = root._children;
+  root._children.forEach(c => {
+    const match = on && c.data.g === g;
+    c.descendants && c.each(d => { if (d !== c && d._children) d.children = null; });
+    c.children = match ? c._children : null;
+  });
+  if (on) b.setAttribute('aria-pressed', 'true');
+  update(root);
+  setTimeout(fit, DUR + 20);
+}));
+
+/* ---------- Botones ---------- */
+document.getElementById('btn-expand').addEventListener('click', () => {
+  root.each(d => { if (d._children) d.children = d._children; });
+  update(root); setTimeout(fit, DUR + 20);
+});
+document.getElementById('btn-collapse').addEventListener('click', () => {
+  root.each(d => { if (d.depth >= 1 && d._children) d.children = null; });
+  root.children = root._children;
+  legend.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  update(root); setTimeout(fit, DUR + 20);
+});
+document.getElementById('btn-fit').addEventListener('click', fit);
+
+/* ---------- Inicio ---------- */
+select('root', false);
+update(root);
+requestAnimationFrame(() => { fit(); });
+window.addEventListener('resize', () => { clearTimeout(window.__rz); window.__rz = setTimeout(fit, 200); });
+</script>
