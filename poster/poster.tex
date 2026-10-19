@@ -1,0 +1,168 @@
+\documentclass[25pt,a0paper,portrait,margin=10mm,innermargin=15mm,
+  blockverticalspace=15mm,colspace=15mm,subcolspace=8mm]{tikzposter}
+
+\usepackage{geometry}
+\geometry{paperwidth=90cm,paperheight=120cm}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usetheme{Simple}
+\usecolorstyle{Default}
+
+\definecolor{uvblue}{HTML}{16305C}
+\definecolor{uvgold}{HTML}{F2A900}
+\colorlet{backgroundcolor}{white}
+\colorlet{framecolor}{uvblue}
+\colorlet{titlebgcolor}{uvblue}
+\colorlet{titlefgcolor}{white}
+\colorlet{blocktitlebgcolor}{white}
+\colorlet{blocktitlefgcolor}{uvblue}
+\colorlet{blockbodybgcolor}{white}
+\colorlet{blockbodyfgcolor}{black}
+\colorlet{notefgcolor}{black}
+\colorlet{notebgcolor}{uvgold!25}
+\colorlet{notefrcolor}{uvgold}
+
+\tikzposterlatexaffectionproofoff
+
+\title{\parbox{0.9\linewidth}{\centering Movimiento de part\'iculas cargadas en un agujero negro\\ di\'onico rodeado por quintaesencia}}
+\author{Mauro Eliseo J\'elvez J\'elvez \quad$\vert$\quad Profesor(a) gu\'ia: \emph{[completar]}}
+\institute{Instituto de F\'isica y Astronom\'ia, Facultad de Ciencias, Universidad de Valpara\'iso, Chile}
+\titlegraphic{%
+  \includegraphics[height=7cm]{logos/logo-000.png}\hspace{3cm}%
+  \includegraphics[height=7cm]{logos/logo-001.png}%
+}
+
+\begin{document}
+\maketitle
+
+\begin{columns}
+
+% ============================== COLUMNA 1 ==============================
+\column{0.33}
+
+\block{Motivaci\'on}{
+Los agujeros negros son el laboratorio m\'as extremo para poner a prueba la interacci\'on entre geometr\'ia y campos f\'isicos. El movimiento de part\'iculas cargadas en espacio-tiempos cargados es relevante tanto como l\'imite te\'orico exactamente resoluble como por su rol en la aceleraci\'on de part\'iculas y la formaci\'on de magnetosferas cerca de objetos compactos. Ning\'un agujero negro astrof\'isico existe adem\'as en un vac\'io perfecto: est\'a inmerso en un universo en expansi\'on acelerada, cuya componente dominante puede modelarse fenomenol\'ogicamente como un fluido de \textbf{quintaesencia} (Kiselev 2003).
+
+Este trabajo extiende el estudio de geod\'esicas de \textbf{fotones} en un agujero negro \textbf{di\'onico} (carga el\'ectrica $Q_e$ + magn\'etica $Q_m$) rodeado de quintaesencia (Villanueva et al. 2026) al caso completo de una \textbf{part\'icula masiva y el\'ectricamente cargada}, generalizando adem\'as los resultados cl\'asicos de Reissner-Nordstr\"om puro (Pugliese et al. 2011; Olivares et al. 2011; Bini et al. 2008; Das et al. 2017).
+}
+
+\block{Geometr\'ia del espacio-tiempo}{
+Ansatz est\'atico y esf\'ericamente sim\'etrico, con fuente electromagn\'etica di\'onica y un fluido de quintaesencia con ecuaci\'on de estado $w_q=-2/3$ (Kiselev 2003) acoplados v\'ia Einstein--Maxwell:
+\[
+ds^2=-B(r)\,dt^2+\frac{dr^2}{B(r)}+r^2\big(d\theta^2+\sin^2\theta\, d\varphi^2\big)
+\]
+\[
+\boxed{\,B(r)=1-\frac{2M}{r}+\frac{Q^2}{r^2}-\gamma r\,},\qquad Q^2\equiv Q_e^2+Q_m^2
+\]
+El t\'ermino lineal $-\gamma r$ es exactamente lo que produce $w_q=-2/3$ en el modelo de Kiselev; $B(r)=0$ es c\'ubica en $r$ y admite \textbf{hasta tres horizontes reales} $r_-<r_+<r_{++}$.
+
+\vspace{0.5em}
+\centering
+\includegraphics[width=0.85\linewidth]{figs/fig1_potencial_efectivo.pdf}
+\small Potencial efectivo radial $V_\pm(r)$: pozo atractivo por $Q^2/r^2-\gamma r$, contenido por el horizonte cosmol\'ogico $r_{++}$.
+}
+
+\block{Metodolog\'ia}{
+Se separa la ecuaci\'on de \textbf{Hamilton--Jacobi} siguiendo el formalismo de Carter (1968),
+\[
+S=-Et+L\varphi+S_r(r)+S_\theta(\theta),
+\]
+obteniendo \textbf{cuatro ecuaciones de movimiento desacopladas} (radial, angular, azimutal, temporal) en t\'erminos de las constantes conservadas $E,L,K$ (energ\'ia, momento angular axial, constante de Carter). Cada resultado se verifica de forma independiente v\'ia el formalismo \textbf{lagrangiano de Euler--Lagrange}, exigiendo coincidencia exacta entre ambos m\'etodos.
+}
+
+% ============================== COLUMNA 2 ==============================
+\column{0.34}
+
+\block{Resultado central 1 \\[2pt] \normalsize Vector conservado de Poincar\'e}{
+Con carga magn\'etica $Q_m\neq0$ el momento angular ordinario \emph{no} se conserva: el campo del monopolo ejerce un torque. Se construye la generalizaci\'on relativista del vector cl\'asico de Birkeland--Poincar\'e (1896),
+\[
+\vec{\mathcal{J}}=\vec{L}-qQ_m\,\hat r ,\qquad \vec{\mathcal{J}}=\text{const.}
+\]
+El movimiento angular queda restringido a un \textbf{cono invariante} de media apertura $\theta_c$ alrededor de $\vec{\mathcal J}$:
+\[
+\cos\theta_c=-\frac{qQ_m}{\mathcal J},\qquad \mathcal J=\sqrt{K^2+q^2Q_m^2}
+\]
+\vspace{0.3em}
+\centering
+\includegraphics[width=0.62\linewidth]{figs/vector_poincare_diagrama.pdf}\\[0.6em]
+\includegraphics[width=0.85\linewidth]{figs/cono_invariante_3d.pdf}\\
+\small Precesi\'on de $\vec{\mathcal J}$ y cono invariante $\theta_c$ sobre el que queda confinada la \'orbita.
+}
+
+\block{Resultado central 2 \\[2pt] \normalsize Movimiento radial: $\mathcal{P}_5(r)$}{
+La ecuaci\'on radial se reduce a un polinomio de \textbf{grado 5}:
+\[
+r^4\dot r^2=\mathcal P_5(r)=a_5r^5+a_4r^4+\cdots+a_0
+\]
+\begin{itemize}\setlength\itemsep{2pt}
+\item[$\bullet$] Ca\'ida radial pura ($K=0$): se reduce a un c\'ubico, resoluble en t\'erminos de la funci\'on el\'iptica de \textbf{Weierstrass} $\wp$.
+\item[$\bullet$] Caso general ($m\neq0,\,K\neq0$): hiperel\'iptico, resuelto en forma cerrada mediante funciones de \textbf{Lauricella} $F_D^{(n)}$, que generalizan las el\'ipticas.
+\end{itemize}
+La misma maquinaria de Lauricella resuelve tambi\'en $\varphi(\lambda)$ y $t(r)$ (movimiento azimutal y temporal).
+}
+
+% ============================== COLUMNA 3 ==============================
+\column{0.33}
+
+\block{Observables astrof\'isicos}{
+Para \'orbitas ecuatoriales casi-circulares ($Q_m=0$), la condici\'on $R''(r_0)<0$ de estabilidad es equivalente a $V_+''(r_0)>0$. De ah\'i se obtienen dos pruebas cl\'asicas generalizadas al caso di\'onico con quintaesencia:
+
+\vspace{0.3em}
+\textbf{Precesi\'on del periastro}
+\vspace{0.2em}\\
+\centering
+\includegraphics[width=0.47\linewidth]{figs/fig2_delta_phi_vs_r0.pdf}\hfill
+\includegraphics[width=0.47\linewidth]{figs/fig3_trayectoria_precesion.pdf}
+
+\vspace{0.6em}
+\raggedright
+\textbf{Deflexi\'on de una part\'icula ultrarrelativista}, $\delta\varphi\to 4M/b$ en el l\'imite cl\'asico de Schwarzschild:
+\vspace{0.2em}\\
+\centering
+\includegraphics[width=0.47\linewidth]{figs/fig5_deflexion_vs_b.pdf}\hfill
+\includegraphics[width=0.47\linewidth]{figs/fig7_trayectoria_foton.pdf}
+}
+
+\block{L\'imites de consistencia}{
+\raggedright
+El resultado general se contrasta contra cinco l\'imites conocidos, verificados anal\'itica y num\'ericamente:
+\begin{itemize}\setlength\itemsep{2pt}
+\item[$\bullet$] $q\to0$: part\'icula neutra.
+\item[$\bullet$] $\gamma\to0$: Reissner--Nordstr\"om di\'onico puro.
+\item[$\bullet$] $Q\to0$: Schwarzschild--quintaesencia.
+\item[$\bullet$] $q,\gamma,Q\to0$: Schwarzschild cl\'asico (ISCO en $6M$, precesi\'on $6\pi M/r_0$, deflexi\'on $4M/b$).
+\item[$\bullet$] $m\to0,\,q\to0$: r\'egimen fot\'onico, recupera Villanueva et al. (2026).
+\end{itemize}
+}
+
+\block{Conclusiones}{
+\begin{itemize}\setlength\itemsep{3pt}
+\item[$\bullet$] Se caracteriza \textbf{de manera completa} el movimiento de una part\'icula de prueba masiva y el\'ectricamente cargada en el espacio-tiempo de Reissner--Nordstr\"om di\'onico con quintaesencia.
+\item[$\bullet$] El vector de Poincar\'e $\vec{\mathcal J}$ generaliza el problema cl\'asico de Birkeland--Poincar\'e al r\'egimen relativista y reemplaza al momento angular como cantidad conservada.
+\item[$\bullet$] Las funciones de Lauricella permiten resolver en forma cerrada el caso general hiperel\'iptico, completando el tratamiento para toda la familia de part\'iculas de prueba (masivas y no masivas).
+\item[$\bullet$] Los resultados reproducen consistentemente los cinco casos l\'imite conocidos de la literatura.
+\end{itemize}
+}
+
+\block{Referencias}{
+\footnotesize
+\raggedright
+Kiselev V. (2003) \emph{CQG} 20, 1187 $\cdot$
+Carter B. (1968) \emph{Phys. Rev.} 174, 1559 $\cdot$
+Poincar\'e H. (1896) \emph{C. R. Acad. Sci.} 123, 530 $\cdot$
+Pugliese D. et al. (2011) \emph{PRD} 83, 024021 $\cdot$
+Olivares M. et al. (2011) \emph{Astrophys. Space Sci.} $\cdot$
+Bini D. et al. (2008) \emph{Gen. Rel. Grav.} 40, 1279 $\cdot$
+Das P. et al. (2017) \emph{Gen. Rel. Grav.} 49, 72 $\cdot$
+Villanueva J. et al. (2026), \emph{en preparaci\'on}.
+}
+
+\end{columns}
+
+\end{document}

@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Banco de Órbitas Diónicas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: banco de instrumentos — nota teórica (izq., ~330px) + instrumento (der.), apilados en móvil */
+:root{
+  --bg:#F4F6F8; --panel:#FFFFFF; --ink:#1B2430; --ink2:#4A5563; --ink3:#7C8693; --rule:#D3D9E0; --shade:#E6EAEF;
+  --pos:#2F6DB5; --neg:#C2453D; --mid:#9AA1A9;
+  --s1:#2F6DB5; --s2:#C2691A; --s3:#16907F; --s4:#8E5BB5;
+  --ok:#1E7A4F; --bad:#B23A32; --focus:#2F6DB5;
+  --f-display:"EB Garamond", "Iowan Old Style", Georgia, serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12161C; --panel:#191E26; --ink:#E6EAF0; --ink2:#AEB6C2; --ink3:#7E8896; --rule:#2C3440; --shade:#232A35;
+    --pos:#4F8AD3; --neg:#D9605A; --mid:#737C88;
+    --s1:#4F8AD3; --s2:#C97624; --s3:#1FA290; --s4:#9A73C6;
+    --ok:#4CB884; --bad:#E07A72; --focus:#7FAEE8; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12161C; --panel:#191E26; --ink:#E6EAF0; --ink2:#AEB6C2; --ink3:#7E8896; --rule:#2C3440; --shade:#232A35;
+  --pos:#4F8AD3; --neg:#D9605A; --mid:#737C88;
+  --s1:#4F8AD3; --s2:#C97624; --s3:#1FA290; --s4:#9A73C6;
+  --ok:#4CB884; --bad:#E07A72; --focus:#7FAEE8; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.55;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:16px;padding-block:0 48px}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;text-wrap:balance;margin:0}
+a{color:var(--s1)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:3px}
+.mono,.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* cabecera */
+header.top{padding-block:40px 18px}
+.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+header.top h1{font-size:clamp(34px,5vw,54px);line-height:1.04;margin-top:8px}
+header.top p.lede{max-width:70ch;color:var(--ink2);margin:14px 0 0;font-size:16.5px}
+.params{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-family:var(--f-mono);font-size:12.5px;color:var(--ink2)}
+
+/* navegación fija */
+nav.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--rule);margin-inline:-16px;padding-inline:16px}
+nav.bar ol{display:flex;gap:4px;list-style:none;margin:0;padding:8px 0;overflow-x:auto;scrollbar-width:thin;counter-reset:n}
+nav.bar li{flex:0 0 auto}
+nav.bar a{display:block;padding:5px 10px;border-radius:6px;text-decoration:none;color:var(--ink2);font-size:13.5px;white-space:nowrap}
+nav.bar a:hover,nav.bar a.on{background:var(--shade);color:var(--ink)}
+nav.bar a span{font-family:var(--f-mono);font-size:11px;color:var(--ink3);margin-right:5px}
+.themebtn{margin-left:auto}
+
+/* recorrido */
+.tour{margin-top:26px;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px 20px}
+.tour h2{font-size:24px}
+.tour ol{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tour li button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;min-height:100%}
+.tour li button:hover,.tour li button[aria-pressed="true"]{border-color:var(--s1);background:var(--shade)}
+.tour li button:focus-visible{outline:2px solid var(--focus)}
+.tour .step{font-family:var(--f-mono);font-size:11.5px;color:var(--ink3)}
+.tour .what{font-family:var(--f-display);font-size:17px;display:block;margin-top:2px}
+.tour .why{font-size:13px;color:var(--ink2);display:block;margin-top:3px}
+#tourText{margin:14px 0 0;color:var(--ink2);max-width:80ch;min-height:3em}
+
+/* bancos */
+section.bench{display:grid;grid-template-columns:330px minmax(0,1fr);gap:28px;padding-block:44px;border-bottom:1px solid var(--rule);scroll-margin-top:56px}
+section.bench.flash .inst{box-shadow:0 0 0 2px var(--s1)}
+.note{min-width:0}
+.eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin:0 0 6px}
+.note h2{font-size:28px;line-height:1.12}
+.note p{margin:10px 0 0;color:var(--ink2);font-size:15px}
+.note p.q{font-family:var(--f-display);font-style:italic;font-size:18px;color:var(--ink);margin-top:12px}
+.formula{font-family:var(--f-display);font-size:19px;line-height:1.5;margin:14px 0 0;padding:12px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--panel);overflow-x:auto}
+.formula i{font-style:italic}
+.formula .tag{display:block;font-family:var(--f-mono);font-size:11px;color:var(--ink3);margin-top:4px}
+.refs{font-family:var(--f-mono);font-size:11.5px;color:var(--ink3)!important}
+.inst{min-width:0;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px 16px;transition:box-shadow .3s}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:140px;flex:1 1 150px}
+.ctl label{font-size:12.5px;color:var(--ink2);display:flex;justify-content:space-between;gap:8px}
+.ctl label output{font-family:var(--f-mono);color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--s1)}
+select,button.btn{font:inherit;font-size:13.5px;padding:5px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+button.btn:hover{border-color:var(--s1)}
+button.btn[aria-pressed="true"]{background:var(--s1);color:#fff;border-color:var(--s1)}
+.plots{display:grid;gap:12px;margin-top:12px}
+.plots.two{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.cv{width:100%;display:block;aspect-ratio:16/9;max-width:100%;touch-action:pan-y}
+.cv.sq{aspect-ratio:1/1}
+.cv.tall{aspect-ratio:4/3}
+.three{width:100%;aspect-ratio:4/3;max-width:100%;border-radius:8px;cursor:grab;touch-action:none;background:transparent}
+.three:active{cursor:grabbing}
+.caption{font-size:12.5px;color:var(--ink3);margin:4px 0 0}
+.readout{margin-top:12px;border-top:1px solid var(--rule);padding-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 22px;font-size:13.5px}
+.readout .kv{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--rule);padding:2px 0;min-width:0}
+.readout .kv span:first-child{color:var(--ink2)}
+.readout .kv span:last-child{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
+.verify{grid-column:1/-1;font-family:var(--f-mono);font-size:12.5px;padding:7px 10px;border-radius:6px;background:var(--shade);color:var(--ink);margin-top:6px;overflow-wrap:anywhere}
+.verify b{font-weight:500;color:var(--ok)}
+.verify b.bad{color:var(--bad)}
+.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:12.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--rule);color:var(--ink2)}
+.chip.ok{border-color:var(--ok);color:var(--ok)}
+.chip.no{border-color:var(--bad);color:var(--bad)}
+.chip.ok::before{content:"✓ "}
+.chip.no::before{content:"✕ "}
+.decomp{grid-column:1/-1;font-family:var(--f-mono);font-size:12.5px;color:var(--ink2);min-height:1.4em;margin-top:4px;overflow-wrap:anywhere}
+.decomp:empty::before{content:"Toca un elemento del gráfico para ver cómo se arma su valor.";color:var(--ink3);font-family:var(--f-body)}
+.predict{margin-top:10px;padding:10px 12px;border:1px dashed var(--rule);border-radius:8px;font-size:13.5px}
+.predict .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.predict .res{margin-top:6px;color:var(--ink2);min-height:1.3em}
+
+/* erratas */
+.errata{padding-block:44px}
+.errata h2{font-size:30px}
+.errata ol{padding-left:22px;max-width:86ch}
+.errata li{margin:12px 0;color:var(--ink2)}
+.errata li strong{color:var(--ink);font-weight:600}
+.errata .fix{font-family:var(--f-display);font-size:17px;color:var(--ink)}
+footer{color:var(--ink3);font-size:13px;padding-top:24px}
+
+@media (max-width:880px){
+  section.bench{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:32px}
+  .plots.two{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+html{scroll-behavior:smooth}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Tesina de Licenciatura en Física · Universidad de Valparaíso · M. Jélvez, 2026</div>
+  <h1>Banco de Órbitas Diónicas</h1>
+  <p class="lede">Nueve instrumentos, uno por cada resultado central de la tesina sobre una partícula masiva y cargada en el agujero negro diónico rodeado por quintaesencia. Cada curva se calcula en vivo a partir de la fórmula de la tesina y se compara con un cálculo independiente (cuadratura, integración numérica o raíces numéricas). La comparación aparece en la franja gris bajo cada gráfico.</p>
+  <div class="params"><span>M = 1</span><span>Q<sub>e</sub> = 0.48</span><span>Q<sub>m</sub> = 0.64 (Q = 0.8)</span><span>γ = 0.05</span><span>m = 1</span><span>q = 0.5</span><span>K = 4</span><span>J = 3</span><span>· Cap. 8: Q = 0.3, γ = 0.001</span></div>
+</header>
+
+<nav class="bar" aria-label="Secciones">
+  <ol id="navlist">
+    <li><a href="#horizontes"><span>2</span>Horizontes</a></li>
+    <li><a href="#potencial"><span>3</span>Potencial V±</a></li>
+    <li><a href="#cono"><span>4</span>Cono de Poincaré</a></li>
+    <li><a href="#azimut"><span>6</span>Azimut φ(λ)</a></li>
+    <li><a href="#tiempo"><span>6</span>Tiempo t(r)</a></li>
+    <li><a href="#caida"><span>7</span>Caída K = 0</a></li>
+    <li><a href="#lauricella"><span>7</span>λ(r) Lauricella</a></li>
+    <li><a href="#precesion"><span>8</span>Precesión</a></li>
+    <li><a href="#deflexion"><span>8·A</span>Deflexión y fotones</a></li>
+    <li><a href="#erratas"><span>✓</span>Erratas</a></li>
+    <li class="themebtn"><button class="btn" id="themeBtn" type="button" aria-label="Cambiar tema claro u oscuro">◐ Tema</button></li>
+  </ol>
+</nav>
+
+<div class="tour" id="tour">
+  <h2>Recorrido: de la métrica a los observables</h2>
+  <ol>
+    <li><button type="button" data-go="horizontes" data-t="La métrica fija B(r) = 1 − 2M/r + Q²/r² − γr. Sus tres raíces r−, r+, r++ son los horizontes, y todo lo demás vive entre ellas."><span class="step">Paso 1</span><span class="what">Métrica B(r)</span><span class="why">tres horizontes</span></button></li>
+    <li><button type="button" data-go="potencial" data-t="Hamilton–Jacobi separa la ecuación con las constantes E, J, K. El sector radial queda ṙ² = (E − V₊)(E − V₋): solo Qe entra vía qQe/r."><span class="step">Paso 2</span><span class="what">Separación HJ</span><span class="why">E, J, K y V±</span></button></li>
+    <li><button type="button" data-go="cono" data-t="Como r̂·L = 0, el vector 𝒥 = L − qQm r̂ cumple r̂·𝒥 = −qQm: la partícula queda sobre un cono de semiángulo θc alrededor de 𝒥."><span class="step">Paso 3</span><span class="what">Vector 𝒥</span><span class="why">cono invariante</span></button></li>
+    <li><button type="button" data-go="azimut" data-t="En tiempo de Mino, cos θ es un oscilador armónico de frecuencia 𝒥, y φ(λ) se integra con dos arcotangentes cuyos coeficientes valen ±1."><span class="step">Paso 4</span><span class="what">θ(λ) y φ(λ)</span><span class="why">formas cerradas</span></button></li>
+    <li><button type="button" data-go="tiempo" data-t="dt/dλ tiene un polo simple en cada horizonte. Fracciones parciales + Lauricella dan t(r) en forma cerrada."><span class="step">Paso 5</span><span class="what">t(r)</span><span class="why">residuos en rᵢ</span></button></li>
+    <li><button type="button" data-go="lauricella" data-t="El polinomio radial P₅ es de grado cinco. Con K = 0 baja a un cúbico (Weierstrass); en general λ(r) es una función de Lauricella F_D⁽⁴⁾."><span class="step">Paso 6</span><span class="what">r(λ)</span><span class="why">P₃ y P₅</span></button></li>
+    <li><button type="button" data-go="precesion" data-t="Con Qm = 0 las órbitas son planas. Las frecuencias epicíclicas dan la precesión del periastro, y el límite m → 0 da la deflexión."><span class="step">Paso 7</span><span class="what">Observables</span><span class="why">Δφ y δφ</span></button></li>
+  </ol>
+  <p id="tourText">Elige un paso para ir a su instrumento.</p>
+</div>
+
+<!-- 1 · Horizontes -->
+<section class="bench" id="horizontes">
+  <div class="note">
+    <p class="eyebrow">Cap. 2 · ecs. 2.32, 2.36–2.43</p>
+    <h2>Tres horizontes y cómo se funden</h2>
+    <p class="q">¿Para qué (γ, Q) existen r− &lt; r+ &lt; r++, y qué pasa en el borde?</p>
+    <p>El término de quintaesencia −γr hace que B(r) → −∞ cuando r → ∞, así que r²B(r) es una cúbica con hasta tres raíces positivas. Cardano en forma trigonométrica las da en cerrado. En el borde de la región dos raíces se juntan (agujero negro extremo).</p>
+    <div class="formula"><i>r</i><sub>++</sub>/<i>r</i><sub>γ</sub> = 1 + 2χ cos Ξ<sub>0</sub><br><i>r</i><sub>±</sub>/<i>r</i><sub>γ</sub> = 1 ± √3 χ sin Ξ<sub>0</sub> − χ cos Ξ<sub>0</sub><br><span style="font-size:16px">χ = √(1 − 2M/<i>r</i><sub>γ</sub>), &nbsp;<i>r</i><sub>γ</sub> = 1/3γ</span><span class="tag">ecs. 2.36–2.39</span></div>
+    <p class="refs">Tesina ec. 2.36–2.43, Figs. 2.3, 2.5, 2.6 · Cárdenas et al. (2021)</p>
+  </div>
+  <div class="inst">
+    <div class="controls">
+      <div class="ctl"><label for="h-Q">Carga total Q <output id="h-Qo"></output></label><input type="range" id="h-Q" min="0" max="1.3" step="0.005" value="0.8"></div>
+      <div class="ctl"><label for="h-g">Quintaesencia γ <output id="h-go"></output></label><input type="range" id="h-g" min="0.002" max="0.2" step="0.001" value="0.05"></div>
+    </div>
+    <div class="plots two">
+      <canvas class="cv" id="c-hor" aria-label="Gráfico de B(r) con sus raíces"></canvas>
+      <canvas class="cv sq" id="c-map" aria-label="Mapa del plano gamma–Q con la región de tres horizontes"></canvas>
+    </div>
+    <div class="readout" id="r-hor"></div>
+  </div>
+</section>
+
+<!-- 2 · Potencial -->
+<section class="bench" id="potencial">
+  <div class="note">
+    <p class="eyebrow">Cap. 3 y 7 · ecs. 3.16–3.21, 7.6, 7.36</p>
+    <h2>Potencial efectivo y polinomio radial</h2>
+    <p class="q">¿Por qué la carga magnética no aparece en el sector radial?</p>
+    <p>Completar el cuadrado en E da ṙ² = (E − V₊)(E − V₋). Los puntos de retorno son las raíces reales de P₅(r) = r⁴ṙ² en la zona r+ &lt; r &lt; r++. Gira el reparto de la carga entre Q<sub>e</sub> y Q<sub>m</sub> con Q fijo: solo cambia el término de Coulomb qQ<sub>e</sub>/r.</p>
+    <div class="formula"><i>V</i><sub>±</sub>(<i>r</i>) = <i>qQ</i><sub>e</sub>/<i>r</i> ± √( <i>B</i>(<i>r</i>) (<i>m</i>² + <i>K</i>²/<i>r</i>²) )<span class="tag">ec. 3.21</span></div>
+    <div class="formula" style="font-size:16px"><i>𝒫</i><sub>5</sub> = <i>m</i>²γ<i>r</i>⁵ + (<i>E</i>² − <i>m</i>²)<i>r</i>⁴ + (2<i>m</i>²<i>M</i> + <i>K</i>²γ − 2<i>EqQ</i><sub>e</sub>)<i>r</i>³ − (<i>m</i>²<i>Q</i>² + <i>K</i>² − <i>q</i>²<i>Q</i><sub>e</sub>²)<i>r</i>² + 2<i>MK</i>²<i>r</i> − <i>K</i>²<i>Q</i>²<span class="tag">ec. 7.6</span></div>
+    <p class="refs">Tesina ec. 3.21, 7.6, A.22, Figs. 3.1, 7.3 · Olivares et al. (2011)</p>
+  </div>
+  <div class="inst">
+    <div class="controls">
+      <div class="ctl"><label for="v-E">Energía E <output id="v-Eo"></output></label><input type="range" id="v-E" min="0.6" max="1.1" step="0.001" value="0.85"></div>
+      <div class="ctl"><label for="v-K">Carter K <output id="v-Ko"></output></label><input type="range" id="v-K" min="0" max="8" step="0.05" value="4"></div>
+      <div class="ctl"><label for="v-q">Carga q <output id="v-qo"></output></label><input type="range" id="v-q" min="-1" max="1" step="0.01" value="0.5"></div>
+      <div class="ctl"><label for="v-a">Reparto: Q<sub>e</sub> = Q cos α <output id="v-ao"></output></label><input type="range" id="v-a" min="0" max="90" step="0.01" value="53.13"></div>
+    </div>
+    <div class="plots"><canvas class="cv" id="c-pot" aria-label="Potencial efectivo V más y V menos"></canvas></div>
+    <div class="readout" id="r-pot"></div>
+  </div>
+</section>
+
+<!-- 3 · Cono -->
+<section class="bench" id="cono">
+  <div class="note">
+    <p class="eyebrow">Caps. 4–5 · ecs. 4.16–4.24, 5.5–5.18</p>
+    <h2>El cono de Poincaré</h2>
+    <p class="q">¿Por qué el movimiento es un cono exacto alrededor de 𝒥 y no un plano?</p>
+    <p>La fuerza de Lorentz del monopolo no conserva L, pero sí 𝒥 = L − qQ<sub>m</sub>r̂. Como L ⊥ r̂, r̂·𝒥 = −qQ<sub>m</sub> es constante y r̂ barre un cono. Visto desde el eje z, el mismo movimiento nuta entre θ₁ y θ₂ con período T<sub>θ</sub> = 2π/𝒥, que no depende de la amplitud. Arrastra para rotar.</p>
+    <div class="formula">cos θ<sub>c</sub> = −<i>qQ</i><sub>m</sub>/𝒥, &nbsp; 𝒥 = √(<i>K</i>² + <i>q</i>²<i>Q</i><sub>m</sub>²)<span class="tag">ecs. 4.18, 4.23</span></div>
+    <div class="formula">cos θ(λ) = ξ<sub>0</sub> + 𝒜 cos 𝒥(λ − λ<sub>0</sub>)<span class="tag">ec. 5.16</span></div>
+    <p class="refs">Tesina ec. 4.16–4.24, 5.7, 5.16, 5.18, Figs. 4.1, 4.2, 5.1 · Poincaré (1896), McDonald (2015)</p>
+  </div>
+  <div class="inst">
+    <div class="controls">
+      <div class="ctl"><label for="k-K">Carter K <output id="k-Ko"></output></label><input type="range" id="k-K" min="0.2" max="5" step="0.05" value="1.5"></div>
+      <div class="ctl"><label for="k-q">Carga q <output id="k-qo"></output></label><input type="range" id="k-q" min="-4" max="4" step="0.05" value="1.5"></div>
+      <div class="ctl"><label for="k-J">J (fracción de 𝒥) <output id="k-Jo"></output></label><input type="range" id="k-J" min="-0.98" max="0.98" step="0.01" value="0.67"></div>
+      <button class="btn" id="k-anim" type="button" aria-pressed="false">▶ Animar</button>
+      <button class="btn" id="k-def" type="button">Valores de la tesina</button>
+    </div>
+    <div class="plots two">
+      <canvas class="three" id="c-cone3d" aria-label="Esfera unitaria con el cono y la órbita de r gorro"></canvas>
+      <canvas class="cv tall" id="c-theta" aria-label="theta en función de lambda"></canvas>
+    </div>
+    <div class="predict" id="k-pred">
+      <strong>Predice antes de mover:</strong> con los valores actuales, ¿la órbita de r̂ rodea el eje z?
+      <div class="opts"><button class="btn" type="button" data-a="si">Sí, lo rodea</button><button class="btn" type="button" data-a="no">No, queda a un lado</button></div>
+      <div class="res" aria-live="polite"></div>
+    </div>
+    <div class="readout" id="r-cone"></div>
+  </div>
+</section>
+
+<!-- 4 · Azimut -->
+<section class="bench" id="azimut">
+  <div class="note">
+    <p class="eyebrow">Cap. 6.1 · ecs. 6.1–6.14</p>
+    <h2>φ(λ): dos arcotangentes que valen ±1</h2>
+    <p class="q">¿Cuánto avanza φ en un período de nutación?</p>
+    <p>dφ/dλ = (J + qQ<sub>m</sub>ξ)/(1 − ξ²) se separa en fracciones parciales e integra con arctan. El radicando de 6.14 es exactamente 𝒥²(J ± qQ<sub>m</sub>)², así que cada coeficiente vale sgn(J ± qQ<sub>m</sub>). Por eso el avance por período es 2π, 0 o −2π. La curva punteada muestra arctan(tan ψ/2) sin continuar la rama.</p>
+    <div class="formula">Δφ<sub>T</sub> = π [sgn(<i>J</i> + <i>qQ</i><sub>m</sub>) + sgn(<i>J</i> − <i>qQ</i><sub>m</sub>)]<span class="tag">de 6.14 con (1∓ξ₊)(1∓ξ₋) = (J ± qQm)²/𝒥²</span></div>
+    <p class="refs">Tesina ec. 6.1–6.14, Fig. 6.1 · Gradshteyn & Ryzhik 2.553</p>
+  </div>
+  <div class="inst">
+    <div class="controls">
+      <div class="ctl"><label for="a-J">J (fracción de 𝒥) <output id="a-Jo"></output></label><input type="range" id="a-J" min="-0.97" max="0.97" step="0.01" value="0.75"></div>
+      <div class="ctl"><label for="a-q">Carga q <output id="a-qo"></output></label><input type="range" id="a-q" min="-4" max="4" step="0.05" value="0.5"></div>
+      <div class="ctl"><label for="a-K">Carter K <output id="a-Ko"></output></label><input type="range" id="a-K" min="0.5" max="6" step="0.05" value="4"></div>
+    </div>
+    <div class="plots two">
+      <canvas class="cv" id="c-phi" aria-label="phi de lambda"></canvas>
+      <canvas class="cv" id="c-step" aria-label="Avance de phi por período en función de J"></canvas>
+    </div>
+    <div class="predict" id="a-pred">
+      <strong>Predice:</strong> ¿cuánto avanzará φ en un período T<sub>θ</sub> con estos valores?
+      <div class="opts"><button class="btn" type="button" data-a="2">2π</button><button class="btn" type="button" data-a="0">0</button><button class="btn" type="button" data-a="-2">−2π</button></div>
+      <div class="res" aria-live="polite"></div>
+    </div>
+    <div class="readout" id="r-phi"></div>
+  </div>
+</section>
+
+<!-- 5 · Tiempo -->
+<section class="bench" id="tiempo">
+  <div class="note">
+    <p class="eyebrow">Cap. 6.2 · ecs. 6.15–6.48</p>
+    <h2>t(r): un polo por horizonte</h2>
+    <p class="q">¿Cómo se arma dt/dλ a partir de los tres horizontes?</p>
+    <p>B(r) = D(r)/(3r<sub>γ</sub>r²) con D(r) = (r − r−)(r − r+)(r++ − r). La división de N(r) = 3r<sub>γ</sub>r²(Er² − qQ<sub>e</sub>r) por D deja un cociente lineal más tres polos simples. Toca una barra para ver cómo se arma su residuo.</p>
+    <div class="formula"><i>dt/d</i>λ = −3<i>r</i><sub>γ</sub>(<i>Er</i> + <i>ES</i><sub>1</sub> − <i>qQ</i><sub>e</sub>) + Σ<sub><i>i</i></sub> Res<sub><i>i</i></sub>/(<i>r</i> − <i>r</i><sub><i>i</i></sub>)<span class="tag">ec. 6.39</span></div>
+    <div class="formula" style="font-size:16px">Res<sub><i>i</i></sub> = 3<i>r</i><sub>γ</sub><i>r</i><sub><i>i</i></sub>³(<i>Er</i><sub><i>i</i></sub> − <i>qQ</i><sub>e</sub>)/<i>D</i>′(<i>r</i><sub><i>i</i></sub>)<span class="tag">ecs. 6.31, 6.36–6.38</span></div>
+    <p class="refs">Tesina ec. 6.15–6.48, Fig. 6.2</p>
+  </div>
+  <div class="inst">
+    <div class="controls">
+      <div class="ctl"><label for="t-E">Energía E <output id="t-Eo"></output></label><input type="range" id="t-E" min="0.3" max="1.3" step="0.005" value="0.85"></div>
+      <div class="ctl"><label for="t-q">Carga q <output id="t-qo"></output></label><input type="range" id="t-q" min="-1" max="1" step="0.01" value="0.5"></div>
+    </div>
+    <div class="plots two">
+      <canvas class="cv" id="c-dt" aria-label="dt sobre dlambda en función de r"></canvas>
+      <canvas class="cv" id="c-res" aria-label="Barras de los residuos"></canvas>
+    </div>
+    <div class="readout" id="r-dt"></div>
+  </div>
+</section>
+
+<!-- 6 · Caída K=0 -->
+<section class="bench" id="caida">
+  <div class="note">
+    <p class="eyebrow">Cap. 7.2 · ecs. 7.8–7.35</p>
+    <h2>Caída radial pura, K = 0</h2>
+    <p class="q">¿Qué cambia en E₁ y en E₂?</p>
+    <p>Con K = 0 el quíntico tiene una raíz doble en r = 0 y queda r²ṙ² = P₃(r), reducible a la ℘ de Weierstrass. El discriminante se anula dos veces: en E₁ chocan las dos raíces mayores (la barrera, r<sub>U</sub>), y en E₂ reaparece un par real pero negativo, sin consecuencia física.</p>
+    <div class="formula"><i>r</i><sub>k</sub> = (2/<i>m</i>²γ)√(Ξ/6) cos[⅓ arccos(√6 χ/9Ξ<sup>3/2</sup>) − 2πk/3] − (<i>E</i>² − <i>m</i>²)/3<i>m</i>²γ<span class="tag">ec. 7.33</span></div>
+    <p class="refs">Tesina ec. 7.10–7.35, Figs. 7.1, 7.2 · Gonzalez et al. (2018)</p>
+  </div>
+  <div class="inst">
+    <div class="controls">
+      <div class="ctl"><label for="f-E">Energía E <output id="f-Eo"></output></label><input type="range" id="f-E" min="0.05" max="1.8" step="0.002" value="0.3"></div>
+      <div class="ctl"><label for="f-q">Carga q <output id="f-qo"></output></label><input type="range" id="f-q" min="-1" max="1" step="0.01" value="0.5"></div>
+    </div>
+    <div class="plots two">
+      <canvas class="cv" id="c-p3" aria-label="P3 de r"></canvas>
+      <canvas class="cv" id="c-loci" aria-label="Raíces de P3 en función de E"></canvas>
+    </div>
+    <div class="readout" id="r-p3"></div>
+  </div>
+</section>
+
+<!-- 7 · Lauricella -->
+<section class="bench" id="lauricella">
+  <div class="note">
+    <p class="eyebrow">Cap. 7.3 · ecs. 7.37–7.57 · App. B</p>
+    <h2>λ(r) con Lauricella F<sub>D</sub><sup>(4)</sup></h2>
+    <p class="q">¿La fórmula cerrada reproduce la cuadratura, aun con raíces complejas?</p>
+    <p>Con la sustitución ϱ = e₁ + (r − e₁)s, la integral radial es la representación de Euler de F<sub>D</sub><sup>(4)</sup>. Aquí F<sub>D</sub> se evalúa con su integral (Gauss–Legendre, aritmética compleja) y se compara con la cuadratura directa de dr/√P₅. La órbita proyectada usa φ(λ) del instrumento anterior.</p>
+    <div class="formula">λ(<i>r</i>) − λ(<i>e</i><sub>1</sub>) = (2/√(<i>m</i>²γ)) √((<i>r</i> − <i>e</i><sub>1</sub>)/Π<sub><i>j</i>≥2</sub>(<i>e</i><sub><i>j</i></sub> − <i>e</i><sub>1</sub>)) <i>F</i><sub>D</sub><sup>(4)</sup>(½; ½,½,½,½; 3/2; <i>x</i><sub>2</sub>,…,<i>x</i><sub>5</sub>)<span class="tag">ec. 7.57</span></div>
+    <p class="refs">Tesina ec. 7.57, B.9, Figs. 7.4, 7.5</p>
+  </div>
+  <div class="inst">
+    <div class="controls">
+      <div class="ctl"><label for="l-E">Energía E <output id="l-Eo"></output></label><input type="range" id="l-E" min="0.7" max="0.92" step="0.001" value="0.85"></div>
+      <div class="ctl"><label for="l-K">Carter K <output id="l-Ko"></output></label><input type="range" id="l-K" min="3" max="6" step="0.05" value="4"></div>
+      <div class="ctl"><label for="l-br">Rama</label><select id="l-br"><option value="b">ligada (cruza r₊)</option><option value="s">dispersión (OFK)</option></select></div>
+    </div>
+    <div class="plots two">
+      <canvas class="cv" id="c-lam" aria-label="lambda de r: Lauricella contra cuadratura"></canvas>
+      <canvas class="cv sq" id="c-orb" aria-label="Órbita proyectada"></canvas>
+    </div>
+    <div class="readout" id="r-lam"></div>
+  </div>
+</section>
+
+<!-- 8 · Precesión -->
+<section class="bench" id="precesion">
+  <div class="note">
+    <p class="eyebrow">Cap. 8.1–8.2 · ecs. 8.2–8.7 · A.4.3</p>
+    <h2>Precesión del periastro</h2>
+    <p class="q">¿Cuánto precesa una órbita casi circular, y por qué la quintaesencia acota la estabilidad?</p>
+    <p>Con Q<sub>m</sub> = 0 el movimiento es plano y K = J. Una órbita circular cumple R(r₀) = R′(r₀) = 0. Las frecuencias epicíclicas dan Δφ. El instrumento integra una órbita levemente excéntrica (δE = 10⁻⁵) y mide el avance real entre periastros.</p>
+    <div class="formula">Δφ = 2π ( <i>J</i> / (<i>r</i><sub>0</sub>² √(−<i>R</i>″(<i>r</i><sub>0</sub>)/2)) − 1 )<span class="tag">ec. 8.7</span></div>
+    <p class="refs">Tesina ec. 8.4–8.7, A.44–A.46, Figs. 8.1–8.3 · Kiselev (2003)</p>
+  </div>
+  <div class="inst">
+    <div class="controls">
+      <div class="ctl"><label for="p-J">Momento J <output id="p-Jo"></output></label><input type="range" id="p-J" min="3.0" max="6.8" step="0.01" value="3.6"></div>
+      <div class="ctl"><label for="p-q">Carga q <output id="p-qo"></output></label><input type="range" id="p-q" min="-0.3" max="0.3" step="0.01" value="0"></div>
+      <div class="ctl"><label for="p-e">Excentricidad visible δE <output id="p-eo"></output></label><input type="range" id="p-e" min="-6" max="-3" step="0.1" value="-4"></div>
+    </div>
+    <div class="plots two">
+      <canvas class="cv" id="c-veff8" aria-label="Potencial con órbitas circulares"></canvas>
+      <canvas class="cv sq" id="c-ros" aria-label="Roseta de la órbita con periastros"></canvas>
+    </div>
+    <div class="readout" id="r-prec"></div>
+  </div>
+</section>
+
+<!-- 9 · Deflexión -->
+<section class="bench" id="deflexion">
+  <div class="note">
+    <p class="eyebrow">Cap. 8.3 · ecs. 8.8–8.70 · App. A.4–A.5</p>
+    <h2>Deflexión y órbitas de fotones</h2>
+    <p class="q">¿Dónde está b<sub>c</sub>, y cómo depende δφ del signo de qQ?</p>
+    <p>En el límite ultrarrelativista b²(dr/dφ)² = P₄(r). La resolvente de Ferrari da Λ: |Λ| = 1 exactamente cuando P₄ tiene raíz doble (b = b<sub>c</sub>). Para b &gt; b<sub>c</sub>, δφ es una integral elíptica F(ψ, k). En el límite de campo débil, ψ → π/4 y no π/2 como se afirma en A.37 (ver erratas).</p>
+    <div class="formula">δφ = 4<i>b</i> F(ψ, <i>k</i>) / √((<i>r</i><sub>D</sub> − <i>r</i><sub>f</sub>)(<i>r</i><sub>F</sub> − <i>r</i><sub>4</sub>)) − π<span class="tag">ec. 8.70</span></div>
+    <p class="refs">Tesina ec. 8.8–8.70, A.37, A.68–A.78, Figs. 8.4, 8.5, A.1–A.5 · Villanueva et al. (2026)</p>
+  </div>
+  <div class="inst">
+    <div class="controls">
+      <div class="ctl"><label for="d-b">Parámetro de impacto b <output id="d-bo"></output></label><input type="range" id="d-b" min="3.5" max="25" step="0.01" value="8"></div>
+      <div class="ctl"><label for="d-q">Carga q <output id="d-qo"></output></label><input type="range" id="d-q" min="-0.3" max="0.3" step="0.01" value="0"></div>
+      <div class="ctl"><label for="d-ph">Panel derecho</label><select id="d-ph"><option value="defl">trayectoria con b, q actuales</option><option value="ofk">OFK, E² = 2.4</option><option value="osk">OSK, E² = 2.4</option><option value="crit">críticas, E² = E<sub>U</sub>²</option><option value="cap">captura, E² = 3.2</option></select></div>
+    </div>
+    <div class="plots two">
+      <canvas class="cv" id="c-defl" aria-label="Ángulo de deflexión en función de b"></canvas>
+      <canvas class="cv sq" id="c-traj" aria-label="Trayectoria deflectada y órbita de fotón"></canvas>
+    </div>
+    <div class="readout" id="r-defl"></div>
+  </div>
+</section>
+
+<section class="errata" id="erratas">
+  <h2>Erratas y observaciones verificadas</h2>
+  <p style="color:var(--ink2);max-width:80ch">Todas las fórmulas centrales de los Caps. 2–8 y del App. A pasaron la verificación independiente (sympy y cuadratura). Estos son los puntos donde el texto necesita ajuste.</p>
+  <ol>
+    <li><strong>A.37, límite de campo débil.</strong> Se afirma que r<sub>F</sub>, r<sub>f</sub> → 2M y sin²ψ → 1 (ψ → π/2). Con Q = γ = 0 las raíces son r<sub>D</sub> ≈ b − M, r<sub>F</sub> ≈ 2M, r<sub>f</sub> = 0, r<sub>4</sub> ≈ −b − M, así que sin²ψ = (r<sub>F</sub> − r<sub>4</sub>)/(r<sub>D</sub> − r<sub>4</sub>) → ½ y k² ≈ 4M/b. Con los valores del texto, 4b/b · π/2 − π = π, no 4M/b.<br><span class="fix">Corrección: 4(1 − M/b)[π/4 + 3M/2b + (M/b)(π/4 − ½)] − π = 4M/b + O(M²/b²).</span> Verificado: sin²ψ = 0.50015 y δφ/(4M/b) = 1.0003 en b = 10⁴.</li>
+    <li><strong>A.63, rama de Cardano para fotones.</strong> U = ξ cosh(⅓ arccosh η) solo vale para η ≥ 1. Para la figura A.1 (E² = 2.4) η = 0.463 y hay que usar U = ξ cos(⅓ arccos η), igual que en 8.25. Con esa rama A.58–A.61 reproducen las cuatro raíces numéricas.</li>
+    <li><strong>Ec. 6.14, simplificación.</strong> El radicando cumple (𝒥² ± qQ<sub>m</sub>J)² − K²(𝒥² − J²) = 𝒥²(J ± qQ<sub>m</sub>)², así que <span class="fix">φ(λ) − φ(λ₀) = sgn(J + qQ<sub>m</sub>) arctan[…] + sgn(J − qQ<sub>m</sub>) arctan[…]</span>. El avance por período de nutación es 2π solo si |J| &gt; |qQ<sub>m</sub>|; si |J| &lt; |qQ<sub>m</sub>| vale 0 (el eje z queda fuera del cono). La afirmación de la Fig. 5.1 es correcta para J = 3, pero no en general. Además, arctan(tan ψ/2) debe continuarse de rama en ψ = π, 3π, …</li>
+    <li><strong>Fig. 4.2, pie.</strong> Dice θ₁ = 52.93°. El valor de 5.7 y de la propia figura es 52.96° (θ₂ = 136.19°, θ<sub>c</sub> = 94.574°).</li>
+    <li><strong>Fig. 2.5, pie.</strong> Los paneles (a) y (b) están invertidos: el panel izquierdo varía Q (γ = 0.05) y el derecho varía γ (Q = 0.8).</li>
+    <li><strong>Figs. 7.4 y 7.5, pies.</strong> El de 7.4 y la lista de 7.3.1 dicen que la órbita (a) atraviesa r₊ en cada ciclo (correcto: para E = 0.85 oscila entre 0.397 y 2.315). El de 7.5 dice que (a) permanece entre r₊ y r₊₊. Además, en 7.4 (b) r alcanza r₊₊ en λ finito (P₅(r₊₊) = r₊₊⁴(E − qQ<sub>e</sub>/r₊₊)² &gt; 0), no en λ → ±∞.</li>
+    <li><strong>Ec. 7.35, raíz extra.</strong> Al elevar al cuadrado dV₊/dr = 0 aparecen también los extremos de V₋. Con los parámetros por defecto la séxtica tiene r = 5.4169 (máximo de V₊, correcto) y r = 6.4798 (mínimo de V₋). Conviene decirlo en el texto.</li>
+    <li><strong>Ec. 8.25, rama cosh.</strong> Para Λ ≤ −1 la raíz real es U = −2√(η₂/3) cosh(⅓ arccosh|Λ|); la expresión escrita cubre solo Λ ≥ 1.</li>
+    <li><strong>Fig. 6.2, pie.</strong> dt/dλ tiene polos simples (∝ 1/(r − rᵢ)) en los horizontes. Lo que diverge logarítmicamente es t(λ), no dt/dλ.</li>
+  </ol>
+  <footer>Python: <span class="mono">visualizaciones_dionico.py</span> (35/35 chequeos). Mathematica: <span class="mono">visualizaciones_dionico.nb</span>. Todas las cifras de esta página se calculan en el navegador.</footer>
+</section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+"use strict";
+/* ===================== Núcleo numérico (independiente del dibujo) ===================== */
+const PI = Math.PI;
+const D = {M:1, Qe:0.48, Qm:0.64, g:0.05, m:1, q:0.5, K:4, J:3};
+D.Q = Math.hypot(D.Qe, D.Qm);
+
+/* --- complejos mínimos --- */
+const cx = (re, im=0) => ({re, im});
+const cadd = (a,b) => cx(a.re+b.re, a.im+b.im);
+const csub = (a,b) => cx(a.re-b.re, a.im-b.im);
+const cmul = (a,b) => cx(a.re*b.re-a.im*b.im, a.re*b.im+a.im*b.re);
+const cdiv = (a,b) => { const d=b.re*b.re+b.im*b.im; return cx((a.re*b.re+a.im*b.im)/d, (a.im*b.re-a.re*b.im)/d); };
+const cabs = a => Math.hypot(a.re, a.im);
+const csqrt = a => { const r=cabs(a); let re=Math.sqrt((r+a.re)/2), im=Math.sqrt(Math.max(0,(r-a.re)/2)); if(a.im<0) im=-im; return cx(re,im); };
+const cpowr = (a,p) => { const r=Math.pow(cabs(a),p), t=Math.atan2(a.im,a.re)*p; return cx(r*Math.cos(t), r*Math.sin(t)); };
+
+/* --- raíces de polinomios (Aberth–Ehrlich + pulido Newton), coef. de mayor a menor grado --- */
+function polyval(c, x){ let s=0; for(const a of c) s=s*x+a; return s; }
+function polyder(c){ const n=c.length-1; return c.slice(0,-1).map((a,i)=>a*(n-i)); }
+function cpolyval(c, z){ let s=cx(0); for(const a of c) s=cadd(cmul(s,z), cx(a)); return s; }
+function roots(c){
+  c = c.slice(); while(c.length>1 && Math.abs(c[0])<1e-300) c.shift();
+  const n=c.length-1; if(n<1) return [];
+  const a0=c[0]; c=c.map(v=>v/a0);
+  const dc=polyder(c);
+  const R = 1+Math.max(...c.slice(1).map(Math.abs));
+  let z=[]; for(let k=0;k<n;k++){ const t=2*PI*k/n+0.4; z.push(cx(R*0.5*Math.cos(t), R*0.5*Math.sin(t))); }
+  for(let it=0; it<500; it++){
+    let maxd=0;
+    for(let i=0;i<n;i++){
+      const p=cpolyval(c,z[i]), dp=cpolyval(dc,z[i]);
+      if(cabs(p)===0) continue;
+      const ratio=cdiv(p,dp);
+      let s=cx(0); for(let j=0;j<n;j++) if(j!==i) s=cadd(s, cdiv(cx(1), csub(z[i],z[j])));
+      const w=cdiv(ratio, csub(cx(1), cmul(ratio,s)));
+      z[i]=csub(z[i],w); maxd=Math.max(maxd, cabs(w)/(1+cabs(z[i])));
+    }
+    if(maxd<1e-15) break;
+  }
+  return z.map(v => Math.abs(v.im) < 1e-9*(1+Math.abs(v.re)) ? cx(v.re,0) : v);
+}
+const realRoots = c => roots(c).filter(z=>z.im===0).map(z=>z.re).sort((a,b)=>a-b);
+const cpxRoots = c => roots(c).filter(z=>z.im!==0);
+
+/* --- cuadratura de Gauss–Legendre (nodos en [0,1]) --- */
+function gaussLegendre(n){
+  const x=[], w=[];
+  for(let i=1;i<=n;i++){
+    let z=Math.cos(PI*(i-0.25)/(n+0.5)), z1, pp;
+    do{ let p1=1, p2=0; for(let j=1;j<=n;j++){ const p3=p2; p2=p1; p1=((2*j-1)*z*p2-(j-1)*p3)/j; }
+        pp=n*(z*p1-p2)/(z*z-1); z1=z; z=z1-p1/pp; } while(Math.abs(z-z1)>1e-15);
+    x.push(0.5*(1-z)); w.push(1/((1-z*z)*pp*pp));
+  }
+  return {x, w};
+}
+const GL = gaussLegendre(160), GL48 = gaussLegendre(48);
+function quad01(f, g=GL){ let s=0; for(let i=0;i<g.x.length;i++) s+=g.w[i]*f(g.x[i]); return s; }
+function quadAB(f, a, b, g=GL){ return (b-a)*quad01(t=>f(a+(b-a)*t), g); }
+/* integral adaptativa por subintervalos */
+function quadPieces(f, a, b, n=8, g=GL48){ let s=0; const h=(b-a)/n; for(let k=0;k<n;k++) s+=quadAB(f, a+k*h, a+(k+1)*h, g); return s; }
+
+/* --- Cap. 2: geometría --- */
+const lapse = (r, M=D.M, Q=D.Q, g=D.g) => 1 - 2*M/r + Q*Q/(r*r) - g*r;
+function horizonsCardano(M=D.M, Q=D.Q, g=D.g){
+  const rg=1/(3*g), chi=Math.sqrt(1-2*M/rg);
+  const arg=(rg*rg-3*M*rg+1.5*Q*Q)/(rg*rg*chi**3);
+  if(!(chi>0) || Math.abs(arg)>1) return null;
+  const X0=Math.acos(arg)/3;
+  return { rm:(1-Math.sqrt(3)*chi*Math.sin(X0)-chi*Math.cos(X0))*rg, rp:(1+Math.sqrt(3)*chi*Math.sin(X0)-chi*Math.cos(X0))*rg,
+           rpp:(1+2*chi*Math.cos(X0))*rg, chi, X0, rg, arg };
+}
+const horizonsNum = (M=D.M, Q=D.Q, g=D.g) => realRoots([-g,1,-2*M,Q*Q]).filter(r=>r>0);
+const gamma2 = (Q, M=1) => 2/(27*Q**4)*(9*M*Q*Q-8*M**3+Math.pow(4*M*M-3*Q*Q,1.5));
+
+/* --- Caps. 3 y 7: radial --- */
+function Vpm(r, K, s=1, p=D){ return p.q*p.Qe/r + s*Math.sqrt(Math.max(lapse(r,p.M,p.Q,p.g)*(p.m*p.m+K*K/(r*r)),0)); }
+function P5c(E, K, p=D){ const {M,Q,Qe,g,m,q}=p;
+  return [m*m*g, E*E-m*m, 2*m*m*M+K*K*g-2*E*q*Qe, q*q*Qe*Qe-m*m*Q*Q-K*K, 2*M*K*K, -K*K*Q*Q]; }
+function P3c(E, p=D){ const {M,Q,Qe,g,m,q}=p; return [m*m*g, E*E-m*m, 2*m*m*M-2*E*q*Qe, -m*m*Q*Q+q*q*Qe*Qe]; }
+function sexticC(p=D){ const {M,Q,Qe,g,m,q}=p;
+  return [g*g*m*m, 0, -4*M*m*m*g, 4*g*(Q*Q*m*m+q*q*Qe*Qe), 4*(M*M*m*m-q*q*Qe*Qe), 8*M*(q*q*Qe*Qe-m*m*Q*Q), 4*Q*Q*(Q*Q*m*m-q*q*Qe*Qe)]; }
+function P3trig(E, p=D){ const {M,Q,Qe,g,m,q}=p;
+  const a2=E*E-m*m, w=m*m*M-E*q*Qe, Xi=(2*a2*a2-12*m*m*g*w)/3;
+  const chi=18*m*m*g*a2*w-2*a2**3-27*m**4*g*g*(q*q*Qe*Qe-m*m*Q*Q);
+  if(Xi<=0) return null; const arg=Math.sqrt(6)*chi/(9*Xi**1.5); if(Math.abs(arg)>1) return null;
+  return [0,1,2].map(k=>2/(m*m*g)*Math.sqrt(Xi/6)*Math.cos(Math.acos(arg)/3-2*PI*k/3)-a2/(3*m*m*g)).sort((a,b)=>a-b); }
+function disc3(c){ const [a,b,cc,d]=c; return 18*a*b*cc*d-4*b**3*d+b*b*cc*cc-4*a*cc**3-27*a*a*d*d; }
+/* máximo local de f en [a,b] por barrido + sección áurea */
+function argmax(f, a, b, n=600){
+  let bi=0, bv=-Infinity; const h=(b-a)/n;
+  for(let i=1;i<n;i++){ const v=f(a+i*h); if(v>bv){bv=v;bi=i;} }
+  let lo=a+(bi-1)*h, hi=a+(bi+1)*h; const gr=(Math.sqrt(5)-1)/2;
+  for(let k=0;k<80;k++){ const x1=hi-gr*(hi-lo), x2=lo+gr*(hi-lo); if(f(x1)>f(x2)) hi=x2; else lo=x1; }
+  const x=(lo+hi)/2; return {x, v:f(x), interior: bi>1 && bi<n-1};
+}
+function brent(f, a, b, tol=1e-14){ let fa=f(a), fb=f(b); if(fa*fb>0) return NaN;
+  for(let i=0;i<200;i++){ const c=(a+b)/2, fc=f(c); if(fa*fc<=0){b=c;fb=fc;} else {a=c;fa=fc;} if(b-a<tol*(1+Math.abs(c))) break; } return (a+b)/2; }
+
+/* --- Caps. 4–6: angular --- */
+function poincare(K, J, q, Qm=D.Qm){
+  const Jc=Math.sqrt(K*K+q*q*Qm*Qm), xi0=-q*Qm*J/(Jc*Jc), A=K*Math.sqrt(Math.max(Jc*Jc-J*J,0))/(Jc*Jc);
+  return {Jc, xi0, A, th1:Math.acos(Math.min(1,Math.max(-1,xi0+A))), th2:Math.acos(Math.min(1,Math.max(-1,xi0-A))), thc:Math.acos(-q*Qm/Jc)};
+}
+/* arctan(c tan x) continuado: x + arctan[(c−1) sin x cos x/(cos²x + c sin²x)] */
+const atanCont = (c, x) => x + Math.atan((c-1)*Math.sin(x)*Math.cos(x)/(Math.cos(x)**2 + c*Math.sin(x)**2));
+function phiClosed(lam, K, J, q, Qm=D.Qm, cont=true){
+  const p=poincare(K,J,q,Qm), am=1-p.xi0, ap=1+p.xi0, psi=p.Jc*lam;
+  const c1=(J+q*Qm)/(p.Jc*Math.sqrt(am*am-p.A*p.A)), c2=(J-q*Qm)/(p.Jc*Math.sqrt(ap*ap-p.A*p.A));
+  const k1=Math.sqrt((am+p.A)/(am-p.A)), k2=Math.sqrt((ap-p.A)/(ap+p.A));
+  const f = cont ? atanCont : ((c,x)=>Math.atan(c*Math.tan(x)));
+  return {phi: c1*f(k1,psi/2) + c2*f(k2,psi/2), c1, c2};
+}
+function dphidlam(lam, K, J, q, Qm=D.Qm){ const p=poincare(K,J,q,Qm); const xi=p.xi0+p.A*Math.cos(p.Jc*lam); return (J+q*Qm*xi)/(1-xi*xi); }
+function poincareVec(lam, K, J, q, Qm=D.Qm){
+  const p=poincare(K,J,q,Qm), psi=p.Jc*lam, xi=p.xi0+p.A*Math.cos(psi), th=Math.acos(xi), ph=phiClosed(lam,K,J,q,Qm).phi;
+  const st=Math.sin(th), ct=xi, sp=Math.sin(ph), cp=Math.cos(ph);
+  const dth=p.A*p.Jc*Math.sin(psi)/Math.sqrt(1-xi*xi), dph=(J+q*Qm*xi)/(1-xi*xi);
+  const rh=[st*cp, st*sp, ct], thh=[ct*cp, ct*sp, -st], phh=[-sp, cp, 0];
+  const L=[0,1,2].map(i=>dth*phh[i]-st*dph*thh[i]);
+  return {rh, L, Jv:[0,1,2].map(i=>L[i]-q*Qm*rh[i])};
+}
+
+/* --- Lauricella F_D por la integral de Euler (B.3), x complejos --- */
+const lgamma = x => { const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];
+  let y=x, tmp=x+5.5; tmp-=(x+0.5)*Math.log(tmp); let ser=1.000000000190015; for(const cj of c) ser+=cj/++y; return -tmp+Math.log(2.5066282746310005*ser/x); };
+function lauricellaFD(a, bs, c, xs){
+  /* s = sin²θ: s^(a−1)(1−s)^(c−a−1) ds = 2 sin^(2a−1)θ cos^(2c−2a−1)θ dθ, regular en ambos extremos */
+  const pref=Math.exp(lgamma(c)-lgamma(a)-lgamma(c-a));
+  let s=cx(0);
+  for(let i=0;i<GL.x.length;i++){
+    const th=GL.x[i]*PI/2, sn=Math.sin(th), cs=Math.cos(th), sv=sn*sn;
+    let v=cx(2*Math.pow(sn,2*a-1)*Math.pow(cs,2*c-2*a-1)*PI/2);
+    for(let k=0;k<xs.length;k++) v=cmul(v, cpowr(csub(cx(1), cmul(xs[k], cx(sv))), -bs[k]));
+    s=cadd(s, cx(GL.w[i]*v.re, GL.w[i]*v.im));
+  }
+  return cx(pref*s.re, pref*s.im);
+}
+function lambdaClosed(r, e1, others, m=D.m, g=D.g){
+  const xs=others.map(e=>cdiv(cx(r-e1), csub(e, cx(e1))));
+  let prod=cx(1); for(const e of others) prod=cmul(prod, csub(e,cx(e1)));
+  const C=csqrt(cdiv(cx(r-e1), cmul(cx(m*m*g), prod)));
+  const F=lauricellaFD(0.5,[0.5,0.5,0.5,0.5],1.5,xs);
+  return {val: 2*cmul(C,F).re, F, C, xs};
+}
+/* cuadratura directa con ϱ = e1 + (r − e1) t² */
+function lambdaQuad(r, e1, co){ return quadPieces(t=>2*t*(r-e1)/Math.sqrt(Math.max(polyval(co, e1+(r-e1)*t*t),1e-300)), 0, 1, 6); }
+
+/* --- integradores --- */
+function rk4(f, y0, t0, t1, n, stop){
+  const h=(t1-t0)/n, out=[[t0, ...y0]]; let y=y0.slice(), t=t0;
+  for(let i=0;i<n;i++){
+    const k1=f(t,y), k2=f(t+h/2, y.map((v,j)=>v+h/2*k1[j])), k3=f(t+h/2, y.map((v,j)=>v+h/2*k2[j])), k4=f(t+h, y.map((v,j)=>v+h*k3[j]));
+    y=y.map((v,j)=>v+h/6*(k1[j]+2*k2[j]+2*k3[j]+k4[j])); t+=h; out.push([t, ...y]);
+    if(stop && stop(y)) break;
+  }
+  return out;
+}
+
+/* --- elípticas: Carlson R_F, F(φ,k) y Jacobi sn, cn, dn --- */
+function carlsonRF(x,y,z){ for(let i=0;i<60;i++){ const sx=Math.sqrt(x), sy=Math.sqrt(y), sz=Math.sqrt(z), l=sx*sy+sy*sz+sz*sx;
+  x=(x+l)/4; y=(y+l)/4; z=(z+l)/4; const mu=(x+y+z)/3; if(Math.max(Math.abs(x-mu),Math.abs(y-mu),Math.abs(z-mu))/mu<1e-12) break; }
+  const mu=(x+y+z)/3, X=1-x/mu, Y=1-y/mu, Z=1-z/mu, E2=X*Y-Z*Z, E3=X*Y*Z;
+  return (1-E2/10+E3/14+E2*E2/24-3*E2*E3/44)/Math.sqrt(mu); }
+const ellF = (phi, k2) => { const s=Math.sin(phi), c=Math.cos(phi); return s*carlsonRF(c*c, 1-k2*s*s, 1); };
+const ellK = k2 => carlsonRF(0, 1-k2, 1);
+function jacobi(u, m){ /* sn, cn, dn con parámetro m = k², por AGM descendente (NR sncndn) */
+  if(m<1e-12) return {sn:Math.sin(u), cn:Math.cos(u), dn:1};
+  if(m>1-1e-12){ const t=Math.tanh(u), s=1/Math.cosh(u); return {sn:t, cn:s, dn:s}; }
+  const a=[1], c=[Math.sqrt(m)]; let b=Math.sqrt(1-m), n=0;
+  while(Math.abs(c[n])>1e-15 && n<30){ const an=a[n]; a.push((an+b)/2); c.push((an-b)/2); b=Math.sqrt(an*b); n++; }
+  let phi=Math.pow(2,n)*a[n]*u;
+  for(let k=n;k>0;k--) phi=(phi+Math.asin(c[k]*Math.sin(phi)/a[k]))/2;
+  const sn=Math.sin(phi), cn=Math.cos(phi); return {sn, cn, dn:Math.sqrt(1-m*sn*sn)};
+}
+
+/* --- Cap. 8 --- */
+const C8 = {M:1, Q:0.3, g:0.001, m:1};
+const V8 = (r, J, q) => q*C8.Q/r + Math.sqrt(Math.max(lapse(r,C8.M,C8.Q,C8.g)*(1+J*J/(r*r)),0));
+function Rpp8(r, E, J, q){ const {M,Q,g,m}=C8;
+  return 2*(2*M*m*m-2*E*q*Q+g*J*J)/r**3 + 6*(q*q*Q*Q-J*J-Q*Q*m*m)/r**4 + 24*M*J*J/r**5 - 20*Q*Q*J*J/r**6; }
+function circular8(J, q, rmin=2.3, rmax=150){
+  const f=r=>(V8(r+1e-6,J,q)-V8(r-1e-6,J,q))/2e-6; const out=[]; const n=6000; let prev=f(rmin);
+  for(let i=1;i<=n;i++){ const r=rmin*Math.pow(rmax/rmin,i/n), v=f(r); if(prev*v<0) out.push(brent(f, rmin*Math.pow(rmax/rmin,(i-1)/n), r, 1e-13)); prev=v; }
+  return out;
+}
+function P4defl(b, q, E=1){ const {M,Q,g}=C8, J=b*E; return [1, b*b*(g-2*E*q*Q/(J*J)), -b*b*(1-q*q*Q*Q/(J*J)), 2*M*b*b, -Q*Q*b*b]; }
+function resolventLambda(b, q){ const [,c3,c2,c1,c0]=P4defl(b,q);
+  const E_=c2-3*c3*c3/8, T=c1-c2*c3/2+c3**3/8, G=c0-c1*c3/4+c2*c3*c3/16-3*c3**4/256;
+  const e2=E_*E_/48+G/4, e3=E_**3/864+T*T/64-E_*G/24; return {Lam:1.5*e3*Math.sqrt(3/e2**3), e2, e3, E_, T, G}; }
+function deflClosed(b, q){
+  const rr=realRoots(P4defl(b,q)); if(rr.length<4) return null;
+  const [r4, rf, rF, rD]=rr; const k2=(rF-rf)*(rD-r4)/((rF-r4)*(rD-rf)), s2=(rF-r4)/(rD-r4);
+  return {d: 4*b/Math.sqrt((rD-rf)*(rF-r4))*ellF(Math.asin(Math.sqrt(s2)),k2)-PI, k2, s2, rD, rF, rf, r4};
+}
+function deflQuad(b, q, E=1){ const {M,Q,g}=C8, J=b*E;
+  const f=u=>1/(b*b)+(g-2*E*q*Q/(J*J))*u-(1-q*q*Q*Q/(J*J))*u*u+2*M*u**3-Q*Q*u**4;
+  const rD=realRoots(P4defl(b,q)).pop(), uD=1/rD;
+  return 2*quadPieces(s=>2*s*uD/Math.sqrt(Math.max(f(uD*(1-s*s)),1e-300)),0,1,8)-PI; }
+
+"use strict";
+/* ===================== Dibujo 2D en canvas, a escala ===================== */
+const tok = name => getComputedStyle(document.documentElement).getPropertyValue('--'+name).trim();
+const FONT_TICK = '11px "IBM Plex Mono", ui-monospace, monospace';
+const FONT_LAB = 'italic 16px "EB Garamond", Georgia, serif';
+const FONT_TXT = '13px "Source Sans 3", system-ui, sans-serif';
+
+function niceTicks(a, b, n=5){
+  const span=b-a; if(!(span>0)) return [a];
+  const step0=span/n, mag=Math.pow(10,Math.floor(Math.log10(step0))), r=step0/mag;
+  const step=(r<1.5?1:r<3?2:r<7?5:10)*mag; const out=[];
+  for(let v=Math.ceil(a/step)*step; v<=b+1e-9*step; v+=step) out.push(Math.abs(v)<1e-12*step?0:v);
+  return out;
+}
+function fmtTick(v){ const a=Math.abs(v); if(a===0) return "0"; if(a>=1e4||a<1e-3) return v.toExponential(0).replace("e+","e"); return +v.toPrecision(4)+""; }
+
+class Plot {
+  constructor(canvas, opt={}){
+    this.cv=canvas; this.opt=Object.assign({padL:52, padR:14, padT:12, padB:38, xlab:"", ylab:""}, opt);
+    this.hits=[]; this.boxes=[]; this.onHit=null;
+    canvas.addEventListener('click', e=>this._click(e));
+    canvas.style.cursor='default';
+  }
+  begin(xlim, ylim, o={}){
+    const cv=this.cv, dpr=window.devicePixelRatio||1, w=cv.clientWidth, h=cv.clientHeight;
+    if(cv.width!==Math.round(w*dpr) || cv.height!==Math.round(h*dpr)){ cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); }
+    const c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,w,h);
+    Object.assign(this, {c, w, h, x0:xlim[0], x1:xlim[1], y0:ylim[0], y1:ylim[1], ymode:o.ymode||'lin', xmode:o.xmode||'lin', lt:o.lt||1});
+    const P=this.opt; this.L=P.padL; this.R=w-P.padR; this.T=P.padT; this.B=h-P.padB;
+    this.hits=[]; this.boxes=[];
+    if(!o.noAxes) this._axes(o);
+    return this;
+  }
+  ty(y){ if(this.ymode==='symlog') return Math.sign(y)*Math.log10(1+Math.abs(y)/this.lt); if(this.ymode==='log') return Math.log10(y); return y; }
+  tx(x){ return this.xmode==='log' ? Math.log10(x) : x; }
+  X(x){ const a=this.tx(this.x0), b=this.tx(this.x1); return this.L+(this.tx(x)-a)/(b-a)*(this.R-this.L); }
+  Y(y){ const a=this.ty(this.y0), b=this.ty(this.y1); return this.B-(this.ty(y)-a)/(b-a)*(this.B-this.T); }
+  _axes(o){
+    const c=this.c; c.save(); c.strokeStyle=tok('ink3'); c.lineWidth=1; c.fillStyle=tok('ink2'); c.font=FONT_TICK;
+    c.beginPath(); c.moveTo(this.L,this.T); c.lineTo(this.L,this.B); c.lineTo(this.R,this.B); c.stroke();
+    let xt = o.xticks || (this.xmode==='log' ? this._logTicks(this.x0,this.x1) : niceTicks(this.x0,this.x1, Math.max(3,Math.floor((this.R-this.L)/70))));
+    c.textAlign='center'; c.textBaseline='top';
+    for(const v of xt){ const X=this.X(v); if(X<this.L-1||X>this.R+1) continue; c.beginPath(); c.moveTo(X,this.B); c.lineTo(X,this.B+4); c.stroke(); c.fillText(o.xfmt?o.xfmt(v):fmtTick(v), X, this.B+6); }
+    let yt = o.yticks || (this.ymode==='symlog' ? this._symTicks() : this.ymode==='log' ? this._logTicks(this.y0,this.y1) : niceTicks(this.y0,this.y1, Math.max(3,Math.floor((this.B-this.T)/42))));
+    c.textAlign='right'; c.textBaseline='middle';
+    for(const v of yt){ const Y=this.Y(v); if(Y<this.T-1||Y>this.B+1) continue; c.beginPath(); c.moveTo(this.L,Y); c.lineTo(this.L-4,Y); c.stroke(); c.fillText(o.yfmt?o.yfmt(v):fmtTick(v), this.L-6, Y); }
+    c.fillStyle=tok('ink'); c.font=FONT_LAB;
+    c.textAlign='right'; c.textBaseline='bottom'; c.fillText(this.opt.xlab, this.R, this.h-2);
+    c.save(); c.translate(13, this.T+4); c.rotate(-PI/2); c.textAlign='right'; c.textBaseline='middle'; c.fillText(this.opt.ylab, 0, 0); c.restore();
+    c.restore();
+  }
+  _symTicks(){ const out=[0]; for(let k=0;k<=8;k++){ const v=Math.pow(10,k); if(v<=Math.abs(this.y1)*1.01&&v>=this.lt) out.push(v); if(v<=Math.abs(this.y0)*1.01&&v>=this.lt&&this.y0<0) out.push(-v); } return out; }
+  _logTicks(a,b){ const out=[]; for(let k=Math.floor(Math.log10(a)); k<=Math.ceil(Math.log10(b)); k++) out.push(Math.pow(10,k)); return out; }
+  clip(fn){ const c=this.c; c.save(); c.beginPath(); c.rect(this.L,this.T-2,this.R-this.L,this.B-this.T+4); c.clip(); fn(c); c.restore(); }
+  line(xs, ys, color, o={}){
+    this.clip(c=>{ c.strokeStyle=color; c.lineWidth=o.w||2; c.setLineDash(o.dash||[]); c.lineJoin='round'; c.beginPath(); let pen=false;
+      const yl=(this.B-this.T)*20;
+      for(let i=0;i<xs.length;i++){ const y=ys[i]; if(!isFinite(y)||!isFinite(xs[i])){ pen=false; continue; }
+        const X=this.X(xs[i]), Y=this.Y(y); if(Math.abs(Y-this.T)>yl){ pen=false; continue; }
+        if(!pen){ c.moveTo(X,Y); pen=true; } else c.lineTo(X,Y); }
+      c.stroke(); });
+  }
+  fn(f, a, b, color, o={}){ const n=o.n||400, xs=[], ys=[]; for(let i=0;i<=n;i++){ const x=a+(b-a)*i/n; xs.push(x); ys.push(f(x)); } this.line(xs,ys,color,o); }
+  dots(xs, ys, color, o={}){
+    const r=o.r||4.2; this.clip(c=>{ for(let i=0;i<xs.length;i++){ if(!isFinite(ys[i])) continue; const X=this.X(xs[i]), Y=this.Y(ys[i]);
+      c.beginPath(); c.arc(X,Y,r,0,2*PI); if(o.hollow!==false){ c.fillStyle=tok('panel'); c.fill(); c.lineWidth=1.6; c.strokeStyle=color; c.stroke(); } else { c.fillStyle=color; c.fill(); c.lineWidth=1.5; c.strokeStyle=tok('panel'); c.stroke(); }
+      if(o.hit) this.hits.push({X,Y,payload:o.hit[i]}); } });
+  }
+  vline(x, color, o={}){ const X=this.X(x); if(X<this.L||X>this.R) return; this.clip(c=>{ c.strokeStyle=color; c.lineWidth=o.w||1; c.setLineDash(o.dash||[4,3]); c.beginPath(); c.moveTo(X,this.T); c.lineTo(X,this.B); c.stroke(); });
+    if(o.label) this.label(X+3, o.ly!=null?this.Y(o.ly):this.T+10, o.label, {px:true, color:tok('ink2'), bg:true}); }
+  hline(y, color, o={}){ const Y=this.Y(y); if(Y<this.T||Y>this.B) return; this.clip(c=>{ c.strokeStyle=color; c.lineWidth=o.w||1; c.setLineDash(o.dash||[]); c.beginPath(); c.moveTo(this.L,Y); c.lineTo(this.R,Y); c.stroke(); });
+    if(o.label) this.label(o.lx!=null?this.X(o.lx):this.R-4, Y-8, o.label, {px:true, align:o.lx!=null?'left':'right', color:tok('ink2'), bg:true}); }
+  shadeX(a, b, color){ this.clip(c=>{ c.fillStyle=color; c.fillRect(this.X(a), this.T, this.X(b)-this.X(a), this.B-this.T); }); }
+  fillBetween(xs, y1, y2, color){ this.clip(c=>{ c.fillStyle=color; c.beginPath(); xs.forEach((x,i)=>{ const X=this.X(x), Y=this.Y(y1[i]); i?c.lineTo(X,Y):c.moveTo(X,Y); });
+    for(let i=xs.length-1;i>=0;i--) c.lineTo(this.X(xs[i]), this.Y(y2[i])); c.closePath(); c.fill(); }); }
+  /* etiqueta con desplazamiento anti-colisión */
+  label(x, y, str, o={}){
+    const c=this.c; c.save(); c.font=o.font||FONT_TXT; const w=c.measureText(str).width, h=15;
+    let X=o.px?x:this.X(x), Y=o.px?y:this.Y(y); const al=o.align||'left';
+    let bx = al==='left'?X:al==='right'?X-w:X-w/2;
+    bx=Math.max(this.L+2, Math.min(bx, this.R-w-2));
+    for(let k=0;k<12;k++){ const hit=this.boxes.find(b=>bx<b.x+b.w&&bx+w>b.x&&Y-h/2<b.y+b.h&&Y+h/2>b.y); if(!hit) break; Y=hit.y+hit.h+h/2+1; }
+    this.boxes.push({x:bx, y:Y-h/2, w, h});
+    if(o.bg){ c.fillStyle=tok('panel'); c.fillRect(bx-2, Y-h/2, w+4, h); }
+    c.fillStyle=o.color||tok('ink'); c.textAlign='left'; c.textBaseline='middle'; c.fillText(str, bx, Y); c.restore();
+  }
+  legend(items, pos='tr'){
+    const c=this.c; c.save(); c.font=FONT_TXT; const lh=17, w=Math.max(...items.map(i=>c.measureText(i.t).width))+30, h=items.length*lh+6;
+    const x= pos.includes('r') ? this.R-w-4 : this.L+8, y= pos.includes('t') ? this.T+4 : this.B-h-4;
+    c.fillStyle=tok('panel'); c.globalAlpha=0.88; c.fillRect(x,y,w,h); c.globalAlpha=1;
+    items.forEach((it,i)=>{ const yy=y+5+lh*i+lh/2; c.strokeStyle=it.c; c.fillStyle=it.c; c.lineWidth=2;
+      if(it.dot){ c.beginPath(); c.arc(x+11,yy,4,0,2*PI); c.fillStyle=tok('panel'); c.fill(); c.strokeStyle=it.c; c.lineWidth=1.6; c.stroke(); }
+      else { c.setLineDash(it.dash||[]); c.beginPath(); c.moveTo(x+3,yy); c.lineTo(x+21,yy); c.stroke(); c.setLineDash([]); }
+      c.fillStyle=tok('ink'); c.textAlign='left'; c.textBaseline='middle'; c.fillText(it.t, x+27, yy); });
+    this.boxes.push({x, y, w, h}); c.restore();
+  }
+  _click(e){ if(!this.onHit) return; const r=this.cv.getBoundingClientRect(), X=e.clientX-r.left, Y=e.clientY-r.top;
+    let best=null, bd=14; for(const h of this.hits){ const d=Math.hypot(h.X-X,h.Y-Y); if(d<bd){bd=d;best=h;} }
+    this.onHit(best?best.payload:null, {X,Y}); }
+}
+
+/* utilidades de UI */
+const $ = id => document.getElementById(id);
+function bindRange(id, fmt, cb){ const el=$(id), out=$(id+'o'); const upd=()=>{ if(out) out.textContent=fmt(+el.value); cb(); }; el.addEventListener('input', upd); if(out) out.textContent=fmt(+el.value); return el; }
+const f4 = v => (+v).toFixed(4), f3 = v => (+v).toFixed(3), f2 = v => (+v).toFixed(2);
+const sci = v => { if(v===0) return "0"; const a=Math.abs(v); return (a<1e-3||a>=1e5) ? v.toExponential(1) : v.toPrecision(4); };
+function kv(k, v){ return `<div class="kv"><span>${k}</span><span>${v}</span></div>`; }
+function verify(txt, err, tol){ const ok=err<=tol; return `<div class="verify">${txt} <b class="${ok?'':'bad'}">${ok?'✓':'✕'} ${sci(err)}</b></div>`; }
+function chips(list){ return `<div class="chips">${list.map(([t,ok])=>`<span class="chip ${ok===true?'ok':ok===false?'no':''}">${t}</span>`).join('')}</div>`; }
+const cfmt = z => z.im===0 ? f4(z.re) : `${f3(z.re)}${z.im<0?'−':'+'}${f3(Math.abs(z.im))}i`;
+
+"use strict";
+/* ===================== Instrumentos ===================== */
+const REDRAW = {};
+
+/* ---------- 1 · Horizontes ---------- */
+(function(){
+  const pB=new Plot($('c-hor'), {xlab:'r [M]', ylab:'B(r)'}), pM=new Plot($('c-map'), {xlab:'γ', ylab:'Q', padL:44});
+  let mapCache=null;
+  function regionGrid(){ const nx=90, ny=90, g=[]; for(let i=0;i<nx;i++) for(let j=0;j<ny;j++){ const G=0.2*(i+0.5)/nx, Q=1.3*(j+0.5)/ny; if(horizonsNum(1,Q,G).length===3) g.push([G,Q]); } return g; }
+  const extremal=[]; for(let i=0;i<=400;i++){ const r0=1.0005+i*(11/400); const G=(2*r0-2)/(3*r0*r0), Q2=(4*r0-r0*r0)/3; if(Q2>0) extremal.push([G,Math.sqrt(Q2),r0]); }
+  function draw(){
+    const Q=+$('h-Q').value, g=+$('h-g').value, hn=horizonsNum(1,Q,g), hc=horizonsCardano(1,Q,g);
+    const rmax=Math.min(45, Math.max(22, (hn[2]||20)*1.18));
+    pB.begin([0,rmax],[-1,2.5]);
+    pB.hline(0, tok('ink3'));
+    pB.fn(r=>lapse(r,1,Q,0), 0.05, rmax, tok('mid'), {dash:[6,4], w:1.5});
+    pB.fn(r=>lapse(r,1,Q,g), 0.02, rmax, tok('s1'), {n:800});
+    const lab=['r₋','r₊','r₊₊'];
+    if(hn.length===3 && hc){
+      const hcs=[hc.rm,hc.rp,hc.rpp];
+      pB.dots(hcs,[0,0,0], tok('s1'), {hit:hcs.map((v,i)=>({i,hc}))});
+      hcs.forEach((v,i)=>pB.label(v, -0.32-(i===1?0.25:0), lab[i], {align:'center', font:'italic 15px "EB Garamond", serif'}));
+    }
+    pB.legend([{t:'B(r) con γ', c:tok('s1')},{t:'γ = 0 (RN)', c:tok('mid'), dash:[6,4]}],'tr');
+    pB.onHit = h => { if(!h) return; const {i,hc}=h, s3=Math.sqrt(3), c=hc.chi, X=hc.X0;
+      const R=[1-s3*c*Math.sin(X)-c*Math.cos(X), 1+s3*c*Math.sin(X)-c*Math.cos(X), 1+2*c*Math.cos(X)][i];
+      const form=[`1 − √3·χ·sinΞ₀ − χ·cosΞ₀`,`1 + √3·χ·sinΞ₀ − χ·cosΞ₀`,`1 + 2χ·cosΞ₀`][i];
+      $('h-dec').textContent=`${lab[i]}/r_γ = ${form} = ${R.toFixed(6)}   (χ = ${c.toFixed(5)}, Ξ₀ = ${X.toFixed(5)})  →  ${lab[i]} = ${R.toFixed(6)} × r_γ(${hc.rg.toFixed(4)}) = ${(R*hc.rg).toFixed(6)}`; };
+    // mapa (γ, Q)
+    pM.begin([0,0.2],[0,1.3]);
+    if(!mapCache) mapCache=regionGrid();
+    pM.clip(c=>{ c.fillStyle=tok('shade'); const dx=(pM.X(0.2/90)-pM.X(0))+0.6, dy=(pM.Y(0)-pM.Y(1.3/90))+0.6; for(const [G,QQ] of mapCache) c.fillRect(pM.X(G)-dx/2, pM.Y(QQ)-dy/2, dx, dy); });
+    const inner=extremal.filter(e=>e[2]<2), outer=extremal.filter(e=>e[2]>2);
+    pM.line(inner.map(e=>e[0]), inner.map(e=>e[1]), tok('ink'), {w:1.5, dash:[5,3]});
+    pM.line(outer.map(e=>e[0]), outer.map(e=>e[1]), tok('ink'), {w:1.5});
+    const Qs=[]; for(let k=1;k<=12;k++) Qs.push(0.09*k); pM.dots(Qs.map(Q=>gamma2(Q)), Qs, tok('s1'), {r:3});
+    pM.dots([1/6],[2/Math.sqrt(3)], tok('s2'), {hollow:false, r:5});
+    pM.dots([g],[Q], hn.length===3?tok('s1'):tok('neg'), {hollow:false, r:5.5});
+    pM.label(0.012, 0.45, 'tres horizontes', {color:tok('ink2')});
+    pM.label(0.1, 1.22, 'r₋ = r₊', {color:tok('ink2')}); pM.label(0.138, 0.3, 'r₊ = r₊₊', {color:tok('ink2')});
+    // lectura
+    let html='';
+    if(hn.length===3 && hc){
+      html+=kv('r₋ (2.38)', f4(hc.rm))+kv('r₊ (2.37)', f4(hc.rp))+kv('r₊₊ (2.36)', f4(hc.rpp))+kv('γ₂(Q) crítico (2.43)', Q>0&&Q<2/Math.sqrt(3)?f4(gamma2(Q)):'—');
+      const err=Math.max(Math.abs(hc.rm-hn[0]),Math.abs(hc.rp-hn[1]),Math.abs(hc.rpp-hn[2]));
+      html+=verify(`Cardano (2.36–2.39) · raíces numéricas de −γr³ + r² − 2Mr + Q²: máx |dif| =`, err, 1e-9);
+      const r=5, Bp=(r-hc.rm)*(r-hc.rp)*(hc.rpp-r)/(3*hc.rg*r*r);
+      html+=verify(`forma factorizada (2.40) en r = 5: B = ${lapse(r,1,Q,g).toFixed(6)} · ${Bp.toFixed(6)} → |dif| =`, Math.abs(Bp-lapse(r,1,Q,g)), 1e-12);
+    } else html+=kv('Raíces positivas', hn.map(f4).join(', ')||'ninguna')+`<div class="verify">Fuera de la región: no hay tres horizontes (el argumento de arccos en 2.39 sale de [−1, 1]).</div>`;
+    html+=chips([['tres horizontes', hn.length===3], ['dentro de γ < γ₂(Q)', Q>0 && Q<2/Math.sqrt(3) ? g<gamma2(Q) : null], ['Q < 1 (sin γ habría 2 horizontes)', Q<1]]);
+    html+='<div class="decomp" id="h-dec"></div>';
+    $('r-hor').innerHTML=html;
+  }
+  bindRange('h-Q', f3, draw); bindRange('h-g', f3, draw); REDRAW.horizontes=draw;
+})();
+
+/* ---------- 2 · Potencial ---------- */
+(function(){
+  const P=new Plot($('c-pot'), {xlab:'r [M]', ylab:'V±, E'});
+  function draw(){
+    const E=+$('v-E').value, K=+$('v-K').value, q=+$('v-q').value, a=+$('v-a').value*PI/180;
+    const p=Object.assign({}, D, {q, Qe:D.Q*Math.cos(a), Qm:D.Q*Math.sin(a)});
+    const hn=horizonsNum(), rp=hn[1], rpp=hn[2];
+    P.begin([0, 18.5], [-1.15, 1.25]);
+    const co=P5c(E,K,p), rr=roots(co), rin=rr.filter(z=>z.im===0 && z.re>rp && z.re<rpp).map(z=>z.re).sort((x,y)=>x-y);
+    // zonas prohibidas a esta energía (P5 < 0)
+    const n=500; let start=null; for(let i=0;i<=n;i++){ const r=rp+(rpp-rp)*i/n, bad=polyval(co,r)<0; if(bad&&start===null) start=r; if((!bad||i===n)&&start!==null){ P.shadeX(start, r, tok('shade')); start=null; } }
+    P.fn(r=>Vpm(r,K,1,p), rp+1e-6, rpp-1e-6, tok('s1'), {n:600});
+    P.fn(r=>Vpm(r,K,-1,p), rp+1e-6, rpp-1e-6, tok('s4'), {n:600});
+    P.fn(r=>Math.sqrt(Math.max(lapse(r)*(1+K*K/(r*r)),0)), rp+1e-6, rpp-1e-6, tok('ink3'), {n:400, w:1, dash:[3,3]});
+    P.hline(E, tok('s2'), {w:1.4});
+    const bar=argmax(r=>Vpm(r,K,1,p), rp+1e-3, rpp-1e-3);
+    if(bar.interior) P.dots([bar.x],[bar.v], tok('neg'), {hollow:false, r:4.5});
+    P.dots(rin, rin.map(()=>E), tok('s2'), {hit:rin.map(r=>({r}))});
+    P.vline(rp, tok('ink3'), {label:'r₊', ly:-0.95}); P.vline(rpp, tok('ink3'), {label:'r₊₊', ly:-0.95});
+    P.legend([{t:'V₊(r)', c:tok('s1')},{t:'V₋(r)', c:tok('s4')},{t:'√(B(m²+K²/r²)), sin qQₑ/r', c:tok('ink3'), dash:[3,3]},{t:`E = ${E.toFixed(3)}`, c:tok('s2')}],'br');
+    P.onHit = h => { if(!h) return; const r=h.r, c1=p.q*p.Qe/r, c2=Math.sqrt(lapse(r)*(1+K*K/(r*r)));
+      $('v-dec').textContent=`V₊(${r.toFixed(5)}) = qQₑ/r + √(B(r)(m² + K²/r²)) = ${c1.toFixed(6)} + √(${lapse(r).toFixed(6)} × ${(1+K*K/(r*r)).toFixed(6)}) = ${c1.toFixed(6)} + ${c2.toFixed(6)} = ${(c1+c2).toFixed(9)} ≈ E`; };
+    const err=rin.length?Math.max(...rin.map(r=>Math.abs(Vpm(r,K,1,p)-E))):0;
+    const rs=7.3, ident=Math.abs(polyval(co,rs)/rs**4-(E-Vpm(rs,K,1,p))*(E-Vpm(rs,K,-1,p)));
+    let regime;
+    if(!bar.interior) regime='sin barrera en (r₊, r₊₊)';
+    else if(E>bar.v) regime='E > E_U: captura (OSK)';
+    else regime='E < E_U: ligada (interior) o dispersión (exterior)';
+    let html=kv('Qₑ, Qₘ', `${p.Qe.toFixed(3)}, ${p.Qm.toFixed(3)}`)+kv('Barrera r_U, E_U', bar.interior?`${f4(bar.x)}, ${f4(bar.v)}`:'—')
+      +kv('Raíces de 𝒫₅', rr.slice().sort((x,y)=>x.re-y.re).map(cfmt).join(' · '))+kv('Puntos de retorno en zona', rin.map(f4).join(', ')||'ninguno');
+    html+=verify('raíces reales de 𝒫₅ sobre V₊ (máx |V₊(eᵢ) − E|) =', err, 1e-9);
+    html+=verify(`identidad 𝒫₅/r⁴ = (E − V₊)(E − V₋) en r = ${rs}: |dif| =`, ident, 1e-12);
+    html+=chips([[regime, null], ['Qₘ no entra en V± (solo vía Q² en B)', true]]);
+    html+='<div class="decomp" id="v-dec"></div>';
+    $('r-pot').innerHTML=html;
+  }
+  ['v-E','v-K','v-q'].forEach(id=>bindRange(id, id==='v-K'?f2:f3, draw)); bindRange('v-a', v=>v.toFixed(1)+'°', draw); REDRAW.potencial=draw;
+})();
+
+/* ---------- 3 · Cono de Poincaré (three.js) ---------- */
+(function(){
+  const canvas=$('c-cone3d'), Pt=new Plot($('c-theta'), {xlab:'λ / T_θ', ylab:'θ [°]', padL:46});
+  let three=null, animOn=false, t0=0, lamNow=0, raf=null;
+  const st={K:1.5, q:1.5, f:0.67};
+  function vals(){ const K=+$('k-K').value, q=+$('k-q').value, f=+$('k-J').value, Jc=Math.sqrt(K*K+q*q*D.Qm*D.Qm); return {K, q, J:f*Jc, Jc}; }
+  function hex(c){ return new THREE.Color(c); }
+  function init(){
+    if(typeof THREE==='undefined'){ canvas.replaceWith(Object.assign(document.createElement('p'),{className:'caption',textContent:'three.js no pudo cargarse; el resto del instrumento funciona.'})); return; }
+    const renderer=new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+    const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(32, 4/3, 0.1, 50);
+    camera.position.set(0, 0, 6.2);
+    const world=new THREE.Group(); scene.add(world);
+    world.rotation.set(-1.15, 0, -0.75);
+    const sphereMat=new THREE.LineBasicMaterial({transparent:true, opacity:0.28});
+    const sg=new THREE.Group();
+    for(let k=1;k<12;k++){ const th=PI*k/12, pts=[]; for(let i=0;i<=72;i++){ const t=2*PI*i/72; pts.push(new THREE.Vector3(Math.sin(th)*Math.cos(t), Math.sin(th)*Math.sin(t), Math.cos(th))); } sg.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), sphereMat)); }
+    for(let k=0;k<12;k++){ const ph=PI*k/12, pts=[]; for(let i=0;i<=72;i++){ const t=2*PI*i/72; pts.push(new THREE.Vector3(Math.sin(t)*Math.cos(ph), Math.sin(t)*Math.sin(ph), Math.cos(t))); } sg.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), sphereMat)); }
+    world.add(sg);
+    const coneMat=new THREE.MeshBasicMaterial({transparent:true, opacity:0.16, side:THREE.DoubleSide, depthWrite:false});
+    const cone=new THREE.Mesh(new THREE.BufferGeometry(), coneMat); world.add(cone);
+    const orbitMat=new THREE.LineBasicMaterial({linewidth:2}); const orbit=new THREE.Line(new THREE.BufferGeometry(), orbitMat); world.add(orbit);
+    const bandMat=new THREE.LineDashedMaterial({dashSize:0.06, gapSize:0.05, transparent:true, opacity:0.8});
+    const band1=new THREE.Line(new THREE.BufferGeometry(), bandMat), band2=new THREE.Line(new THREE.BufferGeometry(), bandMat); world.add(band1, band2);
+    const jArrow=new THREE.ArrowHelper(new THREE.Vector3(0,0,1), new THREE.Vector3(), 1.45, 0x333333, 0.12, 0.06); world.add(jArrow);
+    const zArrow=new THREE.ArrowHelper(new THREE.Vector3(0,0,1), new THREE.Vector3(), 1.45, 0x888888, 0.1, 0.05); world.add(zArrow);
+    const marker=new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 12), new THREE.MeshBasicMaterial()); world.add(marker);
+    const rhLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0,0,1)]), new THREE.LineBasicMaterial({transparent:true, opacity:0.6})); world.add(rhLine);
+    three={renderer, scene, camera, world, sphereMat, cone, coneMat, orbit, orbitMat, band1, band2, bandMat, jArrow, zArrow, marker, rhLine};
+    let drag=null;
+    canvas.addEventListener('pointerdown', e=>{ drag={x:e.clientX, y:e.clientY, rx:world.rotation.x, rz:world.rotation.z}; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', e=>{ if(!drag) return; world.rotation.z=drag.rz+(e.clientX-drag.x)*0.01; world.rotation.x=Math.max(-2.6,Math.min(0.2,drag.rx+(e.clientY-drag.y)*0.01)); render(); });
+    canvas.addEventListener('pointerup', ()=>{ drag=null; });
+  }
+  function circle(th){ const pts=[]; for(let i=0;i<=120;i++){ const t=2*PI*i/120; pts.push(new THREE.Vector3(Math.sin(th)*Math.cos(t), Math.sin(th)*Math.sin(t), Math.cos(th))); } return new THREE.BufferGeometry().setFromPoints(pts); }
+  function render(){ if(!three) return; const w=canvas.clientWidth, h=canvas.clientHeight; three.renderer.setPixelRatio(window.devicePixelRatio||1); three.renderer.setSize(w,h,false); three.camera.aspect=w/h; three.camera.updateProjectionMatrix(); three.renderer.render(three.scene, three.camera); }
+  function setMarker(lam){ if(!three) return; const {K,q,J}=vals(); const v=poincareVec(lam,K,J,q); three.marker.position.set(...v.rh); three.rhLine.geometry.setFromPoints([new THREE.Vector3(), new THREE.Vector3(...v.rh)]); }
+  let thetaData=null;
+  function drawTheta(){ if(!thetaData) return; const {lam, th, p}=thetaData, T=2*PI/p.Jc;
+    Pt.begin([0,3],[0,180], {yticks:[0,45,90,135,180]});
+    Pt.hline(p.th1*180/PI, tok('ink3'), {dash:[4,3], label:`θ₁ = ${(p.th1*180/PI).toFixed(2)}°`, lx:0.05});
+    Pt.hline(p.th2*180/PI, tok('ink3'), {dash:[4,3], label:`θ₂ = ${(p.th2*180/PI).toFixed(2)}°`, lx:0.05});
+    Pt.hline(p.thc*180/PI, tok('s1'), {dash:[2,3], label:`θc = ${(p.thc*180/PI).toFixed(2)}° (respecto de 𝒥)`, lx:1.2});
+    Pt.line(lam, th, tok('s2'));
+    Pt.dots([(lamNow/T)%3],[Math.acos(p.xi0+p.A*Math.cos(p.Jc*lamNow))*180/PI], tok('s2'), {hollow:false}); }
+  function draw(){
+    const {K,q,J,Jc}=vals(), p=poincare(K,J,q), T=2*PI/p.Jc;
+    const N=900, lam=[], th=[]; let res1=0, res2=0, res3=0, J0=null;
+    const pts=[];
+    for(let i=0;i<=N;i++){ const l=3*T*i/N+1e-9; const v=poincareVec(l,K,J,q); lam.push(l/T); th.push(Math.acos(p.xi0+p.A*Math.cos(p.Jc*l))*180/PI);
+      if(!J0) J0=v.Jv; res1=Math.max(res1, Math.abs(v.rh[0]*v.Jv[0]+v.rh[1]*v.Jv[1]+v.rh[2]*v.Jv[2]+q*D.Qm)); res2=Math.max(res2, Math.abs(v.Jv[2]-J));
+      res3=Math.max(res3, Math.hypot(v.Jv[0]-J0[0], v.Jv[1]-J0[1], v.Jv[2]-J0[2])); if(i<=N/3) pts.push(v.rh); }
+    if(three){
+      const c=tok('s1'), o=tok('s2'), ink=tok('ink'), ink3=tok('ink3');
+      three.sphereMat.color=hex(ink3); three.coneMat.color=hex(c); three.orbitMat.color=hex(o); three.bandMat.color=hex(ink3); three.marker.material.color=hex(o); three.rhLine.material.color=hex(o);
+      three.orbit.geometry.dispose(); three.orbit.geometry=new THREE.BufferGeometry().setFromPoints(pts.map(r=>new THREE.Vector3(...r)));
+      const jd=new THREE.Vector3(...J0).normalize(); three.jArrow.setDirection(jd); three.jArrow.setColor(hex(ink)); three.zArrow.setColor(hex(ink3));
+      // superficie del cono alrededor de 𝒥
+      const a=Math.abs(jd.x)<0.9?new THREE.Vector3(1,0,0):new THREE.Vector3(0,1,0), e1=new THREE.Vector3().crossVectors(jd,a).normalize(), e2=new THREE.Vector3().crossVectors(jd,e1);
+      const pos=[], ct=Math.cos(p.thc), sth=Math.sin(p.thc);
+      for(let i=0;i<64;i++){ const t1=2*PI*i/64, t2=2*PI*(i+1)/64;
+        const v1=jd.clone().multiplyScalar(ct).add(e1.clone().multiplyScalar(sth*Math.cos(t1))).add(e2.clone().multiplyScalar(sth*Math.sin(t1)));
+        const v2=jd.clone().multiplyScalar(ct).add(e1.clone().multiplyScalar(sth*Math.cos(t2))).add(e2.clone().multiplyScalar(sth*Math.sin(t2)));
+        pos.push(0,0,0, v1.x,v1.y,v1.z, v2.x,v2.y,v2.z); }
+      three.cone.geometry.dispose(); const g=new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3)); three.cone.geometry=g;
+      three.band1.geometry.dispose(); three.band1.geometry=circle(p.th1); three.band1.computeLineDistances();
+      three.band2.geometry.dispose(); three.band2.geometry=circle(p.th2); three.band2.computeLineDistances();
+      setMarker(lamNow); render();
+    }
+    thetaData={lam, th, p}; drawTheta();
+    const encircle=Math.abs(J)>Math.abs(q*D.Qm);
+    let html=kv('𝒥 = √(K² + q²Qₘ²) (4.18)', f4(p.Jc))+kv('J = 𝒥_z (4.20)', f4(J))+kv('θc = arccos(−qQₘ/𝒥) (4.24)', (p.thc*180/PI).toFixed(3)+'°')
+      +kv('θ₁, θ₂ (5.7)', `${(p.th1*180/PI).toFixed(3)}°, ${(p.th2*180/PI).toFixed(3)}°`)+kv('ξ₀, 𝒜 (5.10)', `${f4(p.xi0)}, ${f4(p.A)}`)+kv('T_θ = 2π/𝒥 (5.18)', f4(T));
+    html+=verify('a lo largo de 3 períodos, máx |r̂·𝒥 + qQₘ| (4.21) =', res1, 1e-12);
+    html+=verify('máx |𝒥(λ) − 𝒥(0)| (vector constante, 4.15) =', res3, 1e-12);
+    html+=verify('máx |𝒥_z − J| (4.20) =', res2, 1e-12);
+    html+=chips([[encircle?'el eje z está dentro del cono: φ avanza 2π por período':'el eje z queda fuera del cono: φ no da la vuelta', encircle], ['q → 0 daría θc = 90° (plano)', null]]);
+    $('r-cone').innerHTML=html;
+  }
+  let last=0;
+  function loop(ts){ if(!animOn) return; const dt=last?Math.min(0.05,(ts-last)/1000):0; last=ts;
+    const {K,q,J}=vals(), T=2*PI/poincare(K,J,q).Jc; lamNow=(lamNow+dt*T/4)%(3*T); setMarker(lamNow); render(); drawTheta(); raf=requestAnimationFrame(loop); }
+  $('k-anim').addEventListener('click', e=>{ const btn=e.currentTarget;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ const {K,q,J}=vals(); lamNow+=0.1*2*PI/poincare(K,J,q).Jc; setMarker(lamNow); render(); drawTheta(); btn.textContent='▶ Avanzar'; return; }
+    animOn=!animOn; btn.setAttribute('aria-pressed', animOn); btn.textContent=animOn?'❚❚ Pausar':'▶ Animar'; if(animOn){ last=0; raf=requestAnimationFrame(loop); } });
+  $('k-def').addEventListener('click', ()=>{ $('k-K').value=4; $('k-q').value=0.5; $('k-J').value=(3/Math.sqrt(16+0.25*0.4096)).toFixed(2); ['k-K','k-q','k-J'].forEach(id=>$(id).dispatchEvent(new Event('input'))); });
+  bindRange('k-K', f2, ()=>{ resetPred(); draw(); }); bindRange('k-q', f2, ()=>{ resetPred(); draw(); });
+  bindRange('k-J', v=>{ const K=+$('k-K').value, q=+$('k-q').value; return `${v.toFixed(2)} → J = ${(v*Math.sqrt(K*K+q*q*D.Qm*D.Qm)).toFixed(3)}`; }, ()=>{ resetPred(); draw(); });
+  function resetPred(){ $('k-pred').querySelector('.res').textContent=''; }
+  $('k-pred').querySelectorAll('button').forEach(b=>b.addEventListener('click', ()=>{ const {K,q,J}=vals(), yes=Math.abs(J)>Math.abs(q*D.Qm);
+    const right=(b.dataset.a==='si')===yes;
+    $('k-pred').querySelector('.res').textContent=`${right?'Correcto.':'No.'} |J| = ${Math.abs(J).toFixed(3)} ${yes?'>':'<'} |qQₘ| = ${Math.abs(q*D.Qm).toFixed(3)}: ${yes?'el eje z cae dentro del cono, la órbita lo rodea.':'el eje z cae fuera del cono, la órbita queda a un lado.'}`; }));
+  init(); REDRAW.cono=draw; REDRAW.conoResize=()=>{ render(); };
+})();
+
+/* ---------- 4 · Azimut ---------- */
+(function(){
+  const P=new Plot($('c-phi'), {xlab:'λ / T_θ', ylab:'φ − φ₀', padL:44}), S=new Plot($('c-step'), {xlab:'J / 𝒥', ylab:'Δφ por período', padL:50});
+  function vals(){ const K=+$('a-K').value, q=+$('a-q').value, Jc=Math.sqrt(K*K+q*q*D.Qm*D.Qm); return {K, q, J:+$('a-J').value*Jc, Jc}; }
+  function dphiPeriod(K,J,q){ const p=poincare(K,J,q), T=2*PI/p.Jc; return quadPieces(l=>dphidlam(l,K,J,q), 0, T, 24); }
+  function draw(){
+    const {K,q,J,Jc}=vals(), p=poincare(K,J,q), T=2*PI/p.Jc;
+    const N=600, xs=[], yc=[], yr=[]; for(let i=0;i<=N;i++){ const l=3*T*i/N; xs.push(l/T); yc.push(phiClosed(l,K,J,q).phi); yr.push(phiClosed(l,K,J,q,D.Qm,false).phi); }
+    // cuadratura acumulada (Gauss–Legendre por tramos)
+    const qx=[], qy=[]; let acc=0; const M=24; for(let k=0;k<=M;k++){ if(k>0) acc+=quadAB(l=>dphidlam(l,K,J,q), 3*T*(k-1)/M, 3*T*k/M, GL48); qx.push(3*k/M); qy.push(acc); }
+    const lo=Math.min(...yc, ...yr, -1), hi=Math.max(...yc, ...yr, 1);
+    const tks=[]; for(let k=Math.ceil(lo/(2*PI)); k<=Math.floor(hi/(2*PI)); k++) tks.push(2*PI*k);
+    P.begin([0,3],[lo-0.5, hi+0.5], {yticks:tks, yfmt:v=>{ const k=Math.round(v/(2*PI)); return k===0?'0':(k<0?'−':'')+(Math.abs(k)===1?'2π':(2*Math.abs(k))+'π'); }});
+    for(let k=1;k<3;k++) P.vline(k, tok('rule'), {dash:[]});
+    P.line(xs, yr, tok('mid'), {w:1.2, dash:[4,3]});
+    P.line(xs, yc, tok('s1'));
+    P.dots(qx, qy, tok('s2'), {r:3.8});
+    P.legend([{t:'forma cerrada (6.14), rama continua', c:tok('s1')},{t:'cuadratura de dφ/dλ (6.1)', c:tok('s2'), dot:true},{t:'arctan(tan ψ/2) sin continuar', c:tok('mid'), dash:[4,3]}], J>=0?'tl':'bl');
+    // escalón
+    S.begin([-1,1],[-7.5,7.5], {yticks:[-2*PI,0,2*PI], yfmt:v=>v===0?'0':v>0?'2π':'−2π'});
+    const qc=q*D.Qm/Jc;
+    S.line([-1,-Math.abs(qc),-Math.abs(qc),Math.abs(qc),Math.abs(qc),1],[-2*PI,-2*PI,0,0,2*PI,2*PI], tok('s1'));
+    const fr=[], nv=[]; for(let k=-9;k<=9;k++){ const f=k/10; fr.push(f); nv.push(dphiPeriod(K,f*Jc,q)); }
+    S.dots(fr, nv, tok('s2'), {r:3.4});
+    S.vline(J/Jc, tok('ink'), {dash:[2,2]});
+    S.label(-0.97, 4.2, `escalones en J = ±qQₘ (±${Math.abs(qc).toFixed(2)}𝒥)`, {px:false, color:tok('ink2')});
+    const dP=dphiPeriod(K,J,q), pred=PI*(Math.sign(J+q*D.Qm)+Math.sign(J-q*D.Qm)), cl=phiClosed(T,K,J,q).phi;
+    const fc=phiClosed(0.1,K,J,q); const rad=(Jc*Jc+q*D.Qm*J)**2-K*K*(Jc*Jc-J*J);
+    let errC=0; for(let i=0;i<qx.length;i++) errC=Math.max(errC, Math.abs(phiClosed(qx[i]*T,K,J,q).phi-qy[i]));
+    let html=kv('coef. de arctan 1: (J + qQₘ)/(𝒥√(α₋² − 𝒜²))', f4(fc.c1))+kv('coef. de arctan 2: (J − qQₘ)/(𝒥√(α₊² − 𝒜²))', f4(fc.c2))
+      +kv('Δφ por período: cerrada · cuadratura', `${f4(cl)} · ${f4(dP)}`)+kv('⟨dφ/dλ⟩ = Δφ/T_θ', f4(dP/T));
+    html+=verify('φ cerrada vs cuadratura en 3 períodos: máx |dif| =', errC, 1e-8);
+    html+=verify(`√radicando de 6.14 = 𝒥|J + qQₘ|: ${Math.sqrt(rad).toFixed(6)} vs ${(Jc*Math.abs(J+q*D.Qm)).toFixed(6)} →`, Math.abs(Math.sqrt(rad)-Jc*Math.abs(J+q*D.Qm)), 1e-9);
+    html+=verify(`Δφ cuadratura vs π[sgn(J+qQₘ)+sgn(J−qQₘ)] = ${(pred/PI).toFixed(0)}π:`, Math.abs(dP-pred), 1e-6);
+    $('r-phi').innerHTML=html;
+  }
+  function resetPred(){ $('a-pred').querySelector('.res').textContent=''; }
+  bindRange('a-J', v=>{ const K=+$('a-K').value, q=+$('a-q').value; return `${v.toFixed(2)} → ${(v*Math.sqrt(K*K+q*q*D.Qm*D.Qm)).toFixed(3)}`; }, ()=>{resetPred(); draw();});
+  bindRange('a-q', f2, ()=>{resetPred(); draw();}); bindRange('a-K', f2, ()=>{resetPred(); draw();});
+  $('a-pred').querySelectorAll('button').forEach(b=>b.addEventListener('click', ()=>{ const {K,q,J}=vals(), k=(Math.sign(J+q*D.Qm)+Math.sign(J-q*D.Qm))/2*2;
+    $('a-pred').querySelector('.res').textContent=`${+b.dataset.a===k?'Correcto.':'No.'} Con J = ${J.toFixed(3)} y qQₘ = ${(q*D.Qm).toFixed(3)} el avance es ${k===0?'0':k>0?'2π':'−2π'}: cada arctan aporta π·sgn(J ± qQₘ).`; }));
+  REDRAW.azimut=draw;
+})();
+
+/* ---------- 5 · Tiempo ---------- */
+(function(){
+  const P=new Plot($('c-dt'), {xlab:'r [M]', ylab:'dt/dλ', padL:52}), R=new Plot($('c-res'), {xlab:'', ylab:'Resᵢ', padL:52});
+  function draw(){
+    const E=+$('t-E').value, q=+$('t-q').value, [rm,rp,rpp]=horizonsNum(), rg=1/(3*D.g), S1=rm+rp+rpp, S2=rm*rp+rm*rpp+rp*rpp, S3=rm*rp*rpp;
+    const qQ=q*D.Qe, hz=[rm,rp,rpp];
+    const Dp=x=>(x-rp)*(rpp-x)+(x-rm)*(rpp-x)-(x-rm)*(x-rp);
+    const Res=hz.map(ri=>3*rg*ri**3*(E*ri-qQ)/Dp(ri));
+    const exact=r=>r*r*(E-qQ/r)/lapse(r), dec=r=>-3*rg*(E*r+E*S1-qQ)+Res.reduce((s,Ri,i)=>s+Ri/(r-hz[i]),0);
+    P.begin([0,25],[-1e4,1e4],{ymode:'symlog', lt:10});
+    const xs=[], ys=[]; for(let i=0;i<=1500;i++){ const r=0.05+24.95*i/1500; xs.push(r); ys.push(Math.abs(lapse(r))<1e-3?NaN:exact(r)); }
+    P.line(xs, ys, tok('s1'));
+    const ds=[0.1,0.2,0.3,0.5,0.8,1.1,1.4,1.65,2.0,2.5,3.5,5,7,9,11,13,15,16.5,17.4,18.4,20,22,24.5];
+    P.dots(ds, ds.map(dec), tok('s2'), {r:3.6});
+    hz.forEach((h,i)=>P.vline(h, tok('ink3'), {label:['r₋','r₊','r₊₊'][i], ly:-3000}));
+    P.legend([{t:'r²(E − qQₑ/r)/B(r)  (6.15)', c:tok('s1')},{t:'Q(r) + Σ Resᵢ/(r − rᵢ)  (6.39)', c:tok('s2'), dot:true}],'tl');
+    // barras de residuos (eje symlog)
+    const mx=Math.max(...Res.map(Math.abs))*3;
+    R.begin([-0.5,2.5],[-Math.max(mx,10), Math.max(mx,10)],{ymode:'symlog', lt:1, xticks:[0,1,2], xfmt:v=>['Res₋','Res₊','Res₊₊'][v]});
+    R.hline(0, tok('ink3'));
+    R.clip(c=>{ Res.forEach((v,i)=>{ const X=R.X(i), y0=R.Y(0), y1=R.Y(v); c.fillStyle=v<0?tok('neg'):tok('pos'); c.fillRect(X-16, Math.min(y0,y1), 32, Math.abs(y1-y0)); R.hits.push({X, Y:(y0+y1)/2, payload:i}); R.hits.push({X, Y:y1, payload:i}); }); });
+    Res.forEach((v,i)=>R.label(i, v>0? v*1.6 : v*1.6, sci(v), {align:'center', font:FONT_TICK}));
+    R.onHit = i => { if(i==null) return; const ri=hz[i], nm=['r₋','r₊','r₊₊'][i];
+      $('t-dec').textContent=`Res(${nm}) = 3r_γ·rᵢ³(E·rᵢ − qQₑ)/D′(rᵢ) = 3·${rg.toFixed(4)}·${ri.toFixed(5)}³·(${E}·${ri.toFixed(5)} − ${qQ.toFixed(3)})/${Dp(ri).toExponential(5)} = ${sci(Res[i])}`; };
+    const sums=[0,1,2,3,4].map(k=>hz.reduce((s,ri)=>s+ri**k/Dp(ri),0)), expct=[0,0,-1,-S1,-S1*S1+S2];
+    const idErr=Math.max(...sums.map((s,k)=>Math.abs(s-expct[k])/(1+Math.abs(expct[k]))));
+    const pts=[0.2,1.0,5.0,10.0,20.0], decErr=Math.max(...pts.map(r=>Math.abs(dec(r)/exact(r)-1)));
+    let html=kv('S₁, S₂, S₃ (6.20)', `${f4(S1)}, ${f4(S2)}, ${f4(S3)}`)+kv('cociente Q(r) = αr + β (6.27–6.28)', `α = ${f3(-3*rg*E)}, β = ${f3(3*rg*(qQ-E*S1))}`)
+      +kv('Σ rᵢ²/D′(rᵢ) (esp. −1)', sums[2].toFixed(10))+kv('Σ rᵢ⁴/D′(rᵢ) (esp. −S₁² + S₂)', `${sums[4].toFixed(6)} · ${expct[4].toFixed(6)}`);
+    html+=verify('identidades Σ rᵢᵏ/D′(rᵢ), k = 0…4 (6.21–6.23): máx error relativo =', idErr, 1e-10);
+    html+=verify('N/D vs cociente + residuos en r = 0.2, 1, 5, 10, 20: máx |rel. dif.| =', decErr, 1e-10);
+    html+=chips([[`signo de dt/dλ se invierte en r₋ < r < r₊ (B < 0)`, null]]);
+    html+='<div class="decomp" id="t-dec"></div>';
+    $('r-dt').innerHTML=html;
+  }
+  bindRange('t-E', f3, draw); bindRange('t-q', f2, draw); REDRAW.tiempo=draw;
+})();
+
+/* ---------- 6 · Caída radial K = 0 ---------- */
+(function(){
+  const P=new Plot($('c-p3'), {xlab:'r [M]', ylab:'𝒫₃(r)'}), L=new Plot($('c-loci'), {xlab:'E', ylab:'raíces r_k(E)'});
+  let lociCache={q:null};
+  function computeLoci(p){ const Es=[], R=[[],[],[]]; for(let i=0;i<=360;i++){ const E=0.05+1.75*i/360; Es.push(E); const rr=realRoots(P3c(E,p)); for(let k=0;k<3;k++) R[k].push(rr.length===3?rr[k]:(k===0&&rr.length===1?rr[0]:NaN)); }
+    const dE=E=>disc3(P3c(E,p)); const zeros=[]; for(let i=0;i<Es.length-1;i++) if(dE(Es[i])*dE(Es[i+1])<0) zeros.push(brent(dE,Es[i],Es[i+1],1e-13)); return {Es,R,zeros}; }
+  function draw(){
+    const E=+$('f-E').value, q=+$('f-q').value, p=Object.assign({},D,{q});
+    if(lociCache.q!==q){ lociCache=Object.assign(computeLoci(p),{q}); }
+    const co=P3c(E,p), rr=roots(co), rreal=rr.filter(z=>z.im===0).map(z=>z.re).sort((a,b)=>a-b), tr=P3trig(E,p);
+    const hn=horizonsNum();
+    P.begin([0,21],[-3,12]);
+    P.hline(0, tok('ink3'));
+    let st=null; for(let i=0;i<=600;i++){ const r=21*i/600, bad=polyval(co,r)<0; if(bad&&st===null) st=r; if((!bad||i===600)&&st!==null){ P.shadeX(st,r,tok('shade')); st=null; } }
+    P.fn(r=>polyval(co,r), 0, 21, tok('s1'), {n:600});
+    const pos=rreal.filter(r=>r>0); P.dots(pos, pos.map(()=>0), tok('s1'), {hit:pos.map(r=>({r}))});
+    hn.forEach((h,i)=>P.vline(h, tok('ink3'), {label:['r₋','r₊','r₊₊'][i], ly:11}));
+    P.onHit=h=>{ if(!h||!tr) { if(h) $('f-dec').textContent=`raíz ${h.r.toFixed(6)} (fuera del régimen Δ > 0: la forma 7.33 no aplica)`; return; } const k=[2,1,0][tr.indexOf(tr.reduce((b,v)=>Math.abs(v-h.r)<Math.abs(b-h.r)?v:b))];
+      $('f-dec').textContent=`r_k (7.33) con k = ${k}: 2√(Ξ/6)/(m²γ)·cos[⅓arccos(√6χ/9Ξ^{3/2}) − 2πk/3] − (E² − m²)/(3m²γ) = ${h.r.toFixed(9)}`; };
+    // lugares de raíces
+    const [E1,E2]=lociCache.zeros;
+    L.begin([0.05,1.8],[-26,20]);
+    if(E1&&E2) L.shadeX(E1,E2,tok('shade'));
+    L.hline(0, tok('ink3'));
+    for(let k=0;k<3;k++) L.line(lociCache.Es, lociCache.R[k], tok('s1'), {w:1.6});
+    L.vline(E, tok('s2'), {dash:[], w:1.5});
+    if(E1) L.vline(E1, tok('ink3'), {label:`E₁ = ${E1.toFixed(4)}`, ly:18}); if(E2) L.vline(E2, tok('ink3'), {label:`E₂ = ${E2.toFixed(4)}`, ly:14});
+    if(tr) L.dots([E,E,E], tr, tok('s2'), {r:3.8});
+    const Dl=disc3(co);
+    const sx=realRoots(sexticC(p)).filter(r=>r>hn[1]&&r<hn[2]);
+    const bar=argmax(r=>Vpm(r,0,1,p), hn[1]+1e-3, hn[2]-1e-3);
+    const rU=sx.reduce((b,v)=>Math.abs(v-bar.x)<Math.abs(b-bar.x)?v:b, sx[0]);
+    let html=kv('Δ del cúbico', sci(Dl))+kv('Raíces de 𝒫₃', rr.slice().sort((a,b)=>a.re-b.re).map(cfmt).join(' · '))
+      +kv('r_U (séxtica 7.35) · argmax V₊', bar.interior&&rU?`${f4(rU)} · ${f4(bar.x)}`:'—')+kv('E₁ = V₊(r_U) · E₂', `${E1?f4(E1):'—'} · ${E2?f4(E2):'—'}`);
+    if(tr) html+=verify('forma trigonométrica (7.33) vs raíces numéricas: máx |dif| =', Math.max(...tr.map((v,i)=>Math.abs(v-rreal[i]))), 1e-8);
+    else html+=`<div class="verify">Δ &lt; 0 o fuera de la rama: una sola raíz real, 7.33 no se aplica (rama correcta: cosh).</div>`;
+    if(bar.interior && rU) html+=verify('raíz de la séxtica vs máximo numérico de V₊ (K = 0): |dif| =', Math.abs(rU-bar.x), 1e-6);
+    const extra=sx.filter(r=>Math.abs(r-rU)>1e-4);
+    const regime = E1&&E<E1 ? 'E < E₁: tres raíces reales; ligada [r₁, r₂] + dispersión r > r₃' : E2&&E<E2 ? 'E₁ < E < E₂: una raíz real, caída directa' : 'E > E₂: raíces extra negativas, sin evento físico';
+    html+=chips([[regime, null], ...(extra.length?[[`raíz extra de la séxtica en r = ${extra.map(f4).join(', ')}: extremo de V₋`, null]]:[])]);
+    html+='<div class="decomp" id="f-dec"></div>';
+    $('r-p3').innerHTML=html;
+  }
+  bindRange('f-E', f3, draw); bindRange('f-q', f2, draw); REDRAW.caida=draw;
+})();
+
+/* ---------- 7 · Lauricella ---------- */
+(function(){
+  const P=new Plot($('c-lam'), {xlab:'r [M]', ylab:'λ(r) − λ(e₁)'}), O=new Plot($('c-orb'), {xlab:'r cos φ', ylab:'r sin φ', padL:44});
+  function draw(){
+    const E=+$('l-E').value, K=+$('l-K').value, br=$('l-br').value, co=P5c(E,K), rr=roots(co), hn=horizonsNum();
+    const real=rr.filter(z=>z.im===0).map(z=>z.re).sort((a,b)=>a-b), cp=rr.filter(z=>z.im!==0);
+    const bar=argmax(r=>Vpm(r,K,1), hn[1]+1e-3, hn[2]-1e-3);
+    const ok = bar.interior && E<bar.v && real.length>=3;
+    let html='';
+    if(!ok){ P.begin([0,18.5],[0,1]); O.begin([-19,19],[-19,19]);
+      $('r-lam').innerHTML=kv('E_U(K)', bar.interior?f4(bar.v):'—')+`<div class="verify">Con E ≥ E_U no hay punto de retorno: la órbita es de captura. Baja E por debajo de ${bar.interior?f4(bar.v):'la barrera'}.</div>`+chips([['rama con punto de retorno', false]]); return; }
+    const pos=real.filter(r=>r>0);
+    let e1, others, rA, rB;
+    if(br==='b'){ e1=pos[0]; rA=e1; rB=pos[1]; others=[cx(pos[1]), ...real.filter(r=>r!==pos[0]&&r!==pos[1]).map(r=>cx(r)), ...cp]; }
+    else { e1=pos[2]; rA=e1; rB=hn[2]-1e-3; others=real.filter(r=>r!==e1).map(r=>cx(r)).concat(cp); }
+    const restB=[...real.filter(r=>r!==pos[0]&&r!==pos[1]).map(r=>cx(r)),...cp];
+    const quadB=r=>{ const e2=pos[1], X=Math.asin(Math.sqrt(Math.min(1,(r-e1)/(e2-e1)))); return quadPieces(ch=>{ const rho=e1+(e2-e1)*Math.sin(ch)**2; return 2/Math.sqrt(-co[0]*restB.reduce((pr,e)=>cmul(pr,csub(cx(rho),e)),cx(1)).re); }, 0, X, 6); };
+    const Qd = br==='b' ? quadB : (r=>lambdaQuad(r,e1,co));
+    const xs=[], yq=[]; const n=90; for(let i=0;i<=n;i++){ const r=rA+(rB-rA)*(1-Math.cos(PI*i/n*0.999))/2; xs.push(r); yq.push(Qd(r)); }
+    const mk=[], yc=[]; for(let k=1;k<=12;k++){ const r=rA+(rB-rA)*(1-Math.cos(PI*k/12*0.985))/2; mk.push(r); yc.push(lambdaClosed(r,e1,others).val); }
+    const ymax=Math.max(...yq)*1.12;
+    P.begin([0,18.5],[0,ymax]);
+    hn.forEach((h,i)=>P.vline(h, tok('ink3'), {label:['r₋','r₊','r₊₊'][i], ly:ymax*0.06}));
+    P.line(xs, yq, tok('s1'));
+    P.dots(mk, yc, tok('s2'), {hit:mk.map((r,i)=>({r, i}))});
+    P.legend([{t:br==='b'?'cuadratura directa (ϱ = e₁ + (e₂ − e₁)sin²χ)':'cuadratura directa ∫dr/√𝒫₅', c:tok('s1')},{t:'2C(r)·F_D⁽⁴⁾ (7.57)', c:tok('s2'), dot:true}], br==='b'?'tl':'br');
+    P.onHit=h=>{ if(!h) return; const L=lambdaClosed(h.r,e1,others);
+      $('l-dec').textContent=`r = ${h.r.toFixed(4)}: x₂…x₅ = ${L.xs.map(cfmt).join(', ')} · F_D⁽⁴⁾ = ${cfmt(L.F)} · C(r) = ${cfmt(L.C)} · λ = 2·C·F_D = ${L.val.toFixed(10)}`; };
+    // órbita proyectada
+    const J=3, dco=polyder(co);
+    let pts=[];
+    if(br==='b'){ const half=quadAB(ch=>2/Math.sqrt(-co[0]*[...real.filter(r=>r!==pos[0]&&r!==pos[1]).map(r=>cx(r)),...cp].reduce((pr,e)=>cmul(pr,csub(cx(e1+(pos[1]-e1)*Math.sin(ch)**2),e)),cx(1)).re), 0, PI/2);
+      const sol=rk4((t,y)=>[y[1], 0.5*polyval(dco,y[0])], [e1,0], 0, 6*half, 3000);
+      pts=sol.map(([l,r])=>{ const ph=phiClosed(l,K,J,D.q).phi; return [r*Math.cos(ph), r*Math.sin(ph)]; });
+      html+=kv('período radial en λ', f4(2*half));
+    } else { const sol=rk4((t,y)=>[y[1], 0.5*polyval(dco,y[0])], [e1,0], 0, 1.5, 2500, y=>y[0]>hn[2]);
+      const one=sol.map(([l,r])=>[l,r]); const all=[...one.slice().reverse().map(([l,r])=>[-l,r]), ...one];
+      pts=all.map(([l,r])=>{ const ph=phiClosed(l,K,J,D.q).phi; return [r*Math.cos(ph), r*Math.sin(ph)]; }); }
+    O.begin([-19,19],[-19,19]);
+    O.clip(c=>{ hn.forEach(h=>{ c.strokeStyle=tok('ink3'); c.setLineDash([4,3]); c.lineWidth=1; c.beginPath(); c.ellipse(O.X(0),O.Y(0),O.X(h)-O.X(0),O.Y(0)-O.Y(h),0,0,2*PI); c.stroke(); }); c.setLineDash([]); });
+    O.line(pts.map(p=>p[0]), pts.map(p=>p[1]), br==='b'?tok('s1'):tok('s3'), {w:1.4});
+    O.label(0, hn[2]+0.6, 'r₊₊', {align:'center', color:tok('ink2')});
+    const err=Math.max(...mk.map((r,i)=>Math.abs(yc[i]-Qd(r))));
+    html=kv('Raíces e₁…e₅ de 𝒫₅', rr.slice().sort((a,b)=>a.re-b.re).map(cfmt).join(' · '))+kv('e₁ (punto de retorno)', f4(e1))+kv('E_U(K) · E', `${f4(bar.v)} · ${f3(E)}`)+html;
+    html+=verify('F_D⁽⁴⁾ (7.57) vs cuadratura en 12 radios: máx |dif| =', err, 1e-8);
+    html+=chips([[br==='b'?'ligada: oscila entre e₁ y e₂ cruzando r₊ (y r₋)':'dispersión: viene de r₊₊, rebota en e₁', null], ['2 raíces complejas en 𝒫₅ (aritmética compleja)', cp.length===2?true:null]]);
+    html+='<div class="decomp" id="l-dec"></div>';
+    $('r-lam').innerHTML=html;
+  }
+  bindRange('l-E', f3, draw); bindRange('l-K', f2, draw); $('l-br').addEventListener('change', draw); REDRAW.lauricella=draw;
+})();
+
+/* ---------- 8 · Precesión ---------- */
+(function(){
+  const P=new Plot($('c-veff8'), {xlab:'r [M]', ylab:'V₊', padL:54}), O=new Plot($('c-ros'), {xlab:'x', ylab:'y', padL:40});
+  function precDirect(r0, J, q, dE){ const E=V8(r0,J,q)+dE, R=r=>(E-q*C8.Q/r)**2-lapse(r,C8.M,C8.Q,C8.g)*(1+J*J/(r*r));
+    const br=dir=>{ let h=1e-4*r0, x=r0; while(R(x+dir*h)>0){ x+=dir*h; h*=1.3; } return [x, x+dir*h]; };
+    const a=br(-1), b=br(1), rp=brent(R,Math.min(...a),Math.max(...a)), ra=brent(R,Math.min(...b),Math.max(...b));
+    const rr=c=>0.5*(ra+rp)-0.5*(ra-rp)*Math.cos(c);
+    return {d: 2*quadPieces(c=>J/rr(c)**2*0.5*(ra-rp)*Math.sin(c)/Math.sqrt(Math.max(R(rr(c)),1e-300)), 0, PI, 16)-2*PI, rp, ra, E}; }
+  function draw(){
+    const J=+$('p-J').value, q=+$('p-q').value, dE=Math.pow(10,+$('p-e').value);
+    const co=circular8(J,q), info=co.map(r=>({r, E:V8(r,J,q), st:Rpp8(r,V8(r,J,q),J,q)<0}));
+    const vs=[]; for(let r=2.5;r<=60;r+=0.1) vs.push(V8(r,J,q));
+    const lo=Math.min(...vs.filter(isFinite)), hi=Math.max(...vs.filter(isFinite));
+    P.begin([2.4,60],[Math.max(lo,0.9), Math.min(hi,1.0)+0.002]);
+    const un=info.filter(i=>!i.st).map(i=>i.r); if(un.length>=2) P.shadeX(un[0], un[un.length-1], tok('shade'));
+    P.fn(r=>V8(r,J,q), 2.4, 60, tok('s1'), {n:700});
+    P.dots(info.map(i=>i.r), info.map(i=>i.E), tok('neg'), {hollow:false});
+    info.forEach(i=>{ if(i.st) P.dots([i.r],[i.E],tok('pos'),{hollow:false, r:5}); P.label(i.r+1, i.E+(i.st?-0.0012:0.0012), `${i.r.toFixed(2)} ${i.st?'estable':'inestable'}`, {color:tok('ink2')}); });
+    const s=info.find(i=>i.st);
+    let html='';
+    if(!s){ O.begin([-1,1],[-1,1]); $('r-prec').innerHTML=kv('Órbitas circulares', co.map(f3).join(', ')||'ninguna')+`<div class="verify">No hay órbita circular estable para este J: sube J.</div>`+chips([['órbita circular estable', false]]); return; }
+    const r0=s.r, E0=s.E, R2=Rpp8(r0,E0,J,q), Omr=Math.sqrt(-R2/2)*lapse(r0,1,C8.Q,C8.g)/(E0-q*C8.Q/r0), Omp=J*lapse(r0,1,C8.Q,C8.g)/(r0*r0*(E0-q*C8.Q/r0));
+    const dform=2*PI*(J/(r0*r0*Math.sqrt(-R2/2))-1), dq=precDirect(r0,J,q,1e-5);
+    // roseta: integra (r, ṙ, φ) en τ y mide el avance entre periastros
+    const E=E0+dE, Rf=r=>(E-q*C8.Q/r)**2-lapse(r,C8.M,C8.Q,C8.g)*(1+J*J/(r*r)), dR=r=>(Rf(r+1e-6)-Rf(r-1e-6))/2e-6;
+    const pd=precDirect(r0,J,q,dE);
+    const Tr=2*PI/Math.sqrt(-R2/2), nper=7, steps=Math.round(nper*Tr/0.6);
+    const sol=rk4((t,y)=>[y[1], 0.5*dR(y[0]), J/(y[0]*y[0])], [pd.rp,0,0], 0, nper*Tr, steps);
+    const peri=[]; for(let i=1;i<sol.length;i++){ if(sol[i-1][2]<0 && sol[i][2]>=0){ const f=sol[i-1][2]/(sol[i-1][2]-sol[i][2]); peri.push(sol[i-1][3]+f*(sol[i][3]-sol[i-1][3])); } }
+    const meas = peri.length>=2 ? (peri[peri.length-1]-peri[0])/(peri.length-1)-2*PI : NaN;
+    const ext=pd.ra*1.08; O.begin([-ext,ext],[-ext,ext]);
+    O.line(sol.map(s=>s[1]*Math.cos(s[3])), sol.map(s=>s[1]*Math.sin(s[3])), tok('s1'), {w:1.2});
+    const pr=[0, ...peri].map(ph=>{ const r=pd.rp; return [r*Math.cos(ph), r*Math.sin(ph)]; });
+    O.dots(pr.map(p=>p[0]), pr.map(p=>p[1]), tok('s2'), {r:3.6});
+    html+=kv('r₀ estable · E₀ = V₊(r₀)', `${f4(r0)} · ${f4(E0)}`)+kv("R''(r₀) (8.5)", sci(R2))+kv('Ω_φ · Ω_r (8.4)', `${sci(Omp)} · ${sci(Omr)}`)
+      +kv('Δφ fórmula epicíclica (8.7)', f4(dform)+' rad')+kv(`Δφ medido en la roseta (δE = ${sci(dE)})`, isFinite(meas)?f4(meas)+' rad':'—')
+      +kv('Schwarzschild en r₀: exacta · 6πM/r₀', `${f4(2*PI*(1/Math.sqrt(1-6/r0)-1))} · ${f4(6*PI/r0)}`);
+    html+=verify(`cuadratura de una órbita con δE = 10⁻⁵ vs 8.7: ${f4(dq.d)} vs ${f4(dform)} → |rel. dif.| =`, Math.abs(dq.d/dform-1), 5e-3);
+    html+=chips([[`ventana de estabilidad: ${un.length>=2?`${f2(un[0])} < r₀ < ${f2(un[un.length-1])}`:'—'}`, null], ['la quintaesencia cierra la ventana por fuera', un.length>=2]]);
+    $('r-prec').innerHTML=html;
+  }
+  bindRange('p-J', f2, draw); bindRange('p-q', f2, draw); bindRange('p-e', v=>'10^'+v.toFixed(1), draw); REDRAW.precesion=draw;
+})();
+
+/* ---------- 9 · Deflexión y fotones ---------- */
+(function(){
+  const P=new Plot($('c-defl'), {xlab:'b [M]', ylab:'δφ [rad]'}), O=new Plot($('c-traj'), {xlab:'x', ylab:'y', padL:40});
+  let cache={q:null};
+  function bcOf(q){ return brent(b=>Math.abs(resolventLambda(b,q).Lam)-1, 3.6, 7); }
+  function drawPhoton(mode){
+    const M=1, Q=0.8, g=0.05, K=10, hn=horizonsNum(M,Q,g);
+    const rU=realRoots([g,-2,6*M,-4*Q*Q])[1], EU2=K*K*lapse(rU,M,Q,g)/(rU*rU);
+    const P4=b=>[1,g*b*b,-b*b,2*M*b*b,-Q*Q*b*b];
+    const ode=(b, phi0, r0, dr0, phi1, n)=>{ const d=polyder(P4(b)); return rk4((t,y)=>[y[1], polyval(d,y[0])/(2*b*b)], [r0,dr0], phi0, phi1, n); };
+    let curve=[], check=[], lim=6, err=0, txt='';
+    if(mode==='ofk'||mode==='osk'){ const b=K/Math.sqrt(2.4), [r4,rf,rF,rD]=realRoots(P4(b));
+      const k2=(rD-r4)*(rF-rf)/((rF-r4)*(rD-rf)), kap=Math.sqrt((rD-rf)*(rF-r4))/(2*b);
+      if(mode==='ofk'){ const Lam=(rD-r4)/(rF-r4), pinf=ellF(Math.asin(Math.sqrt(1/Lam)),k2)/kap, r=ph=>{ const s=jacobi(kap*ph,k2).sn; return (rD-rF*Lam*s*s)/(1-Lam*s*s); };
+        for(let i=-400;i<=400;i++){ const ph=pinf*0.985*i/400, rr=r(ph); if(rr<22) curve.push([rr*Math.cos(ph), rr*Math.sin(ph)]); else curve.push([NaN,NaN]); }
+        const sol=ode(b,0,rD,0,pinf*0.9,1200); for(let i=0;i<sol.length;i+=100){ const [ph,rr]=sol[i]; check.push([rr*Math.cos(ph), rr*Math.sin(ph)]); err=Math.max(err, Math.abs(rr-r(ph))/rr); }
+        lim=22; txt=`OFK (A.68), b = ${b.toFixed(4)}: r(φ) = (r_D − r_F Λ sn²κφ)/(1 − Λ sn²κφ); ángulo de lente (A.73) = ${(2/kap*ellF(Math.asin(Math.sqrt(1/Lam)),k2)-PI).toFixed(6)} rad`; }
+      else { const Lt=(rF-rf)/(rD-rf), Kk=ellK(k2)/kap, r=ph=>{ const s=jacobi(kap*ph,k2).sn; return (rF-rD*Lt*s*s)/(1-Lt*s*s); };
+        for(let i=-400;i<=400;i++){ const ph=Kk*i/400, rr=r(ph); curve.push([rr*Math.cos(ph), rr*Math.sin(ph)]); }
+        const sol=ode(b,0,rF,0,Kk*0.95,1200); for(let i=0;i<sol.length;i+=100){ const [ph,rr]=sol[i]; check.push([rr*Math.cos(ph), rr*Math.sin(ph)]); err=Math.max(err, Math.abs(rr-r(ph))/rr); }
+        lim=3.2; txt=`OSK (A.74): de r_F = ${rF.toFixed(4)} a r_f = ${rf.toFixed(4)}, cruzando r₊`; } }
+    else if(mode==='crit'){ const b=K/Math.sqrt(EU2), rr4=realRoots(P4(b)), r4=rr4[0], rf=rr4[1];
+      const dt=2*rU-rf-r4, kt=Math.sqrt((rU-rf)*(rU-r4))/b, de=Math.acosh(dt/(rf-r4));
+      const rI=ph=>rU+2*(rU-rf)*(rU-r4)/((rf-r4)*Math.cosh(kt*ph+de)-dt), rII=ph=>rU-2*(rU-rf)*(rU-r4)/((rf-r4)*Math.cosh(kt*ph)+dt);
+      for(let i=1;i<=900;i++){ const ph=9*i/900, a=rI(ph); curve.push(a<12?[a*Math.cos(ph), a*Math.sin(ph)]:[NaN,NaN]); } curve.push([NaN,NaN]);
+      for(let i=0;i<=900;i++){ const ph=9*i/900, a=rII(ph); curve.push([a*Math.cos(ph), a*Math.sin(ph)]); }
+      for(const fn of [rI,rII]){ const p0=0.5, h=1e-6, sol=ode(b,p0,fn(p0),(fn(p0+h)-fn(p0-h))/(2*h),4,1400); for(let i=0;i<sol.length;i+=140){ const [ph,rr]=sol[i]; check.push([rr*Math.cos(ph), rr*Math.sin(ph)]); err=Math.max(err, Math.abs(rr-fn(ph))/rr); } }
+      lim=6; txt=`críticas (A.75–A.76): b_U = ${b.toFixed(4)}, ambas familias se enrollan en r_U = ${rU.toFixed(4)}`; }
+    else { const b=K/Math.sqrt(3.2), z=roots(P4(b)), re=z.filter(v=>v.im===0).map(v=>v.re).sort((a,c)=>a-c), cp=z.filter(v=>v.im!==0), r4=re[0], rf=re[1];
+      const mid=cmul(cadd(cp[0],cp[1]),cx(0.5)), hd=cmul(csub(cp[0],cp[1]),cx(0.5)), hd2=cmul(hd,hd);
+      const A=Math.sqrt((rf-mid.re)**2-hd2.re), B=Math.sqrt((r4-mid.re)**2-hd2.re), kb=Math.sqrt(A*B)/b, m2=((A+B)**2-(rf-r4)**2)/(4*A*B);
+      const r=ph=>{ const cn=jacobi(kb*ph,m2).cn; return (A*r4-B*rf-(A*r4+B*rf)*cn)/(A-B-(A+B)*cn); };
+      let end=12; for(let i=0;i<=3000;i++){ const ph=12*i/3000, rr=r(ph); if(rr<0||rr>20){ end=ph; break; } }
+      for(const sg of [1,-1]){ for(let i=0;i<=900;i++){ const ph=end*0.999*i/900, rr=r(ph); curve.push([rr*Math.cos(sg*ph), rr*Math.sin(sg*ph)]); } curve.push([NaN,NaN]); }
+      const p0=end*0.2, h=1e-6, sol=ode(b,p0,r(p0),(r(p0+h)-r(p0-h))/(2*h),end*0.8,1400); for(let i=0;i<sol.length;i+=140){ const [ph,rr]=sol[i]; check.push([rr*Math.cos(ph), rr*Math.sin(ph)]); err=Math.max(err, Math.abs(rr-r(ph))/rr); }
+      lim=12; txt=`captura (A.78), E² = 3.2 > E_U² = ${EU2.toFixed(4)}: par complejo r_D = r_F*`; }
+    O.begin([-lim,lim],[-lim,lim]);
+    O.clip(c=>{ c.fillStyle=tok('shade'); c.beginPath(); c.ellipse(O.X(0),O.Y(0),O.X(hn[1])-O.X(0),O.Y(0)-O.Y(hn[1]),0,0,2*PI); c.fill();
+      [hn[0],hn[1]].forEach(h=>{ c.strokeStyle=tok('ink3'); c.setLineDash([4,3]); c.beginPath(); c.ellipse(O.X(0),O.Y(0),O.X(h)-O.X(0),O.Y(0)-O.Y(h),0,0,2*PI); c.stroke(); });
+      c.strokeStyle=tok('neg'); c.setLineDash([1,3]); c.beginPath(); c.ellipse(O.X(0),O.Y(0),O.X(rU)-O.X(0),O.Y(0)-O.Y(rU),0,0,2*PI); c.stroke(); c.setLineDash([]); });
+    O.line(curve.map(p=>p[0]), curve.map(p=>p[1]), tok('s1'), {w:1.6});
+    O.dots(check.map(p=>p[0]), check.map(p=>p[1]), tok('s2'), {r:3.4});
+    return {err, txt};
+  }
+  function drawDefl(b, q, cl, bc){
+    const co=P4defl(b,q), dco=polyder(co), hn=horizonsNum(1,C8.Q,C8.g), lim=25, pts=[];
+    if(cl){ const sol=rk4((t,y)=>[y[1], polyval(dco,y[0])/(2*b*b)], [cl.rD,0], 0, PI*1.5+cl.d, 3000, y=>y[0]>80);
+      const half=sol.map(([ph,r])=>[ph,r]); const all=[...half.slice().reverse().map(([ph,r])=>[-ph,r]), ...half];
+      all.forEach(([ph,r])=>pts.push([r*Math.cos(ph), r*Math.sin(ph)])); }
+    else { const sol=rk4((t,y)=>[-Math.sqrt(Math.max(polyval(co,y[0]),0))/b], [80], 0, 12, 4000, y=>y[0]<hn[0]+0.05);
+      sol.forEach(([ph,r])=>pts.push([r*Math.cos(ph), r*Math.sin(ph)])); }
+    O.begin([-lim,lim],[-lim,lim]);
+    O.clip(c=>{ c.fillStyle=tok('shade'); c.beginPath(); c.ellipse(O.X(0),O.Y(0),O.X(hn[1])-O.X(0),O.Y(0)-O.Y(hn[1]),0,0,2*PI); c.fill(); });
+    O.line([-lim,lim],[0,0], tok('rule'), {w:1});
+    O.line(pts.map(p=>p[0]), pts.map(p=>p[1]), tok('s1'), {w:1.6});
+    O.label(-lim*0.95, lim*0.9, cl?`δφ = ${cl.d.toFixed(4)} rad`:'b < b_c: captura', {color:tok('ink2')});
+  }
+  function draw(){
+    const b=+$('d-b').value, q=+$('d-q').value, mode=$('d-ph').value;
+    if(cache.q!==q){ const bc=bcOf(q), bs=[], ds=[]; for(let i=0;i<=160;i++){ const bb=bc+0.01+(25-bc-0.01)*Math.pow(i/160,1.6); const r=deflClosed(bb,q); bs.push(bb); ds.push(r?r.d:NaN); } cache={q, bc, bs, ds}; }
+    P.begin([3.5,25],[0,4]);
+    P.fn(x=>4/x, 4, 25, tok('ink'), {dash:[5,4], w:1.2});
+    P.line(cache.bs, cache.ds, tok('s1'));
+    P.vline(cache.bc, tok('neg'), {label:`b_c = ${cache.bc.toFixed(4)}`, ly:3.7, dash:[]});
+    const cl=b>cache.bc?deflClosed(b,q):null;
+    if(cl) P.dots([b],[cl.d], tok('s2'), {hollow:false, r:5});
+    P.legend([{t:`δφ (8.70), q = ${q.toFixed(2)}`, c:tok('s1')},{t:'4M/b (Einstein)', c:tok('ink'), dash:[5,4]}],'tr');
+    const RL=resolventLambda(b,q), rr=roots(P4defl(b,q)).slice().sort((x,y)=>y.re-x.re);
+    let html=kv('raíces de P₄', rr.map(cfmt).join(' · '))+kv('Λ (8.24) · rama', `${RL.Lam.toFixed(6)} · ${Math.abs(RL.Lam)<1?'cos (dispersión)':'cosh (captura)'}`);
+    if(cl){ const dq=deflQuad(b,q); html+=kv('δφ (8.70) · 4M/b', `${cl.d.toFixed(8)} · ${(4/b).toFixed(6)}`)+kv('sin²ψ · k² (8.67–8.68)', `${cl.s2.toFixed(6)} · ${cl.k2.toFixed(6)}`);
+      html+=verify('δφ 8.70 vs cuadratura independiente en u = 1/r (8.8): |dif| =', Math.abs(cl.d-dq), 1e-8); }
+    else html+=`<div class="verify">b ≤ b_c: P₄ no tiene punto de retorno exterior, el fotón es capturado.</div>`;
+    const Lc=resolventLambda(cache.bc,q).Lam; html+=verify(`en b_c: |Λ| − 1 =`, Math.abs(Math.abs(Lc)-1), 1e-9);
+    if(mode==='defl') drawDefl(b,q,cl,cache.bc);
+    else { const ph=drawPhoton(mode); html+=verify(`${ph.txt} · forma cerrada vs EDO b²r″ = P₄′/2: máx |rel. dif.| =`, ph.err, 1e-6); }
+    html+=chips([[q*C8.Q<0?'qQ < 0: Coulomb atractivo, más deflexión':q*C8.Q>0?'qQ > 0: repulsivo, menos deflexión':'q = 0: fotón neutro (Kiselev)', null], ['|Λ| = 1 ⇔ raíz doble de P₄', true]]);
+    $('r-defl').innerHTML=html;
+  }
+  bindRange('d-b', f2, draw); bindRange('d-q', f2, draw); $('d-ph').addEventListener('change', draw); REDRAW.deflexion=draw;
+})();
+
+/* ---------- navegación, recorrido, tema, redibujo ---------- */
+(function(){
+  const order=['horizontes','potencial','cono','azimut','tiempo','caida','lauricella','precesion','deflexion'];
+  const drawAll=()=>order.forEach(k=>{ try{ REDRAW[k](); }catch(e){ console.error(k, e); } });
+  document.querySelectorAll('#tour button').forEach(b=>b.addEventListener('click', ()=>{
+    document.querySelectorAll('#tour button').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true');
+    $('tourText').textContent=b.dataset.t; const s=$(b.dataset.go); s.scrollIntoView({block:'start'}); s.classList.add('flash'); setTimeout(()=>s.classList.remove('flash'),1400); }));
+  $('themeBtn').addEventListener('click', ()=>{ const root=document.documentElement, cur=root.getAttribute('data-theme');
+    const dark = cur ? cur==='dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; root.setAttribute('data-theme', dark?'light':'dark');
+    try{ localStorage.setItem('tema', dark?'light':'dark'); }catch(e){} drawAll(); });
+  try{ const t=localStorage.getItem('tema'); if(t) document.documentElement.setAttribute('data-theme', t); }catch(e){}
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawAll);
+  const links=[...document.querySelectorAll('#navlist a')];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.classList.toggle('on', a.getAttribute('href')==='#'+e.target.id)); } }), {rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('section.bench, section.errata').forEach(s=>io.observe(s));
+  let pending=new Set(), timer=null;
+  const ro=new ResizeObserver(es=>{ es.forEach(e=>pending.add(e.target.closest('section').id)); clearTimeout(timer); timer=setTimeout(()=>{ pending.forEach(id=>{ if(REDRAW[id]) REDRAW[id](); }); pending.clear(); }, 120); });
+  document.querySelectorAll('.inst').forEach(el=>ro.observe(el));
+  const go=()=>drawAll();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
+  go();
+})();
+
+</script>
+</body>
+</html>

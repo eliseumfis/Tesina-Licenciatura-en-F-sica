@@ -1,0 +1,311 @@
+*PREPARACIÓN DEL PÓSTER — PREGUNTAS Y RESPUESTAS*
+_Movimiento de partículas cargadas en un agujero negro diónico rodeado por quintaesencia_
+M. Jélvez · Universidad de Valparaíso
+
+━━━━━━━━━━━━━━━━━━
+*PITCH DE 30 SEGUNDOS*
+━━━━━━━━━━━━━━━━━━
+Estudio el movimiento de una partícula masiva y con carga eléctrica alrededor de un agujero negro con carga eléctrica y magnética (diónico), inmerso en quintaesencia tipo Kiselev con w_q = −2/3. Separo Hamilton-Jacobi con una constante tipo Carter y obtengo cuatro ecuaciones desacopladas. La carga magnética hace que el momento angular no se conserve, pero sí el vector de Poincaré, que obliga a la partícula a moverse sobre un cono. Resuelvo θ y φ en forma cerrada, el radio con Weierstrass (K = 0) y con funciones de Lauricella (caso general), y aplico todo a la precesión del periastro y a la deflexión.
+
+━━━━━━━━━━━━━━━━━━
+*PITCH DE 2–3 MINUTOS (recorrido del póster)*
+━━━━━━━━━━━━━━━━━━
+1. *Geometría:* B(r) = 1 − 2M/r + Q²/r² − γr, con Q² = Qe² + Qm². Hasta tres horizontes (Cauchy r₋, eventos r₊, cosmológico r₊₊) en forma trigonométrica cerrada. Con los parámetros del póster: r₋ ≈ 0.397, r₊ ≈ 1.810, r₊₊ ≈ 17.792.
+2. *Dinámica:* acoplamiento mínimo qA_μ; HJ se separa con K. V±(r) = qQe/r ± √(B(m² + K²/r²)) no contiene el acoplamiento magnético directo.
+3. *Poincaré:* 𝒥 = L − qQm r̂ se conserva; la partícula vive sobre un cono de semiángulo θc = arccos(−qQm/𝒥). En tiempo de Mino θ es un oscilador armónico de período 2π/𝒥.
+4. *Radial:* (dr/dλ)² = P₅(r), polinomio de grado 5 → Lauricella F_D. Cuatro regímenes según E frente a E_U: ligada, dispersión, crítica y captura.
+5. *Observables:* precesión del periastro (la quintaesencia acota la ventana de órbitas estables) y deflexión ultrarrelativista (la atracción coulombiana la aumenta, la repulsión la reduce).
+6. *Cierre:* se recuperan los límites q → 0, γ → 0, Q → 0, Schwarzschild y m → 0, q → 0 (fotones, Villanueva et al. 2026).
+
+_Consejo:_ si te preguntan algo fuera de alcance (rotación, plasma, datos observacionales), dilo directo y conecta con lo que sí hiciste: "en esta tesina el objetivo fue la solución analítica completa; eso queda como trabajo futuro".
+
+━━━━━━━━━━━━━━━━━━
+*PREGUNTAS FÁCILES*
+━━━━━━━━━━━━━━━━━━
+
+*1. ¿De qué se trata tu trabajo, en una frase?*
+De cómo se mueve una partícula con masa y carga eléctrica alrededor de un agujero negro con carga eléctrica y magnética, rodeado de energía oscura, resolviendo las ecuaciones de movimiento de forma exacta (analítica), no solo numérica.
+
+*2. ¿Qué es un agujero negro "diónico"?*
+Uno cuya fuente porta a la vez carga eléctrica Qe y magnética Qm (un "dyón", término de Schwinger 1969). En la métrica solo entra Q² = Qe² + Qm²; por eso la gravedad sola no distingue eléctrica de magnética. Las distingue una partícula cargada, que se acopla distinto a cada una.
+
+*3. ¿Existen los monopolos magnéticos?*
+No se han observado. Se motivan teóricamente: Dirac (1931) mostró que un monopolo explicaría la cuantización de la carga, y Bronnikov (2001) que una carga magnética efectiva puede surgir sin singularidad en electrodinámica no lineal. En la tesina Qm es un parámetro; con Qm = 0 se recupera el caso eléctrico.
+
+*4. ¿Qué es la quintaesencia?*
+Un modelo de energía oscura como fluido con ecuación de estado negativa, −1 < w_q < −1/3. Kiselev (2003) lo acopló a agujeros negros como fluido anisótropo: aparece en B(r) un término −γ r^−(3w_q+1). Con w_q = −2/3 es simplemente −γr.
+
+*5. ¿Por qué w_q = −2/3?*
+Está en el rango de quintaesencia, da un término lineal −γr que deja la ecuación de horizontes cúbica (resoluble en cerrado) y el polinomio radial de grado 5, y es el valor de Benavides-Gallego et al. (2020) y Villanueva et al. (2026): los resultados se comparan directamente.
+
+*6. ¿Qué representa γ?*
+La intensidad de la quintaesencia (γ = −8πN_q/3w_q). Su densidad es ρ_q = γ/(4πr) (ec. 2.33), positiva si γ > 0. Con γ → 0 vuelve Reissner-Nordström diónico.
+
+*7. ¿Por qué estudiar agujeros negros cargados si los reales son casi neutros?*
+Se neutralizan rápido, es cierto (Cap. 1). Pero es un límite exactamente resoluble que muestra cómo la carga cambia órbitas, horizontes y estructura causal, y es un modelo de juguete para cargas cerca de objetos compactos con campos electromagnéticos (Pugliese et al. 2011, Olivares et al. 2011, Das et al. 2017).
+
+*8. ¿Qué es una "partícula de prueba"?*
+Una cuya masa y carga no modifican la métrica ni el campo del agujero negro: se mueve en un fondo fijo. Por eso no hay autofuerza ni radiación en el modelo.
+
+*9. ¿Qué significa "analítico" aquí?*
+Que θ(λ), φ(λ), t(r) y λ(r) quedan escritas con funciones conocidas (trigonométricas, Weierstrass, Lauricella F_D). La integración numérica se usó para verificar: en el póster la curva cerrada de θ(λ) coincide con los puntos numéricos.
+
+*10. ¿Cuántos horizontes tiene?*
+Hasta tres: r₋ (Cauchy, interior), r₊ (eventos, el "borde" del agujero negro) y r₊₊ (cosmológico, debido a la quintaesencia).
+
+*11. ¿Qué es el vector de Poincaré?*
+𝒥 = L − qQm r̂. L no se conserva porque el monopolo ejerce un torque, pero restando qQm r̂ (momento angular guardado en el campo) la suma sí se conserva. Viene del problema de Poincaré (1896) de una carga frente a un polo magnético (McDonald 2015).
+
+*12. ¿Qué es el "cono invariante"?*
+Como r̂·𝒥 = −qQm es constante, el ángulo entre la dirección de la partícula y 𝒥 es fijo: la partícula siempre está sobre un cono con vértice en el agujero negro y eje 𝒥. En el ejemplo del póster (q = −6.5, K = 7.75) el semiángulo es 61.8°.
+
+*13. ¿Qué es el tiempo de Mino?*
+dλ = dτ/r². No es un tiempo medible: es una reparametrización que separa θ de r, igual que en la literatura de Kerr.
+
+*14. ¿Qué son Weierstrass y Lauricella?*
+℘ de Weierstrass invierte integrales con raíz de un cúbico (caída radial, K = 0). F_D de Lauricella es una hipergeométrica de varias variables que evalúa la integral con raíz de un polinomio de grado 5 (Ap. B).
+
+*15. ¿Qué aporta tu trabajo?*
+Villanueva et al. (2026) resolvieron fotones (m = 0) en esta geometría. Yo lo extiendo a partículas masivas y cargadas, completando todas las partículas de prueba, y generalizo al caso diónico con quintaesencia a Pugliese (2011), Olivares (2011), Bini (2008) y Das (2017).
+
+━━━━━━━━━━━━━━━━━━
+*PREGUNTAS INTERMEDIAS: geometría, horizontes y potencial*
+━━━━━━━━━━━━━━━━━━
+
+*16. ¿Cómo obtienes B(r)?*
+De Einstein-Maxwell más quintaesencia (ec. 2.1): G_μν = 8π(T^EM + T^q) y ∇_μF^μν = 0. Ansatz estático y esférico con g_tt g_rr = −1 y B = 1 − 2m(r)/r. G^t_t da una ecuación de primer orden para m(r): lo electromagnético aporta Q²/r² y Kiselev −γ/r^(3w_q+1). Con w_q = −2/3: B = 1 − 2M/r + Q²/r² − γr (ec. 2.32).
+
+*17. ¿Por qué no hay una acción explícita para la quintaesencia?*
+Siguiendo a Kiselev (2003), se modela por su tensor energía-momento fenomenológico. Basta para resolver Einstein y es lo estándar en Nam (2018), Benavides-Gallego (2020) y Khan (2021).
+
+*18. ¿Por qué el fluido es anisótropo?*
+g_tt g_rr = −1 obliga a T^t_t = T^r_r, o sea p_r = −ρ_q. Con (p_r + 2p_θ)/3 = w_q ρ_q sale p_θ = (1 + 3w_q)ρ_q/2. Para w_q = −2/3: ρ_q = γ/(4πr), p_r = −ρ_q, p_θ = −ρ_q/2.
+
+*19. ¿Por qué B(r) no tiende a 1 en infinito?*
+Porque −γr domina a grandes r: no es asintóticamente plano. La masa acumulada crece sin cota (m_q = γr²/2, Fig. 2.1). Por eso existe r₊₊ y la región estática es r₊ < r < r₊₊.
+
+*20. ¿Cómo calculas los horizontes en cerrado?*
+B = 0 es el cúbico γr³ − r² + 2Mr − Q² = 0. Con r_γ = 1/(3γ): R₊₊ = 1 + 2χ cos Ξ₀, R± = 1 ± √3 χ sin Ξ₀ − χ cos Ξ₀, χ = √(1 − 2M/r_γ), Ξ₀ = (1/3) arccos[(r_γ² − 3Mr_γ + 3Q²/2)/(r_γ²χ³)] (Cárdenas 2021, Villanueva 2026).
+
+*21. ¿Qué son los casos extremos y el punto triple?*
+Cuando dos horizontes coinciden. r₊ = r₊₊ sobre γ₂(Q) = 2[9MQ² − 8M³ + (4M² − 3Q²)^(3/2)]/(27Q⁴). Todo termina en el punto triple Q₁ = 2√3M/3 ≈ 1.155M, γ₁ = 1/(6M), donde r₋ = r₊ = r₊₊ = 2M.
+
+*22. ¿Qué pasa fuera de la región con tres horizontes?*
+Se funden dos horizontes y se pierde el agujero negro con región estática (puede quedar una singularidad desnuda). Con Q = 0.8 eso ocurre en γ ≈ 0.137; con γ = 0.05, en Q ≈ 1.028.
+
+*23. ¿Qué potencial electromagnético usas?*
+A = −(Qe/r)dt − Qm cosθ dφ: campo eléctrico radial Qe/r² y magnético radial Qm/r² (monopolo). Ambos aportan Q² al tensor energía-momento.
+
+*24. ¿Cómo separas Hamilton-Jacobi?*
+S = −Et + Jφ + S_r(r) + S_θ(θ) y g^μν(∂S − qA)(∂S − qA) = −m². Radial y angular se igualan a la misma constante K² (tipo Carter, 1968). E y J salen de que t y φ son cíclicas.
+
+*25. ¿Cuáles son las cuatro ecuaciones?*
+• Radial: ṙ² = (E − qQe/r)² − B(m² + K²/r²)
+• Polar: r⁴θ̇² = Θ(θ) = K² − (J + qQm cosθ)²/sin²θ
+• Azimutal: r²φ̇ = (J + qQm cosθ)/sin²θ
+• Temporal: ṫ = (E − qQe/r)/B
+Euler-Lagrange da exactamente las mismas.
+
+*26. ¿Qué son V₊ y V₋?*
+ṙ² = (E − V₊)(E − V₋). El movimiento físico fuera del horizonte requiere E ≥ V₊. V₋ es la rama de energía negativa. En los horizontes V₊ = V₋ = qQe/r.
+
+*27. ¿Qué muestra la figura del potencial?*
+Con K = 4: barrera en r_U ≈ 3.0012, E_U ≈ 0.9207 (órbita circular inestable). E = 1.02 captura; E = 0.85 da dispersión o rebote con retornos en 2.31 y 4.66; E = E_U es crítica.
+
+*28. ¿Por qué V₊ cae cerca de r₊₊?*
+Porque B → 0 en r₊₊: queda solo qQe/r₊₊, pequeño. La quintaesencia "tira" hacia afuera.
+
+━━━━━━━━━━━━━━━━━━
+*PREGUNTAS INTERMEDIAS-AVANZADAS: Poincaré, ángulo y regímenes*
+━━━━━━━━━━━━━━━━━━
+
+*29. ¿Por qué no se conserva L?*
+La fuerza de Lorentz del monopolo, q v × B con B = Qm r̂/r², produce un torque: dL/dτ = qQm dr̂/dτ. Como es una derivada total, 𝒥 = L − qQm r̂ es constante.
+
+*30. ¿Qué significa −qQm r̂?*
+El momento angular guardado en el campo combinado carga + monopolo. 𝒥 es el momento angular total partícula + campo, conservado por la simetría esférica.
+
+*31. Si L no se conserva, ¿por qué K sí?*
+Porque K = |L|: el torque cambia la dirección de L, no su módulo (L ⊥ dr̂/dτ). Por eso 𝒥² = K² + q²Qm².
+
+*32. ¿Cómo sale el semiángulo del cono?*
+r̂·𝒥 = r̂·L − qQm = −qQm (L ⊥ r̂). Entonces cos θc = −qQm/𝒥, o θc = π/2 + arctan(qQm/K). Con q = 0.5, Qm = 0.64, K = 4: 𝒥 = 4.013, θc = 94.57°.
+
+*33. ¿Por qué las curvas de nivel de θc son rectas?*
+θc depende solo de qQm/K. Si qQm > 0, θc > 90°; si qQm < 0, θc < 90°.
+
+*34. ¿Límites qQm → 0 y K → 0?*
+qQm → 0: θc → 90°, el cono se aplana y vuelve el movimiento plano. K → 0: el cono se cierra en una recta, movimiento radial.
+
+*35. ¿Por qué θ es un oscilador armónico?*
+Con ξ = cosθ: (dξ/dλ)² = K²(1 − ξ²) − (J + qQm ξ)², cuadrático en ξ con coeficiente −𝒥². Derivando: d²ξ/dλ² = −𝒥²ξ − JqQm. Solución: cosθ(λ) = −qQmJ/𝒥² + (K√(𝒥² − J²)/𝒥²) cos[𝒥(λ − λ₀)].
+
+*36. ¿Cuánto vale el período polar?*
+T_θ = 2π/𝒥 = 2π/√(K² + q²Qm²). Es isócrono porque la ecuación es lineal. Ojo: es en λ, no en τ ni t.
+
+*37. ¿Qué es la banda θ ∈ [53.0°, 136.2°]?*
+Los retornos polares para K = 4, J = 3, q = 0.5 (52.96° y 136.19°). Su punto medio es 94.57° = θc: oscila alrededor del cono.
+
+*38. ¿Qué condición deben cumplir las constantes?*
+J² ≤ 𝒥² = K² + q²Qm² (J es la proyección de 𝒥 sobre z). Si J = 𝒥, θ es constante.
+
+*39. ¿Cómo es φ(λ)?*
+φ − φ₀ = Σ± sgn(J ± qQm) arctan[√((α∓ ± 𝒜)/(α∓ ∓ 𝒜)) tan(ψ/2)], con ψ = 𝒥(λ − λ₀). El arctan se continúa de rama en cada vuelta. Avance por período: 2π si |J| > |qQm|, 0 si no.
+
+*40. ¿Y t(r)?*
+dt/dλ = r²(E − qQe/r)/B: parte polinomial más tres polos simples en r₋, r₊, r₊₊; cada término da una F_D^(4) o F_D^(5). Los polos hacen que t diverja logarítmicamente al cruzar un horizonte.
+
+*41. ¿De dónde sale P₅(r)?*
+r⁴ṙ²: P₅ = m²γr⁵ + (E² − m²)r⁴ + (2m²M + K²γ − 2EqQe)r³ − (m²Q² + K² − q²Qe²)r² + 2MK²r − K²Q². El grado 5 viene de −γr por m²r⁴.
+
+*42. ¿Cómo resuelves la integral hiperelíptica?*
+Con raíces e₁…e₅ y x_i = (r − e₁)/(e_i − e₁): λ(r) − λ(e₁) = [2/√(m²γ)] √((r − e₁)/∏(e_i − e₁)) F_D^(4)(1/2; 1/2,1/2,1/2,1/2; 3/2; x₂…x₅). Vale también con raíces complejas.
+
+*43. ¿Y con K = 0?*
+P₅ = r²·P₃(r): queda un cúbico y r(λ) es una ℘ de Weierstrass. Es la caída radial pura.
+
+*44. Explica los cuatro regímenes (K = 4, E_U ≈ 0.9207)*
+• I. Ligada (E = 0.8): r oscila entre 0.397 y 2.185, cruzando r₊.
+• II. Dispersión (E = 0.8): llega de afuera, rebota en r ≈ 5.678 y se aleja.
+• III. Crítica (E = E_U): se enrolla en r_U sin alcanzarlo en λ finito.
+• IV. Captura (E = 0.96): no hay retorno; cae.
+
+*45. ¿Por qué la órbita ligada es una roseta?*
+El avance de φ por período radial no es fracción racional de 2π: no se cierra y llena el anillo.
+
+*46. ¿Cómo verificaste?*
+(a) HJ vs Euler-Lagrange; (b) cada forma cerrada vs integración numérica; (c) límites q → 0, γ → 0, Q → 0, Schwarzschild y fotones (Ap. A).
+
+━━━━━━━━━━━━━━━━━━
+*PREGUNTAS DIFÍCILES: observables y validez*
+━━━━━━━━━━━━━━━━━━
+
+*47. ¿Órbita circular y estabilidad?*
+Con Qm = 0 (K = J): R(r₀) = 0, R′(r₀) = 0; estable si R″(r₀) < 0 (ec. 8.5).
+
+*48. ¿De dónde sale la precesión?*
+Frecuencias epicíclicas Ω_r y Ω_φ: Δφ = 2π(Ω_φ/Ω_r − 1) = 2π(J/(r₀²√(−R″(r₀)/2)) − 1). Válida a orden cuadrático en la excentricidad.
+
+*49. ¿Se recupera Schwarzschild?*
+Sí: Δφ = 2π(√(r₀/(r₀ − 6M)) − 1) ≈ 6πM/r₀ (Mercurio).
+
+*50. ¿"La quintaesencia acota la ventana de estabilidad"?*
+En Schwarzschild es estable todo r₀ > 6M. Con γ > 0 aparece un segundo radio inestable: para Q = 0.3, γ = 0.001, J = 3.6, q = 0 hay circulares en 4.45 (inestable), 9.16 (estable) y 36.92 (inestable). Solo hay estabilidad entre 4.45 y 36.92.
+
+*51. ¿Cuánto vale Δφ ahí?*
+5.2106 rad por período radial en r₀ ≈ 9.16. La integración directa coincide en ~0.03 %.
+
+*52. ¿Por qué en el Cap. 8 usas Q = 0.3 y γ = 0.001?*
+Con γ = 0.05 no hay órbitas circulares estables: hace falta γ pequeño para que exista el pozo. Es una elección física.
+
+*53. En la figura del cono, 2.893 vs 2.841 rad difieren ~2 %. ¿Error?*
+No: la fórmula epicíclica es exacta solo con excentricidad cero; la órbita dibujada tiene excentricidad finita.
+
+*54. ¿Precesión en el caso diónico?*
+Sobre el cono, midiendo φ alrededor de 𝒥: Δφ = 2π(𝒥/√(−P₅″(r₀)/2) − 1).
+
+*55. ¿Ecuación de deflexión?*
+Qm = 0, m → 0 con q fijo, u = 1/r, b = J/E: (du/dφ)² = −Q²u⁴ + 2Mu³ + (q²Q²/J² − 1)u² + (γ − 2EqQ/J²)u + 1/b². Con q = 0 es la fotónica de Kiselev.
+
+*56. ¿Cómo resuelves esa integral?*
+Ferrari-Cardano para P₄ (r_D > r_F > r_f > r₄) y elíptica de primera especie: δφ = 4b F(ψ,k)/√((r_D − r_f)(r_F − r₄)) − π.
+
+*57. ¿Se recupera 4M/b?*
+Sí. En campo débil r_D ≈ b − M, r_F ≈ 2M, r_f = 0, r₄ ≈ −b − M, sin²ψ ≈ 1/2 + 3M/2b (ψ → π/4). Al orden cero da 0 (recta) y a primer orden en M/b da exactamente 4M/b (Ap. A.4.2).
+
+*58. ¿Efecto de la carga en la deflexión?*
+Algunos por ciento: qQ < 0 (atracción) aumenta δφ, qQ > 0 la reduce. Con b = 6.5: δφ = 1.407, 1.344 y 1.285 rad para q = −0.15, 0, +0.15. Para b < b_C hay captura.
+
+*59. ¿m → 0 con q fijo? No existen partículas sin masa con carga.*
+Correcto: es el límite ultrarrelativista E ≫ m (por ejemplo rayos cósmicos muy energéticos).
+
+*60. Sin región plana, ¿qué son E, b y "venir del infinito"?*
+E es la constante del Killing ∂t, no la energía en infinito; la energía local es (E − qQe/r)/√B. Para la deflexión se toma u → 0 formalmente, como Villanueva (2026) y Cárdenas (2021): vale si b ≪ r₊₊.
+
+*61. ¿Condiciones de energía?*
+ρ = γ/(4πr), p_r = −ρ, p_θ = −ρ/2: se cumplen la débil y la nula; la fuerte no (ρ + p_r + 2p_θ = −ρ < 0), que es justo lo que da expansión acelerada.
+
+*62. ¿Relación con la cuantización de Dirac?*
+A_φ = −Qm cosθ tiene cuerda de Dirac (flujo 4πQm ≠ 0, Ap. C); es el promedio de las dos cartas de Wu & Yang (1975). Univocidad de la función de onda: qQm = nħc/2. Solo entra qQm, igual que en el cono.
+
+*63. ¿Tus valores respetan esa cuantización?*
+El tratamiento es clásico; para cargas macroscópicas n es enorme y qQm es prácticamente continuo.
+
+*64. ¿Parámetros realistas?*
+No pretenden serlo: están en unidades de M (q es carga específica, m = 1) y se eligen para que los efectos se vean. Lo importante es la solución analítica general.
+
+*65. ¿Qué desprecia el modelo?*
+Reacción sobre el fondo, radiación de la carga acelerada, rotación, plasma y efectos cuánticos (mismo marco que Pugliese y Olivares 2011).
+
+*66. Límites de consistencia*
+• q → 0: sin Coulomb, cono plano; geodésicas neutras en RN-Kiselev (Khan 2021).
+• γ → 0: RN diónico; coincide con Pugliese (2011).
+• Q → 0: Schwarzschild-quintaesencia (Cárdenas 2021).
+• Q = γ = q = 0: Schwarzschild, 4M/b y 6πM/r₀.
+• m → 0 y q → 0: P₅ → P₄, fotones de Villanueva (2026).
+
+*67. ¿Comparación con observaciones?*
+No se hizo. Conexiones naturales: frecuencias epicíclicas (discos, QPOs), precesión de estrellas en Sgr A* y la sombra. Trabajo futuro.
+
+━━━━━━━━━━━━━━━━━━
+*PREGUNTAS TRAMPA DEL JURADO*
+━━━━━━━━━━━━━━━━━━
+
+*68. "El póster dice que Qm no aparece en V±, pero Q² está en B(r)."*
+Tienes razón, la frase es abreviada. Qm entra gravitacionalmente vía Q² en B(r). Lo que no aparece en la radial es el acoplamiento directo qQm: la fuerza de Lorentz del monopolo vive solo en el sector angular.
+
+*69. "Con q = 0 una partícula neutra puede orbitar en cualquier plano."*
+Correcto. Con q = 0 la banda es |cosθ| ≤ √(1 − J²/K²): un plano inclinado. La curva roja usa K = J, que equivale a elegir el plano orbital como ecuatorial. Lo importante es que con q ≠ 0 el movimiento deja de ser plano.
+
+*70. "¿Cómo puede una órbita ligada cruzar el horizonte y volver?"*
+No vuelve a nuestro universo. Con E = 0.8, r oscila entre 0.397 y 2.185 cruzando r₊ = 1.810. En la extensión máxima de Reissner-Nordström entra por r₊, rebota cerca de r₋ y emerge por un horizonte blanco a otra región exterior. La periodicidad es en r y λ. Además el horizonte de Cauchy es inestable, cosa que no trato.
+
+*71. "¿K es una constante de Carter? Carter es para Kerr."*
+Se llama "tipo Carter" porque aparece como constante de separación de HJ. Aquí K² = |L|² y viene de los vectores de Killing de rotación; en Kerr viene de un tensor de Killing no trivial. La analogía es formal.
+
+*72. "¿𝒥 se conserva en relatividad general?"*
+Sí: métrica y campo son esféricamente simétricos (salvo transformación de norma), así que hay tres cargas de Noether de rotación: las componentes de 𝒥. Verificado numéricamente a precisión de máquina.
+
+*73. "El tiempo de Mino no es físico."*
+Sirve para desacoplar; luego se vuelve a lo físico con dτ = r²dλ y dt = r²(E − qQe/r)/B dλ. Es la misma estrategia que en Kerr.
+
+*74. "Kiselev no es fluido perfecto ni quintaesencia de campo escalar."*
+Cierto, y la tesina lo trata así: fluido anisótropo fenomenológico, con w_q como relación promediada. Se usa como modelo efectivo, igual que Nam, Benavides-Gallego, Khan y Cárdenas.
+
+*75. "¿Por qué Lauricella y no solo numérico?"*
+La forma cerrada muestra la dependencia en los parámetros, permite límites exactos, es más precisa (errores 10⁻¹³ a 10⁻²¹ vs cuadratura) y clasifica regímenes por las raíces de P₅.
+
+*76. "¿F_D vale con raíces complejas?"*
+Sí: con pares conjugados ∏(e_i − e₁) es real y el resultado también (verificado, Ap. B).
+
+*77. "¿P₅ con m = 0 da el P₄ de fotones?"*
+Solo si también q → 0; con q ≠ 0 sobreviven −2EqQe r³ + q²Qe² r². El límite fotónico es m → 0 y q → 0 juntos.
+
+*78. "¿Qué aporte es tuyo y qué de tus coautores?"*
+Prepáralo con tus palabras. Base: los fotones son de Villanueva et al. (2026); tu tesina es la extensión a partículas masivas y cargadas (derivaciones, soluciones cerradas, verificaciones y figuras).
+
+*79. "¿Villanueva et al. (2026) está publicado?"*
+Ten clara la respuesta (enviado, en preparación o arXiv).
+
+*80. "¿Qué harías después?"*
+Agujero negro rotante (Kerr-Newman con monopolo y Kiselev), otros w_q, radiación y autofuerza, sombra y lente fuerte con cargas, y conectar Ω_r y Ω_φ con QPOs.
+
+━━━━━━━━━━━━━━━━━━
+*BIBLIOGRAFÍA CLAVE*
+━━━━━━━━━━━━━━━━━━
+• *Quintaesencia:* Kiselev, Class. Quantum Grav. 20 (2003) 1187
+• *w_q = −2/3:* Benavides-Gallego et al., PRD 101 (2020) 044038
+• *Horizontes y pruebas clásicas:* Cárdenas, Fathi, Olivares, Villanueva, EPJC 81 (2021) 531
+• *Fotones, misma métrica:* Villanueva, Olivares, Pincheira, Jélvez (2026)
+• *Separación HJ:* Carter, Phys. Rev. 174 (1968) 1559
+• *Cargas en RN:* Pugliese, Quevedo, Ruffini, PRD 83 (2011) 104052
+• *Cargas en RN-(A)dS:* Olivares et al., MPLA 26 (2011) 2923
+• *Carga en reposo en RN:* Bini, Geralico, Ruffini, PRD 77 (2008) 064020
+• *Métrica de Jacobi:* Das, Sk, Ghosh (2017)
+• *Vector de Poincaré:* Poincaré (1896); McDonald (2015)
+• *Monopolo y cuantización:* Dirac (1931); Wu & Yang (1975); Schwinger (1969)
+• *Carga magnética regular:* Bronnikov, PRD 63 (2001) 044005
+• *Campo magnético externo:* Shaymatov (2021); Juraeva (2021); Majeed (2015, 2023)
+• *Cuerdas magnéticas:* González et al., PRD 98 (2018) 084040
+• *Integrales:* Gradshteyn & Ryzhik (2007)
+• *Textos base:* Chandrasekhar (1983); Misner, Thorne, Wheeler; Schutz (2009)

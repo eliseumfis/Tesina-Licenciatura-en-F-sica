@@ -1,0 +1,338 @@
+% =====================================================================
+%  Póster — Movimiento de partículas cargadas en un agujero negro
+%  diónico rodeado por quintaesencia
+%  M. Jélvez (en colaboración con J. R. Villanueva)
+%  Todas las figuras provienen de la versión final de la tesina
+%  (Tesina_Mauro_Jelvez_Oficial.pdf), recortadas en vectorial.
+%  Compilar con: LuaLaTeX (en Overleaf: Menu -> Compiler -> LuaLaTeX)
+%  Fuentes (todas OpenType, para que Illustrator las reconozca si están instaladas):
+%    texto: TeX Gyre Heros | matemáticas: Latin Modern Math | monoespaciada: Latin Modern Mono
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=841mm,paperheight=1189mm,margin=18mm,top=0mm]{geometry}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{anyfontsize}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.95]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.95]
+\setmonofont{lmmono10-regular.otf}
+\setmathfont{latinmodern-math.otf}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{tikz}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% ---------------- Colores ----------------
+\definecolor{azul}{HTML}{0B2A6F}
+\definecolor{naranja}{HTML}{D9892B}
+\definecolor{dorado}{HTML}{F2A900}
+\definecolor{fondo}{HTML}{FBF8F1}
+\definecolor{celeste}{HTML}{E4EEF0}
+\definecolor{verde}{HTML}{0E6B5C}
+
+% ---------------- Datos editables ----------------
+\newcommand{\contacto}{eliseo55fis@gmail.com}
+
+% ---------------- Estilos ----------------
+% Título de sección con subrayado naranjo
+\newcommand{\seccion}[1]{%
+  {\fontsize{36}{42}\selectfont\bfseries\color{azul}#1\par}%
+  \vspace{-4mm}{\color{naranja}\rule{0.38\linewidth}{2.2mm}}\par\vspace{2mm}}
+% Caja de sección (barra izquierda azul)
+\newtcolorbox{caja}[1][]{enhanced,colback=white,colframe=black!15,boxrule=0.6mm,
+  borderline west={5mm}{0mm}{azul},arc=0mm,left=10mm,right=8mm,top=4mm,bottom=4mm,#1}
+% Sub-caja destacada (fondo celeste, barra verde)
+\newtcolorbox{destacado}[1][]{enhanced,colback=celeste,colframe=celeste,boxrule=0mm,
+  borderline west={3.5mm}{0mm}{verde},arc=0mm,left=7mm,right=6mm,top=4mm,bottom=4mm,#1}
+% Ecuación enmarcada
+\newtcbox{\eqbox}{on line,colback=white,colframe=azul,boxrule=0.8mm,arc=3mm,
+  left=4mm,right=4mm,top=2mm,bottom=2mm}
+\newcommand{\subt}[1]{{\fontsize{25}{30}\selectfont\bfseries\color{azul}#1\par}\vspace{2mm}}
+\newcommand{\pie}[1]{\par\vspace{0.5mm}{\fontsize{16.5}{20}\selectfont\itshape\color{black!70}#1\par}}
+\newcommand{\fig}[2]{\includegraphics[#1]{figs_tesis/#2}}
+
+\begin{document}
+\fontsize{18}{21.5}\selectfont
+\thickmuskip=5mu plus 3mu minus 1mu
+
+% =====================================================================
+%  ENCABEZADO
+% =====================================================================
+\noindent\begin{tikzpicture}[remember picture,overlay]
+  \fill[azul] (current page.north west) rectangle ([yshift=-132mm]current page.north east);
+  \fill[dorado] ([yshift=-132mm]current page.north west) rectangle ([yshift=-137mm]current page.north east);
+  \node[anchor=west] at ([xshift=25mm,yshift=-66mm]current page.north west)
+       {\includegraphics[height=62mm]{logos/logo-000.png}};
+  \node[anchor=east] at ([xshift=-25mm,yshift=-66mm]current page.north east)
+       {\includegraphics[height=76mm]{logos/ifa_blanco.png}};
+  \node[text width=580mm,align=center] at ([yshift=-65mm]current page.north) {%
+    {\fontsize{56}{62}\selectfont\bfseries\color{white}\textsc{Movimiento de partículas cargadas\\[-2mm] en un agujero negro diónico\\[-2mm] rodeado por quintaesencia}\par}
+    \vspace{6mm}
+    {\fontsize{36}{42}\selectfont\color{dorado}M.\ Jélvez$^{1}$\color{white} \ en colaboración con \ J.\ R.\ Villanueva$^{1}$\par}
+    \vspace{5mm}
+    {\fontsize{24}{28}\selectfont\color{white}$^{1}$Instituto de Física y Astronomía, Universidad de Valparaíso, Gran Bretaña 1111, Valparaíso, Chile\par}};
+\end{tikzpicture}
+\vspace*{140mm}
+
+% =====================================================================
+%  RESUMEN
+% =====================================================================
+\begin{tcolorbox}[enhanced,colback=naranja!10,colframe=naranja,boxrule=1mm,arc=4mm,left=10mm,right=10mm,top=5mm,bottom=5mm]
+Estudio analítico completo del movimiento de una \textbf{partícula de prueba masiva y eléctricamente cargada} en el espacio-tiempo de Reissner--Nordström \textbf{diónico} (cargas $Q_e$ y $Q_m$) rodeado de \textbf{quintaesencia} con $w_q=-2/3$. La ecuación de Hamilton--Jacobi se separa mediante una constante tipo Carter, obteniendo cuatro ecuaciones de movimiento desacopladas. \textbf{Un vector conservado de Poincaré confina el movimiento angular a un cono invariante}; $\theta(\lambda)$ y $\varphi(\lambda)$ se obtienen en forma cerrada, y \textbf{el movimiento radial se resuelve mediante funciones de Weierstrass ($K=0$) y de Lauricella $F_D$ (caso general)}. Los resultados se aplican a la precesión del periastro y a la deflexión ultrarrelativista, y recuperan los límites $q\to0$, $\gamma\to0$, $Q\to0$ y $m\to0$.
+\end{tcolorbox}
+\vspace{3mm}
+
+% =====================================================================
+%  FILA 1: secciones 1 y 2
+% =====================================================================
+\noindent
+\begin{minipage}[t]{0.495\linewidth}
+\seccion{1.\ La solución de agujero negro}
+\begin{caja}[equal height group=f1]
+A partir de la acción de Einstein--Maxwell más un fluido de quintaesencia tipo Kiselev, la solución estática y esféricamente simétrica es (Ec.~2.32)
+\[
+ds^2=-B(r)\,dt^2+\frac{dr^2}{B(r)}+r^2\big(d\theta^2+\sin^2\theta\,d\varphi^2\big),\qquad
+A_\mu dx^\mu=-\frac{Q_e}{r}\,dt-Q_m\cos\theta\,d\varphi ,
+\]
+\[
+\eqbox{$\displaystyle B(r)=1-\frac{2M}{r}+\frac{Q^2}{r^2}-\gamma r=\frac{(r-r_-)(r-r_+)(r_{++}-r)}{3r_\gamma r^2}$},\qquad Q^2=Q_e^2+Q_m^2 .
+\]
+\vspace{-6mm}
+\begin{destacado}
+\subt{Los tres horizontes}
+Horizonte de Cauchy $r_-$, de eventos $r_+$ y cosmológico $r_{++}$. Con $r_\gamma\equiv1/3\gamma$ y $R_i\equiv r_i/r_\gamma$ (Ecs.~2.36--2.39):
+\[
+R_{++}=1+2\chi\cos\Xi_0,\qquad R_\pm=1\pm\sqrt3\,\chi\sin\Xi_0-\chi\cos\Xi_0,
+\]
+\[
+\chi=\sqrt{1-\frac{2M}{r_\gamma}},\qquad \Xi_0=\frac13\arccos\!\left[\frac{r_\gamma^2-3Mr_\gamma+3Q^2/2}{r_\gamma^2\chi^3}\right].
+\]
+Agujero negro extremo: $Q_1=2\sqrt3M/3,\ \gamma_1=1/6M$ da $r_-=r_+=r_{++}=2M$; y
+$\gamma_2=\frac{2}{27Q^4}\big[9MQ^2-8M^3+(4M^2-3Q^2)^{3/2}\big]$ da $r_+=r_{++}$ (Ecs.~2.41--2.43).
+\end{destacado}
+\vspace{2mm}
+\centering
+\begin{minipage}[c]{0.44\linewidth}\centering
+\fig{height=58mm}{fig2_3.pdf}
+\pie{$B(r)$ para $Q=0.8$ y $\gamma=0$ (punteada), $0.05$ (roja), $0.1$ (azul). (Fig.~2.3)}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.54\linewidth}\centering
+\fig{height=66mm}{horizontes_3d_pliegue.png}
+\pie{Horizontes $r_i(Q,\gamma)$ ($M=1$). Las hojas se funden en los casos extremos: $r_+=r_{++}$ sobre $\gamma_+(Q)$ (continua, Ec.~2.43), $r_-=r_+$ sobre $\gamma_-(Q)$ (discontinua); ambos pliegues terminan en el punto triple $(Q_1,\gamma_1)$, donde $r_-=r_+=r_{++}=2M$.}
+\end{minipage}
+\end{caja}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.495\linewidth}
+\seccion{2.\ Dinámica y potencial efectivo}
+\begin{caja}[equal height group=f1]
+\begin{minipage}[c]{0.53\linewidth}
+Con acoplamiento mínimo $\mathcal L=\tfrac12 g_{\mu\nu}\dot x^\mu\dot x^\nu+qA_\mu\dot x^\mu$, la ecuación de Hamilton--Jacobi se separa con $S=-Et+J\varphi+S_r(r)+S_\theta(\theta)$ y una constante tipo Carter $K$ (Ecs.~3.13--3.24):
+\[
+\dot r^2=\Big(E-\frac{qQ_e}{r}\Big)^2-B(r)\Big(m^2+\frac{K^2}{r^2}\Big)=\big[E-V_+\big]\big[E-V_-\big],
+\]
+\[
+\eqbox{$\displaystyle V_\pm(r)=\frac{qQ_e}{r}\pm\sqrt{B(r)\Big(m^2+\frac{K^2}{r^2}\Big)}$}
+\]
+$Q_m$ no aparece en $V_\pm$: la carga magnética sólo se acopla al sector angular. Euler--Lagrange reproduce las mismas cuatro ecuaciones.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.45\linewidth}\centering
+\fig{width=\linewidth}{fig3_1.pdf}
+\pie{$V_\pm(r)$ con $M=1$, $Q_e=0.48$, $Q_m=0.64$, $\gamma=0.05$, $m=1$, $q=0.5$, $K=4$. Barrera en $r_U\approx3.0012$ ($E_U\approx0.92$): órbita circular inestable. (Fig.~3.1)}
+\end{minipage}
+\vspace{2mm}
+\begin{destacado}
+\begin{minipage}[c]{0.55\linewidth}
+\subt{Potencial polar}
+\vspace{-3mm}
+\[
+\Theta(\theta)=r^4\dot\theta^2=K^2-\frac{\big(J+qQ_m\cos\theta\big)^2}{\sin^2\theta}
+\]
+Para $q=0$ sólo el plano ecuatorial es accesible; para $q\neq0$, $\Theta\geq0$ en una banda $\theta\in[53.0^\circ,136.2^\circ]$: movimiento fuera del plano (Poincaré 1896).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}\centering
+\fig{height=58mm}{fig3_2.pdf}
+\pie{$\Theta(\theta)$: $q=0.5$ (azul) vs.\ $q\to0$ (roja). (Fig.~3.2)}
+\end{minipage}
+\end{destacado}
+\end{caja}
+\end{minipage}
+
+\vspace{7mm}
+% =====================================================================
+%  FILA 2: sección 3 (ancho completo)
+% =====================================================================
+\seccion{3.\ Vector de Poincaré, cono invariante y movimiento angular}
+\begin{caja}
+\begin{minipage}[t]{0.33\linewidth}
+\vspace{0pt}
+El momento angular ordinario no se conserva: el monopolo ejerce un torque, $d\vec L/d\tau=qQ_m\,d\hat r/d\tau$. Se conserva el vector de Poincaré (Ecs.~4.16--4.23):
+\[
+\eqbox{$\vec{\mathcal J}=\vec L-qQ_m\,\hat r$},\qquad |\vec L|=K,\qquad \mathcal J=\sqrt{K^2+q^2Q_m^2},
+\]
+\[
+\eqbox{$\displaystyle\cos\theta_c=-\frac{qQ_m}{\mathcal J}$}
+\]
+La partícula se mueve sobre un cono de semiángulo $\theta_c$ alrededor de $\vec{\mathcal J}$. Con el tiempo de Mino $d\lambda=d\tau/r^2$, el sector polar es un oscilador armónico (Ec.~5.16):
+\[
+\theta(\lambda)=\arccos\!\left[-\frac{qQ_mJ}{\mathcal J^2}+\frac{K\sqrt{\mathcal J^2-J^2}}{\mathcal J^2}\cos\mathcal J(\lambda-\lambda_0)\right]
+\]
+y $\varphi(\lambda)$ se obtiene en forma cerrada (Ec.~6.12, $\psi=\mathcal J(\lambda-\lambda_0)$):
+\[
+\varphi(\lambda)-\varphi_0=\sum_\pm\frac{J\pm qQ_m}{\mathcal J\sqrt{\alpha_\mp^2-\mathcal A^2}}\arctan\!\left[\sqrt{\frac{\alpha_\mp\pm\mathcal A}{\alpha_\mp\mp\mathcal A}}\tan\frac{\psi}{2}\right].
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.65\linewidth}
+\vspace{0pt}\centering
+\begin{minipage}[t]{0.25\linewidth}\centering
+\fig{width=\linewidth}{fig4_1.pdf}
+\pie{Semiángulo $\theta_c$ vs.\ $q$ ($K=4$, $Q_m=0.64$); para $q\to0$, $\theta_c\to90^\circ$. (Fig.~4.1)}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\linewidth}\centering
+\fig{width=\linewidth}{fig4_2.pdf}
+\pie{Misma trayectoria en dos marcos: cono perfecto $\theta_c=94.57^\circ$ alrededor de $\vec{\mathcal J}$ (izq.) y nutación entre $52.93^\circ$ y $136.19^\circ$ desde el eje $z$ (der.). (Fig.~4.2)}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\linewidth}\centering
+\fig{width=\linewidth}{fig5_1.pdf}
+\pie{Trayectoria $(\theta,\varphi)$ sobre la esfera, nutando entre $\theta_1$ y $\theta_2$ mientras precesa en $\varphi$; $\theta(\lambda)$ nunca sale de $[\theta_2,\theta_1]$ ($K=4$, $J=3$, $q=0.5$). (Fig.~5.1)}
+\end{minipage}
+\end{minipage}
+\end{caja}
+
+\vspace{3mm}
+% =====================================================================
+%  FILA 3: sección 4 (ancho completo)
+% =====================================================================
+\seccion{4.\ Movimiento radial: el polinomio $\mathcal P_5(r)$ y sus cuatro regímenes}
+\begin{tcolorbox}[enhanced,colback=white,colframe=naranja,boxrule=1.2mm,arc=0mm,
+  borderline west={5mm}{0mm}{naranja},left=10mm,right=8mm,top=4mm,bottom=4mm]
+\begin{minipage}[c]{0.60\linewidth}
+En tiempo de Mino la ecuación radial es $(dr/d\lambda)^2=\mathcal P_5(r)$ (Ecs.~7.6--7.7):
+\[
+\mathcal P_5(r)=m^2\gamma r^5+(E^2-m^2)r^4+(2m^2M+K^2\gamma-2EqQ_e)r^3-(m^2Q^2+K^2-q^2Q_e^2)r^2+2MK^2r-K^2Q^2 .
+\]
+Con $e_1,\dots,e_5$ sus raíces y $x_i=(r-e_1)/(e_i-e_1)$, la solución exacta es (Ec.~7.57)
+\[
+\eqbox{$\displaystyle\lambda(r)-\lambda(e_1)=\frac{2}{\sqrt{m^2\gamma}}\sqrt{\frac{r-e_1}{\prod_{i=2}^{5}(e_i-e_1)}}\;F_D^{(4)}\!\Big(\tfrac12;\tfrac12,\tfrac12,\tfrac12,\tfrac12;\tfrac32;x_2,x_3,x_4,x_5\Big)$}
+\]
+Comparando $E$ con la altura de la barrera $E_U=V_+(r_U)$, el número de raíces reales de $\mathcal P_5$ en la zona física cambia y las órbitas se clasifican en cuatro regímenes. Proyectando con $\varphi(\lambda)$: $(x,y)=(r\cos\varphi,r\sin\varphi)$. En la caída radial pura ($K=0$) el polinomio se reduce a un cúbico $\mathcal P_3(r)$ y la trayectoria es literalmente una función $\wp$ de Weierstrass (Ec.~7.24).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\linewidth}\centering
+\fig{height=62mm}{fig7_3.pdf}
+\pie{Potencial generalizado ($K=4$): barrera en $r_U\approx3.0012$, $E_U\approx0.9207$; puntos de retorno $r_1\approx2.31$, $r_2\approx4.66$ para $E\approx0.85$. (Fig.~7.3)}
+\end{minipage}
+
+\vspace{3mm}
+\newcommand{\regimen}[4]{%
+\begin{minipage}[t]{0.242\linewidth}
+\begin{destacado}[equal height group=reg]
+\subt{#1}
+#2
+\par\vspace{2mm}{\centering\fig{height=62mm}{#3}\par}
+\pie{#4}
+\end{destacado}
+\end{minipage}}
+\noindent
+\regimen{I.\ Rebote / ligada}{$E<E_U$, rama interior. Órbita periódica entre las dos raíces menores de $\mathcal P_5$, atravesando $r_+$ en cada ciclo; su precesión cubre densamente la región accesible.}{fig7_5a.pdf}{$E=0.8$. (Fig.~7.5a)}\hfill
+\regimen{II.\ Dispersión (OFK)}{$E<E_U$, rama exterior. La partícula llega desde lejos, rebota en su único punto de retorno $r\approx5.678$ y vuelve a alejarse: órbita de primera especie.}{fig7_5b.pdf}{$E=0.8$. (Fig.~7.5b)}\hfill
+\regimen{III.\ Crítica}{$E=E_U$. Raíz doble en $r_U$ (órbita circular inestable): la trayectoria se enrolla asintóticamente en torno a $r_U$ sin alcanzarlo en $\lambda$ finito.}{fig7_5c.pdf}{$E=E_U\approx0.9207$. (Fig.~7.5c)}\hfill
+\regimen{IV.\ Captura}{$E>E_U$. $\mathcal P_5>0$ en toda la zona $r_+<r<r_{++}$: no hay punto de retorno y la partícula cruza de un horizonte a otro.}{fig7_5d.pdf}{$E=0.96$. (Fig.~7.5d)}
+
+\vspace{4mm}
+\pie{Parámetros: $M=1$, $Q=0.8$ ($Q_e=0.48$, $Q_m=0.64$), $\gamma=0.05$, $m=1$, $q=0.5$, $K=4$, $J=3$; $r_-\approx0.397$, $r_+\approx1.810$, $r_{++}\approx17.792$.}
+
+
+\end{tcolorbox}
+
+\vspace{3mm}
+% =====================================================================
+%  FILA 4: secciones 5, 6 y 7
+% =====================================================================
+\noindent
+\begin{minipage}[t]{0.325\linewidth}
+\seccion{5.\ Precesión del periastro}
+\begin{caja}[equal height group=f4]
+Con $Q_m=0$ el movimiento es ecuatorial ($K=J$) y $\dot r^2=\mathcal R(r)$. Una órbita circular exige $\mathcal R(r_0)=\mathcal R'(r_0)=0$ y es estable si $\mathcal R''(r_0)<0$. Frecuencias epicíclicas (Ec.~8.4):
+\[
+\Omega_\varphi=\frac{JB(r_0)}{r_0^2(E_0-qQ/r_0)},\quad \Omega_r=\frac{B(r_0)}{E_0-qQ/r_0}\sqrt{-\tfrac12\mathcal R''(r_0)}
+\]
+\[
+\eqbox{$\displaystyle\Delta\varphi=2\pi\Bigg(\frac{J}{r_0^2\sqrt{-\mathcal R''(r_0)/2}}-1\Bigg)$}
+\]
+\begin{minipage}[t]{0.49\linewidth}\centering
+\fig{width=\linewidth}{fig8_2.pdf}
+\pie{La quintaesencia acota la ventana de estabilidad por ambos lados ($4.45<r_0<36.92$), a diferencia de Schwarzschild. (Fig.~8.2)}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\fig{width=\linewidth}{fig8_3.pdf}
+\pie{$\Delta\varphi(r_0)$: fórmula cerrada (línea) vs.\ integración numérica (puntos); acuerdo $\sim0.03\%$. (Fig.~8.3)}
+\end{minipage}
+\end{caja}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.325\linewidth}
+\seccion{6.\ Deflexión ultrarrelativista}
+\begin{caja}[equal height group=f4]
+En el límite $m\to0$ con $q$ fijo, $u=1/r$ y $b=J/E$ (Ec.~8.8):
+\[
+\Big(\frac{du}{d\varphi}\Big)^2=-Q^2u^4+2Mu^3+\Big(\frac{q^2Q^2}{J^2}-1\Big)u^2+\Big(\gamma-\frac{2EqQ}{J^2}\Big)u+\frac1{b^2},
+\]
+que para $q=0$ es la ecuación fotónica de Kiselev. El cuártico $\mathcal P_4(r)$ se resuelve por Ferrari--Cardano ($r_D>r_F>r_f>r_4$) y (Ec.~8.70)
+\[
+\eqbox{$\displaystyle\delta\varphi=\frac{4b}{\sqrt{(r_D-r_f)(r_F-r_4)}}\,F(\psi,k)-\pi$}
+\]
+\begin{minipage}[t]{0.49\linewidth}\centering
+\fig{width=\linewidth}{fig8_4.pdf}
+\pie{$\delta\varphi(b)$ para $q\in\{-0.2,\dots,0.2\}$ ($b_C$ entre $5.035$ y $5.244$); la curva negra es $4M/b$ de Schwarzschild. (Fig.~8.4)}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\fig{width=\linewidth}{fig8_5.pdf}
+\pie{A igual $b$: $\delta\varphi(q{=}-0.15)>\delta\varphi(0)>\delta\varphi(+0.15)$. (Fig.~8.5)}
+\end{minipage}
+\end{caja}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.325\linewidth}
+\seccion{7.\ Conclusiones}
+\begin{caja}[equal height group=f4]
+\begin{enumerate}[leftmargin=12mm,itemsep=5mm,label=\textbf{\color{azul}\arabic*.}]
+\item La acción de Einstein--Maxwell con quintaesencia $w_q=-2/3$ da una función lapso con \textbf{hasta tres horizontes} $r_-<r_+<r_{++}$, escritos en forma trigonométrica cerrada.
+\item La ecuación de Hamilton--Jacobi se separa con una constante tipo Carter $K=|\vec L|$; Hamilton--Jacobi y Euler--Lagrange coinciden exactamente.
+\item El \textbf{vector de Poincaré} $\vec{\mathcal J}=\vec L-qQ_m\hat r$ confina el movimiento a un \textbf{cono invariante} $\cos\theta_c=-qQ_m/\mathcal J$; $\theta(\lambda)$ y $\varphi(\lambda)$ son exactas en tiempo de Mino.
+\item El movimiento radial se resuelve con \textbf{Weierstrass} ($K=0$) y con \textbf{Lauricella} $F_D^{(4)}$ (caso general), con cuatro regímenes según $E$ vs.\ $E_U$: ligada, dispersión, crítica y captura.
+\item La quintaesencia acota las órbitas estables a una ventana finita; la carga $q$ desplaza la precesión del periastro y la deflexión según el signo de $qQ$.
+\item Se recuperan todos los límites: $q\to0$ (partícula neutra), $\gamma\to0$ (RN diónico), $Q\to0$ (Schwarzschild--quintaesencia), Schwarzschild clásico y $m\to0$ (fotones, Villanueva et al.\ 2026).
+\end{enumerate}
+\end{caja}
+\end{minipage}
+
+\vspace{3mm}
+% =====================================================================
+%  PIE: referencias, agradecimientos, contacto
+% =====================================================================
+{\color{azul}\rule{\linewidth}{1mm}}\par
+\begin{minipage}[t]{0.66\linewidth}
+\fontsize{16.5}{20}\selectfont
+\textbf{Referencias.}
+V.~V.~Kiselev, \emph{Class.\ Quantum Grav.}\ \textbf{20} (2003) 1187 $\cdot$
+B.~Carter, \emph{Phys.\ Rev.}\ \textbf{174} (1968) 1559 $\cdot$
+H.~Poincaré, \emph{C.\ R.\ Acad.\ Sci.}\ \textbf{123} (1896) 530 $\cdot$
+M.~Olivares, J.~Saavedra, J.~R.~Villanueva, C.~Leiva, \emph{Mod.\ Phys.\ Lett.\ A} \textbf{26} (2011) 2923 $\cdot$
+D.~Pugliese, H.~Quevedo, R.~Ruffini, \emph{Phys.\ Rev.\ D} \textbf{83} (2011) 104052 $\cdot$
+D.~Bini, A.~Geralico, R.~Ruffini, \emph{Phys.\ Rev.\ D} \textbf{77} (2008) 064020 $\cdot$
+V.~H.~Cárdenas, M.~Fathi, M.~Olivares, J.~R.~Villanueva, \emph{Eur.\ Phys.\ J.\ C} \textbf{81} (2021) 531 $\cdot$
+P.~A.~González et al., \emph{Phys.\ Rev.\ D} \textbf{98} (2018) 084040 $\cdot$
+J.~R.~Villanueva et al.\ (2026).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\fontsize{16.5}{20}\selectfont
+\textbf{Agradecimientos.} J.~R.~Villanueva es parcialmente financiado por el Centro de Física Teórica de Valparaíso (CeFiTeV).\\[2mm]
+\textbf{Contacto:} \texttt{\contacto}
+\end{minipage}
+
+\end{document}
