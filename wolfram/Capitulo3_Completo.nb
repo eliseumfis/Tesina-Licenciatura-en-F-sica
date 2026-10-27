@@ -1,0 +1,378 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["Cap\:00edtulo 3 \:2014 Din\:00e1mica de part\:00edculas cargadas", "Title"],
+
+Cell["Cuaderno comentado \:00b7 Tesina \:00abMovimiento de part\:00edculas cargadas en un agujero negro di\:00f3nico rodeado por quintaesencia\:00bb \:00b7 Respaldo de las ecuaciones 3.1\:20133.40 y Figuras 3.1\:20133.2", "Subtitle"],
+
+Cell[TextData[{"Idea del cap\:00edtulo: una part\:00edcula de prueba de masa m y carga ", StyleBox["el\:00e9ctrica", FontWeight->"Bold"], " q se mueve en la geometr\:00eda del Cap\:00edtulo 2, donde el agujero negro tiene carga el\:00e9ctrica Q_e y magn\:00e9tica Q_m. Se obtienen sus ", StyleBox["cuatro ecuaciones de movimiento", FontWeight->"Bold"], " de dos maneras independientes: separando la ecuaci\:00f3n de ", StyleBox["Hamilton-Jacobi", FontWeight->"Bold"], " (aparece la constante de Carter K) y con las ecuaciones de ", StyleBox["Euler-Lagrange", FontWeight->"Bold"], ". Que ambos caminos coincidan es la verificaci\:00f3n cruzada del cap\:00edtulo. En el camino aparecen el ", StyleBox["potencial efectivo", FontWeight->"Bold"], " V\:00b1(r), que controla el movimiento radial, y el ", StyleBox["potencial polar", FontWeight->"Bold"], " \:0398(\:03b8), que muestra que la carga no se mueve en un plano."}], "Text"],
+
+Cell[TextData[{"Cada resultado se compara con la ecuaci\:00f3n impresa en la tesina usando ", StyleBox["chequeo[...]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], ", que responde \:2714 si la diferencia simplifica a cero. Las mismas identidades se verificaron antes en Python (python/verificacion_capitulo3.py)."}], "Text"],
+
+Cell["0. Preparaci\:00f3n", "Section"],
+
+Cell["Se borran todas las definiciones previas, para que el cuaderno no dependa de lo que se haya evaluado antes en la sesi\:00f3n.", "Text"],
+
+Cell["ClearAll[\"Global`*\"]", "Input"],
+
+Cell[TextData[{StyleBox["$Assumptions", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " son los supuestos que usan por defecto ", StyleBox["Simplify", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " y ", StyleBox["FullSimplify", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], ". F\:00edsicamente: r > 0 (estamos fuera de la singularidad), 0 < \:03b8 < \:03c0 (fuera del eje polar, donde las coordenadas esf\:00e9ricas son singulares) y todas las cargas y constantes de movimiento son reales."}], "Text"],
+
+Cell["$Assumptions = {r > 0, 0 < \\[Theta] < Pi, M > 0, Q > 0, Qe \\[Element] Reals, Qm \\[Element] Reals,\n   \\[Gamma] > 0, q \\[Element] Reals, m >= 0, En \\[Element] Reals, J \\[Element] Reals, K \\[Element] Reals};", "Input"],
+
+Cell[TextData[{"La energ\:00eda se llama ", StyleBox["En", FontWeight->"Bold"], " en el c\:00f3digo, no E: en Mathematica ", StyleBox["E", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " es el n\:00famero de Euler e = 2.718\:2026, un s\:00edmbolo protegido. En las ecuaciones mostradas aparece igual como E."}], "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell[TextData[{StyleBox["chequeo[etiqueta, expr]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " simplifica ", StyleBox["expr", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " (o una lista de expresiones) y devuelve \:2714 si todo da 0 (o True). Si no, devuelve \:26a0 junto con el residuo, para ver qu\:00e9 fall\:00f3."}], "Text"],
+
+Cell["chequeo[etiqueta_, expr_] := Module[{s = FullSimplify[expr]},\n  If[s === 0 || s === True || (ListQ[s] && Union[Flatten[{s}]] === {0}),\n   Row[{Style[\"\\[Checkmark] \", Darker@Green, Bold], etiqueta}],\n   Row[{Style[\"\\[WarningSign] \", Red, Bold], etiqueta, \"   residuo: \", s}]]]", "Input"],
+
+Cell[TextData[{StyleBox["ver[expr]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " es solo para ", StyleBox["mostrar", FontWeight->"Bold"], ": pasa a notaci\:00f3n matem\:00e1tica (", StyleBox["TraditionalForm", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], "), escribe las derivadas respecto de \:03c4 con punto (\:1e59, \:03b8\:0307, \:2026), quita el argumento \:03c4 y pone sub\:00edndices reales (Q_e, Q_m). Nunca se usa dentro de un c\:00e1lculo. La regla ", StyleBox[":>", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " (RuleDelayed) con un patr\:00f3n ", StyleBox["f : (t | r | \:03b8 | \:03c6)", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " se aplica a cualquiera de las cuatro coordenadas."}], "Text"],
+
+Cell["vis = {Derivative[1][f : (t | r | \\[Theta] | \\[Phi])][\\[Tau]] :> OverDot[f],\n   Derivative[2][f : (t | r | \\[Theta] | \\[Phi])][\\[Tau]] :> OverDot[f, 2],\n   (f : (t | r | \\[Theta] | \\[Phi]))[\\[Tau]] :> f,\n   Qe -> Subscript[\"Q\", \"e\"], Qm -> Subscript[\"Q\", \"m\"], En -> \"E\"};\nver[expr_] := TraditionalForm[expr /. vis]", "Input"],
+
+Cell[TextData[{"Estilo de los gr\:00e1ficos de la tesina: texto en ", StyleBox["EB Garamond", FontWeight->"Bold"], " y ", StyleBox["sin grillas", FontWeight->"Bold"], ". ", StyleBox["SetOptions", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " cambia las opciones por defecto de cada funci\:00f3n de gr\:00e1ficos."}], "Text"],
+
+Cell["estilo = {BaseStyle -> {FontFamily -> \"EB Garamond\", FontSize -> 14}, ImageSize -> 620};\nSetOptions[#, Sequence @@ estilo, GridLines -> None] & /@ {Plot, ListLinePlot, ListLogPlot, ParametricPlot};\nSetOptions[#, Sequence @@ estilo] & /@ {Plot3D, ParametricPlot3D};\ncEventos = RGBColor[0.85, 0.1, 0.1]; cCosmo = RGBColor[0.1, 0.25, 0.85];", "Input"],
+
+Cell[TextData[{"Par\:00e1metros por defecto de la tesina, como n\:00fameros ", StyleBox["exactos", FontWeight->"Bold"], " (racionales), para que los chequeos simb\:00f3licos sean exactos: M = 1, Q = 0.8 con Q_e = 0.48 y Q_m = 0.64 (de modo que Q_e\:00b2 + Q_m\:00b2 = Q\:00b2), \:03b3 = 0.05, m = 1 y q = 0.5."}], "Text"],
+
+Cell["par = {M -> 1, Q -> 4/5, Qe -> 12/25, Qm -> 16/25, \\[Gamma] -> 1/20, m -> 1, q -> 1/2};\nchequeo[\"Qe^2 + Qm^2 = Q^2\", (Qe^2 + Qm^2 - Q^2) /. par]", "Input"],
+
+Cell[TextData[{"La funci\:00f3n lapso del Cap\:00edtulo 2 (ec. 2.32). Se define como funci\:00f3n pura (", StyleBox["Function", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], "), para poder reemplazar el s\:00edmbolo gen\:00e9rico B por ella cuando haga falta: ", StyleBox["expr /. B -> Bfun", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], "."}], "Text"],
+
+Cell["Bfun = Function[x, 1 - 2 M/x + Q^2/x^2 - \\[Gamma] x]", "Input"],
+
+Cell["1. El lagrangiano de una carga en el campo del agujero negro", "Section"],
+
+Cell[TextData[{"Una part\:00edcula libre en relatividad general sigue geod\:00e9sicas, generadas por el lagrangiano \:00bd g_\:03bc\:03bd \:1e8b^\:03bc \:1e8b^\:03bd. Si adem\:00e1s tiene carga q, el ", StyleBox["acoplamiento m\:00ednimo", FontWeight->"Bold"], " con el campo electromagn\:00e9tico agrega un t\:00e9rmino ", StyleBox["lineal", FontWeight->"Bold"], " en la velocidad, q A_\:03bc \:1e8b^\:03bc (el an\:00e1logo relativista de \:2212q\:03c6 + q v\:00b7A). Aqu\:00ed \:03c4 es el tiempo propio (par\:00e1metro af\:00edn), \:1e8b^\:03bc = dx^\:03bc/d\:03c4, y m \:2208 {0, 1} normaliza la cuadrivelocidad: m = 1 para part\:00edculas masivas y m = 0 para fotones. Con esta normalizaci\:00f3n E, J y K son cantidades ", StyleBox["por unidad de masa", FontWeight->"Bold"], "."}], "Text"],
+
+Cell["L = \:00bd g_\:03bc\:03bd \:1e8b^\:03bc \:1e8b^\:03bd + q A_\:03bc \:1e8b^\:03bc        (3.1)", "DisplayFormula"],
+
+Cell[TextData[{"Las coordenadas de la part\:00edcula son funciones de \:03c4: x^\:03bc(\:03c4) = (t(\:03c4), r(\:03c4), \:03b8(\:03c4), \:03c6(\:03c4)). ", StyleBox["D[Xc, \:03c4]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " deriva cada componente de la lista."}], "Text"],
+
+Cell["Xc = {t[\\[Tau]], r[\\[Tau]], \\[Theta][\\[Tau]], \\[Phi][\\[Tau]]};\nXd = D[Xc, \\[Tau]];\nver[Xd]", "Input"],
+
+Cell["La m\:00e9trica del Cap\:00edtulo 2 (ec. 2.4), evaluada sobre la trayectoria:", "Text"],
+
+Cell["gX = DiagonalMatrix[{-B[r[\\[Tau]]], 1/B[r[\\[Tau]]], r[\\[Tau]]^2, r[\\[Tau]]^2 Sin[\\[Theta][\\[Tau]]]^2}];\nver[MatrixForm[gX]]", "Input"],
+
+Cell[TextData[{"El cuadripotencial di\:00f3nico (ec. 2.15): A_t = \:2212Q_e/r es el potencial de Coulomb de la carga el\:00e9ctrica, y A_\:03c6 = \:2212Q_m cos \:03b8 es el potencial del ", StyleBox["monopolo magn\:00e9tico", FontWeight->"Bold"], ", cuyo campo es radial, B^r = Q_m/r\:00b2. Esta elecci\:00f3n de A_\:03c6 es singular sobre el eje (la ", StyleBox["cuerda de Dirac", FontWeight->"Bold"], ", Ap\:00e9ndice C), pero el campo F_\:03bc\:03bd es regular."}], "Text"],
+
+Cell["AX = {-Qe/r[\\[Tau]], 0, 0, -Qm Cos[\\[Theta][\\[Tau]]]};\nver[AX]", "Input"],
+
+Cell[TextData[{"El lagrangiano completo. ", StyleBox["Xd . gX . Xd", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " es la contracci\:00f3n g_\:03bc\:03bd \:1e8b^\:03bc \:1e8b^\:03bd y ", StyleBox["AX . Xd", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " es A_\:03bc \:1e8b^\:03bc."}], "Text"],
+
+Cell["L = 1/2 Xd . gX . Xd + q AX . Xd;\nver[L]", "Input"],
+
+Cell["L = \:00bd[\:2212B(r) \:1e6b\:00b2 + \:1e59\:00b2/B(r) + r\:00b2 \:03b8\:0307\:00b2 + r\:00b2 sin\:00b2\:03b8 \:03c6\:0307\:00b2] \:2212 (qQ_e/r) \:1e6b \:2212 qQ_m cos \:03b8 \:03c6\:0307        (3.2)", "DisplayFormula"],
+
+Cell["chequeo[\"3.2\", L - (1/2 (-B[r[\\[Tau]]] t'[\\[Tau]]^2 + r'[\\[Tau]]^2/B[r[\\[Tau]]] + r[\\[Tau]]^2 \\[Theta]'[\\[Tau]]^2 +\n      r[\\[Tau]]^2 Sin[\\[Theta][\\[Tau]]]^2 \\[Phi]'[\\[Tau]]^2) - q Qe/r[\\[Tau]] t'[\\[Tau]] - q Qm Cos[\\[Theta][\\[Tau]]] \\[Phi]'[\\[Tau]])]", "Input"],
+
+Cell["Momento can\:00f3nico y momento cin\:00e9tico", "Subsection"],
+
+Cell[TextData[{"El ", StyleBox["momento can\:00f3nico", FontWeight->"Bold"], " se define como en mec\:00e1nica cl\:00e1sica, \:03a0_\:03bc = \:2202L/\:2202\:1e8b^\:03bc. Por el t\:00e9rmino de acoplamiento ", StyleBox["no", FontWeight->"Bold"], " es la cuadrivelocidad: incluye una parte que pertenece al campo, \:03a0_\:03bc = u_\:03bc + qA_\:03bc. La parte \"mec\:00e1nica\" es el ", StyleBox["momento cin\:00e9tico", FontWeight->"Bold"], " \:03c0_\:03bc = \:03a0_\:03bc \:2212 qA_\:03bc = u_\:03bc."}], "Text"],
+
+Cell["\:03a0_\:03bc \:2261 \:2202L/\:2202\:1e8b^\:03bc = g_\:03bc\:03bd \:1e8b^\:03bd + qA_\:03bc = u_\:03bc + qA_\:03bc        (3.5)", "DisplayFormula"],
+
+Cell["Pcan = D[L, #] & /@ Xd;\nver[Column[Pcan]]", "Input"],
+
+Cell["pcin = Simplify[Pcan - q AX];\nColumn[{chequeo[\"3.5  \\[CapitalPi]_\\[Mu] = g_\\[Mu]\\[Nu] xdot^\\[Nu] + q A_\\[Mu]\", Pcan - (gX . Xd + q AX)],\n  chequeo[\"\\[Pi]_\\[Mu] = \\[CapitalPi]_\\[Mu] - q A_\\[Mu] = u_\\[Mu]\", pcin - gX . Xd]}]", "Input"],
+
+Cell[TextData[{"El ", StyleBox["hamiltoniano", FontWeight->"Bold"], " se obtiene con la transformada de Legendre H = \:03a0_\:03bc \:1e8b^\:03bc \:2212 L. El t\:00e9rmino lineal q A_\:03bc \:1e8b^\:03bc se cancela, y queda H = \:00bd g^\:03bc\:03bd \:03c0_\:03bc \:03c0_\:03bd: la carga s\:00f3lo entra a trav\:00e9s del momento cin\:00e9tico. Como L no depende expl\:00edcitamente de \:03c4, H se conserva, y su valor lo fija la normalizaci\:00f3n de la cuadrivelocidad, H = \:2212m\:00b2/2. \:00c9sta es la ", StyleBox["condici\:00f3n de capa de masa", FontWeight->"Bold"], "."}], "Text"],
+
+Cell["H = Simplify[Pcan . Xd - L];\nColumn[{ver[H], chequeo[\"H = 1/2 g^\\[Mu]\\[Nu] \\[Pi]_\\[Mu] \\[Pi]_\\[Nu]\", H - 1/2 pcin . Inverse[gX] . pcin]}]", "Input"],
+
+Cell["g^\:03bc\:03bd \:03c0_\:03bc \:03c0_\:03bd = \:2212m\:00b2        (3.6)", "DisplayFormula"],
+
+Cell["g^\:03bc\:03bd (\:03a0_\:03bc \:2212 qA_\:03bc)(\:03a0_\:03bd \:2212 qA_\:03bd) + m\:00b2 = 0        (3.7)", "DisplayFormula"],
+
+Cell["El t\:00e9rmino de acoplamiento es lineal en la velocidad, por eso desaparece de H: un campo magn\:00e9tico no hace trabajo sobre la carga. La interacci\:00f3n entra s\:00f3lo a trav\:00e9s del reemplazo \:03a0 \:2192 \:03a0 \:2212 qA (\"acoplamiento m\:00ednimo\").", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["2. Ecuaci\:00f3n de Hamilton-Jacobi y separaci\:00f3n de variables", "Section"],
+
+Cell[TextData[{"En el formalismo de Hamilton-Jacobi se busca una funci\:00f3n S(x^\:03bc) (la ", StyleBox["funci\:00f3n principal de Hamilton", FontWeight->"Bold"], ") cuyo gradiente da el momento can\:00f3nico, \:03a0_\:03bc = \:2202S/\:2202x^\:03bc (ec. 3.3). Reemplazando en la capa de masa 3.7 se obtiene una sola ecuaci\:00f3n en derivadas parciales para S."}], "Text"],
+
+Cell["g^\:03bc\:03bd (\:2202S/\:2202x^\:03bc \:2212 qA_\:03bc)(\:2202S/\:2202x^\:03bd \:2212 qA_\:03bd) + m\:00b2 = 0        (3.8)", "DisplayFormula"],
+
+Cell[TextData[{"Ahora S es una funci\:00f3n del espacio-tiempo, as\:00ed que se trabaja con coordenadas ", StyleBox["est\:00e1ticas", FontWeight->"Bold"], " (t, r, \:03b8, \:03c6), no con funciones de \:03c4. ", StyleBox["Inverse[g]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " da la m\:00e9trica inversa g^\:03bc\:03bd."}], "Text"],
+
+Cell["xs = {t, r, \\[Theta], \\[Phi]};\ng = DiagonalMatrix[{-B[r], 1/B[r], r^2, r^2 Sin[\\[Theta]]^2}];\ngi = Inverse[g];\nAs = {-Qe/r, 0, 0, -Qm Cos[\\[Theta]]};\nver[MatrixForm[gi]]", "Input"],
+
+Cell[TextData[{StyleBox["D[S[t, r, \:03b8, \:03c6], #] & /@ xs", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " es el gradiente de S: una funci\:00f3n pura que deriva respecto de cada coordenada de la lista."}], "Text"],
+
+Cell["gradS = D[S[t, r, \\[Theta], \\[Phi]], #] & /@ xs;\nHJ = (gradS - q As) . gi . (gradS - q As) + m^2;\nver[HJ == 0]", "Input"],
+
+Cell["\:2212(1/B)(\:2202_t S + qQ_e/r)\:00b2 + B (\:2202_r S)\:00b2 + (\:2202_\:03b8 S)\:00b2/r\:00b2 + (\:2202_\:03c6 S + qQ_m cos \:03b8)\:00b2/(r\:00b2 sin\:00b2\:03b8) + m\:00b2 = 0        (3.9)", "DisplayFormula"],
+
+Cell["chequeo[\"3.9\", HJ - (-1/B[r] (D[S[t, r, \\[Theta], \\[Phi]], t] + q Qe/r)^2 + B[r] D[S[t, r, \\[Theta], \\[Phi]], r]^2 +\n    D[S[t, r, \\[Theta], \\[Phi]], \\[Theta]]^2/r^2 + (D[S[t, r, \\[Theta], \\[Phi]], \\[Phi]] + q Qm Cos[\\[Theta]])^2/(r^2 Sin[\\[Theta]]^2) + m^2)]", "Input"],
+
+Cell[TextData[{"t y \:03c6 son ", StyleBox["coordenadas c\:00edclicas", FontWeight->"Bold"], ": ni la m\:00e9trica (el espacio-tiempo es est\:00e1tico y tiene simetr\:00eda axial) ni el potencial A_\:03bc dependen de ellas. Lo segundo es importante: con otra elecci\:00f3n de gauge que dependiera de \:03c6 se perder\:00eda la separabilidad."}], "Text"],
+
+Cell["chequeo[\"\\[PartialD]_t y \\[PartialD]_\\[Phi] de g y de A son cero\", {D[g, t], D[g, \\[Phi]], D[As, t], D[As, \\[Phi]]}]", "Input"],
+
+Cell[TextData[{"Por eso S depende linealmente de t y de \:03c6, y el resto se separa en una parte radial S_r(r) y una polar S_\:03b8(\:03b8). E = \:2212\:2202_t S es la ", StyleBox["energ\:00eda", FontWeight->"Bold"], " (constante asociada a la estaticidad) y J = \:2202_\:03c6 S es el ", StyleBox["momento angular generalizado", FontWeight->"Bold"], " en torno al eje z (incluye la parte del campo)."}], "Text"],
+
+Cell["S(t, r, \:03b8, \:03c6) = \:2212E t + S_r(r) + S_\:03b8(\:03b8) + J \:03c6        (3.10)", "DisplayFormula"],
+
+Cell["ansatz = Function[{t, r, \\[Theta], \\[Phi]}, -En t + Sr[r] + S\\[Theta][\\[Theta]] + J \\[Phi]];\nHJ311 = HJ /. S -> ansatz;\nver[HJ311 == 0]", "Input"],
+
+Cell["\:2212(1/B)(E \:2212 qQ_e/r)\:00b2 + B (S_r')\:00b2 + (S_\:03b8')\:00b2/r\:00b2 + (J + qQ_m cos \:03b8)\:00b2/(r\:00b2 sin\:00b2\:03b8) + m\:00b2 = 0        (3.11)", "DisplayFormula"],
+
+Cell["chequeo[\"3.11\", HJ311 - (-1/B[r] (En - q Qe/r)^2 + B[r] Sr'[r]^2 + S\\[Theta]'[\\[Theta]]^2/r^2 +\n    (J + q Qm Cos[\\[Theta]])^2/(r^2 Sin[\\[Theta]]^2) + m^2)]", "Input"],
+
+Cell[TextData[{StyleBox["Separaci\:00f3n de variables.", FontWeight->"Bold"], " Multiplicando por r\:00b2, la ecuaci\:00f3n se escribe como (algo que s\:00f3lo depende de r) + (algo que s\:00f3lo depende de \:03b8) = 0. Como r y \:03b8 son independientes, cada parte debe ser constante: \:00e9sa es la ", StyleBox["constante de Carter", FontWeight->"Bold"], " K\:00b2 (Carter 1968). En el Cap\:00edtulo 4 se ve que K es el m\:00f3dulo del vector conservado de Poincar\:00e9, el momento angular total incluyendo el del campo."}], "Text"],
+
+Cell["radial = -r^2/B[r] (En - q Qe/r)^2 + r^2 B[r] Sr'[r]^2 + r^2 m^2;\nangular = S\\[Theta]'[\\[Theta]]^2 + Csc[\\[Theta]]^2 (J + q Qm Cos[\\[Theta]])^2;\nColumn[{chequeo[\"3.12  r^2 (3.11) = [parte radial] + [parte polar]\", Expand[r^2 HJ311] - Expand[radial + angular]],\n  chequeo[\"la parte radial no depende de \\[Theta] y la polar no depende de r\", FreeQ[radial, \\[Theta]] && FreeQ[angular, r]]}]", "Input"],
+
+Cell["\:2212(r\:00b2/B)(E \:2212 qQ_e/r)\:00b2 + r\:00b2 B (S_r')\:00b2 + r\:00b2 m\:00b2 = \:2212K\:00b2        (3.13)", "DisplayFormula"],
+
+Cell["\:2212(S_\:03b8')\:00b2 \:2212 csc\:00b2\:03b8 (J + qQ_m cos \:03b8)\:00b2 = \:2212K\:00b2        (3.14)", "DisplayFormula"],
+
+Cell["Despejando (S_r')\:00b2 de 3.13 (la parte radial es a(r) + r\:00b2 B (S_r')\:00b2):", "Text"],
+
+Cell["SrP2 = Simplify[(-K^2 - (radial /. Sr'[r] -> 0))/(r^2 B[r])];\nver[Sr'[r]^2 == SrP2]", "Input"],
+
+Cell["(S_r')\:00b2 = [ (E \:2212 qQ_e/r)\:00b2 \:2212 B(r)(m\:00b2 + K\:00b2/r\:00b2) ] / B(r)\:00b2        (3.15)", "DisplayFormula"],
+
+Cell["chequeo[\"3.15\", SrP2 - ((En - q Qe/r)^2 - B[r] (m^2 + K^2/r^2))/B[r]^2]", "Input"],
+
+Cell["3. Ecuaci\:00f3n radial y potencial efectivo", "Section"],
+
+Cell["La velocidad radial es \:1e59 = g^rr \:03c0_r, con \:03c0_r = \:2202_r S \:2212 qA_r = S_r' (porque A_r = 0) y g^rr = B. Por lo tanto \:1e59 = B S_r' y \:1e59\:00b2 = B\:00b2 (S_r')\:00b2.", "Text"],
+
+Cell["rdot2 = Simplify[gi[[2, 2]]^2 SrP2];\nver[OverDot[r]^2 == rdot2]", "Input"],
+
+Cell["\:1e59\:00b2 = (E \:2212 qQ_e/r)\:00b2 \:2212 B(r)(m\:00b2 + K\:00b2/r\:00b2)        (3.16)", "DisplayFormula"],
+
+Cell["chequeo[\"3.16\", rdot2 - ((En - q Qe/r)^2 - B[r] (m^2 + K^2/r^2))]", "Input"],
+
+Cell["Lectura f\:00edsica: E \:2212 qQ_e/r es la energ\:00eda \"disponible\" una vez descontada la energ\:00eda potencial electrost\:00e1tica, y B(r)(m\:00b2 + K\:00b2/r\:00b2) re\:00fane la gravitaci\:00f3n (B) y la barrera centr\:00edfuga (K\:00b2/r\:00b2). La ecuaci\:00f3n es formalmente la misma que en Reissner-Nordstr\:00f6m (Olivares et al. 2011); la quintaesencia entra s\:00f3lo a trav\:00e9s de B(r).", "Text"],
+
+Cell["Expandiendo el cuadrado y agrupando en W(r) todo lo que no depende de E:", "Text"],
+
+Cell["\:1e59\:00b2 = E\:00b2 \:2212 2qQ_eE/r \:2212 W(r),    W(r) \:2261 B(r)(m\:00b2 + K\:00b2/r\:00b2) \:2212 q\:00b2Q_e\:00b2/r\:00b2        (3.18\:20133.19)", "DisplayFormula"],
+
+Cell["W = B[r] (m^2 + K^2/r^2) - q^2 Qe^2/r^2;\nchequeo[\"3.18\", rdot2 - (En^2 - 2 q Qe En/r - W)]", "Input"],
+
+Cell[TextData[{StyleBox["Potencial efectivo.", FontWeight->"Bold"], " \:1e59\:00b2 es una cuadr\:00e1tica en E. Sus dos ra\:00edces son las ramas V\:00b1(r) del potencial, y \:1e59\:00b2 = (E \:2212 V\:208a)(E \:2212 V\:208b). El movimiento est\:00e1 permitido donde \:1e59\:00b2 \:2265 0, es decir E \:2265 V\:208a o E \:2264 V\:208b. Para part\:00edculas que avanzan hacia el futuro fuera del horizonte la rama relevante es V\:208a; V\:208b corresponde a las soluciones de energ\:00eda negativa (Pugliese et al. 2011)."}], "Text"],
+
+Cell["raicesE = En /. Solve[rdot2 == 0, En];\nver[raicesE]", "Input"],
+
+Cell["Vp = q Qe/r + Sqrt[B[r] (m^2 + K^2/r^2)];\nVm = q Qe/r - Sqrt[B[r] (m^2 + K^2/r^2)];\nColumn[{chequeo[\"3.20  V\\[PlusMinus] = qQe/r \\[PlusMinus] Sqrt[q^2Qe^2/r^2 + W]\", {Vp - (q Qe/r + Sqrt[q^2 Qe^2/r^2 + W]), Vm - (q Qe/r - Sqrt[q^2 Qe^2/r^2 + W])}],\n  chequeo[\"V+ y V- anulan rdot^2\", {rdot2 /. En -> Vp, rdot2 /. En -> Vm}],\n  chequeo[\"3.17  rdot^2 = (E - V+)(E - V-)\", Expand[(En - Vp) (En - Vm)] - Expand[rdot2]]}]", "Input"],
+
+Cell["V\:00b1(r) = qQ_e/r \:00b1 \:221a( B(r)(m\:00b2 + K\:00b2/r\:00b2) )        (3.21)", "DisplayFormula"],
+
+Cell["En los horizontes B = 0 y las dos ramas se tocan: V\:208a = V\:208b = qQ_e/r.", "Text"],
+
+Cell["chequeo[\"V+ = V- = qQe/r donde B = 0\", ({Vp, Vm} - q Qe/r) /. B[r] -> 0]", "Input"],
+
+Cell[TextData[{"Q_m ", StyleBox["no", FontWeight->"Bold"], " aparece en el acoplamiento electromagn\:00e9tico de V\:00b1: entra s\:00f3lo gravitacionalmente, a trav\:00e9s de Q\:00b2 = Q_e\:00b2 + Q_m\:00b2 en B(r). La interacci\:00f3n carga\:2013monopolo (\:221d qQ_m) act\:00faa s\:00f3lo sobre el movimiento angular, a trav\:00e9s de K (secci\:00f3n 4)."}], "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["Figura 3.1 \:2014 Potencial efectivo V\:00b1(r)", "Subsection"],
+
+Cell[TextData[{"Par\:00e1metros de la figura: los de la tesina m\:00e1s K = 4. ", StyleBox["Vpn[x_] = ...", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " usa ", StyleBox["Set", FontWeight->"Bold"], " (", StyleBox["=", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], "): el lado derecho se eval\:00faa una vez y ", StyleBox["Vpn", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " queda como f\:00f3rmula expl\:00edcita en x, que luego se puede derivar (", StyleBox["Vpn'", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], ")."}], "Text"],
+
+Cell["parF = Join[par, {K -> 4}];\nVpn[x_] = Vp /. B -> Bfun /. parF /. r -> x;\nVmn[x_] = Vm /. B -> Bfun /. parF /. r -> x;\n{rmV, rpV, rppV} = Sort[x /. NSolve[(x^2 Bfun[x] /. parF) == 0, x, Reals]]", "Input"],
+
+Cell[TextData[{StyleBox["\:00d3rbita circular", FontWeight->"Bold"], ": \:1e59 = 0 y r\:0308 = 0 a la vez, es decir E = V\:208a y V\:208a'(r) = 0. El m\:00e1ximo r_U de la barrera es una \:00f3rbita circular ", StyleBox["inestable", FontWeight->"Bold"], " (V\:208a'' < 0): cualquier perturbaci\:00f3n la hace caer o escapar."}], "Text"],
+
+Cell["rU = x /. FindRoot[Vpn'[x] == 0, {x, 3}];\nEU = Vpn[rU];\n{rU, EU, Vpn''[rU]}", "Input"],
+
+Cell[TextData[{"\:00bfHay otros extremos entre r\:208a y r\:208a\:208a? Se cuentan los cambios de signo de V\:208a' en una grilla fina. ", StyleBox["Partition[lista, 2, 1]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " arma pares de vecinos consecutivos."}], "Text"],
+
+Cell["dVtab = Table[Vpn'[x], {x, rpV + 10^-3, rppV - 10^-3, 0.001}];\nnExt = Count[Partition[Sign[dVtab], 2, 1], {a_, b_} /; a != b]", "Input"],
+
+Cell[TextData[{StyleBox["Puntos de retorno", FontWeight->"Bold"], " para E_I = 0.85 < E_U: donde V\:208a(r) = E (\:1e59 = 0)."}], "Text"],
+
+Cell["EI = 0.85; EII = 1.02;\nr1 = x /. FindRoot[Vpn[x] == EI, {x, 2.3}];\nr2 = x /. FindRoot[Vpn[x] == EI, {x, 4.7}];\n{r1, r2}", "Input"],
+
+Cell["chequeo[\"Fig. 3.1: r_U = 3.0012, r1 = 2.3152, r2 = 4.6637, un \\[UAcute]nico extremo (m\\[AAcute]ximo)\",\n  Abs[rU - 3.0012] < 10^-3 && Abs[r1 - 2.3152] < 10^-3 && Abs[r2 - 4.6637] < 10^-3 && nExt == 1 && Vpn''[rU] < 0]", "Input"],
+
+Cell[TextData[{"Los tres reg\:00edmenes de la figura: con ", StyleBox["E_I = 0.85", FontWeight->"Bold"], " hay dos regiones permitidas separadas por la barrera, una \:00f3rbita atrapada en r < r\:2081 que cruza el horizonte r\:208a y una trayectoria de ", StyleBox["dispersi\:00f3n", FontWeight->"Bold"], " que llega desde afuera, rebota en r\:2082 y vuelve hacia r\:208a\:208a. ", StyleBox["E_U \:2248 0.92", FontWeight->"Bold"], " es la \:00f3rbita circular inestable. Con ", StyleBox["E_II = 1.02 > E_U", FontWeight->"Bold"], " no hay punto de retorno: la part\:00edcula es ", StyleBox["capturada", FontWeight->"Bold"], ". La curva V\:208b (gris) se dibuja como referencia."}], "Text"],
+
+Cell["fig31 = Plot[{Vpn[x], Vmn[x]}, {x, 0.05, 19}, Frame -> True, Axes -> False,\n  PlotRange -> {{0, 19}, {-1.1, 1.2}},\n  PlotStyle -> {{Black, AbsoluteThickness[2]}, {Gray, Dashed, AbsoluteThickness[1.5]}},\n  FrameLabel -> {Style[\"r\", Italic], Row[{Subscript[Style[\"V\", Italic], \"\\[PlusMinus]\"], \"(\", Style[\"r\", Italic], \")\"}]},\n  PlotLegends -> Placed[LineLegend[{Row[{Subscript[\"V\", \"+\"], \"(r)\"}], Row[{Subscript[\"V\", \"\\[Minus]\"], \"(r)\"}]}], {0.88, 0.2}],\n  Epilog -> {\n    Gray, Dashed, Line[{{rpV, -1.1}, {rpV, 1.2}}], Line[{{rppV, -1.1}, {rppV, 1.2}}],\n    Black, Text[Subscript[\"r\", \"+\"], {rpV + 0.5, -1.0}], Text[Subscript[\"r\", \"++\"], {rppV - 0.6, -1.0}],\n    Red, Line[{{0, EU}, {19, EU}}], Text[Row[{Subscript[\"E\", \"U\"], \" \\[TildeTilde] \", NumberForm[EU, 3], \" (circular inestable)\"}], {14, EU + 0.045}],\n    Blue, Line[{{0, EI}, {19, EI}}], Text[Row[{Subscript[\"E\", \"I\"], \" = 0.85 (dispersi\\[OAcute]n)\"}], {14, EI - 0.045}],\n    Darker@Green, Line[{{0, EII}, {19, EII}}], Text[Row[{Subscript[\"E\", \"II\"], \" = 1.02 (captura)\"}], {14, EII + 0.045}],\n    PointSize[0.012], Red, Point[{rU, EU}], Blue, Point[{{r1, EI}, {r2, EI}}],\n    Black, Text[Row[{Subscript[\"r\", \"1\"], \" = \", NumberForm[r1, 5]}], {r1 + 0.1, EI - 0.13}],\n    Text[Row[{Subscript[\"r\", \"2\"], \" = \", NumberForm[r2, 5]}], {r2 + 1.0, EI - 0.13}],\n    Text[Row[{Subscript[\"r\", \"U\"], \" = \", NumberForm[rU, 5]}], {rU + 1.4, EU + 0.045}]},\n  PlotLabel -> \"Potencial efectivo V\\[PlusMinus](r)  (M = 1, Q = 0.8, \\[Gamma] = 0.05, m = 1, q = 0.5, K = 4)\"]", "Input"],
+
+Cell["4. Ecuaci\:00f3n polar", "Section"],
+
+Cell["De 3.14 se despeja (S_\:03b8')\:00b2. La velocidad polar es \:03b8\:0307 = g^\:03b8\:03b8 \:03c0_\:03b8 = S_\:03b8'/r\:00b2, as\:00ed que S_\:03b8' = r\:00b2 \:03b8\:0307 (ec. 3.23) y (S_\:03b8')\:00b2 = r\:2074 \:03b8\:0307\:00b2.", "Text"],
+
+Cell["SthP2 = K^2 - (angular /. S\\[Theta]'[\\[Theta]] -> 0);\nver[S\\[Theta]'[\\[Theta]]^2 == SthP2]", "Input"],
+
+Cell["(S_\:03b8')\:00b2 = K\:00b2 \:2212 csc\:00b2\:03b8 (J + qQ_m cos \:03b8)\:00b2        (3.22)", "DisplayFormula"],
+
+Cell["chequeo[\"3.22\", SthP2 - (K^2 - Csc[\\[Theta]]^2 (J + q Qm Cos[\\[Theta]])^2)]", "Input"],
+
+Cell[TextData[{"Esto define el ", StyleBox["potencial polar", FontWeight->"Bold"], " \:0398(\:03b8) = r\:2074 \:03b8\:0307\:00b2. Juega para \:03b8 el mismo papel que \:1e59\:00b2 para r: la part\:00edcula s\:00f3lo puede estar donde \:0398(\:03b8) \:2265 0."}], "Text"],
+
+Cell["ThetaPot[th_] = SthP2 /. \\[Theta] -> th;\nver[\"\\[CapitalTheta](\\[Theta])\" == ThetaPot[\\[Theta]]]", "Input"],
+
+Cell["\:0398(\:03b8) \:2261 r\:2074 \:03b8\:0307\:00b2 = K\:00b2 \:2212 csc\:00b2\:03b8 (J + qQ_m cos \:03b8)\:00b2        (3.24)", "DisplayFormula"],
+
+Cell[TextData[{"Los ", StyleBox["bordes", FontWeight->"Bold"], " de la regi\:00f3n permitida (\:0398 = 0) salen en forma cerrada: con c = cos \:03b8, la condici\:00f3n K\:00b2(1 \:2212 c\:00b2) = (J + qQ_m c)\:00b2 es una ecuaci\:00f3n cuadr\:00e1tica en c. Estos \:00e1ngulos son los bordes \:03b8\:2081,\:2082 del cono que se estudian en el Cap\:00edtulo 5."}], "Text"],
+
+Cell["solC = Solve[K^2 (1 - cc^2) == (J + q Qm cc)^2, cc];\nver[cc /. solC]", "Input"],
+
+Cell[TextData[{"Con los par\:00e1metros de la Fig. 3.2 (q = 0.5, Q_m = 0.64, K = 4, J = 3) se comparan los bordes anal\:00edticos con los num\:00e9ricos (", StyleBox["FindRoot", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], "). ", StyleBox["/Degree", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " pasa de radianes a grados. Se aplica ", StyleBox["N", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " ", StyleBox["antes", FontWeight->"Bold"], " de ", StyleBox["Sort", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], ": as\:00ed se ordena por valor num\:00e9rico y no por la forma de las expresiones exactas."}], "Text"],
+
+Cell["parT = {q -> 1/2, Qm -> 16/25, K -> 4, J -> 3};\nbandaAn = Sort[N[ArcCos[cc /. solC /. parT]]];\nbandaNum = {th /. FindRoot[(ThetaPot[th] /. parT) == 0, {th, 0.9}], th /. FindRoot[(ThetaPot[th] /. parT) == 0, {th, 2.4}]};\n{bandaAn/Degree, bandaNum/Degree}", "Input"],
+
+Cell["chequeo[\"Fig. 3.2: banda [53.0\\[Degree], 136.2\\[Degree]], anal\\[IAcute]tica = num\\[EAcute]rica\",\n  Max[Abs[bandaAn - bandaNum]] < 10^-8 && Max[Abs[Round[bandaAn/Degree, 0.1] - {53.0, 136.2}]] < 10^-6]", "Input"],
+
+Cell[TextData[{StyleBox["L\:00edmite neutro", FontWeight->"Bold"], " q \:2192 0 con K = J: \:0398(\:03b8) = \:2212J\:00b2 cot\:00b2\:03b8 \:2264 0, con una ra\:00edz doble en \:03b8 = \:03c0/2. La \:00fanica trayectoria posible es el plano ecuatorial, el resultado est\:00e1ndar: sin acoplamiento magn\:00e9tico el movimiento es plano. Con q \:2260 0, en cambio, aparece una ", StyleBox["banda", FontWeight->"Bold"], " genuina alrededor de \:03c0/2: la carga oscila entre sus dos bordes, fuera del plano. Es el fen\:00f3meno de ", StyleBox["Poincar\:00e9 (1896)", FontWeight->"Bold"], ", producido por el monopolo Q_m."}], "Text"],
+
+Cell["chequeo[\"q -> 0, K = J:  \\[CapitalTheta] = -J^2 cot^2\\[Theta]\", (ThetaPot[\\[Theta]] /. {q -> 0, K -> J}) + J^2 Cot[\\[Theta]]^2]", "Input"],
+
+Cell[TextData[{"Figura 3.2. En la curva neutra el orden de los reemplazos importa: primero ", StyleBox["{q -> 0, K -> J}", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " y despu\:00e9s ", StyleBox["parT", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], ". Si se aplicara ", StyleBox["parT", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " primero, q ya valdr\:00eda 0.5 y la regla q \:2192 0 no tendr\:00eda efecto. ", StyleBox["Prolog", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " dibuja ", StyleBox["antes", FontWeight->"Bold"], " que las curvas (aqu\:00ed, la franja sombreada de la regi\:00f3n permitida) y ", StyleBox["Epilog", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " dibuja despu\:00e9s (el eje \:0398 = 0 y la l\:00ednea \:03b8 = 90\:00b0)."}], "Text"],
+
+Cell["fig32 = Plot[{ThetaPot[th Degree] /. parT, ThetaPot[th Degree] /. {q -> 0, K -> J} /. parT}, {th, 30, 150},\n  Frame -> True, Axes -> False, PlotRange -> {-12, 12},\n  PlotStyle -> {{cCosmo, AbsoluteThickness[2]}, {cEventos, Dashed, AbsoluteThickness[2]}},\n  FrameLabel -> {\"\\[Theta] (grados)\", \"\\[CapitalTheta](\\[Theta])\"},\n  PlotLegends -> Placed[LineLegend[{\"\\[CapitalTheta](\\[Theta]),  q = 0.5, K = 4, J = 3\",\n      \"q = 0, K = J:  \\[Minus]J\\.b2 cot\\.b2\\[Theta]\"}], {0.5, 0.12}],\n  Prolog -> {Opacity[0.15], cCosmo, Rectangle[{bandaAn[[1]]/Degree, -12}, {bandaAn[[2]]/Degree, 12}]},\n  Epilog -> {Gray, Line[{{30, 0}, {150, 0}}], Dotted, Line[{{90, -12}, {90, 12}}]},\n  PlotLabel -> \"Potencial polar \\[CapitalTheta](\\[Theta]):  q \\[NotEqual] 0  vs  q \\[RightArrow] 0\"]", "Input"],
+
+Cell["5. Ecuaciones azimutal y temporal", "Section"],
+
+Cell[TextData[{"Para \:03c6: \:03c6\:0307 = g^\:03c6\:03c6 \:03c0_\:03c6 con \:03c0_\:03c6 = \:2202_\:03c6 S \:2212 qA_\:03c6 = J + qQ_m cos \:03b8. Ojo: J ", StyleBox["no", FontWeight->"Bold"], " es el momento angular geom\:00e9trico r\:00b2 sin\:00b2\:03b8 \:03c6\:0307, sino que incluye el t\:00e9rmino del monopolo."}], "Text"],
+
+Cell["piPhi = J - q As[[4]];\nphidot = Simplify[gi[[4, 4]] piPhi];\nver[OverDot[\\[Phi]] == phidot]", "Input"],
+
+Cell["\:03c6\:0307 = csc\:00b2\:03b8 (J + qQ_m cos \:03b8) / r\:00b2        (3.25)", "DisplayFormula"],
+
+Cell["chequeo[\"3.25\", phidot - Csc[\\[Theta]]^2 (J + q Qm Cos[\\[Theta]])/r^2]", "Input"],
+
+Cell["Para t: \:1e6b = g^tt (\:2202_t S \:2212 qA_t) = \:2212(1/B)(\:2212E + qQ_e/r). El factor 1/B diverge en los horizontes: el tiempo coordenado t de un observador est\:00e1tico se \"congela\" ah\:00ed (corrimiento gravitacional al rojo).", "Text"],
+
+Cell["tdot = Simplify[gi[[1, 1]] (-En - q As[[1]])];\nver[OverDot[t] == tdot]", "Input"],
+
+Cell["\:1e6b = (E \:2212 qQ_e/r) / B(r)        (3.26)", "DisplayFormula"],
+
+Cell["chequeo[\"3.26\", tdot - (En - q Qe/r)/B[r]]", "Input"],
+
+Cell["6. Euler-Lagrange: verificaci\:00f3n independiente", "Section"],
+
+Cell[TextData[{"Se rehacen ahora las ecuaciones de movimiento ", StyleBox["sin usar Hamilton-Jacobi", FontWeight->"Bold"], ", directamente con las ecuaciones de Euler-Lagrange d/d\:03c4(\:2202L/\:2202\:1e8b^\:03bc) \:2212 \:2202L/\:2202x^\:03bc = 0 del lagrangiano 3.2. Como los dos formalismos son independientes, que coincidan es una verificaci\:00f3n no trivial de todo lo anterior."}], "Text"],
+
+Cell["EL = Simplify[Table[D[D[L, Xd[[i]]], \\[Tau]] - D[L, Xc[[i]]], {i, 4}]];\nver[Column[Thread[EL == 0]]]", "Input"],
+
+Cell["t y \:03c6 son c\:00edclicas (\:2202L/\:2202t = \:2202L/\:2202\:03c6 = 0), as\:00ed que sus momentos can\:00f3nicos se conservan: \:03a0_t = \:2212E y \:03a0_\:03c6 = J.", "Text"],
+
+Cell["chequeo[\"\\[PartialD]L/\\[PartialD]t = \\[PartialD]L/\\[PartialD]\\[Phi] = 0\", {D[L, t[\\[Tau]]], D[L, \\[Phi][\\[Tau]]]}]", "Input"],
+
+Cell["\:03a0_t = \:2202L/\:2202\:1e6b = \:2212B \:1e6b \:2212 qQ_e/r = \:2212E    \:21d2    \:1e6b = (E \:2212 qQ_e/r)/B        (3.27)", "DisplayFormula"],
+
+Cell["tdotEL = t'[\\[Tau]] /. Solve[Pcan[[1]] == -En, t'[\\[Tau]]][[1]];\nver[OverDot[t] == tdotEL]", "Input"],
+
+Cell["\:03a0_\:03c6 = \:2202L/\:2202\:03c6\:0307 = r\:00b2 sin\:00b2\:03b8 \:03c6\:0307 \:2212 qQ_m cos \:03b8 = J    \:21d2    \:03c6\:0307 = csc\:00b2\:03b8 (J + qQ_m cos \:03b8)/r\:00b2        (3.28\:20133.29)", "DisplayFormula"],
+
+Cell["phidotEL = \\[Phi]'[\\[Tau]] /. Solve[Pcan[[4]] == J, \\[Phi]'[\\[Tau]]][[1]];\nver[OverDot[\\[Phi]] == phidotEL]", "Input"],
+
+Cell[TextData[{"Se comparan con 3.26 y 3.25 de Hamilton-Jacobi. ", StyleBox["aTau", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " pasa de las coordenadas est\:00e1ticas a las de la trayectoria (r \:2192 r(\:03c4), \:03b8 \:2192 \:03b8(\:03c4))."}], "Text"],
+
+Cell["aTau = {r -> r[\\[Tau]], \\[Theta] -> \\[Theta][\\[Tau]]};\nchequeo[\"3.27 y 3.29 (Euler-Lagrange) = 3.26 y 3.25 (Hamilton-Jacobi)\", {tdotEL - (tdot /. aTau), phidotEL - (phidot /. aTau)}]", "Input"],
+
+Cell["La ecuaci\:00f3n de Euler-Lagrange para \:03b8:", "Text"],
+
+Cell["d/d\:03c4 (r\:00b2 \:03b8\:0307) = r\:00b2 sin \:03b8 cos \:03b8 \:03c6\:0307\:00b2 + qQ_m sin \:03b8 \:03c6\:0307        (3.30)", "DisplayFormula"],
+
+Cell["eq330 = D[r[\\[Tau]]^2 \\[Theta]'[\\[Tau]], \\[Tau]] == r[\\[Tau]]^2 Sin[\\[Theta][\\[Tau]]] Cos[\\[Theta][\\[Tau]]] \\[Phi]'[\\[Tau]]^2 + q Qm Sin[\\[Theta][\\[Tau]]] \\[Phi]'[\\[Tau]];\nchequeo[\"3.30\", EL[[3]] - Subtract @@ eq330]", "Input"],
+
+Cell[TextData[{"Interpretaci\:00f3n de las ecuaciones de Euler-Lagrange: son exactamente la ", StyleBox["ecuaci\:00f3n de geod\:00e9sicas m\:00e1s la fuerza de Lorentz", FontWeight->"Bold"], " covariante, du_\:03bc/d\:03c4 \:2212 \:00bd \:2202_\:03bc g_\:03b1\:03b2 u^\:03b1 u^\:03b2 = q F_\:03bc\:03bd u^\:03bd. La carga se desv\:00eda de las geod\:00e9sicas por el campo del agujero negro."}], "Text"],
+
+Cell["FX = Table[D[AX[[b]], Xc[[a]]] - D[AX[[a]], Xc[[b]]], {a, 4}, {b, 4}];\ngeo = Table[D[gX[[mu, mu]] Xd[[mu]], \\[Tau]] - 1/2 Sum[D[gX[[i, i]], Xc[[mu]]] Xd[[i]]^2, {i, 4}], {mu, 4}];\nchequeo[\"EL = (geod\\[EAcute]sica) - q F_\\[Mu]\\[Nu] u^\\[Nu]\", EL - (geo - q FX . Xd)]", "Input"],
+
+Cell[TextData[{"La componente ", StyleBox["polar", FontWeight->"Bold"], " de la fuerza de Lorentz, evaluada en el plano ecuatorial \:03b8 = \:03c0/2:"}], "Text"],
+
+Cell["fTheta = (q FX . Xd)[[3]];\nver[{fTheta, fTheta /. \\[Theta][\\[Tau]] -> Pi/2}]", "Input"],
+
+Cell[TextData[{"En \:03b8 = \:03c0/2 la fuerza polar vale qQ_m \:03c6\:0307 y no se anula salvo que \:03c6\:0307 = 0. El campo radial del monopolo empuja a una carga en movimiento azimutal ", StyleBox["fuera del plano ecuatorial", FontWeight->"Bold"], ": el movimiento no es plano, sino ", StyleBox["c\:00f3nico", FontWeight->"Bold"], " (Poincar\:00e9 1896; ver Cap\:00edtulo 4)."}], "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["7. K se conserva: demostraci\:00f3n paso a paso", "Section"],
+
+Cell[TextData[{"Con u(\:03b8) \:2261 J + qQ_m cos \:03b8 (de modo que \:03c6\:0307 = u csc\:00b2\:03b8/r\:00b2), la constante de Carter evaluada a lo largo de la trayectoria es K\:00b2(\:03c4) = r\:2074 \:03b8\:0307\:00b2 + csc\:00b2\:03b8 u\:00b2. Se demuestra que dK\:00b2/d\:03c4 = 0 usando ", StyleBox["s\:00f3lo", FontWeight->"Bold"], " las ecuaciones de Euler-Lagrange."}], "Text"],
+
+Cell["K\:00b2(\:03c4) = r\:2074 \:03b8\:0307\:00b2 + csc\:00b2\:03b8 (J + qQ_m cos \:03b8)\:00b2        (3.31)", "DisplayFormula"],
+
+Cell["uTh = J + q Qm Cos[\\[Theta][\\[Tau]]];\nK2 = r[\\[Tau]]^4 \\[Theta]'[\\[Tau]]^2 + Csc[\\[Theta][\\[Tau]]]^2 uTh^2;\ndK2 = D[K2, \\[Tau]];\nver[dK2]", "Input"],
+
+Cell["dK\:00b2/d\:03c4 = 4r\:00b3 \:1e59 \:03b8\:0307\:00b2 + 2r\:2074 \:03b8\:0307 \:03b8\:0308 \:2212 2\:03b8\:0307 u\:00b2 csc\:00b2\:03b8 cot \:03b8 \:2212 2qQ_m u sin \:03b8 csc\:00b2\:03b8 \:03b8\:0307        (3.32)", "DisplayFormula"],
+
+Cell["chequeo[\"3.32\", dK2 - (4 r[\\[Tau]]^3 r'[\\[Tau]] \\[Theta]'[\\[Tau]]^2 + 2 r[\\[Tau]]^4 \\[Theta]'[\\[Tau]] \\[Theta]''[\\[Tau]] -\n   2 \\[Theta]'[\\[Tau]] uTh^2 Csc[\\[Theta][\\[Tau]]]^2 Cot[\\[Theta][\\[Tau]]] - 2 q Qm uTh Sin[\\[Theta][\\[Tau]]] Csc[\\[Theta][\\[Tau]]]^2 \\[Theta]'[\\[Tau]])]", "Input"],
+
+Cell["Factorizando 2\:03b8\:0307 y usando \:03c6\:0307 = u csc\:00b2\:03b8/r\:00b2 junto con la identidad u cot \:03b8 + qQ_m sin \:03b8 = J cot \:03b8 + qQ_m csc \:03b8:", "Text"],
+
+Cell["dK\:00b2/d\:03c4 = 2\:03b8\:0307 [ 2r\:00b3 \:1e59 \:03b8\:0307 + r\:2074 \:03b8\:0308 \:2212 r\:00b2 \:03c6\:0307 (J cot \:03b8 + qQ_m csc \:03b8) ]        (3.33)", "DisplayFormula"],
+
+Cell["d333 = 2 \\[Theta]'[\\[Tau]] (2 r[\\[Tau]]^3 r'[\\[Tau]] \\[Theta]'[\\[Tau]] + r[\\[Tau]]^4 \\[Theta]''[\\[Tau]] -\n    r[\\[Tau]]^2 \\[Phi]'[\\[Tau]] (J Cot[\\[Theta][\\[Tau]]] + q Qm Csc[\\[Theta][\\[Tau]]]));\nchequeo[\"3.33 (con phidot = u csc^2/r^2)\", (dK2 - d333) /. \\[Phi]'[\\[Tau]] -> uTh Csc[\\[Theta][\\[Tau]]]^2/r[\\[Tau]]^2]", "Input"],
+
+Cell["De la ecuaci\:00f3n angular 3.30 se despeja r\:2074 \:03b8\:0308:", "Text"],
+
+Cell["r4thdd = Expand[r[\\[Tau]]^4 \\[Theta]''[\\[Tau]] /. Solve[EL[[3]] == 0, \\[Theta]''[\\[Tau]]][[1]]];\nver[r[\\[Tau]]^4 \\[Theta]''[\\[Tau]] == r4thdd]", "Input"],
+
+Cell["r\:2074 \:03b8\:0308 = \:22122r\:00b3 \:1e59 \:03b8\:0307 + r\:2074 sin \:03b8 cos \:03b8 \:03c6\:0307\:00b2 + qQ_m r\:00b2 sin \:03b8 \:03c6\:0307        (3.34)", "DisplayFormula"],
+
+Cell["chequeo[\"3.34\", r4thdd - (-2 r[\\[Tau]]^3 r'[\\[Tau]] \\[Theta]'[\\[Tau]] + r[\\[Tau]]^4 Sin[\\[Theta][\\[Tau]]] Cos[\\[Theta][\\[Tau]]] \\[Phi]'[\\[Tau]]^2 + q Qm r[\\[Tau]]^2 Sin[\\[Theta][\\[Tau]]] \\[Phi]'[\\[Tau]])]", "Input"],
+
+Cell[TextData[{"Al sustituir en 3.33, el t\:00e9rmino 2r\:00b3\:1e59\:03b8\:0307 se cancela ", StyleBox["id\:00e9nticamente", FontWeight->"Bold"], " (el coeficiente de \:1e59 queda en cero):"}], "Text"],
+
+Cell["d335 = Expand[d333 /. \\[Theta]''[\\[Tau]] -> r4thdd/r[\\[Tau]]^4];\nColumn[{ver[Collect[d335, \\[Theta]'[\\[Tau]]]], chequeo[\"3.35: no queda t\\[EAcute]rmino con rdot\", Coefficient[d335, r'[\\[Tau]]]]}]", "Input"],
+
+Cell["dK\:00b2/d\:03c4 = 2\:03b8\:0307 [ r\:2074 sin \:03b8 cos \:03b8 \:03c6\:0307\:00b2 + qQ_m r\:00b2 sin \:03b8 \:03c6\:0307 \:2212 r\:00b2 \:03c6\:0307 J cot \:03b8 \:2212 r\:00b2 \:03c6\:0307 qQ_m csc \:03b8 ]        (3.35)", "DisplayFormula"],
+
+Cell["Finalmente, reemplazando \:03c6\:0307 = u csc\:00b2\:03b8/r\:00b2 y usando u \:2212 J = qQ_m cos \:03b8 y 1 \:2212 csc\:00b2\:03b8 = \:2212cot\:00b2\:03b8 (3.36), los dos t\:00e9rminos que quedan son iguales y opuestos: qQ_m u cos\:00b2\:03b8 csc\:00b3\:03b8 \:2212 qQ_m u cos\:00b2\:03b8 csc\:00b3\:03b8.", "Text"],
+
+Cell["d337 = d335 /. \\[Phi]'[\\[Tau]] -> uTh Csc[\\[Theta][\\[Tau]]]^2/r[\\[Tau]]^2;\nchequeo[\"3.37  dK^2/d\\[Tau] = 0\", d337]", "Input"],
+
+Cell["dK\:00b2/d\:03c4 = 0        (3.37)", "DisplayFormula"],
+
+Cell["Este resultado confirma, por Euler-Lagrange, que K es la constante de tipo Carter del sistema. Su valor acopla de forma no trivial el momento angular J, la carga q de la part\:00edcula y la carga magn\:00e9tica Q_m del agujero negro.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["8. La ecuaci\:00f3n radial desde la normalizaci\:00f3n", "Section"],
+
+Cell["\:00daltima verificaci\:00f3n cruzada: se parte de la normalizaci\:00f3n g_\:03bc\:03bd \:1e8b^\:03bc \:1e8b^\:03bd = \:2212m\:00b2. La parte angular se simplifica con 3.31 y \:03c6\:0307: r\:00b2\:03b8\:0307\:00b2 + r\:00b2 sin\:00b2\:03b8 \:03c6\:0307\:00b2 = K\:00b2/r\:00b2.", "Text"],
+
+Cell["angKin = ThetaPot[\\[Theta]]/r^2 + r^2 Sin[\\[Theta]]^2 phidot^2;\nchequeo[\"r^2 thetadot^2 + r^2 sin^2 phidot^2 = K^2/r^2\", angKin - K^2/r^2]", "Input"],
+
+Cell["\:2212B(r) \:1e6b\:00b2 + \:1e59\:00b2/B(r) + K\:00b2/r\:00b2 = \:2212m\:00b2        (3.38)", "DisplayFormula"],
+
+Cell[TextData[{"Se reemplaza \:1e6b de 3.26 y se despeja \:1e59\:00b2 (aqu\:00ed ", StyleBox["rd2", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " es un s\:00edmbolo auxiliar que representa \:1e59\:00b2):"}], "Text"],
+
+Cell["rd2sol = rd2 /. Solve[-B[r] tdot^2 + rd2/B[r] + K^2/r^2 == -m^2, rd2][[1]];\nColumn[{ver[OverDot[r]^2 == rd2sol], chequeo[\"3.39 (Euler-Lagrange) = 3.16 (Hamilton-Jacobi)\", rd2sol - rdot2]}]", "Input"],
+
+Cell["\:1e59\:00b2 = (E \:2212 qQ_e/r)\:00b2 \:2212 B(r)(m\:00b2 + K\:00b2/r\:00b2) = [E \:2212 V\:208a(r)][E \:2212 V\:208b(r)]        (3.39\:20133.40)", "DisplayFormula"],
+
+Cell[TextData[{"Chequeo din\:00e1mico ", StyleBox["adicional", FontWeight->"Bold"], " (no est\:00e1 en la tesina): la ecuaci\:00f3n de Euler-Lagrange radial es de segundo orden. Evaluada sobre las integrales primeras (\:1e6b, \:03c6\:0307, \:03b8\:0307\:00b2, \:1e59\:00b2) debe dar r\:0308 = \:00bd d(\:1e59\:00b2)/dr. Esto muestra que 3.16 no es s\:00f3lo una integral primera, sino que genera la din\:00e1mica correcta, para cualquier B(r)."}], "Text"],
+
+Cell["rddEL = r''[\\[Tau]] /. Solve[EL[[2]] == 0, r''[\\[Tau]]][[1]];\nrddEL2 = rddEL /. {t'[\\[Tau]] -> (tdot /. aTau), \\[Phi]'[\\[Tau]] -> (phidot /. aTau)} /.\n     \\[Theta]'[\\[Tau]]^2 -> (ThetaPot[\\[Theta][\\[Tau]]]/r[\\[Tau]]^4) /. r'[\\[Tau]]^2 -> (rdot2 /. aTau);\nchequeo[\"rddot (Euler-Lagrange) = (1/2) d(rdot^2)/dr\", (rddEL2 /. {r[\\[Tau]] -> r, \\[Theta][\\[Tau]] -> \\[Theta]}) - D[rdot2, r]/2]", "Input"],
+
+Cell["9. (extra) Integraci\:00f3n num\:00e9rica de una \:00f3rbita", "Section"],
+
+Cell[TextData[{"Visualizaci\:00f3n adicional, que no es una figura de la tesina. Se integran num\:00e9ricamente las ", StyleBox["cuatro ecuaciones de Euler-Lagrange de segundo orden", FontWeight->"Bold"], ", sin usar las integrales primeras, y se comprueba que E, J, K\:00b2 y la normalizaci\:00f3n se conservan a lo largo de la trayectoria. Se toma la \:00f3rbita de ", StyleBox["dispersi\:00f3n", FontWeight->"Bold"], " de la Fig. 3.1 (E = 0.85, K = 4, J = 3)."}], "Text"],
+
+Cell["Condiciones iniciales en r\:2080 = 10, \:03b8\:2080 = \:03c0/2, con la part\:00edcula entrando (\:1e59 < 0). Las velocidades iniciales salen de las integrales primeras: \:1e59 de 3.16, \:03b8\:0307 de 3.24, \:03c6\:0307 de 3.25 y \:1e6b de 3.26.", "Text"],
+
+Cell["parN = Join[par, {K -> 4, J -> 3, En -> 85/100}];\nELn = EL /. B -> Bfun /. parN;\nr0 = 10; th0 = Pi/2;\nic0 = {t[0] == 0, r[0] == r0, \\[Theta][0] == th0, \\[Phi][0] == 0,\n   t'[0] == (tdot /. B -> Bfun /. parN /. r -> r0),\n   r'[0] == -Sqrt[rdot2 /. B -> Bfun /. parN /. r -> r0],\n   \\[Theta]'[0] == Sqrt[ThetaPot[th0] /. parN]/r0^2,\n   \\[Phi]'[0] == (phidot /. parN /. {r -> r0, \\[Theta] -> th0})}", "Input"],
+
+Cell[TextData[{StyleBox["NDSolve", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " integra el sistema. ", StyleBox["WhenEvent[r[\:03c4] > 12, \"StopIntegration\"]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " detiene la integraci\:00f3n cuando la part\:00edcula ya rebot\:00f3 y se alej\:00f3. ", StyleBox["WorkingPrecision -> 25", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " trabaja con 25 d\:00edgitos, para que la deriva num\:00e9rica sea mucho menor que cualquier efecto f\:00edsico."}], "Text"],
+
+Cell["solN = First@NDSolve[Join[Thread[ELn == 0], ic0, {WhenEvent[r[\\[Tau]] > 12, \"StopIntegration\"]}],\n    {t, r, \\[Theta], \\[Phi]}, {\\[Tau], 0, 200}, AccuracyGoal -> 14, PrecisionGoal -> 14, WorkingPrecision -> 25];\ntauF = (r /. solN)[\"Domain\"][[1, 2]];\nrmin = Min[Table[r[s] /. solN, {s, 0, tauF, tauF/4000}]];\n{N[tauF], N[rmin], r2}", "Input"],
+
+Cell["chequeo[\"el rebote num\\[EAcute]rico ocurre en el punto de retorno r2 de la Fig. 3.1\", Abs[rmin - r2] < 10^-3]", "Input"],
+
+Cell["Las cantidades conservadas evaluadas sobre la soluci\:00f3n num\:00e9rica, y su desviaci\:00f3n respecto de los valores iniciales {E, J, K\:00b2, \:2212m\:00b2} = {0.85, 3, 16, \:22121}:", "Text"],
+
+Cell["cons = {-Pcan[[1]], Pcan[[4]], K2, Xd . gX . Xd} /. B -> Bfun /. parN;\nconsN[s_?NumericQ] := cons /. solN /. \\[Tau] -> s;\nderiva = Table[Prepend[Abs[consN[s] - {85/100, 3, 16, -1}], s], {s, 0, tauF, tauF/400}];\nMax /@ Transpose[deriva[[All, 2 ;;]]]", "Input"],
+
+Cell["chequeo[\"E, J, K^2 y la normalizaci\\[OAcute]n se conservan (desviaci\\[OAcute]n < 10^-8)\", Max[deriva[[All, 2 ;;]]] < 10^-8]", "Input"],
+
+Cell["figR = Plot[r[s] /. solN, {s, 0, tauF}, Frame -> True, FrameLabel -> {\"\\[Tau]\", \"r(\\[Tau])\"},\n   PlotStyle -> Black, Epilog -> {Gray, Dashed, Line[{{0, r2}, {tauF, r2}}], Text[Subscript[\"r\", \"2\"], {0.1 tauF, r2 + 0.3}]},\n   PlotRange -> All, PlotLabel -> \"r(\\[Tau])\", ImageSize -> 330];\nfigTh = Plot[\\[Theta][s]/Degree /. solN, {s, 0, tauF}, Frame -> True, FrameLabel -> {\"\\[Tau]\", \"\\[Theta](\\[Tau]) (grados)\"},\n   PlotStyle -> cCosmo, Prolog -> {Opacity[0.15], cCosmo, Rectangle[{0, bandaAn[[1]]/Degree}, {tauF, bandaAn[[2]]/Degree}]},\n   PlotRange -> {40, 140}, PlotLabel -> \"\\[Theta](\\[Tau]) dentro de la banda de la Fig. 3.2\", ImageSize -> 330];\nfigDeriva = ListLogPlot[Table[deriva[[All, {1, k + 1}]], {k, 4}], Joined -> True, Frame -> True,\n   FrameLabel -> {\"\\[Tau]\", \"|desviaci\\[OAcute]n|\"}, PlotLegends -> {\"E\", \"J\", Superscript[\"K\", 2], \"norma\"},\n   PlotLabel -> \"Conservaci\\[OAcute]n num\\[EAcute]rica\", ImageSize -> 400];\nGraphicsRow[{figR, figTh, figDeriva}, ImageSize -> 1100]", "Input"],
+
+Cell["La \:00f3rbita en 3D, con coordenadas cartesianas (x, y, z) = r(sin \:03b8 cos \:03c6, sin \:03b8 sin \:03c6, cos \:03b8) y el horizonte de eventos r\:208a como esfera roja. La trayectoria no est\:00e1 en un plano: oscila en \:03b8 dentro de la banda de la Fig. 3.2.", "Text"],
+
+Cell["orb3D = Show[\n  ParametricPlot3D[Evaluate[{r[s] Sin[\\[Theta][s]] Cos[\\[Phi][s]], r[s] Sin[\\[Theta][s]] Sin[\\[Phi][s]], r[s] Cos[\\[Theta][s]]} /. solN],\n   {s, 0, tauF}, PlotStyle -> Directive[Black, AbsoluteThickness[2]], PlotPoints -> 400],\n  Graphics3D[{cEventos, Opacity[0.5], Sphere[{0, 0, 0}, rpV]}],\n  BoxRatios -> Automatic, AxesLabel -> {\"x\", \"y\", \"z\"}, ImageSize -> 520,\n  PlotLabel -> \"\\[CapitalOAcute]rbita de dispersi\\[OAcute]n (E = 0.85, K = 4, J = 3) y horizonte r+\"]", "Input"],
+
+Cell["10. Resumen", "Section"],
+
+Cell["Las ecuaciones de movimiento obtenidas en este cuaderno:", "Text"],
+
+Cell["Grid[Prepend[{Style[#1, Gray], Style[ver[#2], 15]} & @@@ {\n    {\"3.2\", \"L\" == L},\n    {\"3.9\", HJ == 0},\n    {\"3.15\", Sr'[r]^2 == SrP2},\n    {\"3.16\", OverDot[r]^2 == rdot2},\n    {\"3.21\", Subscript[\"V\", \"\\[PlusMinus]\"][r] == q Qe/r \\[PlusMinus] Sqrt[B[r] (m^2 + K^2/r^2)]},\n    {\"3.24\", \"\\[CapitalTheta](\\[Theta])\" == ThetaPot[\\[Theta]]},\n    {\"3.25\", OverDot[\\[Phi]] == phidot},\n    {\"3.26\", OverDot[t] == tdot},\n    {\"3.30\", eq330},\n    {\"3.31\", Superscript[\"K\", 2] == K2},\n    {\"3.37\", HoldForm[dK^2/d\\[Tau]] == FullSimplify[d337]}},\n   {Style[\"Ec.\", Bold], Style[\"Resultado obtenido\", Bold]}],\n Alignment -> Left, Frame -> All, FrameStyle -> LightGray, Spacings -> {2, 1}]", "Input"],
+
+Cell[TextData[{StyleBox["Conclusi\:00f3n:", FontWeight->"Bold"], " las cuatro ecuaciones de movimiento (3.16, 3.24, 3.25 y 3.26) obtenidas por Hamilton-Jacobi coinciden con las de Euler-Lagrange, K se conserva, y los valores de las figuras se reproducen: r_U \:2248 3.0012, E_U \:2248 0.9207, r\:2081 \:2248 2.3152 y r\:2082 \:2248 4.6637 (Fig. 3.1), y la banda \:03b8 \:2208 [53.0\:00b0, 136.2\:00b0] (Fig. 3.2). Resultados adicionales que no est\:00e1n expl\:00edcitos en el texto: Euler-Lagrange = geod\:00e9sica + fuerza de Lorentz, r\:0308 = \:00bd d(\:1e59\:00b2)/dr para cualquier B(r), los bordes de la banda polar en forma cerrada y la conservaci\:00f3n num\:00e9rica de E, J, K\:00b2 y la normalizaci\:00f3n."}], "Text"]
+},
+WindowSize->{1100, 900},
+StyleDefinitions->"Default.nb"
+]
