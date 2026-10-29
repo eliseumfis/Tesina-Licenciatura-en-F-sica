@@ -1,0 +1,368 @@
+\documentclass[11pt]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\usepackage[round]{natbib}
+
+\renewcommand{\thechapter}{9}
+\renewcommand{\theequation}{9.\arabic{equation}}
+\renewcommand{\thefigure}{9.\arabic{figure}}
+\renewcommand{\thetable}{9.\arabic{table}}
+\renewcommand{\thesection}{9.\arabic{section}}
+
+\begin{document}
+\setcounter{chapter}{8}
+
+\chapter{Confrontación con observaciones: QPOs de microcuásares}
+\label{cap:qpos}
+
+\noindent\textit{Nota de compilación:} capítulo autónomo, igual que el
+Cap.~8. Las referencias a ecuaciones de capítulos anteriores van en texto
+plano. Las entradas bibliográficas nuevas están al final, en
+\texttt{thebibliography}, para pasarlas a \texttt{referencias.bib}.
+
+%=====================================================================
+\section{Motivación}
+
+El Capítulo~8 obtuvo las frecuencias epicíclicas $\Omega_\phi$ y $\Omega_r$
+de una partícula cargada en órbita casi circular (ec.~8.4). Esas mismas
+frecuencias son las que el \emph{modelo de precesión relativista} (RP)
+\citep{StellaVietri1998,StellaVietri1999} asocia a las oscilaciones
+cuasi-periódicas de alta frecuencia (HF QPOs) del flujo de rayos~X de las
+binarias con agujero negro. En tres microcuásares se observa un par de HF
+QPOs en razón cercana a $3\!:\!2$, y en los tres la masa del agujero negro
+está medida de forma independiente por dinámica de la estrella compañera
+(Tabla~\ref{tab:datos}). Eso permite un test concreto: con la masa fija por
+la dinámica, ¿qué valores de $Q$, $qQ$ y $\gamma$ son compatibles con las
+frecuencias observadas?
+
+En el modelo RP un ``punto caliente'' del disco, en órbita casi circular de
+radio $r$, modula el flujo con
+\begin{equation}
+\nu_U=\nu_\phi,\qquad \nu_L=\nu_{\rm per}=\nu_\phi-\nu_r,
+\label{eq:rp}
+\end{equation}
+donde $\nu_L$ es exactamente la frecuencia de precesión del periastro del
+Cap.~8: $\nu_L/\nu_U=\Delta\phi/(2\pi+\Delta\phi)$ con $\Delta\phi$ de la
+ec.~8.7.
+
+%=====================================================================
+\section{Órbitas circulares en forma cerrada}
+
+Con $Q_m=0$ (movimiento ecuatorial para cualquier $q$, Cap.~8), $m=1$ ($q$
+es la carga específica) y $A_t=-Q/r$:
+\begin{equation}
+\dot r^2=R(r)=\big(E-\tfrac{qQ}{r}\big)^2-B(r)\Big(1+\tfrac{J^2}{r^2}\Big),\qquad
+B=1-\tfrac{2M}{r}+\tfrac{Q^2}{r^2}-\gamma r .
+\end{equation}
+Una órbita circular cumple $R=R'=0$. Definiendo
+$w\equiv\sqrt{1+J^2/r^2}$, la condición $R=0$ da
+$E-qQ/r=\sqrt{B}\,w$ (rama futura). Sustituyendo en $R'$:
+\begin{align}
+R'&=\frac{2qQ}{r^2}\sqrt B\,w-B'w^2+\frac{2B}{r}(w^2-1)
+ =-\big(a\,w^2+\beta\,w+c\big),\\
+a&=B'-\frac{2B}{r},\qquad \beta=-\frac{2qQ\sqrt B}{r^2},\qquad c=\frac{2B}{r}.
+\end{align}
+La condición $R'=0$ es entonces una \emph{cuadrática} en $w$. Fuera de la
+esfera de fotones $a<0<c$, el producto de raíces $c/a$ es negativo y hay
+una única raíz positiva:
+\begin{equation}
+w_0=\frac{-\beta-\sqrt{\beta^2-4ac}}{2a},\qquad
+E_0=\sqrt{B}\,w_0+\frac{qQ}{r},\qquad J_0^2=r^2(w_0^2-1).
+\label{eq:circ}
+\end{equation}
+Para $q=Q=\gamma=0$ se recupera $J_0^2=Mr^2/(r-3M)$ y
+$E_0^2=(r-2M)^2/[r(r-3M)]$.
+
+%=====================================================================
+\section{Las tres frecuencias}
+
+Respecto del tiempo coordenado (ec.~8.4):
+\begin{equation}
+\Omega_\phi=\frac{J_0\,B}{r^2\,(E_0-qQ/r)}=\frac{J_0\sqrt B}{r^2 w_0},\qquad
+\Omega_r=\frac{B}{E_0-qQ/r}\sqrt{-\tfrac12 R''(r)} ,
+\label{eq:frec}
+\end{equation}
+con $R''$ de la ec.~8.5 y estabilidad si $R''<0$.
+
+\paragraph{Frecuencia vertical.} En el Hamiltoniano
+$\mathcal H=\tfrac12 g^{\mu\nu}(p_\mu-qA_\mu)(p_\nu-qA_\nu)$ la única
+dependencia en $\theta$ es $J^2/(2r^2\sin^2\theta)$, porque $A_\mu$ sólo
+tiene componente $t$. Su segunda derivada en $\theta=\pi/2$ vale $J^2/r^2$,
+y multiplicada por $g^{\theta\theta}=1/r^2$ da $\omega_\theta=J/r^2=\dot\phi$.
+Por lo tanto
+\begin{equation}
+\Omega_\theta=\Omega_\phi \qquad\Rightarrow\qquad \nu_{\rm nod}=\nu_\phi-\nu_\theta=0 .
+\end{equation}
+Es la expresión de la simetría esférica: una órbita inclinada es otra órbita
+circular alrededor de un eje ligeramente distinto, sin precesión nodal. Por
+eso el QPO de baja frecuencia tipo C, que en el modelo RP es la precesión de
+Lense--Thirring, \emph{no} puede explicarse sin rotación, y aquí sólo se
+ajusta el par HF.
+
+\paragraph{Conversión a hertz.} En unidades $M=1$ ($x=r/M$, $\hat Q=Q/M$,
+$\kappa=qQ/M$, $\hat\gamma=\gamma M$),
+\begin{equation}
+\nu=\frac{c^3}{2\pi G M_\odot}\,\frac{\hat\Omega}{M/M_\odot}
+ =32\,312.5\ {\rm Hz}\;\frac{\hat\Omega}{M/M_\odot}.
+\end{equation}
+Con $\gamma\neq0$ el espacio-tiempo no es asintóticamente plano. Se adopta
+$t$ como el tiempo de un observador lejano con $B(r_{\rm obs})\simeq1$, lo
+que exige $\gamma\, r_{\rm obs}\ll1$; un factor $B(r_{\rm obs})^{-1/2}$
+distinto de uno reescalaría todas las frecuencias por igual y sería
+degenerado con $M$.
+
+\paragraph{Verificación.} Todo lo anterior se comprobó en
+\texttt{python/verificacion\_qpos.py}: (i)~$R=R'=0$ en
+(\ref{eq:circ}) a $10^{-16}$; (ii)~los límites de Schwarzschild
+($\Omega_r=\Omega_\phi\sqrt{1-6M/r}$, ISCO en $6M$) y RN
+($\Omega_\phi^2=(Mr-Q^2)/r^4$); (iii)~integración de las ecuaciones de
+Hamilton completas en 4D de una órbita perturbada en $r$ y $\theta$:
+$\Omega_\phi$, $\Omega_r$ y $\Omega_\theta$ medidas coinciden con
+(\ref{eq:frec}) y con $\Omega_\theta=\Omega_\phi$ a $\sim10^{-5}$.
+
+%=====================================================================
+\section{Datos}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccc}
+\toprule
+Fuente & $M_{\rm din}/M_\odot$ & $\nu_U$ [Hz] & $\nu_L$ [Hz]\\
+\midrule
+GRO J1655$-$40  & $5.4\pm0.3$             & $441\pm2$ & $298\pm4$\\
+XTE J1550$-$564 & $9.1\pm0.6$             & $276\pm3$ & $184\pm5$\\
+GRS 1915$+$105  & $12.4^{+2.0}_{-1.8}$    & $168\pm3$ & $113\pm5$\\
+\bottomrule
+\end{tabular}
+\caption{Masas dinámicas y QPOs gemelos de alta frecuencia, según la
+compilación de \citet{StefanovTasheva2022} (frecuencias:
+\citealt{Remillard2002,McClintock2006,Motta2014}; masas:
+\citealt{BeerPodsiadlowski2002,Orosz2011,Reid2014}).}
+\label{tab:datos}
+\end{table}
+
+%=====================================================================
+\section{El problema de la masa}
+
+La razón $\nu_U/\nu_L=3/2$ fija el radio de la órbita independientemente de
+$M$. En Schwarzschild, $\nu_\phi/(\nu_\phi-\nu_r)=3/2$ equivale a
+$1-6M/r=1/9$, o sea $r=6.75\,M$, y ahí
+\begin{equation}
+\nu_U\,M=1842.5\ {\rm Hz}\,M_\odot .
+\end{equation}
+Las masas que predice el modelo RP son entonces $4.18$, $6.68$ y
+$10.97\,M_\odot$, todas \emph{menores} que las dinámicas. La
+Fig.~\ref{fig:masa} muestra cómo cambia $\nu_U M$ en la condición $3\!:\!2$
+con cada parámetro de la tesina:
+\begin{itemize}
+\item la carga del agujero negro $Q$ \emph{aumenta} $\nu_U M$, y con
+$Q/M\simeq0.8$--$0.9$ alcanza las masas dinámicas;
+\item un acoplamiento de Coulomb atractivo, $qQ<0$, también la aumenta,
+aunque se satura cerca de $2300\ {\rm Hz}\,M_\odot$; el repulsivo
+($qQ>0$) la reduce;
+\item la quintaesencia la \emph{disminuye}: empeora la tensión. Para
+$\gamma M\gtrsim3.5\times10^{-3}$ (con $Q=q=0$) ya no existe órbita estable
+con razón $3\!:\!2$.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{../figuras/fig_qpos_problema_masa.pdf}
+\caption{$\nu_U M$ en el radio donde $\nu_U/\nu_L=3/2$, variando un
+parámetro a la vez. Bandas: $\nu_U^{\rm obs}M_{\rm din}$ con el error
+$1\sigma$ de la masa. Línea punteada: Schwarzschild.}
+\label{fig:masa}
+\end{figure}
+
+%=====================================================================
+\section{Ajuste bayesiano}
+
+\paragraph{Verosimilitud y priors.} Para cada fuente,
+\begin{equation}
+-2\ln\mathcal P=\Big(\frac{\nu_U-\nu_U^{\rm obs}}{\sigma_U}\Big)^2
++\Big(\frac{\nu_L-\nu_L^{\rm obs}}{\sigma_L}\Big)^2
++\Big(\frac{M-M_{\rm din}}{\sigma_M}\Big)^2 ,
+\end{equation}
+donde el último término es el prior dinámico (gaussiana partida para GRS
+1915$+$105). Los priors del resto son uniformes: $r/M\in[2,30]$,
+$Q/M\in[0,1]$, $qQ/M\in[-2,2]$ y $\gamma M\in[0,0.02]$. Además se exige
+que la órbita esté entre el horizonte de eventos $r_+$ y el cosmológico
+$r_{++}$, y que sea estable ($R''<0$). Se comparan cinco modelos: S
+(Schwarzschild: $M,r$), RN ($+Q$, $q=0$), $qQ$ ($+qQ$, con $Q^2/M^2\to0$
+en la métrica), K ($+\gamma$) y el completo ($M,r,Q,qQ,\gamma$). El
+muestreo usa \texttt{emcee} \citep{emcee} con 40 caminantes; las cadenas
+duran $30\,000$ pasos ($100\,000$ en el modelo completo) y superan
+$50$ tiempos de autocorrelación integrados en todos los casos.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llcl}
+\toprule
+Fuente & Modelo & $\chi^2_{\rm min}$ & Parámetros (mediana, $1\sigma$; cotas al $95\%$)\\
+\midrule
+GRO J1655$-$40 & S  & $15.00$ & $M=4.26\pm0.05$, $r/M=6.68\pm0.04$\\
+               & RN & $0.00$  & $Q/M=0.80^{+0.07}_{-0.09}$ ($>0.63$)\\
+               & $qQ$ & $0.00$ & $qQ/M=-1.46^{+0.48}_{-0.37}$ ($<-0.70$)\\
+               & K  & $15.00$ & $\gamma M<8.5\times10^{-4}$\\
+\midrule
+XTE J1550$-$564 & S  & $14.91$ & $M=6.88\pm0.17$, $r/M=6.66\pm0.09$\\
+                & RN & $0.00$  & $Q/M=0.87^{+0.07}_{-0.10}$ ($>0.69$)\\
+                & $qQ$ & $0.82$ & $qQ/M=-1.53^{+0.48}_{-0.33}$ ($<-0.75$)\\
+                & K  & $14.91$ & $\gamma M<1.1\times10^{-3}$\\
+\midrule
+GRS 1915$+$105 & S  & $0.53$ & $M=11.10\pm0.48$, $r/M=6.71\pm0.15$\\
+               & RN & $0.00$ & $Q/M=0.49^{+0.28}_{-0.32}$\\
+               & $qQ$ & $0.00$ & $qQ/M=-0.93^{+0.71}_{-0.73}$\\
+               & K  & $0.53$ & $\gamma M<3.1\times10^{-3}$\\
+\bottomrule
+\end{tabular}
+\caption{Resultados del MCMC (\texttt{python/qpos\_mcmc.py}). Con tres
+``datos'' ($\nu_U,\nu_L,M_{\rm din}$) y dos parámetros, el modelo S tiene un
+grado de libertad: $\chi^2=15$ corresponde a $p\simeq10^{-4}$
+($3.9\sigma$).}
+\label{tab:resultados}
+\end{table}
+
+\paragraph{Lectura de la Tabla~\ref{tab:resultados}.}
+\begin{enumerate}
+\item \textbf{Schwarzschild está en tensión} con GRO J1655$-$40 y XTE
+J1550$-$564 a $\sim3.9\sigma$ dentro del modelo RP. Para GRS 1915$+$105 la
+masa es más incierta y no hay tensión. Es el mismo ``problema de la masa''
+que en Kerr se resuelve con el spin \citep{StefanovTasheva2022,Motta2014}.
+\item \textbf{La quintaesencia sola no ayuda:} el modelo K tiene el mismo
+$\chi^2_{\rm min}$ que S (el óptimo está en $\gamma=0$), y los datos dan
+cotas superiores $\gamma M\lesssim10^{-3}$ al $95\%$.
+\item \textbf{La carga sí resuelve la tensión}, por dos caminos
+distintos: una carga gravitacional grande, $Q/M\simeq0.8$--$0.9$ (RN), o
+un acoplamiento electrostático atractivo, $qQ/M\simeq-1.5$, con la métrica
+prácticamente de Schwarzschild.
+\end{enumerate}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{../figuras/fig_qpos_trazas.pdf}
+\caption{Relación $\nu_L(\nu_U)$ del modelo RP al variar el radio. Gris:
+Schwarzschild con la masa dinámica ($\pm1\sigma$), que no pasa por los
+datos. Curvas: mejores ajustes de los modelos RN y $qQ$.}
+\label{fig:trazas}
+\end{figure}
+
+\paragraph{Modelo completo.} Con los cinco parámetros libres las tres
+fuentes se ajustan ($\chi^2_{\rm min}\simeq0$), pero las posteriores
+muestran sobre todo la degeneración entre $Q$ y $qQ$
+(Fig.~\ref{fig:Qk}): ambos suben $\nu_U M$, así que los datos piden ``algo
+de carga'' sin poder separar cuál. Lo que sí es robusto:
+\begin{itemize}
+\item la probabilidad posterior de un acoplamiento atractivo es
+$P(qQ<0)=0.96$, $0.98$ y $0.95$ para GRO J1655$-$40, XTE J1550$-$564 y GRS
+1915$+$105;
+\item el punto de Schwarzschild ($Q=qQ=0$) queda fuera de la región de
+$2\sigma$ del plano $(Q/M,qQ/M)$. En GRO J1655$-$40 y XTE J1550$-$564 eso
+refleja la tensión de la Tabla~\ref{tab:resultados}; en GRS 1915$+$105, donde
+Schwarzschild ajusta bien ($\chi^2=0.53$), es un efecto de volumen del prior
+y no debe leerse como evidencia de carga;
+\item $\gamma$ sigue sin ser requerida: su posterior se apila hacia
+$\gamma=0$, y su cota superior se relaja a $\gamma M\lesssim7\times10^{-3}$
+sólo porque $Q$ compensa su efecto.
+\end{itemize}
+Las posteriores de $Q/M$ y $qQ/M$ tocan los bordes del prior ($Q=M$,
+$qQ=-2M$), así que esos intervalos dependen del prior.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.6\textwidth]{../figuras/fig_qpos_Q_k.pdf}
+\caption{Contornos de $1\sigma$ (continuo) y $2\sigma$ (segmentado), es decir 39\,\% y 86\,\% en 2D, del
+modelo completo en el plano $(Q/M,qQ/M)$, marginalizados sobre $M$, $r$ y
+$\gamma$. Estrella: Schwarzschild.}
+\label{fig:Qk}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{../figuras/fig_qpos_corner_groj165540.pdf}
+\caption{Posterior completa del modelo de cinco parámetros para GRO
+J1655$-$40 (las de las otras dos fuentes están en \texttt{../figuras/}).}
+\label{fig:corner}
+\end{figure}
+
+\paragraph{Interpretación física de $qQ/M\simeq-1.5$.} En unidades
+geométricas la carga específica de un protón es
+$\tilde q_p=(e/m_p)/\sqrt{4\pi\varepsilon_0 G}\simeq1.1\times10^{18}$, y la
+de un electrón $\simeq2.0\times10^{21}$. Como la carga extrema de un
+agujero negro es $Q_{\rm ext}\simeq1.7\times10^{20}\,{\rm C}\,(M/M_\odot)$,
+$|qQ/M|\simeq1.5$ corresponde a
+\begin{equation}
+Q\simeq\frac{1.5}{\tilde q}\,Q_{\rm ext}\approx
+\begin{cases}
+1\text{--}2\times10^{3}\ {\rm C} & \text{(protones)},\\
+\sim1\ {\rm C} & \text{(electrones)},
+\end{cases}
+\end{equation}
+es decir $Q/M\sim10^{-17}$--$10^{-20}$: totalmente despreciable en la
+métrica, pero no en la fuerza de Coulomb sobre la partícula. Por eso el
+término $qQ/r$ de $R(r)$ es la vía astrofísicamente más interesante del
+modelo. Una carga de ese orden no es descabellada: para Sgr~A$^*$ se
+discuten cargas de hasta $\sim3\times10^{8}$~C (cota observacional) y
+$\sim10^{15}$~C (carga inducida por rotación en un campo magnético),
+\citealt{Zajacek2018}. El
+signo exige un agujero negro de carga opuesta a la de las partículas
+emisoras.
+
+%=====================================================================
+\section{Limitaciones}
+
+\begin{itemize}
+\item \textbf{Sin rotación.} En simetría esférica $\nu_{\rm nod}=0$, así que
+el QPO de baja frecuencia (tipo C) no se modela. Un tratamiento completo
+requiere una versión rotante del espacio-tiempo (p.\,ej.\ Kerr--Newman con
+quintaesencia).
+\item \textbf{Elección del modelo de QPO.} El modelo RP es uno entre varios
+(resonancia epicíclica $3\!:\!2$, $\nu_U=\nu_\theta$, $\nu_L=\nu_r$, etc.;
+ver la Tabla~2 de \citealt{StefanovTasheva2022}). El código admite
+cambiarlo con una línea.
+\item \textbf{Punto caliente cargado.} Un plasma es casi neutro, así que la
+carga específica efectiva de una ``mancha'' del disco puede ser mucho menor
+que la de un protón libre. El resultado se lee mejor como una cota sobre
+el producto $qQ$.
+\item \textbf{Pocos datos por fuente.} Con tres datos y hasta cinco
+parámetros, las posteriores del modelo completo están dominadas por las
+degeneraciones y los priors. Lo robusto son las comparaciones de
+$\chi^2_{\rm min}$ entre modelos anidados y las cotas sobre $\gamma$.
+\item \textbf{Frecuencias observadas.} Con $\gamma\ne0$ se supuso un
+observador con $B(r_{\rm obs})\simeq1$ (sección~2).
+\end{itemize}
+
+%=====================================================================
+\section{Archivos}
+
+Rutas relativas a la carpeta \texttt{Parte observacional (QPOs)/} del repositorio.
+
+\begin{itemize}
+\item \texttt{python/verificacion\_qpos.py}: verificación simbólica y numérica
+(órbitas circulares, límites, integración 4D).
+\item \texttt{python/qpos\_modelo.py}, \texttt{qpos\_mcmc.py},
+\texttt{figuras\_qpos.py}: modelo, MCMC y figuras.
+\item \texttt{wolfram/QPOs\_Observacional.nb}: respaldo en Mathematica
+(identidades con \texttt{FullSimplify}, reproducción de $\chi^2_{\rm min}$ y
+visualización de las cadenas).
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem[Beer \& Podsiadlowski(2002)]{BeerPodsiadlowski2002} Beer, M.~E., \& Podsiadlowski, P. 2002, MNRAS, 331, 351.
+\bibitem[Foreman-Mackey et~al.(2013)]{emcee} Foreman-Mackey, D., Hogg, D.~W., Lang, D., \& Goodman, J. 2013, PASP, 125, 306.
+\bibitem[McClintock et~al.(2006)]{McClintock2006} McClintock, J.~E., et~al. 2006, ApJ, 652, 518.
+\bibitem[Motta et~al.(2014)]{Motta2014} Motta, S.~E., Belloni, T.~M., Stella, L., Mu\~noz-Darias, T., \& Fender, R. 2014, MNRAS, 437, 2554.
+\bibitem[Orosz et~al.(2011)]{Orosz2011} Orosz, J.~A., et~al. 2011, ApJ, 730, 75.
+\bibitem[Reid et~al.(2014)]{Reid2014} Reid, M.~J., et~al. 2014, ApJ, 796, 2.
+\bibitem[Remillard et~al.(2002)]{Remillard2002} Remillard, R.~A., Muno, M.~P., McClintock, J.~E., \& Orosz, J.~A. 2002, ApJ, 580, 1030.
+\bibitem[Stefanov \& Tasheva(2022)]{StefanovTasheva2022} Stefanov, I.~Zh., \& Tasheva, R.~P. 2022, Rom.\ Rep.\ Phys., arXiv:1711.11398.
+\bibitem[Stella \& Vietri(1998)]{StellaVietri1998} Stella, L., \& Vietri, M. 1998, ApJ, 492, L59.
+\bibitem[Stella \& Vietri(1999)]{StellaVietri1999} Stella, L., \& Vietri, M. 1999, Phys.\ Rev.\ Lett., 82, 17.
+\bibitem[Zaja\v{c}ek et~al.(2018)]{Zajacek2018} Zaja\v{c}ek, M., et~al. 2018, MNRAS, 480, 4408.
+\end{thebibliography}
+\end{document}
