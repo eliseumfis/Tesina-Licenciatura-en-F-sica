@@ -1,0 +1,610 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\usepackage[round]{natbib}
+
+\newcommand{\eps}{\epsilon}
+\newcommand{\dd}{\mathrm{d}}
+
+\title{Idea: reacción de radiación de una partícula cargada en el agujero negro
+diónico rodeado por quintaesencia}
+\author{Borrador de trabajo --- respaldo: \texttt{python/verificacion\_radiacion.py},
+\texttt{wolfram/Radiacion\_Completo.nb}}
+\date{29 de octubre de 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textit{Nota:} documento autónomo (no es un capítulo de la tesina). Las
+ecuaciones llevan la etiqueta R.$n$, la misma que usan el cuaderno de
+Mathematica y los scripts. Todas las fórmulas nuevas se verificaron primero en
+Python (26 chequeos, 0 fallas) y después en Mathematica. Las referencias que no
+están en \texttt{referencias.bib} van al final.
+
+%=====================================================================
+\section{Motivación}
+
+En la tesina la partícula cargada sigue la ecuación de Lorentz en el fondo
+curvo, $m u^\nu\nabla_\nu u^\mu = qF^\mu{}_\nu u^\nu$. Pero una carga
+acelerada radia, y la radiación se lleva energía y momento angular. Esta nota
+responde tres preguntas:
+\begin{enumerate}
+\item ¿Qué ecuación de movimiento corresponde a una carga que radia en espacio
+curvo, y qué términos dominan con los parámetros de la tesina?
+\item ¿Cuánto decae una órbita circular ecuatorial ($Q_m=0$, $A_t=-Q/r$) y en
+cuánto tiempo llega a la ISCO?
+\item ¿Afecta eso a los QPOs de la Parte observacional, donde el ajuste dio
+$qQ/M\simeq-1.46$?
+\end{enumerate}
+Convenciones de la tesina: $G=c=1$, unidades gaussianas, signatura $(-,+,+,+)$,
+$u\cdot u=-1$,
+\begin{equation}
+\dd s^2=-B\,\dd t^2+\frac{\dd r^2}{B}+r^2\dd\Omega^2,\qquad
+B(r)=1-\frac{2M}{r}+\frac{Q^2}{r^2}-\gamma r,\qquad A_t=-\frac{Q}{r}.
+\tag{R.0}
+\end{equation}
+
+%=====================================================================
+\part*{Parte I --- Teoría}
+\addcontentsline{toc}{part}{Parte I --- Teoría}
+
+\section{Revisión teórica}
+
+\subsection{Abraham--Lorentz--Dirac y la reducción de Landau--Lifshitz}
+
+En espacio plano, la ecuación de una carga puntual que incluye su propio campo
+es la de Abraham--Lorentz--Dirac (ALD)
+\begin{equation}
+m a^\mu = qF^\mu{}_{\nu,\rm ext}u^\nu+\tfrac23 q^2\left(\dot a^\mu-a^2u^\mu\right),
+\qquad a^2\equiv a_\nu a^\nu\ge 0 .
+\tag{R.1}
+\end{equation}
+El término $-\tfrac23 q^2a^2u^\mu$ es la pérdida de cuadrimomento por la
+radiación de Larmor--Liénard,
+\begin{equation}
+\frac{\dd P^\mu_{\rm rad}}{\dd\tau}=\tfrac23 q^2 a^2u^\mu ,
+\qquad P_{\rm rad}=\tfrac23 q^2 a^2\ \ (\text{potencia}),
+\tag{R.2}
+\end{equation}
+y $\tfrac23 q^2\dot a^\mu$ es el término de Schott. La ecuación R.1 es de tercer
+orden y tiene soluciones \emph{desbocadas} ($a\propto e^{\tau/\tau_0}$ con
+$\tau_0=\tfrac23 q^2/m$) y de \emph{preaceleración}. La salida estándar
+\citep[§76]{LandauLifshitz} es la \emph{reducción de orden}: como el término de
+radiación es una corrección pequeña, dentro de él se reemplaza $a^\mu$ por su
+valor a orden cero, $a^\mu\simeq (q/m)F^\mu{}_\nu u^\nu$:
+\begin{equation}
+f^\mu_{\rm LL}=\tfrac23 q^2\, h^\mu{}_\nu\frac{\dd}{\dd\tau}\!\left[\frac qm F^\nu{}_\lambda u^\lambda\right],
+\qquad h^\mu{}_\nu=\delta^\mu{}_\nu+u^\mu u_\nu .
+\tag{R.3}
+\end{equation}
+La ecuación resultante es de segundo orden, no tiene soluciones desbocadas y
+coincide con ALD en todas sus soluciones físicas hasta el orden en que ALD es
+confiable \citep{Spohn2000}.
+
+\subsection{Espacio curvo: DeWitt--Brehme y Hobbs}
+
+En un fondo curvo, el campo retardado de la carga no está concentrado en el
+cono de luz: las ondas se dispersan en la curvatura y una parte llega a la
+partícula desde \emph{dentro} del cono (el principio de Huygens no se cumple).
+\citet{DeWittBrehme1960}, con la corrección de \citet{Hobbs1968}, obtuvieron
+\begin{equation}
+m a^\mu=qF^\mu{}_\nu u^\nu
++q^2 h^\mu{}_\nu\left(\tfrac23\frac{Da^\nu}{\dd\tau}+\tfrac13 R^\nu{}_\lambda u^\lambda\right)
++f^\mu_{\rm cola},
+\tag{R.4}
+\end{equation}
+\begin{equation}
+f^\mu_{\rm cola}=2q^2u_\nu\int_{-\infty}^{\tau^-}\nabla^{[\mu}G^{\nu]}{}_{\lambda'}\big(z(\tau),z(\tau')\big)\,u^{\lambda'}\dd\tau' ,
+\tag{R.5}
+\end{equation}
+donde $G^\mu{}_{\lambda'}$ es la función de Green retardada y el límite
+$\tau^-$ excluye la parte singular del cono de luz \citep[ver la revisión
+de][§17--19]{PoissonPoundVega2011}. La derivación rigurosa como límite de un
+cuerpo extendido que se achica es de \citet{GrallaHarteWald2009}. Hay tres
+piezas:
+\begin{itemize}
+\item \textbf{Local ALD:} $\tfrac23 q^2h\,Da/\dd\tau$. En la reducción LL es la
+fuerza R.10 de más abajo. Se \emph{anula} para una geodésica, porque
+$a^\mu=0$.
+\item \textbf{Ricci:} $\tfrac13 q^2hR\,u$. Se anula en el vacío y en fondos con
+$R_{ab}\propto g_{ab}$ (de Sitter). Aquí no se anula, porque el fondo tiene el
+tensor de Maxwell y el fluido anisótropo de Kiselev.
+\item \textbf{Cola:} no es local y depende de toda la historia de la órbita.
+Para una carga en caída libre es la \emph{única} fuente de reacción de
+radiación.
+\end{itemize}
+
+\subsection{La cola en campo débil: DeWitt y DeWitt}
+
+\citet{DeWittDeWitt1964} evaluaron R.5 para una carga en un campo gravitatorio
+débil y lento, de potencial $\Phi$ y aceleración $\mathbf g=-\nabla\Phi$:
+\begin{equation}
+\mathbf f_{\rm cola}\simeq \frac{q^2M}{r^3}\,\hat{\mathbf r}+\tfrac23 q^2\frac{\dd\mathbf g}{\dd t}.
+\tag{R.6}
+\end{equation}
+El primer término es conservativo y repulsivo. El segundo es el término de
+Schott de ALD, pero con la aceleración gravitatoria: aunque la carga sigue una
+geodésica, radia como si su aceleración coordenada fuera $\mathbf g$. Por lo
+tanto, en campo débil la reacción disipativa \emph{total} es la de Larmor con
+la aceleración newtoniana completa,
+$\mathbf a_N=\mathbf g+\mathbf a_{\rm EM}$: el término local da la parte
+$\mathbf a_N\!\cdot\!\mathbf a_{\rm EM}$ y la cola la parte
+$\mathbf a_N\!\cdot\!\mathbf g$ (ver R.29).
+
+\subsection{Carga estática: Smith--Will}
+
+Una carga mantenida en reposo a radio $r$ fuera de un agujero negro de
+Schwarzschild siente una autofuerza \emph{repulsiva}, que medida por el
+observador estático vale \citep{SmithWill1980}
+\begin{equation}
+F_{\rm SW}=\frac{q^2M}{r^3}.
+\tag{R.7}
+\end{equation}
+En Reissner--Nordström vale la misma expresión, con $f$ reemplazada por la
+función métrica de RN \citep{ZelnikovFrolov1982}. Es la versión exacta del
+primer término de R.6, y su origen es la cola. Para un fondo con un horizonte
+cosmológico (Schwarzschild--de Sitter), la autofuerza estática depende de
+condiciones de borde globales \citep{KucharPoissonVega2013}. Para la métrica de
+Kiselev no conocemos un resultado cerrado: queda como problema abierto. Es
+conservativa, así que corrige levemente el radio y la frecuencia de las órbitas
+circulares, pero no produce inspiral.
+
+\paragraph{Fuerza mixta electromagnética--gravitatoria.} En un fondo cargado,
+el campo de la partícula perturba la métrica a través del tensor de Maxwell
+cruzado $F_{\rm fondo}F_{\rm part}$, y aparecen autofuerzas mixtas de orden
+$qQm$ \citep{ZimmermanPoisson2014}. Son proporcionales a la carga del agujero
+negro, que astrofísicamente es pequeñísima ($Q/M\sim10^{-18}$; ver §5), así que
+no se consideran.
+
+\subsection{Intensidad de la autofuerza}
+
+Con $m=1$, $q$ es la carga específica. Dividiendo R.4 por $m$, todos los
+términos de autofuerza llevan el factor $q_{\rm fís}^2/m$. En unidades de $M$:
+\begin{equation}
+a^\mu=qF^\mu{}_\nu u^\nu+\eps M\left[\tfrac23 h^\mu{}_\nu\frac{Da^\nu}{\dd\tau}+\tfrac13h^\mu{}_\nu R^\nu{}_\lambda u^\lambda\right]+\ldots,
+\qquad
+\eps\equiv\frac{q_{\rm fís}^2}{mM}=\left(\frac qm\right)^{\!2}\frac mM .
+\tag{R.8}
+\end{equation}
+En unidades SI, $q/m\to q/(m\sqrt{4\pi\varepsilon_0G})$. Toda la Parte~I es
+lineal en $\eps$: las pérdidas se dan por unidad de $\eps$, y los tiempos
+escalan como $1/\eps$. La reducción de orden y la evolución adiabática exigen
+$\eps\ll1$. Para partículas elementales alrededor de agujeros negros estelares
+(Parte~II),
+\begin{equation}
+\eps_p\sim10^{-22},\qquad \eps_e\sim10^{-19}\qquad(M\sim5\text{--}12\,M_\odot),
+\tag{R.9}
+\end{equation}
+así que ambas aproximaciones son excelentes.
+
+%=====================================================================
+\section{Fuerza de Landau--Lifshitz en el agujero negro de la tesina}
+
+\subsection{La fuerza en forma covariante}
+
+En la reducción de orden, $a^\nu\to qF^\nu{}_\lambda u^\lambda$ dentro del
+corchete de R.8, con $Du^\lambda/\dd\tau\to qF^\lambda{}_\kappa u^\kappa$:
+\[
+\frac{Da^\nu}{\dd\tau}=q\,(\nabla_\lambda F^\nu{}_\kappa)u^\kappa u^\lambda+q^2F^\nu{}_\kappa F^\kappa{}_\lambda u^\lambda .
+\]
+Para proyectar con $h$ se necesita $u_\nu(\ldots)^\nu$. El primer término no
+aporta, porque $u_\nu u^\kappa\nabla_\lambda F^\nu{}_\kappa=u^\nu u^\kappa\nabla_\lambda F_{\nu\kappa}=0$
+por antisimetría. En el segundo,
+$u_\nu F^\nu{}_\kappa F^\kappa{}_\lambda u^\lambda=-(F_{\kappa\nu}u^\nu)(F^\kappa{}_\lambda u^\lambda)\equiv-(Fu)^2$,
+con $(Fu)^2\ge0$ porque $Fu$ es espacial (es ortogonal a $u$). Queda
+\begin{equation}
+f^\mu_{\rm LL}=\tfrac23\eps M\Big[q\,(\nabla_\lambda F^\mu{}_\nu)u^\nu u^\lambda
++q^2\big(F^\mu{}_\nu F^\nu{}_\lambda u^\lambda-(Fu)^2u^\mu\big)\Big],
+\tag{R.10}
+\end{equation}
+\begin{equation}
+f^\mu_{\rm Ric}=\tfrac13\eps M\big[R^\mu{}_\nu u^\nu+(u\!\cdot\!R\!\cdot\!u)\,u^\mu\big].
+\tag{R.11}
+\end{equation}
+\textit{Advertencia de signo:} en signatura $(+,-,-,-)$ (Landau--Lifshitz) el
+último término de R.10 aparece con signo $+$, porque ahí $(Fu)^2<0$. La primera
+versión de nuestro script tenía ese signo cambiado. El chequeo $u\cdot f=0$ lo
+detectó: daba $2k^2B(u^t)^2J^2/r^6\neq0$.
+
+\subsection{Geometría}
+
+Los símbolos de Christoffel no nulos de R.0 (con $\theta=\pi/2$ donde importa) son
+\begin{equation}
+\Gamma^t_{tr}=\frac{B'}{2B},\quad \Gamma^r_{tt}=\frac{BB'}{2},\quad\Gamma^r_{rr}=-\frac{B'}{2B},\quad
+\Gamma^r_{\phi\phi}=-rB,\quad \Gamma^\phi_{r\phi}=\Gamma^\theta_{r\theta}=\frac1r,\quad\Gamma^r_{\theta\theta}=-rB.
+\tag{R.12}
+\end{equation}
+Para una métrica de la forma R.0, el tensor de Ricci es diagonal:
+\begin{equation}
+R^t{}_t=R^r{}_r=-\frac{1}{2r^2}\left(r^2B'\right)',\qquad
+R^\theta{}_\theta=R^\phi{}_\phi=\frac{1-(rB)'}{r^2}.
+\tag{R.13}
+\end{equation}
+Con $B=1-2M/r+Q^2/r^2-\gamma r$: $r^2B'=2M-2Q^2/r-2\gamma r^2$, de donde
+$(r^2B')'=2Q^2/r^2-4\gamma r$; y $rB=r-2M+Q^2/r-\gamma r^2$, de donde
+$(rB)'=1-Q^2/r^2-2\gamma r$. Entonces
+\begin{equation}
+R^t{}_t=R^r{}_r=-\frac{Q^2}{r^4}+\frac{\gamma}{r},\qquad
+R^\theta{}_\theta=R^\phi{}_\phi=\frac{Q^2}{r^4}+\frac{2\gamma}{r}.
+\tag{R.14}
+\end{equation}
+La parte de Maxwell tiene traza nula; la de Kiselev da $R=6\gamma/r$. La masa
+$M$ no aparece, porque Schwarzschild es vacío.
+
+\subsection{Campo y derivada covariante}
+
+De $A_t=-Q/r$: $F_{rt}=\partial_rA_t-\partial_tA_r=Q/r^2$, y subiendo un índice,
+\begin{equation}
+F^r{}_t=g^{rr}F_{rt}=\frac{BQ}{r^2},\qquad F^t{}_r=g^{tt}F_{tr}=\frac{Q}{Br^2}.
+\tag{R.15}
+\end{equation}
+La fuerza de Lorentz es $a^r_{\rm L}=qF^r{}_tu^t=qQBu^t/r^2$.
+
+Se calcula $T_1^\mu\equiv(\nabla_\lambda F^\mu{}_\nu)u^\nu u^\lambda$ con
+$\nabla_\lambda F^\mu{}_\nu=\partial_\lambda F^\mu{}_\nu+\Gamma^\mu_{\lambda\sigma}F^\sigma{}_\nu-\Gamma^\sigma_{\lambda\nu}F^\mu{}_\sigma$
+para una velocidad ecuatorial $u=(u^t,u^r,0,u^\phi)$. Primero el caso circular
+($u^r=0$), término por término. Como el campo es estático y axisimétrico, sólo
+contribuye la parte $\partial_r$, y sólo cuando $\lambda=r$:
+\begin{itemize}
+\item $\mu=t$: \ $\Gamma^t_{\lambda r}F^r{}_t u^\lambda u^t=\Gamma^t_{tr}F^r{}_t(u^t)^2=\dfrac{B'Q}{2r^2}(u^t)^2$;\
+$-\Gamma^\sigma_{\lambda\nu}F^t{}_\sigma u^\lambda u^\nu=-F^t{}_r\big[\Gamma^r_{tt}(u^t)^2+\Gamma^r_{\phi\phi}(u^\phi)^2\big]=-\dfrac{Q}{r^2}\Big[\dfrac{B'}{2}(u^t)^2-r(u^\phi)^2\Big]$.
+La suma es $T_1^t=Q(u^\phi)^2/r$.
+\item $\mu=r$: \ $\Gamma^r_{\lambda r}$ con $\lambda\in\{t,\phi\}$ y $\Gamma^t_{\lambda\nu}$ con $\lambda,\nu\in\{t,\phi\}$ son nulos, así que $T^r_1=0$.
+\item $\mu=\phi$: \ $\Gamma^\phi_{\phi r}F^r{}_tu^\phi u^t=\dfrac{BQ}{r^3}u^tu^\phi$, y $F^\phi{}_\sigma=0$.
+\end{itemize}
+Con $u^r\neq0$ hay más términos ($\partial_r F$ y $\Gamma^r_{rr}$). El cálculo
+simbólico completo (sympy y Mathematica) da
+\begin{equation}
+T_1=\left(\frac{Q(u^\phi)^2}{r}-\frac{2Q(u^r)^2}{r^3B},\ -\frac{2QB}{r^3}u^ru^t,\ 0,\ \frac{QB}{r^3}u^tu^\phi\right),
+\tag{R.16}
+\end{equation}
+y sus componentes son ortogonales a $u$:
+$g_{tt}u^tT_1^t+g_{\phi\phi}u^\phi T_1^\phi=0$ cuando $u^r=0$.
+
+Términos cuadráticos: $(Fu)^r=F^r{}_tu^t=BQu^t/r^2$ y $(Fu)^t=F^t{}_ru^r$. Para $u^r=0$,
+$(FFu)^\mu=F^\mu{}_r(Fu)^r=(Q^2u^t/r^4,0,0,0)$ y
+$(Fu)^2=g_{rr}[(Fu)^r]^2=BQ^2(u^t)^2/r^4$.
+
+\subsection{Órbita circular ecuatorial}
+
+Con $u^r=0$, $u^\phi=J/r^2$ y la normalización $B(u^t)^2=1+J^2/r^2$
+(escribimos $U\equiv u^t$ y $k\equiv qQ$):
+\begin{align}
+f^t_{\rm LL}&=\tfrac23\eps M\Big[k\frac{J^2}{r^5}+k^2\frac{U}{r^4}\big(1-BU^2\big)\Big]
+=\tfrac23\eps M\,\frac{kJ^2}{r^5}\Big(1-\frac{kU}{r}\Big),\tag{R.17}\\
+f^r_{\rm LL}&=0,\tag{R.18}\\
+f^\phi_{\rm LL}&=\tfrac23\eps M\Big[k\frac{BUJ}{r^5}-k^2\frac{BU^2}{r^4}\frac{J}{r^2}\Big]
+=\tfrac23\eps M\,\frac{kBUJ}{r^5}\Big(1-\frac{kU}{r}\Big).\tag{R.19}
+\end{align}
+En R.17 se usó $1-BU^2=-J^2/r^2$. Que $f^r=0$ significa que, en una órbita
+circular, la fuerza LL es puramente disipativa: no corre el radio de
+equilibrio, sólo hace que la órbita decaiga.
+
+\paragraph{Balance de energía y momento angular.} Si $\xi$ es un campo de
+Killing con $\mathcal L_\xi A=0$, entonces
+$\dd(u\cdot\xi+qA\cdot\xi)/\dd\tau=\xi\cdot f$. Para la energía
+$E=-u_t-qA_t=BU+k/r$ y el momento angular $J=u_\phi$:
+\begin{equation}
+\frac{\dd E}{\dd\tau}\Big|_{\rm LL}=-f_t=Bf^t=\tfrac23\eps M\,\frac{kBJ^2}{r^5}\Big(1-\frac{kU}{r}\Big),
+\qquad \frac{\dd J}{\dd\tau}=r^2f^\phi .
+\tag{R.20}
+\end{equation}
+Término de Ricci, con
+$u\cdot R\cdot u=-R^t{}_t+r^2(u^\phi)^2(R^\phi{}_\phi-R^t{}_t)$:
+\begin{equation}
+f_{\rm Ric}=\frac{\eps M}{3}\Big(\frac{2Q^2}{r^4}+\frac\gamma r\Big)\left(\frac{UJ^2}{r^2},\,0,\,0,\,\frac{BU^2J}{r^2}\right),
+\tag{R.21}
+\end{equation}
+\begin{equation}
+\frac{\dd E}{\dd\tau}\Big|_{\rm Ric}=\frac{\eps M}{3}\,\frac{J^2}{r^2}\Big(\frac{2Q^2}{r^4}+\frac{\gamma}{r}\Big)BU>0 .
+\tag{R.22}
+\end{equation}
+El término de Ricci sólo ve la anisotropía $R^\phi{}_\phi-R^t{}_t$ y
+\emph{entrega} energía a la partícula. En un fondo no vacío sólo tiene sentido
+físico la suma de los términos locales y la cola. Con los valores astrofísicos
+de $Q$ y $\gamma$, R.22 es despreciable de todos modos.
+
+Como $u\cdot f=0$ y $u^r=0$, $-Bu^tf^t+r^2u^\phi f^\phi=0$, es decir
+$f_t=-\Omega f_\phi$ con $\Omega=u^\phi/u^t$:
+\begin{equation}
+\dd E=\Omega\,\dd J .
+\tag{R.23}
+\end{equation}
+Es la misma relación que cumple la secuencia de órbitas circulares (de
+$R(r)=0$: $2(E-k/r)\dd E=2BJ\,\dd J/r^2$, o sea $\dd E_c/\dd J_c=\Omega_\phi$).
+Por eso, bajo una fuerza disipativa débil, la órbita sigue siendo circular y
+recorre la secuencia $(E_c(r),J_c(r))$. Es la \textbf{aproximación adiabática}.
+
+\paragraph{Órbitas circulares.} Igual que en el Cap.~8 y en la Parte
+observacional, $w=\sqrt{1+J^2/r^2}$ es la raíz de
+\begin{equation}
+aw^2+\beta w+c=0,\quad a=B'-\frac{2B}{r},\ \beta=-\frac{2k\sqrt B}{r^2},\ c=\frac{2B}{r};\qquad
+E_c=\sqrt Bw+\frac kr,\ \ U=\frac{w}{\sqrt B},\ \ \Omega_\phi=\frac{JB}{r^2(E_c-k/r)} .
+\tag{R.24}
+\end{equation}
+La ISCO es el radio donde $R''(r)=0$ (ec.~8.5), que es donde $\dd E_c/\dd r=0$.
+
+\paragraph{Tasa en tiempo coordenado.} Para un observador lejano,
+\begin{equation}
+\dot E\equiv\frac{\dd E}{\dd t}=\frac{1}{U}\frac{\dd E}{\dd\tau},\qquad \dot J=\dot E/\Omega_\phi .
+\tag{R.25}
+\end{equation}
+
+\subsection{Límites de control}
+
+\paragraph{Espacio plano: Liénard exacto.} Con $B=1$ y Coulomb atractivo
+($k<0$), la órbita circular cumple $r^2(u^\phi)^2=-kU/r$, o sea $J^2=-kUr$ y
+$U^2=1+J^2/r^2$. Reemplazando en R.20 y R.25:
+\[
+\dot E_{\rm LL}=\tfrac23\eps M\frac{k(-kUr)}{r^5U}\Big(1-\frac{kU}{r}\Big)
+=-\tfrac23\eps M\frac{k^2}{r^4}\Big(1-\frac{kU}{r}\Big)=-\tfrac23\eps M\frac{k^2U^2}{r^4},
+\]
+porque $1-kU/r=1+J^2/r^2=U^2$. Es exactamente Liénard, $-\tfrac23q^2a\!\cdot\!a$
+con $a\!\cdot\!a=k^2U^2/r^4$, sin aproximaciones en $v$:
+\begin{equation}
+\dot E_{\rm LL}^{\rm plano}=-\tfrac23\eps M\,a\!\cdot\!a .
+\tag{R.26}
+\end{equation}
+
+\paragraph{Estimación dipolar (local + cola).} Para el flujo total, que
+incluye la cola, usamos la fórmula dipolar de Larmor con la aceleración
+coordenada de la órbita circular, $|\ddot{\mathbf x}|=\Omega^2r$:
+\begin{equation}
+\dot E_{\rm dip}=-\tfrac23\eps M\,\Omega_\phi^4r^2 .
+\tag{R.27}
+\end{equation}
+Es exacta en campo débil (R.6) y da el orden de magnitud correcto en campo
+fuerte, salvo correcciones $O(M/r)$ en la propagación de las ondas. El flujo
+exacto requiere el cálculo de Regge--Wheeler/Teukolsky o una suma de modos de
+R.5, que queda fuera de esta nota.
+
+\paragraph{Campo débil.} Para $r\gg M$: $B\simeq1$, $U\simeq1$ y
+$J^2/r^2\simeq v^2=(M-k)/r$. Entonces
+\begin{equation}
+\dot E_{\rm LL}\simeq\tfrac23\eps M\,\frac{k(M-k)}{r^4},\qquad
+\dot E_{\rm dip}\simeq-\tfrac23\eps M\,\frac{(M-k)^2}{r^4}.
+\tag{R.28}
+\end{equation}
+Con $\mathbf a_{\rm EM}=(k/r^2)\hat{\mathbf r}$, $\mathbf g=-(M/r^2)\hat{\mathbf r}$
+y $\mathbf a_N=\mathbf g+\mathbf a_{\rm EM}=-(M-k)\hat{\mathbf r}/r^2$:
+\begin{equation}
+-\dot E_{\rm dip}=\tfrac23\eps M\,\underbrace{\mathbf a_N\!\cdot\!\mathbf a_{\rm EM}}_{\text{local (LL)}}
++\tfrac23\eps M\,\underbrace{\mathbf a_N\!\cdot\!\mathbf g}_{\text{cola}} ,
+\tag{R.29}
+\end{equation}
+\begin{equation}
+\frac{\dot E_{\rm LL}}{\dot E_{\rm dip}}\ \xrightarrow{\ r\to\infty\ }\ \frac{k}{k-M}.
+\tag{R.30}
+\end{equation}
+\begin{itemize}
+\item $k=0$ (carga en caída libre): la radiación sale \emph{toda} de la cola.
+\item $0<k<M$ (Coulomb repulsivo, la órbita la sostiene la gravedad): el término
+local tiene el signo \emph{opuesto} y le entrega energía a la partícula. Sólo
+la cola hace que la pérdida neta sea positiva.
+\item $k=-1.46\,M$ (QPOs): la parte local es el 59\,\% y la cola el 41\,\%.
+\item $|k|\gg M$: domina el término local.
+\end{itemize}
+La Fig.~\ref{fig:flujos} (derecha) muestra R.30 y su desviación en campo
+fuerte.
+
+\subsection{Decaimiento y tiempo de inspiral}
+
+En la aproximación adiabática,
+\begin{equation}
+\frac{\dd r}{\dd t}=\frac{\dot E}{\dd E_c/\dd r},
+\tag{R.31}
+\end{equation}
+\begin{equation}
+T_{\rm ISCO}(r_0)=\int_{r_{\rm ISCO}}^{r_0}\frac{\dd E_c/\dd r}{|\dot E|}\,\dd r=\int_{E_{\rm ISCO}}^{E_0}\frac{\dd E}{|\dot E|} .
+\tag{R.32}
+\end{equation}
+La integral converge en la ISCO: ahí $\dd E_c/\dd r\to0$ pero $|\dot E|$ es
+finito. En campo débil, $E_c\simeq-(M-k)/(2r)$ y $\dd E_c/\dd r=(M-k)/(2r^2)$.
+Con R.28:
+\begin{align}
+\text{dipolar:}\quad &\dot r=-\tfrac43\eps M\frac{M-k}{r^2},\qquad
+T_{\rm dip}\simeq\frac{r_0^3-r_{\rm ISCO}^3}{4\eps M(M-k)},\tag{R.33}\\
+\text{sólo LL:}\quad &\dot r=-\tfrac43\eps M\frac{-k}{r^2},\qquad
+T_{\rm LL}\simeq\frac{r_0^3-r_{\rm ISCO}^3}{4\eps M(-k)} .\tag{R.34}
+\end{align}
+Por órbita ($P_{\rm orb}=2\pi/\Omega_\phi$):
+\begin{equation}
+\Delta E_{\rm orb}=|\dot E|\frac{2\pi}{\Omega_\phi},\quad
+\Delta J_{\rm orb}=\frac{\Delta E_{\rm orb}}{\Omega_\phi},\quad
+\Delta r_{\rm orb}=\frac{\Delta E_{\rm orb}}{\dd E_c/\dd r},\quad
+\frac{\dot\nu}{\nu}=\frac{\dd\ln\Omega_\phi}{\dd r}\,\dot r .
+\tag{R.35}
+\end{equation}
+
+%=====================================================================
+\section{Verificación numérica y órbita integrada}
+
+\texttt{python/verificacion\_radiacion.py} construye R.10--R.11 con sympy desde
+cero (Christoffel, Ricci, $\nabla F$) para una velocidad ecuatorial genérica y
+comprueba:
+\begin{itemize}
+\item R.14, R.16 y R.17--R.22 contra el cálculo simbólico (error relativo $<10^{-15}$);
+\item $u\cdot f=0$ en una órbita genérica no circular;
+\item que $(E_c,J_c)$ de R.24 cumple $R=R'=0$;
+\item Liénard exacto (R.26) para $v=0.35$ a $0.67$;
+\item el límite R.30 a $r=2\times10^4M$ para $k=-5,-1.46,-0.3,+0.4$;
+\item la ISCO de Schwarzschild ($6M$) y $\dd E_c/\dd r=0$ en la ISCO con carga;
+\item R.33--R.34 en campo débil.
+\end{itemize}
+Luego integra la ecuación completa
+$\dot u^\mu=-\Gamma^\mu_{\alpha\beta}u^\alpha u^\beta+qF^\mu{}_\nu u^\nu+f^\mu_{\rm LL}$
+(DOP853, tolerancia relativa $10^{-11}$) con $\eps=2\times10^{-3}$, $k=-1.46$,
+$Q=0.3$, $\gamma=10^{-3}$ y $r_0=9M$. Resultados: $u\cdot u=-1$ se conserva a
+$6\times10^{-15}$; el balance $E(\tau)-E_0=\int(-f_t)\dd\tau$ se cumple a
+$2\times10^{-8}$; el radio medio coincide con la ODE adiabática R.31 al
+1.2\,\%; y el cruce de la ISCO ocurre en $t=12113\,M$, contra
+$T_{\rm ISCO}=11935\,M$ de R.32 (1.5\,\%, la diferencia es la transición a la
+caída). Mathematica reproduce los mismos números (por ejemplo, el cruce de la
+ISCO con $\eps=0.02$, $r_0=10$: $t=2389.07\,M$ en ambos).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figuras/fig_rad_inspiral.pdf}
+\caption{Órbita con reacción de radiación (Lorentz + Landau--Lifshitz) con un
+$\eps=0.02$ exagerado, unas $10^{20}$ veces mayor que el físico, para que el
+inspiral dure 21 vueltas. Izquierda: trayectoria en el plano ecuatorial; disco
+negro: horizonte $r_+=1.958$; línea roja: ISCO ($6.393M$). Derecha: $r(t)$
+integrado contra la predicción adiabática R.31. Después de la ISCO la partícula
+cae.}
+\label{fig:inspiral}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figuras/fig_rad_flujos.pdf}
+\caption{Izquierda: $|\dot E|/\eps$ en la órbita circular para $k=-1.46$,
+$Q=0.3$, $\gamma=0.001$. La estimación dipolar (local + cola) y la de LL
+difieren en $\sim40\,\%$; el término de Ricci es una ganancia. Derecha: fracción
+local $\dot E_{\rm LL}/\dot E_{\rm dip}$ para varios $k$ (con $Q,\gamma\to0$).
+Las líneas punteadas son la asíntota $k/(k-M)$ de R.30.}
+\label{fig:flujos}
+\end{figure}
+
+%=====================================================================
+\section{Qué términos dominan con los parámetros de la tesina}
+
+Los valores por defecto ($Q=0.8$, $\gamma=0.05$) no tienen órbitas circulares
+estables, así que no hay inspiral adiabático que estudiar: la órbita ya es
+inestable sin radiación. Con los parámetros del Cap.~8 ($Q=0.3$,
+$\gamma=10^{-3}$), en $r=9.16M$ y por unidad de $\eps$:
+
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+caso & $r_{\rm ISCO}$ & LL & Ricci ($Q$) & Ricci ($\gamma$) & dipolar\\
+\midrule
+$q=+0.5$ ($k=+0.15$) & 6.000 & $+1.07\times10^{-5}$ & $+9.1\times10^{-7}$ & $+3.8\times10^{-6}$ & $-6.4\times10^{-5}$\\
+$q=-0.5$ ($k=-0.15$) & 5.975 & $-1.48\times10^{-5}$ & $+1.2\times10^{-6}$ & $+5.1\times10^{-6}$ & $-1.08\times10^{-4}$\\
+$k=-1.46$            & 6.393 & $-3.56\times10^{-4}$ & $+2.7\times10^{-6}$ & $+1.1\times10^{-5}$ & $-3.91\times10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Con $|qQ|\lesssim M$, como en la tesina, \textbf{domina la cola}. El
+término LL es chico y puede tener el signo equivocado, y el de Ricci de la
+quintaesencia es comparable a LL, porque $\gamma r^3/M^2\sim1$ en $r\sim10M$
+con $\gamma=10^{-3}$. Una descripción con sólo LL sería cualitativamente
+incorrecta en este régimen. Con $|qQ|\gtrsim M$ domina LL (59\,\% en
+$k=-1.46$) y los términos de Ricci quedan por debajo del 3\,\%.
+
+%=====================================================================
+\section{Pendientes y posibles extensiones}
+\begin{itemize}
+\item Flujo exacto en campo fuerte, con local y cola: perturbaciones
+electromagnéticas (Regge--Wheeler para espín 1) en el fondo RN+Kiselev, o
+suma de modos de R.5. Permitiría reemplazar la estimación dipolar R.27.
+\item Autofuerza conservativa (tipo Smith--Will) en la métrica de Kiselev: hace
+falta resolver el problema electrostático con el horizonte cosmológico $r_{++}$
+(como en Schwarzschild--de Sitter).
+\item Órbitas no circulares: la fuerza R.10 ya está en forma general
+(\texttt{ll\_simbolico.py}), así que se puede estudiar la evolución de la
+excentricidad.
+\item Caso diónico ($Q_m\neq0$): el campo magnético del monopolo agrega
+radiación sincrotrón y $f^\theta\neq0$, que saca la órbita del cono invariante
+del Cap.~4. Se puede hacer con la misma maquinaria.
+\end{itemize}
+
+%=====================================================================
+\part*{Parte II --- Estimación astrofísica y QPOs (breve)}
+\addcontentsline{toc}{part}{Parte II --- Estimación astrofísica y QPOs}
+
+\noindent Esta parte sólo \emph{aplica} los resultados de la Parte~I. No agrega física nueva.
+
+\section{Órdenes de magnitud y QPOs}
+\subsection{Jerarquía de términos con valores astrofísicos}
+
+$Q/M\sim10^{-18}$ y $\gamma M\ll10^{-10}$, así que los términos de Ricci
+($\propto Q^2,\gamma$) son nulos para todo fin práctico. La fuerza
+conservativa de Smith--Will, comparada con la atracción efectiva
+$(M-k)/r^2$, es una fracción $\eps/[(1-k)r/M]\sim10^{-23}$ (protón) a
+$10^{-20}$ (electrón). La misma jerarquía (local LL dominante, Ricci y cola despreciables cuando la fuerza externa es grande) es la que usan \citet{Tursunov2018} para cargas en un agujero negro magnetizado. Lo único que importa es el flujo disipativo: LL más
+cola.
+
+\subsection{Protón y electrón en las fuentes de QPOs}
+
+Para el modelo «$qQ$» de la Parte observacional ($k=-1.46$, órbita en
+$r=7.24M$, $r_{\rm ISCO}(k)=6.436M$, $\Omega M=0.0722$), con $Q,\gamma\to0$ en
+la métrica:
+
+\begin{center}
+\small
+\begin{tabular}{llcccccc}
+\toprule
+fuente & part. & $\eps$ & $Q/M$ & $\Delta E_{\rm orb}/mc^2$ & $\dot\nu/\nu$ [s$^{-1}$] & $T_{\rm LL}$ [años] & $T_{\rm dip}$ [años]\\
+\midrule
+GRO J1655-40  & $p$ & $1.9\times10^{-22}$ & $-1.3\times10^{-18}$ & $1.6\times10^{-23}$ & $2.3\times10^{-19}$ & $1.0\times10^{10}$ & $1.1\times10^{10}$\\
+              & $e$ & $3.5\times10^{-19}$ & $+7.2\times10^{-22}$ & $2.9\times10^{-20}$ & $4.2\times10^{-16}$ & $5.5\times10^{6}$ & $5.9\times10^{6}$\\
+XTE J1550-564 & $p$ & $1.1\times10^{-22}$ & $-1.3\times10^{-18}$ & $9.4\times10^{-24}$ & $8.1\times10^{-20}$ & $2.9\times10^{10}$ & $3.1\times10^{10}$\\
+              & $e$ & $2.1\times10^{-19}$ & $+7.2\times10^{-22}$ & $1.7\times10^{-20}$ & $1.5\times10^{-16}$ & $1.6\times10^{7}$ & $1.7\times10^{7}$\\
+GRS 1915+105  & $p$ & $8.4\times10^{-23}$ & $-1.3\times10^{-18}$ & $6.9\times10^{-24}$ & $4.4\times10^{-20}$ & $5.3\times10^{10}$ & $5.7\times10^{10}$\\
+              & $e$ & $1.5\times10^{-19}$ & $+7.2\times10^{-22}$ & $1.3\times10^{-20}$ & $8.0\times10^{-17}$ & $2.9\times10^{7}$ & $3.1\times10^{7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Para tener $k=-1.46$ con protones, el agujero negro de GRO J1655-40
+necesita $Q\simeq-1.2\times10^3$\,C; con electrones, $Q\simeq+0.66$\,C. La
+potencia radiada, $\sim10^{-30}$\,W, es la misma para las dos partículas
+porque la aceleración es la misma. Pero el electrón tiene 1836 veces menos
+energía, así que decae 1836 veces más rápido. $T$ escala como $1/\eps\propto M/m$
+(para $q/m$ fijo, $\propto M^2$ en años, porque además $GM/c^3\propto M$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{../figuras/fig_rad_tiempos.pdf}
+\caption{Tiempo hasta la ISCO (estimación dipolar, R.32) para un protón
+(continuo) y un electrón (discontinuo) en las tres fuentes de QPOs, con
+$k=-1.46$. La línea vertical marca el radio del ajuste RP.}
+\label{fig:tiempos}
+\end{figure}
+
+\paragraph{¿Afecta a los QPOs?} No. Por vuelta (2.3\,ms en GRO J1655-40), la
+frecuencia orbital cambia en una fracción $\sim10^{-18}$ (electrón) o
+$5\times10^{-22}$ (protón). En un año, $10^{-8}$ como máximo. Las frecuencias
+del modelo RP ($\nu_\phi$, $\nu_\phi-\nu_r$) son, entonces, las de la órbita
+sin radiación con una precisión mucho mejor que el error de medición
+($\sim1\,\%$). La vida de una partícula individual en $r_{\rm QPO}$
+($10^{6}$--$10^{10}$ años) es además muchísimo más larga que la duración de un
+estado espectral con QPOs (días a meses). La radiación tampoco desplaza la
+ISCO, porque $f^r=0$ en la órbita circular. Lo único que cambia la ISCO es la
+fuerza conservativa de Smith--Will, una fracción $\lesssim10^{-20}$.
+
+La reacción de radiación sólo se vuelve dinámicamente relevante con
+$\eps\gtrsim10^{-8}$, porque entonces el inspiral desde $10M$ dura menos de
+$\sim10^{11}M\sim$ días para $M\sim10M_\odot$. Eso requiere cuerpos con
+$q/m\gtrsim10^{4}\sqrt{M/m}$, que no son partículas elementales. En un disco
+real, la radiación dominante del plasma es colectiva (sincrotrón en campos
+magnéticos, bremsstrahlung), no la de Larmor de una carga individual en el
+campo de Coulomb del agujero negro. Este cálculo sirve para \emph{acotar}: la
+dinámica de partícula de prueba que usa la tesina es consistente, y la
+radiación de la propia carga no modifica las conclusiones de la Parte
+observacional.
+
+%=====================================================================
+\begin{thebibliography}{99}
+\bibitem[DeWitt \& Brehme(1960)]{DeWittBrehme1960} B.~S. DeWitt y R.~W. Brehme, \emph{Radiation damping in a gravitational field}, Ann.\ Phys.\ \textbf{9}, 220 (1960).
+\bibitem[DeWitt \& DeWitt(1964)]{DeWittDeWitt1964} C.~M. DeWitt y B.~S. DeWitt, \emph{Falling charges}, Physics \textbf{1}, 3 (1964).
+\bibitem[Gralla et al.(2009)]{GrallaHarteWald2009} S.~E. Gralla, A.~I. Harte y R.~M. Wald, \emph{Rigorous derivation of electromagnetic self-force}, Phys.\ Rev.\ D \textbf{80}, 024031 (2009).
+\bibitem[Hobbs(1968)]{Hobbs1968} J.~M. Hobbs, \emph{A vierbein formalism of radiation damping}, Ann.\ Phys.\ \textbf{47}, 141 (1968).
+\bibitem[Kuchař et al.(2013)]{KucharPoissonVega2013} J.~Kuchař, E.~Poisson e I.~Vega, \emph{Electromagnetic self-force on a static charge in Schwarzschild--de Sitter spacetimes}, Class.\ Quantum Grav.\ \textbf{30}, 235033 (2013), arXiv:1307.8342.
+\bibitem[Landau \& Lifshitz(1975)]{LandauLifshitz} L.~D. Landau y E.~M. Lifshitz, \emph{The Classical Theory of Fields}, 4.ª ed., Pergamon (1975), §76.
+\bibitem[Poisson et al.(2011)]{PoissonPoundVega2011} E.~Poisson, A.~Pound e I.~Vega, \emph{The motion of point particles in curved spacetime}, Living Rev.\ Relativ.\ \textbf{14}, 7 (2011), arXiv:1102.0529.
+\bibitem[Smith \& Will(1980)]{SmithWill1980} A.~G. Smith y C.~M. Will, \emph{Force on a static charge outside a Schwarzschild black hole}, Phys.\ Rev.\ D \textbf{22}, 1276 (1980).
+\bibitem[Spohn(2000)]{Spohn2000} H.~Spohn, \emph{The critical manifold of the Lorentz--Dirac equation}, Europhys.\ Lett.\ \textbf{50}, 287 (2000).
+\bibitem[Tursunov et al.(2018)]{Tursunov2018} A.~Tursunov, M.~Kološ, Z.~Stuchlík y D.~V. Gal'tsov, \emph{Radiation reaction of charged particles orbiting a magnetized Schwarzschild black hole}, Astrophys.\ J.\ \textbf{861}, 2 (2018).
+\bibitem[Zel'nikov \& Frolov(1982)]{ZelnikovFrolov1982} A.~I. Zel'nikov y V.~P. Frolov, \emph{Influence of gravitation on the self-energy of charged particles}, Sov.\ Phys.\ JETP \textbf{55}, 191 (1982).
+\bibitem[Zimmerman \& Poisson(2014)]{ZimmermanPoisson2014} P.~Zimmerman y E.~Poisson, \emph{Gravitational self-force in nonvacuum spacetimes}, Phys.\ Rev.\ D \textbf{90}, 084030 (2014).
+\end{thebibliography}
+
+\end{document}

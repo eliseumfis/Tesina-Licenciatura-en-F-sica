@@ -1,0 +1,258 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["Cap\:00edtulo 7 \:2014 Movimiento radial r", "Title"],
+
+Cell["Cuaderno comentado \:00b7 Tesina \:00abMovimiento de part\:00edculas cargadas en un agujero negro di\:00f3nico rodeado por quintaesencia\:00bb \:00b7 Respaldo de las ecuaciones 7.1\:20137.57 y Figuras 7.1\:20137.6", "Subtitle"],
+
+Cell[TextData[{"Idea del cap\:00edtulo: la \:00faltima coordenada es el radio. En tiempo de Mino, (dr/d\:03bb)\:00b2 = P\:2085(r) es un ", StyleBox["polinomio de grado 5", FontWeight->"Bold"], ". Sus ra\:00edces reales son los puntos de retorno y deciden el tipo de \:00f3rbita. Se estudian dos casos:"}], "Text"],
+
+Cell[TextData[{"\:2022 ", StyleBox["Ca\:00edda radial pura (K = 0):", FontWeight->"Bold"], " P\:2085 = r\:00b2P\:2083(r) con P\:2083 c\:00fabico. Con el tiempo d\:03b5 = d\:03c4/r, la soluci\:00f3n es ", StyleBox["literalmente", FontWeight->"Bold"], " una funci\:00f3n el\:00edptica de Weierstrass \:2118. Las ra\:00edces de P\:2083 salen en forma trigonom\:00e9trica (Cardano) y el discriminante clasifica los reg\:00edmenes de energ\:00eda."}], "Text"],
+
+Cell[TextData[{"\:2022 ", StyleBox["Caso general (m \:2260 0, K \:2260 0):", FontWeight->"Bold"], " el potencial efectivo tiene una barrera en r_U que separa \:00f3rbitas de rebote, dispersi\:00f3n, marginales y de captura. \:03bb(r) se escribe en forma cerrada con la funci\:00f3n de Lauricella F_D\:207d\:2074\:207e; r(\:03bb) se obtiene invirti\:00e9ndola, y junto con \:03c6(\:03bb) del Cap\:00edtulo 6 da las trayectorias proyectadas."}], "Text"],
+
+Cell[TextData[{"Cada resultado se compara con la ecuaci\:00f3n impresa en la tesina usando ", StyleBox["chequeo[...]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], ", que responde \:2714 si la diferencia simplifica a cero. Las mismas identidades se verificaron antes en Python (python/verificacion_capitulo7.py)."}], "Text"],
+
+Cell["0. Preparaci\:00f3n", "Section"],
+
+Cell["ClearAll[\"Global`*\"]", "Input"],
+
+Cell["$Assumptions = {r > 0, m > 0, M > 0, Q > 0, Qe > 0, \\[Gamma] > 0, q > 0, K >= 0, En > 0};", "Input"],
+
+Cell["chequeo[etiqueta_, expr_] := Module[{s = FullSimplify[expr]},\n  If[s === 0 || s === True || (ListQ[s] && Union[Flatten[{s}]] === {0}),\n   Row[{Style[\"\\[Checkmark] \", Darker@Green, Bold], etiqueta}],\n   Row[{Style[\"\\[WarningSign] \", Red, Bold], etiqueta, \"   residuo: \", s}]]]", "Input"],
+
+Cell["vis = {Qm -> Subscript[\"Q\", \"m\"], Qe -> Subscript[\"Q\", \"e\"], En -> \"E\"};\nver[expr_] := TraditionalForm[expr /. vis]", "Input"],
+
+Cell["Estilo de los gr\:00e1ficos (EB Garamond, sin grillas) y par\:00e1metros de la tesina: M = 1, Q = 0.8 (Q_e = 0.48, Q_m = 0.64), \:03b3 = 0.05, m = 1, q = 0.5, y en el caso general K = 4 y J = 3.", "Text"],
+
+Cell["estilo = {BaseStyle -> {FontFamily -> \"EB Garamond\", FontSize -> 14}, ImageSize -> 620};\nSetOptions[#, Sequence @@ estilo, GridLines -> None] & /@ {Plot, ListLinePlot, ParametricPlot};\ncEventos = RGBColor[0.85, 0.1, 0.1]; cCosmo = RGBColor[0.1, 0.25, 0.85];\npar = {M -> 1, Q -> 4/5, Qe -> 12/25, Qm -> 16/25, \\[Gamma] -> 1/20, m -> 1, q -> 1/2};\nBfun[y_] := 1 - 2 M/y + Q^2/y^2 - \\[Gamma] y;\n{rmN, rpN, rppN} = Sort[y /. NSolve[(y^2 Bfun[y] /. par) == 0, y, WorkingPrecision -> 40]];\nN[{rmN, rpN, rppN}, 8]", "Input"],
+
+Cell["\:00c9sos son los tres horizontes r\:208b (Cauchy), r\:208a (eventos) y r\:208a\:208a (cosmol\:00f3gico) del Cap\:00edtulo 2, con 40 cifras.", "Text"],
+
+Cell["1. La ecuaci\:00f3n radial general (ecs. 7.1\:20137.7 y 7.37\:20137.43)", "Section"],
+
+Cell["De 3.17 y 3.21, \:1e59\:00b2 = (E \:2212 qQ_e/r)\:00b2 \:2212 B(r)(m\:00b2 + K\:00b2/r\:00b2). Con dr/d\:03bb = r\:00b2\:1e59 se multiplica por r\:2074. Al expandir, B(r) aporta potencias desde r\:2075 (el t\:00e9rmino \:2212\:03b3r de la quintaesencia) hasta r\:2070:", "Text"],
+
+Cell["rdot2 = (En - q Qe/r)^2 - Bfun[r] (m^2 + K^2/r^2);\nCollect[Expand[r^4 rdot2], r, Simplify]", "Input"],
+
+Cell["(dr/d\:03bb)\:00b2 = r\:2074 \:1e59\:00b2 = r\:2074(E \:2212 qQ_e/r)\:00b2 \:2212 m\:00b2r\:2074B(r) \:2212 K\:00b2r\:00b2B(r) = P\:2085(r)        (7.2\:20137.5)", "DisplayFormula"],
+
+Cell["P5tes = m^2 \\[Gamma] r^5 + (En^2 - m^2) r^4 + (2 m^2 M + K^2 \\[Gamma] - 2 En q Qe) r^3 - (m^2 Q^2 + K^2 - q^2 Qe^2) r^2 + 2 M K^2 r - K^2 Q^2;\nchequeo[\"7.6\\[Dash]7.7  P5(r) de la tesina\", Expand[r^4 rdot2] - P5tes]", "Input"],
+
+Cell["P\:2085(r) = m\:00b2\:03b3 r\:2075 + (E\:00b2 \:2212 m\:00b2) r\:2074 + (2m\:00b2M + K\:00b2\:03b3 \:2212 2EqQ_e) r\:00b3 \:2212 (m\:00b2Q\:00b2 + K\:00b2 \:2212 q\:00b2Q_e\:00b2) r\:00b2 + 2MK\:00b2 r \:2212 K\:00b2Q\:00b2        (7.6\:20137.7)", "DisplayFormula"],
+
+Cell[TextData[{StyleBox["CoefficientList[P, r]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " entrega los coeficientes a\:2080, a\:2081, \:2026, a\:2085 (ecs. 7.38\:20137.43):"}], "Text"],
+
+Cell["coefs = CoefficientList[P5tes, r];\nGrid[Transpose[{Table[Subscript[\"a\", i], {i, 0, 5}], ver /@ coefs}], Frame -> All, Alignment -> Left]", "Input"],
+
+Cell["2. Ca\:00edda radial pura K = 0 (ecs. 7.8\:20137.10)", "Section"],
+
+Cell["Con K = 0 (sin momento angular orbital) desaparecen los t\:00e9rminos r\:00b9 y r\:2070, y P\:2085 tiene un factor global r\:00b2:", "Text"],
+
+Cell["P3 = m^2 \\[Gamma] r^3 + (En^2 - m^2) r^2 + (2 m^2 M - 2 En q Qe) r - m^2 Q^2 + q^2 Qe^2;\nColumn[{chequeo[\"7.8  P5(K = 0) = r^2 P3(r)\", (P5tes /. K -> 0) - r^2 P3],\n  chequeo[\"7.9  r^2 rdot^2 = P3 directamente de la ecuaci\\[OAcute]n radial\", Expand[r^2 ((En - q Qe/r)^2 - m^2 Bfun[r])] - P3]}]", "Input"],
+
+Cell["\:1e59\:00b2 = (E \:2212 qQ_e/r)\:00b2 \:2212 m\:00b2B(r)   \:21d2   r\:00b2\:1e59\:00b2 = P\:2083(r) = m\:00b2\:03b3 r\:00b3 + (E\:00b2 \:2212 m\:00b2) r\:00b2 + (2m\:00b2M \:2212 2EqQ_e) r \:2212 m\:00b2Q\:00b2 + q\:00b2Q_e\:00b2        (7.9\:20137.10)", "DisplayFormula"],
+
+Cell[TextData[{"El factor r\:00b2 que se cancela indica que, para K = 0, el tiempo natural no es el de Mino (d\:03bb = d\:03c4/r\:00b2) sino ", StyleBox["d\:03b5 = d\:03c4/r", FontWeight->"Bold"], ", con una potencia menos de r. Con \:00e9l, (dr/d\:03b5)\:00b2 = r\:00b2\:1e59\:00b2 = P\:2083(r) (ec. 7.11)."}], "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["3. Reducci\:00f3n a Weierstrass (ecs. 7.11\:20137.24)", "Section"],
+
+Cell["Siguiendo a Gonzalez et al. (2018): (1) se elimina el t\:00e9rmino cuadr\:00e1tico con r = \:03be \:2212 a\:2082/(3a\:2083) (c\:00fabico \"deprimido\"); (2) se reescala \:03be = kx con a\:2083k\:00b3 = 4, para que el coeficiente c\:00fabico sea 4; (3) se reescala el tiempo, s = \:03b5/k.", "Text"],
+
+Cell["{a3, a2, a1, a0} = {m^2 \\[Gamma], En^2 - m^2, 2 m^2 M - 2 En q Qe, -m^2 Q^2 + q^2 Qe^2};\nY = a1 - a2^2/(3 a3); Z = a0 - a2 a1/(3 a3) + 2 a2^3/(27 a3^2);\nColumn[{chequeo[\"7.14\\[Dash]7.15  P3(\\[Xi] - a2/3a3) = a3 \\[Xi]^3 + Y \\[Xi] + Z\", Expand[(P3 /. r -> \\[Xi] - a2/(3 a3)) - (a3 \\[Xi]^3 + Y \\[Xi] + Z)]],\n  chequeo[\"7.16  Y\", Y - (6 m^2 \\[Gamma] (m^2 M - En q Qe) - (En^2 - m^2)^2)/(3 m^2 \\[Gamma])],\n  chequeo[\"7.17  Z\", Z - (27 m^4 \\[Gamma]^2 (q^2 Qe^2 - m^2 Q^2) - 18 m^2 \\[Gamma] (En^2 - m^2) (m^2 M - En q Qe) + 2 (En^2 - m^2)^3)/(27 m^4 \\[Gamma]^2)]}]", "Input"],
+
+Cell["r = \:03be \:2212 a\:2082/(3a\:2083):   P\:2083 = a\:2083\:03be\:00b3 + Y\:03be + Z,   Y = a\:2081 \:2212 a\:2082\:00b2/(3a\:2083),   Z = a\:2080 \:2212 a\:2082a\:2081/(3a\:2083) + 2a\:2082\:00b3/(27a\:2083\:00b2)        (7.14\:20137.15)", "DisplayFormula"],
+
+Cell["Y = [6m\:00b2\:03b3(m\:00b2M \:2212 EqQ_e) \:2212 (E\:00b2 \:2212 m\:00b2)\:00b2]/(3m\:00b2\:03b3),   Z = [27m\:2074\:03b3\:00b2(q\:00b2Q_e\:00b2 \:2212 m\:00b2Q\:00b2) \:2212 18m\:00b2\:03b3(E\:00b2 \:2212 m\:00b2)(m\:00b2M \:2212 EqQ_e) + 2(E\:00b2 \:2212 m\:00b2)\:00b3]/(27m\:2074\:03b3\:00b2)        (7.16\:20137.17)", "DisplayFormula"],
+
+Cell["kW = (4/a3)^(1/3);\ng2 = -Y kW; g3 = -Z;\nColumn[{chequeo[\"7.18  a3 (k x)^3 + Y k x + Z = 4x^3 - g2 x - g3\", Expand[a3 (kW x)^3 + Y kW x + Z - (4 x^3 - g2 x - g3)]],\n  chequeo[\"7.20  g2\", g2 + (6 m^2 \\[Gamma] (m^2 M - En q Qe) - (En^2 - m^2)^2)/(3 m^2 \\[Gamma]) (4/(m^2 \\[Gamma]))^(1/3)],\n  chequeo[\"7.21  g3\", g3 - (18 m^2 \\[Gamma] (En^2 - m^2) (m^2 M - En q Qe) - 27 m^4 \\[Gamma]^2 (q^2 Qe^2 - m^2 Q^2) - 2 (En^2 - m^2)^3)/(27 m^4 \\[Gamma]^2)]}]", "Input"],
+
+Cell["(dx/ds)\:00b2 = 4x\:00b3 \:2212 g\:2082x \:2212 g\:2083,   g\:2082 = \:2212Yk,   g\:2083 = \:2212Z,   k = (4/m\:00b2\:03b3)^{1/3}        (7.18\:20137.21)", "DisplayFormula"],
+
+Cell["\:00c9sa es, por definici\:00f3n, la ecuaci\:00f3n de la funci\:00f3n \:2118 de Weierstrass. Deshaciendo los cambios:", "Text"],
+
+Cell["r(\:03b5) = k \:2118((\:03b5 \:2212 \:03b5\:2080)/k; g\:2082, g\:2083) \:2212 a\:2082/(3a\:2083) = (4/m\:00b2\:03b3)^{1/3} \:2118((m\:00b2\:03b3/4)^{1/3}(\:03b5 \:2212 \:03b5\:2080); g\:2082, g\:2083) \:2212 (E\:00b2 \:2212 m\:00b2)/(3m\:00b2\:03b3)        (7.22\:20137.24)", "DisplayFormula"],
+
+Cell["Comprobaci\:00f3n num\:00e9rica con `WeierstrassP` (E = 0.6)", "Subsection"],
+
+Cell[TextData[{"Mathematica tiene implementada la funci\:00f3n \:2118 como ", StyleBox["WeierstrassP[u, {g2, g3}]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], ". Se comprueba que r(\:03b5) satisface (dr/d\:03b5)\:00b2 = P\:2083(r) en varios puntos:"}], "Text"],
+
+Cell["par06 = Join[par, {En -> 3/5}];\n{kN, g2N, g3N, shN} = N[{kW, g2, g3, a2/(3 a3)} /. par06, 30];\nrW[e_] := kN WeierstrassP[e/kN, {g2N, g3N}] - shN;\nP3N[y_] = P3 /. par06 /. r -> y;\nresW = Table[Chop[(D[rW[e], e]^2 - P3N[rW[e]]) /. e -> e0, 10^-15], {e0, {0.7, 1.3, 2.1, 3.4}}]", "Input"],
+
+Cell["chequeo[\"7.24: (dr/d\\[Epsilon])^2 = P3(r) con WeierstrassP\", Max@Abs[resW] < 10^-10]", "Input"],
+
+Cell[TextData[{StyleBox["(extra) Las dos ramas.", FontWeight->"Bold"], " En el eje real, \:2118 \:2265 e\:2081 (la mayor ra\:00edz de 4x\:00b3 \:2212 g\:2082x \:2212 g\:2083), as\:00ed que 7.24 describe la rama de ", StyleBox["dispersi\:00f3n", FontWeight->"Bold"], " r \:2265 r\:2083. Trasladando el argumento en el semiper\:00edodo imaginario \:03c9\:2083 (", StyleBox["WeierstrassHalfPeriods", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], "), \:2118(u + \:03c9\:2083) es real y oscila entre e\:2083 y e\:2082: es la \:00f3rbita ", StyleBox["acotada", FontWeight->"Bold"], " r\:2081 \:2264 r \:2264 r\:2082. Una misma funci\:00f3n el\:00edptica describe las dos ramas."}], "Text"],
+
+Cell["{w1, w3} = WeierstrassHalfPeriods[{g2N, g3N}];\nrWb[e_] := Re[kN WeierstrassP[e/kN + w3, {g2N, g3N}] - shN];\nraices06 = Sort[y /. NSolve[P3N[y] == 0, y]];\n{N[{w1, w3}, 8], raices06}", "Input"],
+
+Cell["Plot[{rW[e], rWb[e]}, {e, 0.05, 4 kN Re[w1]}, Frame -> True, PlotRange -> {0, 25},\n  PlotStyle -> {Directive[cCosmo, AbsoluteThickness[2]], Directive[cEventos, AbsoluteThickness[2]]},\n  FrameLabel -> {\"\\[Epsilon]\", \"r(\\[Epsilon])\"}, PlotLegends -> Placed[{\"\\[WeierstrassP](u): dispersi\\[OAcute]n, r \\[GreaterEqual] r3\", \"\\[WeierstrassP](u + \\[Omega]3): acotada, r1 \\[LessEqual] r \\[LessEqual] r2\"}, {0.65, 0.8}],\n  Epilog -> {Gray, Dashed, Line[{{0, #}, {100, #}}] & /@ raices06},\n  PlotLabel -> \"Ca\\[IAcute]da radial (K = 0, E = 0.6) como funci\\[OAcute]n de Weierstrass\"]", "Input"],
+
+Cell["4. Puntos de retorno y reg\:00edmenes de energ\:00eda (ecs. 7.25\:20137.33, Fig. 7.1)", "Section"],
+
+Cell["Dividiendo el c\:00fabico deprimido por a\:2083: \:03be\:00b3 + Y'\:03be + Z' = 0, con Y' = Y/a\:2083 y Z' = Z/a\:2083. Su discriminante \:0394 = \:22124Y'\:00b3 \:2212 27Z'\:00b2 decide: si \:0394 > 0 hay tres ra\:00edces reales, y si \:0394 < 0 hay una real y dos complejas.", "Text"],
+
+Cell["Yp = Y/a3; Zp = Z/a3;\nXi = (2 (En^2 - m^2)^2 - 12 m^2 \\[Gamma] (m^2 M - En q Qe))/3;\nchi = 18 m^2 \\[Gamma] (En^2 - m^2) (m^2 M - En q Qe) - 2 (En^2 - m^2)^3 - 27 m^4 \\[Gamma]^2 (q^2 Qe^2 - m^2 Q^2);\nColumn[{chequeo[\"7.27  Y'\", Yp - (6 m^2 \\[Gamma] (m^2 M - En q Qe) - (En^2 - m^2)^2)/(3 m^4 \\[Gamma]^2)],\n  chequeo[\"7.28  Z'\", Zp - (27 m^4 \\[Gamma]^2 (q^2 Qe^2 - m^2 Q^2) - 18 m^2 \\[Gamma] (En^2 - m^2) (m^2 M - En q Qe) + 2 (En^2 - m^2)^3)/(27 m^6 \\[Gamma]^3)],\n  chequeo[\"7.30  -Y'/3 = \\[CapitalXi]/(6 m^4 \\[Gamma]^2)\", -Yp/3 - Xi/(6 m^4 \\[Gamma]^2)],\n  chequeo[\"7.30  Z' = -\\[Chi]/(27 m^6 \\[Gamma]^3)\", Zp + chi/(27 m^6 \\[Gamma]^3)]}]", "Input"],
+
+Cell[TextData[{"Con esas dos relaciones (Y' = \:2212\:039e/(2m\:2074\:03b3\:00b2) y Z' = \:2212\:03c7/(27m\:2076\:03b3\:00b3)), el argumento del arccos de la f\:00f3rmula trigonom\:00e9trica (7.29) se simplifica a \:221a6 \:03c7/(9\:039e^{3/2}). Se comprueba escribiendo \:039e como un s\:00edmbolo positivo ", StyleBox["X", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " (en el r\:00e9gimen de tres ra\:00edces, Y' < 0 y \:039e > 0):"}], "Text"],
+
+Cell["chequeo[\"7.30  (3Z'/2Y') Sqrt[-3/Y'] = Sqrt[6] \\[Chi]/(9 \\[CapitalXi]^(3/2))\",\n  Simplify[(3 z/(2 y) Sqrt[-3/y] /. {y -> -X/(2 m^4 \\[Gamma]^2), z -> -c/(27 m^6 \\[Gamma]^3)}) - Sqrt[6] c/(9 X^(3/2)), X > 0 && m > 0 && \\[Gamma] > 0]]", "Input"],
+
+Cell["\:03be_k = 2\:221a(\:2212Y'/3) cos[ \:2153 arccos( (3Z'/2Y')\:221a(\:22123/Y') ) \:2212 2\:03c0k/3 ],   k = 0, 1, 2        (7.29)", "DisplayFormula"],
+
+Cell["r_k = (2/m\:00b2\:03b3) \:221a(\:039e/6) cos[ \:2153 arccos( \:221a6 \:03c7/(9\:039e^{3/2}) ) \:2212 2\:03c0k/3 ] \:2212 (E\:00b2 \:2212 m\:00b2)/(3m\:00b2\:03b3)        (7.33)", "DisplayFormula"],
+
+Cell["rk[e_, k_] := (2/(m^2 \\[Gamma])) Sqrt[Xi/6] Cos[ArcCos[Sqrt[6] chi/(9 Xi^(3/2))]/3 - 2 Pi k/3] - (En^2 - m^2)/(3 m^2 \\[Gamma]) /. par /. En -> e;\nTable[{e, Sort@N@Table[rk[e, k], {k, 0, 2}], Sort[r /. NSolve[(P3 /. par /. En -> e) == 0, r]]}, {e, {3/10, 6/10}}] // Grid", "Input"],
+
+Cell["chequeo[\"7.33 = ra\\[IAcute]ces de NSolve (E = 0.3 y 0.6)\", Max@Table[Abs[Sort@N@Table[rk[e, k], {k, 0, 2}] - Sort[r /. NSolve[(P3 /. par /. En -> e) == 0, r]]], {e, {3/10, 6/10}}] < 10^-10]", "Input"],
+
+Cell["Las energ\:00edas cr\:00edticas E\:2081 y E\:2082", "Subsection"],
+
+Cell[TextData[{StyleBox["Discriminant[P3, r]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " es el discriminante del c\:00fabico (proporcional a \:0394). Sus ceros en E son las energ\:00edas donde dos ra\:00edces chocan:"}], "Text"],
+
+Cell["discE[e_?NumericQ] := Discriminant[P3 /. par /. En -> e, r];\n{E1, E2} = {e /. FindRoot[discE[e] == 0, {e, 0.66}, WorkingPrecision -> 30], e /. FindRoot[discE[e] == 0, {e, 1.24}, WorkingPrecision -> 30]};\n{N[{E1, E2}, 8], N[r /. NSolve[(P3 /. par /. En -> E1) == 0, r], 8], N[r /. NSolve[(P3 /. par /. En -> E2) == 0, r], 8]}", "Input"],
+
+Cell[TextData[{"\:2022 ", StyleBox["E < E\:2081 = 0.662166:", FontWeight->"Bold"], " tres ra\:00edces reales positivas, r\:2081 < r\:2082 < r\:2083. Hay una \:00f3rbita acotada r \:2208 [r\:2081, r\:2082] (r\:2081 < r\:208b y r\:2082 > r\:208a: cruza los dos horizontes) y una de dispersi\:00f3n r \:2265 r\:2083, separadas por la zona prohibida (r\:2082, r\:2083)."}], "Text"],
+
+Cell[TextData[{"\:2022 ", StyleBox["E = E\:2081:", FontWeight->"Bold"], " r\:2082 y r\:2083 chocan en r_U, el m\:00e1ximo del potencial (secci\:00f3n 5)."}], "Text"],
+
+Cell[TextData[{"\:2022 ", StyleBox["E\:2081 < E < E\:2082 = 1.244583:", FontWeight->"Bold"], " sobrevive una sola ra\:00edz real, muy cerca de r\:208b (ca\:00edda directa)."}], "Text"],
+
+Cell[TextData[{"\:2022 ", StyleBox["E = E\:2082:", FontWeight->"Bold"], " el par complejo vuelve a ser real, pero en r \:2248 \:22125.67 < 0: no es f\:00edsico."}], "Text"],
+
+Cell["fig71 = Plot[Evaluate[Table[P3 /. par /. En -> e, {e, {3/10, 6/10, E1, E2}}]], {r, 0, 20}, Frame -> True, PlotRange -> {-50, 600},\n   PlotStyle -> {Directive[cCosmo, AbsoluteThickness[2]], Directive[cEventos, AbsoluteThickness[2]], Directive[Black, Dashed, AbsoluteThickness[2]], Directive[Darker@Green, AbsoluteThickness[2]]},\n   FrameLabel -> {\"r\", \"\\!\\(\\*SubscriptBox[\\(P\\), \\(3\\)]\\)(r)\"},\n   PlotLegends -> Placed[{\"E = 0.3\", \"E = 0.6\", Row[{\"E1 = \", NumberForm[N[E1], 4]}], Row[{\"E2 = \", NumberForm[N[E2], 5]}]}, {0.2, 0.75}],\n   Epilog -> {Gray, Line[{{0, 0}, {20, 0}}], Dotted, Line[{{#, -50}, {#, 600}}] & /@ {rmN, rpN, rppN}},\n   PlotLabel -> \"Figura 7.1: polinomio radial P3(r) para K = 0\"]", "Input"],
+
+Cell["5. Potencial efectivo para K = 0 (ecs. 7.34\:20137.35, Fig. 7.2)", "Section"],
+
+Cell["V0[y_] := q Qe/y + m Sqrt[Bfun[y]];\nver[\"\\!\\(\\*SubscriptBox[\\(V\\), \\(+\\)]\\)\"[r] == V0[r]]", "Input"],
+
+Cell["V\:208a(r) = qQ_e/r + m \:221a(1 \:2212 2M/r + Q\:00b2/r\:00b2 \:2212 \:03b3r)        (7.34)", "DisplayFormula"],
+
+Cell["Condici\:00f3n de extremo dV\:208a/dr = 0: \:2212qQ_e/r\:00b2 + mB'/(2\:221aB) = 0. Se pasa la ra\:00edz a un lado y se eleva al cuadrado: m\:00b2(B'r\:00b3)\:00b2 = 4q\:00b2Q_e\:00b2(r\:00b2B). El resultado es un polinomio de grado 6:", "Text"],
+
+Cell["sext = \\[Gamma]^2 m^2 r^6 - 4 M m^2 \\[Gamma] r^4 + 4 \\[Gamma] (Q^2 m^2 + q^2 Qe^2) r^3 + 4 (M^2 m^2 - q^2 Qe^2) r^2 + 8 M (q^2 Qe^2 - m^2 Q^2) r + 4 Q^2 (Q^2 m^2 - q^2 Qe^2);\nchequeo[\"7.35  m^2 (B' r^3)^2 - 4 q^2Qe^2 r^2 B = s\\[EAcute]ptica de la tesina\", Expand[m^2 (D[Bfun[r], r] r^3)^2 - 4 q^2 Qe^2 r^2 Bfun[r]] - sext]", "Input"],
+
+Cell["\:03b3\:00b2m\:00b2r\:2076 \:2212 4Mm\:00b2\:03b3r\:2074 + 4\:03b3(Q\:00b2m\:00b2 + q\:00b2Q_e\:00b2)r\:00b3 + 4(M\:00b2m\:00b2 \:2212 q\:00b2Q_e\:00b2)r\:00b2 + 8M(q\:00b2Q_e\:00b2 \:2212 m\:00b2Q\:00b2)r + 4Q\:00b2(Q\:00b2m\:00b2 \:2212 q\:00b2Q_e\:00b2) = 0        (7.35)", "DisplayFormula"],
+
+Cell[TextData[{"Al elevar al cuadrado aparecen ", StyleBox["ra\:00edces espurias", FontWeight->"Bold"], ": las que cumplen \:2212qQ_e/r\:00b2 \:2212 mB'/(2\:221aB) = 0. Se resuelve la s\:00e9xtica y se conservan las ra\:00edces reales en la zona f\:00edsica (r\:208a, r\:208a\:208a) que anulan dV\:208a/dr:"}], "Text"],
+
+Cell["raicesSext = r /. NSolve[(sext /. par) == 0, r, Reals, WorkingPrecision -> 30];\ndV0[y_] = D[V0[y], y] /. par;\nTable[{N[s, 8], If[rpN < s < rppN, N[dV0[s], 3], \"fuera de (r+, r++)\"]}, {s, raicesSext}] // Grid", "Input"],
+
+Cell["rU0 = SelectFirst[raicesSext, rpN < # < rppN && Abs[dV0[#]] < 10^-20 &];\n{N[rU0, 8], N[V0[rU0] /. par, 8], N[D[V0[y], {y, 2}] /. par /. y -> rU0, 4]}", "Input"],
+
+Cell["chequeo[\"r_U = 5.416879, V+(r_U) = 0.662166 = E1, V+''(r_U) < 0 (m\\[AAcute]ximo)\",\n  Abs[rU0 - 5.416879] < 10^-6 && Abs[(V0[rU0] /. par) - 0.662166] < 10^-6 && Abs[(V0[rU0] /. par) - E1] < 10^-20 && (D[V0[y], {y, 2}] /. par /. y -> rU0) < 0]", "Input"],
+
+Cell["V\:208a(r_U) coincide con E\:2081 (el cero del discriminante) a 20 cifras. No es casualidad: el m\:00e1ximo del potencial es exactamente la energ\:00eda en que dos puntos de retorno chocan (ra\:00edz doble de P\:2083).", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["fig72 = Plot[V0[y] /. par, {y, rpN, 16}, Frame -> True, PlotRange -> {0.2, 0.8},\n   PlotStyle -> Directive[Black, AbsoluteThickness[2]], FrameLabel -> {\"r\", \"\\!\\(\\*SubscriptBox[\\(V\\), \\(+\\)]\\)(r)\"},\n   Epilog -> {Gray, Line[{{rpN, 0.2}, {rpN, 0.8}}], cEventos, Dashed, Line[{{rU0, 0.2}, {rU0, 0.8}}], Line[{{0, V0[rU0] /. par}, {16, V0[rU0] /. par}}],\n     cCosmo, Line[{{0, 0.6}, {16, 0.6}}], Black, Text[\"E = 0.6\", {14, 0.62}],\n     Text[Row[{\"r_U = \", NumberForm[N[rU0], 5]}], {rU0 + 1.8, 0.25}]},\n   PlotLabel -> \"Figura 7.2: potencial efectivo para la ca\\[IAcute]da radial pura (K = 0)\"]", "Input"],
+
+Cell["6. Caso general m \:2260 0, K \:2260 0 (ec. 7.36, Fig. 7.3)", "Section"],
+
+Cell["Veff[y_] := q Qe/y + Sqrt[Bfun[y] (m^2 + K^2/y^2)];\nparK = Join[par, {K -> 4, J -> 3}];\nver[\"\\!\\(\\*SubscriptBox[\\(V\\), \\(eff\\)]\\)\"[r] == Veff[r]]", "Input"],
+
+Cell["V_eff(r) = qQ_e/r + \:221a( B(r)(m\:00b2 + K\:00b2/r\:00b2) )        (7.36)", "DisplayFormula"],
+
+Cell[TextData[{StyleBox["La barrera, en forma exacta.", FontWeight->"Bold"], " En r_U y con E = E_U, P\:2085 tiene una ", StyleBox["ra\:00edz doble", FontWeight->"Bold"], ": P\:2085(r_U) = 0 y P\:2085'(r_U) = 0. ", StyleBox["FindRoot", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " resuelve las dos ecuaciones juntas, en (r, E), con 40 cifras. Esta precisi\:00f3n hace falta para las \:00f3rbitas casi cr\:00edticas de la Fig. 7.6."}], "Text"],
+
+Cell["P5K = P5tes /. parK;\nsolU = FindRoot[{P5K == 0, D[P5K, r] == 0}, {{r, 3}, {En, 0.92}}, WorkingPrecision -> 40];\n{rU, EU} = {r, En} /. solU;\nN[{rU, EU}, 10]", "Input"],
+
+Cell["chequeo[\"r_U = 3.0012, E_U = 0.9207 = V_eff(r_U), m\\[AAcute]ximo\", Abs[rU - 3.001249] < 10^-6 && Abs[EU - 0.920708] < 10^-6 &&\n   Abs[(Veff[rU] /. parK) - EU] < 10^-30 && (D[Veff[y], {y, 2}] /. parK /. y -> rU) < 0]", "Input"],
+
+Cell[TextData[{"Puntos de retorno para E = 0.85 (los de la Fig. 3.1). La funci\:00f3n ", StyleBox["raicesP5[e]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " devuelve las ra\:00edces reales de P\:2085 con 40 cifras:"}], "Text"],
+
+Cell["raicesP5[e_] := Sort@Select[r /. NSolve[(P5K /. En -> SetPrecision[e, 40]) == 0, r, WorkingPrecision -> 35], Im[#] == 0 &];\nN[raicesP5[85/100], 8]", "Input"],
+
+Cell["{rr1, rr2} = raicesP5[85/100][[2 ;; 3]];\nfig73 = Plot[Veff[y] /. parK, {y, rpN, rppN}, Frame -> True, PlotRange -> {0.3, 1.05},\n   PlotStyle -> Directive[Black, AbsoluteThickness[2]], FrameLabel -> {\"r\", \"\\!\\(\\*SubscriptBox[\\(V\\), \\(+\\)]\\)(r)\"},\n   Epilog -> {Gray, Line[{{rpN, 0.3}, {rpN, 1.05}}], Line[{{rppN, 0.3}, {rppN, 1.05}}],\n     cCosmo, Dashed, Line[{{rpN, 0.85}, {rppN, 0.85}}], PointSize[0.015], Point[{{rr1, 0.85}, {rr2, 0.85}}],\n     cEventos, Point[{rU, EU}], Black, Text[\"r1\", {rr1, 0.82}], Text[\"r2\", {rr2, 0.82}], Text[\"r_U\", {rU, EU + 0.04}]},\n   PlotLabel -> \"Figura 7.3: potencial efectivo generalizado (K = 4)\"]", "Input"],
+
+Cell["Clasificaci\:00f3n de las \:00f3rbitas", "Subsection"],
+
+Cell["Al comparar E con E_U cambia el n\:00famero de ra\:00edces reales en la zona f\:00edsica. Se listan las ra\:00edces reales de P\:2085 en los cuatro reg\:00edmenes de la Fig. 7.4:", "Text"],
+
+Cell["regimenes = {{\"(a)/(b) E = 0.8 < E_U\", 4/5}, {\"(c) E = E_U - 10^-6\", EU - 10^-6}, {\"(d) E = 0.95 > E_U\", 95/100}};\nGrid[Prepend[{#1, N[raicesP5[#2], 7]} & @@@ regimenes, {\"r\\[EAcute]gimen\", \"ra\\[IAcute]ces reales de P5\"}], Frame -> All, Alignment -> Left]", "Input"],
+
+Cell[TextData[{"\:2022 ", StyleBox["(a) Rebote/ligada", FontWeight->"Bold"], " (rama interior, E < E_U): oscila entre las dos ra\:00edces menores, e_a \:2248 0.397 y e_b \:2248 2.185, y atraviesa r\:208a (y tambi\:00e9n r\:208b, porque e_a < r\:208b)."}], "Text"],
+
+Cell[TextData[{"\:2022 ", StyleBox["(b) Dispersi\:00f3n/flyby", FontWeight->"Bold"], " (rama exterior): llega desde r\:208a\:208a, rebota en e_c \:2248 5.678 y vuelve."}], "Text"],
+
+Cell[TextData[{"\:2022 ", StyleBox["(c) Marginal:", FontWeight->"Bold"], " con E \:2192 E_U, e_b y e_c chocan en r_U (\:00f3rbita circular inestable)."}], "Text"],
+
+Cell[TextData[{"\:2022 ", StyleBox["(d) Captura", FontWeight->"Bold"], " (E > E_U): P\:2085 > 0 en todo (r\:208a, r\:208a\:208a), as\:00ed que no hay punto de retorno ah\:00ed."}], "Text"],
+
+Cell[TextData[{"En (a), despu\:00e9s de cruzar r\:208a hacia adentro y rebotar, la part\:00edcula sale por un r\:208a de ", StyleBox["otra", FontWeight->"Bold"], " regi\:00f3n exterior del espaciotiempo extendido (como en Reissner-Nordstr\:00f6m). La periodicidad en \:03bb es la de r(\:03bb); no significa que vuelva al mismo universo exterior."}], "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["7. Soluci\:00f3n cerrada \:03bb(r) con Lauricella (ecs. 7.44\:20137.57)", "Section"],
+
+Cell["Con P\:2085 = a\:2085 \:220f(r \:2212 e_i) y la sustituci\:00f3n af\:00edn \:03f1 = e\:2081 + (r \:2212 e\:2081)s, cada factor con i \:2265 2 queda \:2212(e_i \:2212 e\:2081)(1 \:2212 x_i s). Se comprueba el paso algebraico de 7.47 y el producto 7.49 (4 signos menos dan (\:22121)\:2074 = 1):", "Text"],
+
+Cell["xr[i_] := (r - e[1])/(e[i] - e[1]);\nColumn[{chequeo[\"7.47  \\[Rho] - e_i = -(e_i - e_1)(1 - x_i s)\", Table[(e[1] + (r - e[1]) s - e[i]) + (e[i] - e[1]) (1 - xr[i] s), {i, 2, 5}]],\n  chequeo[\"7.49  \\[CapitalPi](\\[Rho] - e_i) = (r - e1) \\[CapitalPi](e_i - e1) s \\[CapitalPi](1 - x_i s)\",\n   Expand[Together[Product[e[1] + (r - e[1]) s - e[i], {i, 1, 5}] - (r - e[1]) Product[e[i] - e[1], {i, 2, 5}] s Product[1 - xr[i] s, {i, 2, 5}]]]]}]", "Input"],
+
+Cell["\:220f_{i=1}^{5}(\:03f1 \:2212 e_i) = (r \:2212 e\:2081) \:220f_{i=2}^{5}(e_i \:2212 e\:2081) \:00b7 s \:00b7 \:220f_{i=2}^{5}(1 \:2212 x_i s),    x_i = (r \:2212 e\:2081)/(e_i \:2212 e\:2081)        (7.46\:20137.49)", "DisplayFormula"],
+
+Cell["d\:03f1/\:221a\:220f(\:03f1 \:2212 e_i) = \:221a[(r \:2212 e\:2081)/\:220f(e_i \:2212 e\:2081)] s^{\:22121/2} \:220f(1 \:2212 x_i s)^{\:22121/2} ds        (7.51)", "DisplayFormula"],
+
+Cell["Comparando con la representaci\:00f3n de Euler (7.53) se identifican a = 1/2, c = 3/2 y b_i = 1/2. El prefactor es \:0393(3/2)/(\:0393(1/2)\:0393(1)) = 1/2:", "Text"],
+
+Cell["{Gamma[3/2]/(Gamma[1/2] Gamma[1]), chequeo[\"7.54  \\[CapitalGamma](3/2)/(\\[CapitalGamma](1/2)\\[CapitalGamma](1)) = 1/2\", Gamma[3/2]/(Gamma[1/2] Gamma[1]) - 1/2]}", "Input"],
+
+Cell["\:03bb(r) \:2212 \:03bb(e\:2081) = (2/\:221a(m\:00b2\:03b3)) \:221a[(r \:2212 e\:2081)/\:220f_{i=2}^{5}(e_i \:2212 e\:2081)] F_D\:207d\:2074\:207e(\:00bd; \:00bd,\:00bd,\:00bd,\:00bd; 3/2; x\:2082, x\:2083, x\:2084, x\:2085)        (7.57)", "DisplayFormula"],
+
+Cell[TextData[{StyleBox["fD", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " es la misma implementaci\:00f3n del Cap\:00edtulo 6 (integral de Euler, ec. B.3). Se agrega ", StyleBox["Quiet", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " para callar el aviso ", StyleBox["Power::infy", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], ", que aparece cuando el integrando es singular en un extremo; el valor no cambia. ", StyleBox["lamLaur[e, e1, r]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " eval\:00faa 7.57 con las cinco ra\:00edces (reales y complejas) de P\:2085 para la energ\:00eda e. El signo \:03c3 es el de la integral orientada \:222b_{e\:2081}^{r}:"}], "Text"],
+
+Cell["fD[a_, b_List, c_, x_List] := Gamma[c]/(Gamma[a] Gamma[c - a]) Quiet[NIntegrate[s^(a - 1) (1 - s)^(c - a - 1) Times @@ ((1 - x s)^-b), {s, 0, 1},\n   WorkingPrecision -> 30, PrecisionGoal -> 18, MaxRecursion -> 30], Power::infy];\ntodasP5[e_] := r /. NSolve[(P5K /. En -> SetPrecision[e, 40]) == 0, r, WorkingPrecision -> 35];\nlamLaur[e_, e1_, rr_?NumericQ] := Module[{otras = DeleteCases[todasP5[e], z_ /; Abs[z - e1] < 10^-25]},\n   Sign[rr - e1] 2/Sqrt[m^2 \\[Gamma] /. par] Sqrt[(rr - e1)/Times @@ (otras - e1)] fD[1/2, {1/2, 1/2, 1/2, 1/2}, 3/2, (rr - e1)/(otras - e1)]];\nlamQuad[e_, e1_, rr_] := Quiet[NIntegrate[1/Sqrt[P5K /. En -> e /. r -> y], {y, e1, rr}, WorkingPrecision -> 30, PrecisionGoal -> 18], Power::infy];", "Input"],
+
+Cell[TextData[{"Comprobaci\:00f3n para E = 0.8 en las tres situaciones de la Fig. 7.4: rama exterior (e_c \:2192 8), rama de rebote hacia adentro (e_b \:2192 1, cruzando r\:208a) y ", StyleBox["medio per\:00edodo completo", FontWeight->"Bold"], " del rebote (e_b \:2192 e_a):"}], "Text"],
+
+Cell["{ea8, eb8, ec8} = raicesP5[4/5];\ncasos = {{ec8, 8}, {eb8, 1}, {eb8, ea8}};\ntabL = Table[{N[c[[1]], 6], N[c[[2]], 6], Chop@N[lamLaur[4/5, c[[1]], c[[2]]], 15], Chop@N[lamQuad[4/5, c[[1]], c[[2]]], 15]}, {c, casos}];\nGrid[Prepend[tabL, {\"e1\", \"r\", \"7.57 (Lauricella)\", \"cuadratura\"}], Frame -> All]", "Input"],
+
+Cell["chequeo[\"7.57 = cuadratura en los tres casos (diferencia < 10^-14)\", Max@Abs[Chop[tabL[[All, 3]] - tabL[[All, 4]]]] < 10^-14]", "Input"],
+
+Cell[TextData[{"As\:00ed, el ", StyleBox["per\:00edodo radial", FontWeight->"Bold"], " de la \:00f3rbita de rebote en tiempo de Mino es 2|\:03bb(e_a)| = 2.0145. Es finito, aunque la \:00f3rbita cruza dos horizontes."}], "Text"],
+
+Cell["8. Figura 7.4 \:2014 r(\:03bb) en los cuatro reg\:00edmenes", "Section"],
+
+Cell[TextData[{"Para obtener r(\:03bb) hay que invertir \:03bb(r). Se hace de dos formas equivalentes: (i) ", StyleBox["FindRoot", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " sobre la f\:00f3rmula cerrada 7.57 y (ii) ", StyleBox["NDSolve", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " de r'' = \:00bdP\:2085'(r), la ecuaci\:00f3n de segundo orden que resulta de derivar (r')\:00b2 = P\:2085 y que no tiene ambig\:00fcedad de signo en los puntos de retorno. Primero se comparan las dos en la \:00f3rbita (a):"}], "Text"],
+
+Cell["orbita[e_, r0_, v0_, {l1_, l2_}] := First@NDSolve[{rr''[l] == (D[P5K /. En -> e, r] /. r -> rr[l])/2, rr[0] == r0, rr'[0] == v0,\n     WhenEvent[rr[l] > rppN - 10^-3, \"StopIntegration\"]},\n    rr, {l, l1, l2}, WorkingPrecision -> 30, AccuracyGoal -> 20, PrecisionGoal -> 20, MaxSteps -> Infinity];\nsolA = First@NDSolve[{rr''[l] == (D[P5K /. En -> 4/5, r] /. r -> rr[l])/2, rr[0] == eb8, rr'[0] == 0}, rr, {l, 0, 3 2.0145},\n    WorkingPrecision -> 30, AccuracyGoal -> 20, PrecisionGoal -> 20, MaxSteps -> Infinity];\ninvLaur[lt_] := Re[rx] /. FindRoot[-lamLaur[4/5, eb8, rx] == lt, {rx, 3/2, 8/5}, WorkingPrecision -> 25];\nTable[{lt, N[invLaur[lt], 12], N[rr[lt] /. solA, 12]}, {lt, {1/5, 1/2, 9/10}}] // Grid", "Input"],
+
+Cell["chequeo[\"inversi\\[OAcute]n de 7.57 (FindRoot) = NDSolve de r'' = P5'/2 (diferencia < 10^-10)\", Max@Table[Abs[invLaur[lt] - (rr[lt] /. solA)], {lt, {1/5, 1/2, 9/10}}] < 10^-10]", "Input"],
+
+Cell["Las cuatro \:00f3rbitas. (b) parte del punto de retorno e_c y se integra en las dos direcciones hasta r\:208a\:208a. (c) parte del punto de retorno interior, justo bajo r_U, y se queda mucho tiempo cerca de \:00e9l. (d) parte cerca de r\:208a con r' = +\:221aP\:2085 y llega a r\:208a\:208a sin retorno.", "Text"],
+
+Cell["{eaC, ebC} = raicesP5[EU - 10^-6][[1 ;; 2]];\nsolB = orbita[4/5, ec8, 0, {-2, 2}];\nsolC = First@NDSolve[{rr''[l] == (D[P5K /. En -> EU - 10^-6, r] /. r -> rr[l])/2, rr[0] == ebC, rr'[0] == 0}, rr, {l, -6, 6},\n    WorkingPrecision -> 30, AccuracyGoal -> 20, PrecisionGoal -> 20, MaxSteps -> Infinity];\nr0D = rpN + 1/100;\nsolD = orbita[95/100, r0D, Sqrt[P5K /. En -> 95/100 /. r -> r0D], {0, 3}];\ndom[s_] := (rr /. s)[\"Domain\"][[1]];\nN[{dom[solB], dom[solD]}, 6]", "Input"],
+
+Cell["panel[s_, {l1_, l2_}, tit_, col_] := Plot[rr[l] /. s, {l, l1, l2}, Frame -> True, PlotStyle -> Directive[col, AbsoluteThickness[2]],\n   PlotRange -> All, FrameLabel -> {\"\\[Lambda]\", \"r(\\[Lambda])\"}, PlotLabel -> tit, ImageSize -> 360,\n   Epilog -> {Gray, Dashed, Line[{{l1, #}, {l2, #}}] & /@ {rmN, rpN}, cEventos, Dotted, Line[{{l1, rU}, {l2, rU}}]}];\nfig74 = GraphicsGrid[{{panel[solA, {0, 3 2.0145}, \"(a) rebote/ligada, E = 0.8\", cCosmo], panel[solB, dom[solB], \"(b) dispersi\\[OAcute]n, E = 0.8\", Darker@Green]},\n    {panel[solC, {-6, 6}, \"(c) casi cr\\[IAcute]tica, E = E_U - 10^-6\", Black], panel[solD, dom[solD], \"(d) captura, E = 0.95\", cEventos]}}, ImageSize -> 800]", "Input"],
+
+Cell["En (c) el tiempo que la part\:00edcula pasa cerca de r_U crece como log(1/\:03b4E): cada factor 100 en \:03b4E = E_U \:2212 E agrega un intervalo fijo de \:03bb. En el l\:00edmite E = E_U, la part\:00edcula se acerca a r_U asint\:00f3ticamente y nunca lo alcanza en \:03bb finito.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["9. Figura 7.5 \:2014 \:00d3rbitas proyectadas en el plano (x, y)", "Section"],
+
+Cell[TextData[{"Con \:03c6(\:03bb) en forma cerrada (ec. 6.12, Cap\:00edtulo 6, con K = 4, J = 3 y \:03bb\:2080 = 0) se proyecta (x, y) = (r cos \:03c6, r sin \:03c6). Como el movimiento es tridimensional (\:03b8 nuta), es una ", StyleBox["proyecci\:00f3n", FontWeight->"Bold"], ". Las circunferencias marcan r\:208b, r\:208a, r\:208a\:208a y r_U."}], "Text"],
+
+Cell["Jmod = Sqrt[K^2 + q^2 Qm^2]; xi0 = -q Qm J/Jmod^2; Amp = K Sqrt[Jmod^2 - J^2]/Jmod^2; alM = 1 - xi0; alP = 1 + xi0;\ncont[k_, y_] := y + ArcTan[(k - 1) Sin[y] Cos[y]/(Cos[y]^2 + k Sin[y]^2)];\nphiCl[l_] = (Sign[J + q Qm] cont[Sqrt[(alM + Amp)/(alM - Amp)], Jmod l/2] + Sign[J - q Qm] cont[Sqrt[(alP - Amp)/(alP + Amp)], Jmod l/2]) /. parK;\ncirc[rad_, col_] := {col, Dashed, Circle[{0, 0}, rad]};\nproy[s_, {l1_, l2_}, tit_, col_, R_] := ParametricPlot[(rr[l] /. s) {Cos[phiCl[l]], Sin[phiCl[l]]}, {l, l1, l2}, PlotPoints -> 300,\n   PlotStyle -> Directive[col, AbsoluteThickness[1.6]], PlotRange -> R, Frame -> True, Axes -> False, AspectRatio -> 1, ImageSize -> 360,\n   PlotLabel -> tit, Epilog -> {circ[rmN, Gray], circ[rpN, Black], circ[rU, cEventos], circ[rppN, cCosmo]}];", "Input"],
+
+Cell["fig75 = GraphicsGrid[{{proy[solA, {0, 3 2.0145}, \"(a) rebote/ligada\", cCosmo, 2.6], proy[solB, dom[solB], \"(b) dispersi\\[OAcute]n\", Darker@Green, 19]},\n    {proy[solC, {-6, 6}, \"(c) casi cr\\[IAcute]tica\", Black, 4], proy[solD, dom[solD], \"(d) captura\", cEventos, 19]}}, ImageSize -> 800]", "Input"],
+
+Cell["10. Figura 7.6 \:2014 \:00d3rbitas OFK, OSK, COFK y COSK", "Section"],
+
+Cell[TextData[{"Nomenclatura: ", StyleBox["OFK/OSK", FontWeight->"Bold"], " son \:00f3rbitas de primera/segunda especie (rama exterior/interior). Las OFK llegan desde r\:208a\:208a, rebotan en su punto de retorno exterior y vuelven. Las OSK parten de su punto de retorno interior r\:2081(E) < r_U y caen hacia r\:208a. ", StyleBox["COFK/COSK", FontWeight->"Bold"], " son sus l\:00edmites cr\:00edticos E \:2192 E_U, que se enrollan alrededor de la \:00f3rbita circular inestable r_U."}], "Text"],
+
+Cell[TextData[{"Energ\:00edas: OFK y OSK con E = 0.70, 0.78, 0.83 y 0.86. COFK y COSK con E = E_U \:2212 \:03b5, \:03b5 = 10\:207b\:2074, 10\:207b\:2076, 10\:207b\:2078 y 10\:207b\:00b9\:2070. Como \:03b5 llega a 10\:207b\:00b9\:2070, E_U con 40 cifras y ", StyleBox["WorkingPrecision -> 30", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " son necesarios."}], "Text"],
+
+Cell["ofk[e_] := Module[{rt = raicesP5[e]}, orbita[e, Last[rt], 0, {-30, 30}]];\nosk[e_] := Module[{rt = raicesP5[e], s},\n   s = First@NDSolve[{rr''[l] == (D[P5K /. En -> e, r] /. r -> rr[l])/2, rr[0] == rt[[-2]], rr'[0] == 0, WhenEvent[rr[l] < rpN, \"StopIntegration\"]},\n      rr, {l, 0, 30}, WorkingPrecision -> 30, AccuracyGoal -> 20, PrecisionGoal -> 20, MaxSteps -> Infinity]];\neneF = {70/100, 78/100, 83/100, 86/100}; epsC = {10^-4, 10^-6, 10^-8, 10^-10};\nsolsOFK = ofk /@ eneF; solsOSK = osk /@ eneF;\nsolsCOFK = ofk /@ (EU - epsC); solsCOSK = osk /@ (EU - epsC);\ncolores = {cCosmo, Darker@Green, Orange, cEventos};", "Input"],
+
+Cell["grupo[sols_, tit_, R_] := Show[Table[With[{d = dom[sols[[k]]]}, ParametricPlot[(rr[l] /. sols[[k]]) {Cos[phiCl[l]], Sin[phiCl[l]]}, {l, d[[1]], d[[2]]},\n      PlotPoints -> 400, PlotStyle -> Directive[colores[[k]], AbsoluteThickness[1.4]]]], {k, 4}],\n   PlotRange -> R, Frame -> True, Axes -> False, AspectRatio -> 1, ImageSize -> 380, PlotLabel -> tit,\n   Epilog -> {circ[rmN, Gray], circ[rpN, Black], circ[rU, cEventos], circ[rppN, cCosmo]}];\nfig76 = GraphicsGrid[{{grupo[solsOFK, \"OFK: E = 0.70, 0.78, 0.83, 0.86\", 19], grupo[solsOSK, \"OSK: mismas energ\\[IAcute]as\", 3.5]},\n    {grupo[solsCOFK, \"COFK: E = E_U - \\[Epsilon], \\[Epsilon] = 10^-4 ... 10^-10\", 8], grupo[solsCOSK, \"COSK: E = E_U - \\[Epsilon]\", 3.5]}}, ImageSize -> 800]", "Input"],
+
+Cell[TextData[{"Comprobaci\:00f3n cuantitativa del enrollamiento: la \:00f3rbita COFK es sim\:00e9trica respecto de su punto de retorno (\:03bb = 0), as\:00ed que el intervalo que pasa entre r_U y r_U + 0.1 es 2\:03bb*, con r(\:03bb*) = r_U + 0.1. Ese intervalo crece ", StyleBox["linealmente en log(1/\:03b5)", FontWeight->"Bold"], ". Es la firma de una ra\:00edz doble: cerca de r_U, P\:2085 \:2248 \:00bdP\:2085''(r_U)(r \:2212 r_U)\:00b2, y la integral \:222bdr/\:221aP\:2085 diverge logar\:00edtmicamente."}], "Text"],
+
+Cell["tCerca[s_] := 2 l /. FindRoot[(rr[l] /. s) == rU + 1/10, {l, dom[s][[2]] - 2/5}, WorkingPrecision -> 25];\ntC = tCerca /@ solsCOFK;\n{N[tC, 5], N[Differences[tC], 5], N[Log[100]/Sqrt[(D[P5K, {r, 2}] /. En -> EU /. r -> rU)/2], 5]}", "Input"],
+
+Cell["Los incrementos de \:0394\:03bb entre valores de \:03b5 separados por un factor 100 son pr\:00e1cticamente iguales, y coinciden con la predicci\:00f3n ln(100)/\:221a(P\:2085''(r_U)/2) del l\:00edmite cuadr\:00e1tico. La distancia m\:00ednima a r_U escala como \:221a\:03b5, y cada tramo (entrada y salida) aporta \:00bd ln(100)/\:221a(P\:2085''/2).", "Text"],
+
+Cell["11. Resumen", "Section"],
+
+Cell["Grid[Prepend[{Style[#1, Gray], Style[#2, 15]} & @@@ {\n    {\"7.5\", ver[(\"dr/d\\[Lambda]\")^2 == \"\\!\\(\\*SubscriptBox[\\(P\\), \\(5\\)]\\)\"[r]]},\n    {\"7.10\", ver[\"\\!\\(\\*SubscriptBox[\\(P\\), \\(3\\)]\\)\"[r] == P3]},\n    {\"7.21\", ver[{\"g2\" == Simplify[g2], \"g3\" == Simplify[g3]}]},\n    {\"7.24\", \"r(\\[Epsilon]) = (4/m^2\\[Gamma])^(1/3) \\[WeierstrassP]((m^2\\[Gamma]/4)^(1/3)(\\[Epsilon] - \\[Epsilon]0); g2, g3) - (E^2 - m^2)/(3m^2\\[Gamma])\"},\n    {\"7.33\", \"r_k = (2/m^2\\[Gamma]) Sqrt[\\[CapitalXi]/6] cos[(1/3) arccos(Sqrt[6]\\[Chi]/(9\\[CapitalXi]^(3/2))) - 2\\[Pi]k/3] - (E^2 - m^2)/(3m^2\\[Gamma])\"},\n    {\"7.35\", Row[{\"r_U = \", NumberForm[N[rU0], 7], \",  E1 = V+(r_U) = \", NumberForm[N[E1], 7]}]},\n    {\"7.36\", Row[{\"K = 4:  r_U = \", NumberForm[N[rU], 7], \",  E_U = \", NumberForm[N[EU], 7]}]},\n    {\"7.57\", \"\\[Lambda](r) - \\[Lambda](e1) = (2/Sqrt[m^2\\[Gamma]]) Sqrt[(r - e1)/\\[CapitalPi](e_i - e1)] F_D^(4)(1/2; 1/2,1/2,1/2,1/2; 3/2; x2..x5)\"}},\n   {Style[\"Ec.\", Bold], Style[\"Resultado obtenido\", Bold]}],\n Alignment -> Left, Frame -> All, FrameStyle -> LightGray, Spacings -> {2, 1}]", "Input"],
+
+Cell[TextData[{StyleBox["Conclusi\:00f3n:", FontWeight->"Bold"], " para K = 0 la ca\:00edda radial se reduce exactamente a una funci\:00f3n \:2118 de Weierstrass. Se comprob\:00f3 con ", StyleBox["WeierstrassP", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " (el semiper\:00edodo \:03c9\:2083 da la rama acotada), y las ra\:00edces trigonom\:00e9tricas 7.33 y las energ\:00edas cr\:00edticas E\:2081 = 0.662166 (= V\:208a(r_U)) y E\:2082 = 1.244583 coinciden con el c\:00e1lculo num\:00e9rico. Para K = 4, la barrera exacta (ra\:00edz doble de P\:2085) est\:00e1 en r_U = 3.001249, con E_U = 0.920708. La soluci\:00f3n cerrada 7.57 coincide con la cuadratura a 10\:207b\:00b9\:2074, y su inversi\:00f3n coincide con la integraci\:00f3n de r'' = \:00bdP\:2085'. Las Figs. 7.4\:20137.6 se reconstruyen con esas \:00f3rbitas. No se encontraron errores en las f\:00f3rmulas del cap\:00edtulo."}], "Text"]
+},
+WindowSize->{1100, 900},
+StyleDefinitions->"Default.nb"
+]

@@ -1,0 +1,202 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["Idea: rotaci\:00f3n \:2014 Kerr\:2013Newman di\:00f3nico rodeado de quintaesencia", "Title"],
+
+Cell["Cuaderno comentado \:00b7 Tesina \:00abMovimiento de part\:00edculas cargadas en un agujero negro di\:00f3nico rodeado por quintaesencia\:00bb \:00b7 Exploraci\:00f3n aparte: qu\:00e9 cambia si el agujero negro rota", "Subtitle"],
+
+Cell[TextData[{"Idea: el agujero negro de la tesina es est\:00e1tico, B(r) = 1 \:2212 2M/r + Q\:00b2/r\:00b2 \:2212 \:03b3r. Con el ", StyleBox["algoritmo de Newman\:2013Janis", FontWeight->"Bold"], " (en la versi\:00f3n sin complejificar las funciones de r de Azreg-A\:00efnou, usada por ", StyleBox["Toshmatov et al. 2017", FontWeight->"Bold"], " y por ", StyleBox["Benavides-Gallego et al. 2020", FontWeight->"Bold"], " y ", StyleBox["Sun et al. 2022", FontWeight->"Bold"], " para el caso magn\:00e9tico) se obtiene su versi\:00f3n rotante. Aqu\:00ed se verifican: la m\:00e9trica y el potencial vectorial, los horizontes (incluido el cosmol\:00f3gico), la ergorregi\:00f3n, la separabilidad de Hamilton\:2013Jacobi, las \:00f3rbitas circulares ecuatoriales, la ISCO, las tres frecuencias epic\:00edclicas y el ajuste a los QPOs de GRO J1655-40."}], "Text"],
+
+Cell[TextData[{"Convenciones de la tesina: ", StyleBox["L = \:00bd g_\:03bc\:03bd \:1e8b^\:03bc \:1e8b^\:03bd + q A_\:03bc \:1e8b^\:03bc", FontWeight->"Bold"], ", ", StyleBox["A_t(a = 0) = \:2212Q_e/r", FontWeight->"Bold"], ", ", StyleBox["A_\:03c6(a = 0) = \:2212Q_m cos \:03b8", FontWeight->"Bold"], ", m = 1 (q es la carga espec\:00edfica). La energ\:00eda se llama ", StyleBox["En", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " (E es el n\:00famero de Euler) y el momento angular ", StyleBox["L", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], "."}], "Text"],
+
+Cell[TextData[{"Cada resultado se compara con el texto usando ", StyleBox["chequeo[...]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " (\:2714 si la diferencia simplifica a cero). ", StyleBox["chequeoN[...]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " hace lo mismo con n\:00fameros (\:2714 si el error relativo es < 10\:207b\:2078)."}], "Text"],
+
+Cell["0. Preparaci\:00f3n", "Section"],
+
+Cell["ClearAll[\"Global`*\"]", "Input"],
+
+Cell["$Assumptions = {r > 0, M > 0, a \\[Element] Reals, Q >= 0, Qe \\[Element] Reals, Qm \\[Element] Reals,\n   \\[Gamma] >= 0, 0 < \\[Theta] < Pi, q \\[Element] Reals, En \\[Element] Reals, L \\[Element] Reals};", "Input"],
+
+Cell["chequeo[etiqueta_, expr_] := Module[{s = FullSimplify[expr]},\n  If[s === 0 || s === True || (ListQ[s] && Union[Flatten[{s}]] === {0}),\n   Row[{Style[\"\\[Checkmark] \", Darker@Green, Bold], etiqueta}],\n   Row[{Style[\"\\[WarningSign] \", Red, Bold], etiqueta, \"   residuo: \", s}]]]\nchequeoN[etiqueta_, x_, y_] := Module[{e = Max[Abs[Flatten[{x}] - Flatten[{y}]]/Abs[Flatten[{y}]]]},\n  Row[{Style[If[e < 10^-8, \"\\[Checkmark] \", \"\\[WarningSign] \"], If[e < 10^-8, Darker@Green, Red], Bold],\n    etiqueta, \"   (error relativo \", ScientificForm[e, 2], \")\"}]]", "Input"],
+
+Cell["estilo = {BaseStyle -> {FontFamily -> \"EB Garamond\", FontSize -> 14}, ImageSize -> 560};\nSetOptions[#, Sequence @@ estilo, GridLines -> None] & /@ {Plot, ListPlot, ListLinePlot, ParametricPlot, RegionPlot};\nSetOptions[Plot, Frame -> True, Axes -> False];", "Input"],
+
+Cell["1. La m\:00e9trica rotante", "Section"],
+
+Cell[TextData[{"Newman\:2013Janis en el esquema de Azreg-A\:00efnou: a partir de ds\:00b2 = \:2212B dt\:00b2 + dr\:00b2/B + r\:00b2 d\:03a9\:00b2 se pasa a coordenadas de Eddington\:2013Finkelstein, se escribe g^\:03bc\:03bd con una t\:00e9trada nula, se hace u \:2192 u \:2212 ia cos \:03b8, r \:2192 r + ia cos \:03b8, y en vez de complejificar B(r) se exige que la m\:00e9trica sea ", StyleBox["de tipo Kerr en Boyer\:2013Lindquist", FontWeight->"Bold"], " (g_tr = g_r\:03c6 = 0). El resultado s\:00f3lo depende de dos funciones:"}], "Text"],
+
+Cell["\:03a3 = r\:00b2 + a\:00b2 cos\:00b2\:03b8,     \:0394(r) = r\:00b2 B(r) + a\:00b2 = r\:00b2 \:2212 2Mr + a\:00b2 + Q\:00b2 \:2212 \:03b3 r\:00b3        (R.1)", "DisplayFormula"],
+
+Cell["ds\:00b2 = \:2212(\:0394 \:2212 a\:00b2 sin\:00b2\:03b8)/\:03a3 dt\:00b2 + \:03a3/\:0394 dr\:00b2 + \:03a3 d\:03b8\:00b2 \:2212 2a sin\:00b2\:03b8 (r\:00b2 + a\:00b2 \:2212 \:0394)/\:03a3 dt d\:03c6 + sin\:00b2\:03b8 [(r\:00b2 + a\:00b2)\:00b2 \:2212 a\:00b2 \:0394 sin\:00b2\:03b8]/\:03a3 d\:03c6\:00b2        (R.2)", "DisplayFormula"],
+
+Cell["Es la misma forma que Toshmatov et al. (2017) con w = \:22122/3 (el t\:00e9rmino de Kiselev \:2212\:03b1 r^{1\:22123w} = \:2212\:03b3 r\:00b3) y que Sun et al. (2022), ec. (1)\:2013(2), con la carga de Maxwell en vez de la no lineal. Q\:00b2 = Q_e\:00b2 + Q_m\:00b2 (la m\:00e9trica s\:00f3lo ve la carga total).", "Text"],
+
+Cell["Sig = r^2 + a^2 Cos[\\[Theta]]^2;\nDel = r^2 - 2 M r + a^2 + Q^2 - \\[Gamma] r^3;\nBst[y_] := 1 - 2 M/y + Q^2/y^2 - \\[Gamma] y;\ns2 = Sin[\\[Theta]]^2;\ng = {{-(Del - a^2 s2)/Sig, 0, 0, -a s2 (r^2 + a^2 - Del)/Sig},\n   {0, Sig/Del, 0, 0},\n   {0, 0, Sig, 0},\n   {-a s2 (r^2 + a^2 - Del)/Sig, 0, 0, s2 ((r^2 + a^2)^2 - a^2 Del s2)/Sig}};\nX4 = {t, r, \\[Theta], \\[Phi]};\ng // MatrixForm", "Input"],
+
+Cell[TextData[{StyleBox["L\:00edmites.", FontWeight->"Bold"], " Con a = 0 debe volver la m\:00e9trica de la tesina; con \:03b3 = 0, Kerr\:2013Newman en Boyer\:2013Lindquist; con Q = \:03b3 = 0, Kerr."}], "Text"],
+
+Cell["{chequeo[\"a = 0: diag(-B, 1/B, r^2, r^2 sin^2)\", (g /. a -> 0) - DiagonalMatrix[{-Bst[r], 1/Bst[r], r^2, r^2 s2}]],\n chequeo[\"\\[CapitalDelta] = r^2 B(r) + a^2\", Del - (r^2 Bst[r] + a^2)],\n chequeo[\"\\[Gamma] = 0: g_tt de Kerr-Newman\", (g[[1, 1]] /. \\[Gamma] -> 0) + 1 - (2 M r - Q^2)/Sig],\n chequeo[\"\\[Gamma] = 0: g_t\\[Phi] de Kerr-Newman\", (g[[1, 4]] /. \\[Gamma] -> 0) + a s2 (2 M r - Q^2)/Sig],\n chequeo[\"\\[Gamma] = 0: g_\\[Phi]\\[Phi] de Kerr-Newman\", (g[[4, 4]] /. \\[Gamma] -> 0) - s2 (r^2 + a^2 + a^2 s2 (2 M r - Q^2)/Sig)],\n chequeo[\"Q = \\[Gamma] = 0: Kerr, g_tt = -(1 - 2Mr/\\[CapitalSigma])\", (g[[1, 1]] /. {Q -> 0, \\[Gamma] -> 0}) + 1 - 2 M r/Sig]}", "Input"],
+
+Cell[TextData[{"Otra forma \:00fatil: la m\:00e9trica es la de Kerr con una ", StyleBox["masa que depende de r", FontWeight->"Bold"], ", m(r) = M \:2212 Q\:00b2/(2r) + \:03b3r\:00b2/2, es decir \:0394 = r\:00b2 \:2212 2 m(r) r + a\:00b2. Por eso todo lo que en Kerr depende s\:00f3lo de \:0394(r) (separabilidad, horizontes) sobrevive."}], "Text"],
+
+Cell["mR = M - Q^2/(2 r) + \\[Gamma] r^2/2;\n{chequeo[\"\\[CapitalDelta] = r^2 - 2 m(r) r + a^2\", Del - (r^2 - 2 mR r + a^2)],\n chequeo[\"det g = -\\[CapitalSigma]^2 sin^2\\[Theta]\", Det[g] + Sig^2 s2]}", "Input"],
+
+Cell["La inversa tiene la forma de Kerr con \:0394 general (se usa en Hamilton\:2013Jacobi):", "Text"],
+
+Cell["ginv = {{-((r^2 + a^2)^2 - a^2 Del s2)/(Sig Del), 0, 0, -a (r^2 + a^2 - Del)/(Sig Del)},\n   {0, Del/Sig, 0, 0}, {0, 0, 1/Sig, 0},\n   {-a (r^2 + a^2 - Del)/(Sig Del), 0, 0, (Del - a^2 s2)/(Sig Del s2)}};\nchequeo[\"g . g^-1 = 1\", Simplify[g . ginv] - IdentityMatrix[4]]", "Input"],
+
+Cell["2. El potencial vectorial di\:00f3nico", "Section"],
+
+Cell["El potencial de Kerr\:2013Newman con carga el\:00e9ctrica y magn\:00e9tica (Carter 1968):", "Text"],
+
+Cell["A = \:2212(Q_e r/\:03a3)(dt \:2212 a sin\:00b2\:03b8 d\:03c6) + (Q_m cos \:03b8/\:03a3)(a dt \:2212 (r\:00b2 + a\:00b2) d\:03c6)        (R.3)", "DisplayFormula"],
+
+Cell["Amu = {(-Qe r + a Qm Cos[\\[Theta]])/Sig, 0, 0, (Qe r a s2 - Qm Cos[\\[Theta]] (r^2 + a^2))/Sig};\n{chequeo[\"a = 0: A_t = -Qe/r (convenci\\[OAcute]n de la tesina)\", (Amu[[1]] /. a -> 0) + Qe/r],\n chequeo[\"a = 0: A_\\[Phi] = -Qm cos\\[Theta]\", (Amu[[4]] /. a -> 0) + Qm Cos[\\[Theta]]]}", "Input"],
+
+Cell[TextData[{StyleBox["\:00bfSigue siendo soluci\:00f3n de Maxwell?", FontWeight->"Bold"], " Las ecuaciones sin fuentes son \:2202_\:03bc(\:221a\:2212g F^\:03bc\:03bd) = 0 con \:221a\:2212g = \:03a3 sin \:03b8. Se comprueba que se cumplen ", StyleBox["para cualquier \:0394(r)", FontWeight->"Bold"], ": \:0394 se cancela en \:221a\:2212g F^\:03bc\:03bd. As\:00ed que la quintaesencia no obliga a cambiar el potencial (esto puede tardar unos segundos):"}], "Text"],
+
+Cell["Fdn = Table[D[Amu[[j]], X4[[i]]] - D[Amu[[i]], X4[[j]]], {i, 4}, {j, 4}];\nFup = ginv . Fdn . ginv;\nmaxwell = Table[Together[Sum[D[Sig Sin[\\[Theta]] Fup[[m, n]], X4[[m]]], {m, 4}]], {n, 4}];\nchequeo[\"\\[PartialD]_\\[Mu](\\[Sqrt]-g F^\\[Mu]\\[Nu]) = 0 (los cuatro \\[Nu])\", maxwell]", "Input"],
+
+Cell[TextData[{"Lo que ", StyleBox["no", FontWeight->"Bold"], " es exacto es el lado de Einstein: G_\:03bc\:03bd \:2212 8\:03c0T_\:03bc\:03bd^(Maxwell) deja un tensor que se interpreta como un fluido anis\:00f3tropo efectivo (la 'quintaesencia rotante'); no es el fluido de Kiselev original salvo en a = 0. Esto es com\:00fan a todas las m\:00e9tricas de Newman\:2013Janis con materia."}], "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["3. Horizontes", "Section"],
+
+Cell[TextData[{"Los horizontes son los ceros de g^rr = \:0394/\:03a3, es decir de \:0394(r). Como \:0394 = r\:00b2B(r) + a\:00b2, la ecuaci\:00f3n es la ", StyleBox["misma c\:00fabica de la tesina con Q\:00b2 \:2192 Q\:00b2 + a\:00b2", FontWeight->"Bold"], ":"}], "Text"],
+
+Cell["\:2212\:03b3 r\:00b3 + r\:00b2 \:2212 2Mr + (Q\:00b2 + a\:00b2) = 0   \:21d2   r_\:2212 < r_+ < r_c        (R.4)", "DisplayFormula"],
+
+Cell["chequeo[\"\\[CapitalDelta](r) = (r^2 Bst(r)) con Q^2 -> Q^2 + a^2\", Del - (r^2 Bst[r] /. Q -> Sqrt[Q^2 + a^2])]", "Input"],
+
+Cell[TextData[{"As\:00ed que las f\:00f3rmulas de Cardano de la tesina sirven tal cual. El spin acerca r_\:2212 y r_+ (como la carga) y aleja un poco r_c. ", StyleBox["Extremo", FontWeight->"Bold"], ": \:0394 = \:0394' = 0. De \:0394' = \:22123\:03b3r\:00b2 + 2r \:2212 2M = 0 sale la ra\:00edz interior r_e = (1 \:2212 \:221a(1 \:2212 6\:03b3M))/(3\:03b3), y el m\:00e1ximo de Q\:00b2 + a\:00b2 con horizonte de eventos es"}], "Text"],
+
+Cell["(Q\:00b2 + a\:00b2)_m\:00e1x = 2M r_e \:2212 r_e\:00b2 + \:03b3 r_e\:00b3,    r_e = (M/(3\:03b3M))(1 \:2212 \:221a(1 \:2212 6\:03b3M))        (R.5)", "DisplayFormula"],
+
+Cell["re = (1 - Sqrt[1 - 6 \\[Gamma] M])/(3 \\[Gamma]);\nc0max = 2 M re - re^2 + \\[Gamma] re^3;\n{chequeo[\"\\[CapitalDelta]'(r_e) = 0\", (D[Del, r] /. r -> re)],\n Series[c0max /. M -> 1, {\\[Gamma], 0, 2}]}", "Input"],
+
+Cell[TextData[{"Con \:03b3 \:2192 0 se recupera el resultado de Kerr\:2013Newman, Q\:00b2 + a\:00b2 \:2264 M\:00b2, corregido por la quintaesencia: (Q\:00b2 + a\:00b2)_m\:00e1x = M\:00b2 + \:03b3M\:00b3 + \:2026 (la quintaesencia ", StyleBox["permite m\:00e1s spin", FontWeight->"Bold"], ")."}], "Text"],
+
+Cell["par = {M -> 1, Q -> 0.8, \\[Gamma] -> 0.05};\namax = Sqrt[c0max - Q^2] /. par;\nhor[aa_] := Sort[N[r /. NSolve[(Del /. par /. a -> aa) == 0 && r > 0, r, Reals]]];\n{amax, hor[0], hor[0.3], hor[0.6]}", "Input"],
+
+Cell["Con los par\:00e1metros por defecto (Q = 0.8, \:03b3 = 0.05): a_m\:00e1x = 0.645486. Con a = 0 vuelven r_\:2212 = 0.397391, r_+ = 1.810343, r_c = 17.792266.", "Text"],
+
+Cell["chequeoN[\"a_max (Python: rot_analitico.py)\", amax, 0.6454861750558515]", "Input"],
+
+Cell["Plot[Evaluate[Table[Del /. par /. a -> aa, {aa, {0, 0.3, 0.5, amax, 0.8}}]], {r, 0.05, 20},\n PlotRange -> {-3, 6}, ScalingFunctions -> {\"Log\", None},\n FrameLabel -> {\"r/M\", \"\\[CapitalDelta](r)\"},\n PlotLegends -> {\"a = 0\", \"a = 0.3\", \"a = 0.5\", \"a = a_max\", \"a = 0.8 (sin horizonte)\"}]", "Input"],
+
+Cell["tabla = Table[{aa, Sequence @@ hor[aa]}, {aa, 0, 0.64, 0.01}];\nListLinePlot[{tabla[[All, {1, 2}]], tabla[[All, {1, 3}]]}, FrameLabel -> {\"a/M\", \"r/M\"}, Frame -> True,\n PlotLegends -> {\"r_- (Cauchy)\", \"r_+ (eventos)\"}]", "Input"],
+
+Cell["4. Ergorregi\:00f3n", "Section"],
+
+Cell[TextData[{"El vector de Killing \:2202_t deja de ser temporal donde g_tt = 0, es decir \:0394 = a\:00b2 sin\:00b2\:03b8. Multiplicando por \:2212\:03a3 es otra vez la c\:00fabica est\:00e1tica, ahora con ", StyleBox["Q\:00b2 \:2192 Q\:00b2 + a\:00b2 cos\:00b2\:03b8", FontWeight->"Bold"], ":"}], "Text"],
+
+Cell["\:2212\:03b3 r\:00b3 + r\:00b2 \:2212 2Mr + Q\:00b2 + a\:00b2 cos\:00b2\:03b8 = 0        (R.6)", "DisplayFormula"],
+
+Cell["{chequeo[\"-\\[CapitalSigma] g_tt = r^2 Bst con Q^2 -> Q^2 + a^2 cos^2\", -Sig g[[1, 1]] - (r^2 Bst[r] /. Q -> Sqrt[Q^2 + a^2 Cos[\\[Theta]]^2])],\n chequeo[\"en el ecuador: g_tt = 0 <=> r = r_+ est\\[AAcute]tico (no depende de a)\", (Del - a^2 s2 /. \\[Theta] -> Pi/2) - r^2 Bst[r]]}", "Input"],
+
+Cell[TextData[{"Consecuencias: (i) en los polos la ergosuperficie toca el horizonte; (ii) en el ecuador est\:00e1 en el ", StyleBox["horizonte de eventos est\:00e1tico", FontWeight->"Bold"], " r_E(\:03c0/2) = 1.810343 para cualquier a; (iii) hay una ", StyleBox["segunda ergorregi\:00f3n, cosmol\:00f3gica", FontWeight->"Bold"], ", entre la ra\:00edz grande de (R.6) y r_c: como en Kerr\:2013de Sitter, cerca del horizonte cosmol\:00f3gico \:2202_t tambi\:00e9n es espacial. Es delgada: ~0.03M con a = 0.64."}], "Text"],
+
+Cell["With[{aa = 0.64, rp = hor[0.64][[2]]},\n RegionPlot[With[{rr = Sqrt[x^2 + z^2], c = z/Sqrt[x^2 + z^2]},\n   (-\\[Gamma] rr^3 + rr^2 - 2 M rr + Q^2 + aa^2 c^2 /. par) < 0 && rr > rp], {x, -2.4, 2.4}, {z, -2.4, 2.4},\n  PlotPoints -> 80, PlotStyle -> Orange, FrameLabel -> {\"r sin\\[Theta]/M\", \"r cos\\[Theta]/M\"},\n  Epilog -> {Black, Disk[{0, 0}, rp]}, PlotLabel -> \"Ergorregi\\[OAcute]n, a = 0.64\"]]", "Input"],
+
+Cell["Velocidad angular del horizonte (arrastre del sistema de referencia): \:03a9_H = \:2212g_t\:03c6/g_\:03c6\:03c6 en r_+:", "Text"],
+
+Cell["OmegaH = Simplify[(-g[[1, 4]]/g[[4, 4]]) /. \\[Gamma] -> (r^2 - 2 M r + a^2 + Q^2)/r^3];\nchequeo[\"\\[CapitalOmega]_H = a/(r_+^2 + a^2)\", OmegaH - a/(r^2 + a^2)]", "Input"],
+
+Cell["5. Hamilton\:2013Jacobi y la constante de Carter", "Section"],
+
+Cell["Con P_\:03bc = p_\:03bc \:2212 qA_\:03bc, p_t = \:2212E, p_\:03c6 = L, la ecuaci\:00f3n de Hamilton\:2013Jacobi es g^\:03bc\:03bd P_\:03bc P_\:03bd = \:2212m\:00b2 (m = 1). La clave son dos identidades del potencial (R.3): la combinaci\:00f3n que aparece con (r\:00b2 + a\:00b2) s\:00f3lo depende de r, y la que aparece con 1/sin\:00b2\:03b8 s\:00f3lo de \:03b8:", "Text"],
+
+Cell["{chequeo[\"(r^2 + a^2) A_t + a A_\\[Phi] = -Qe r\", (r^2 + a^2) Amu[[1]] + a Amu[[4]] + Qe r],\n chequeo[\"A_\\[Phi] + a sin^2\\[Theta] A_t = -Qm cos\\[Theta]\", Amu[[4]] + a s2 Amu[[1]] + Qm Cos[\\[Theta]]]}", "Input"],
+
+Cell["Pt = -En - q Amu[[1]]; Pph = L - q Amu[[4]];\nHsig = Sig (ginv[[1, 1]] Pt^2 + 2 ginv[[1, 4]] Pt Pph + ginv[[4, 4]] Pph^2 + ginv[[2, 2]] pr^2 + ginv[[3, 3]] pth^2 + 1);\nRr = ((r^2 + a^2) En - a L - q Qe r)^2;\nTh = (L - a En s2 + q Qm Cos[\\[Theta]])^2/s2;\nchequeo[\"\\[CapitalSigma](g^\\[Mu]\\[Nu]P P + 1) = -R(r)/\\[CapitalDelta] + \\[CapitalTheta](\\[Theta]) + \\[CapitalDelta] p_r^2 + p_\\[Theta]^2 + r^2 + a^2 cos^2\\[Theta]\",\n Hsig - (-Rr/Del + Th + Del pr^2 + pth^2 + r^2 + a^2 Cos[\\[Theta]]^2)]", "Input"],
+
+Cell["Separando con la constante de Carter \:1d4a6:", "Text"],
+
+Cell["\:0394 p_r\:00b2 = ((r\:00b2 + a\:00b2)E \:2212 aL \:2212 qQ_e r)\:00b2/\:0394 \:2212 r\:00b2 \:2212 \:1d4a6,     p_\:03b8\:00b2 = \:1d4a6 \:2212 (L \:2212 aE sin\:00b2\:03b8 + qQ_m cos \:03b8)\:00b2/sin\:00b2\:03b8 \:2212 a\:00b2 cos\:00b2\:03b8        (R.7)", "DisplayFormula"],
+
+Cell["\:03a3 \:1e59 = \:00b1\:221aR(r),   R(r) = ((r\:00b2 + a\:00b2)E \:2212 aL \:2212 qQ_e r)\:00b2 \:2212 \:0394 (r\:00b2 + \:1d4a6)        (R.8)", "DisplayFormula"],
+
+Cell[TextData[{"Con a = 0 esto es exactamente la separaci\:00f3n de la tesina (Cap. 3): el t\:00e9rmino angular (L + qQ_m cos \:03b8)\:00b2/sin\:00b2\:03b8 es el de la ec. 3.22 (all\:00ed J \:2261 L, K\:00b2 \:2261 \:1d4a6). ", StyleBox["La separabilidad se conserva", FontWeight->"Bold"], " para cualquier Q_e, Q_m, \:03b3 (y cualquier w): s\:00f3lo hace falta que \:0394 dependa \:00fanicamente de r."}], "Text"],
+
+Cell["\:00bfCu\:00e1ndo se pierde?", "Subsection"],
+
+Cell["(1) Si el potencial no se 'rota' con la m\:00e9trica. Por ejemplo, si se usa el potencial est\:00e1tico A = (\:2212Q_e/r, 0, 0, \:2212Q_m cos \:03b8) en la m\:00e9trica rotante, aparece un t\:00e9rmino cruzado r\:2013\:03b8:", "Text"],
+
+Cell["Anr = {-Qe/r, 0, 0, -Qm Cos[\\[Theta]]};\nHn = Sig (ginv[[1, 1]] (-En - q Anr[[1]])^2 + 2 ginv[[1, 4]] (-En - q Anr[[1]]) (L - q Anr[[4]]) + ginv[[4, 4]] (L - q Anr[[4]])^2);\ncruz = Factor[Together[D[Hn, r, \\[Theta]]]]", "Input"],
+
+Cell[TextData[{"Su numerador es proporcional a ", StyleBox["a q", FontWeight->"Bold"], " (mezcla Q_e a cos\:00b2\:03b8 / r y Q_m a cos \:03b8 / \:0394): con rotaci\:00f3n y carga en la part\:00edcula ya no hay constante de Carter. (2) Si en Newman\:2013Janis se complejifican las funciones de r (r \:2192 r + ia cos \:03b8 dentro de B), m(r) pasa a m(r, \:03b8) y \:0394 depende de \:03b8: la separabilidad se pierde incluso para geod\:00e9sicas neutras (por eso se usa la variante de Azreg-A\:00efnou). (3) Con el potencial correcto (R.3) la separabilidad vale siempre, ", StyleBox["pero", FontWeight->"Bold"], " el plano ecuatorial deja de ser invariante si qQ_m \:2260 0:"}], "Text"],
+
+Cell["ThFull = -(L - a En s2 + q Qm Cos[\\[Theta]])^2/s2 - a^2 Cos[\\[Theta]]^2;\nchequeo[\"d\\[CapitalTheta]/d\\[Theta] (\\[Pi]/2) = 2 q Qm (L - a E)\", (D[ThFull, \\[Theta]] /. \\[Theta] -> Pi/2) - 2 q Qm (L - a En)]", "Input"],
+
+Cell[TextData[{"Como en los Caps. 4 y 8: con qQ_m \:2260 0 el movimiento vive en un cono (\:03b8_c \:2260 \:03c0/2), con o sin rotaci\:00f3n. Para las \:00f3rbitas ecuatoriales y los QPOs se toma ", StyleBox["qQ_m = 0", FontWeight->"Bold"], " (Q_m = 0, o una part\:00edcula neutra); el monopolo sigue entrando en la m\:00e9trica a trav\:00e9s de Q\:00b2."}], "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["6. \:00d3rbitas circulares ecuatoriales", "Section"],
+
+Cell[TextData[{"En \:03b8 = \:03c0/2: g_tt = \:2212B(r), g_t\:03c6 = \:2212a(1 \:2212 B), g_\:03c6\:03c6 = r\:00b2 + a\:00b2 + a\:00b2(1 \:2212 B), A_t = \:2212Q_e/r, A_\:03c6 = aQ_e/r. Para una part\:00edcula ", StyleBox["neutra", FontWeight->"Bold"], " la condici\:00f3n de equilibrio radial es g_tt' + 2g_t\:03c6'\:03a9 + g_\:03c6\:03c6'\:03a9\:00b2 = 0, cuya ra\:00edz prograda tiene forma cerrada:"}], "Text"],
+
+Cell["\:03a9_K = \:00b1\:221a(Mr \:2212 Q\:00b2 \:2212 \:03b3r\:00b3/2) / (r\:00b2 \:00b1 a\:221a(Mr \:2212 Q\:00b2 \:2212 \:03b3r\:00b3/2))        (R.9)", "DisplayFormula"],
+
+Cell["geq = g /. \\[Theta] -> Pi/2;\nsq = Sqrt[M r - Q^2 - \\[Gamma] r^3/2];\nfK[W_] := D[geq[[1, 1]], r] + 2 D[geq[[1, 4]], r] W + D[geq[[4, 4]], r] W^2;\n{chequeo[\"\\[CapitalOmega]_K prograda\", Together[fK[sq/(r^2 + a sq)]]],\n chequeo[\"\\[CapitalOmega]_K retr\\[OAcute]grada\", Together[fK[-sq/(r^2 - a sq)]]],\n chequeo[\"a = 0: \\[CapitalOmega]_K^2 = B'/(2r) (tesina)\", (sq/r^2)^2 - D[Bst[r], r]/(2 r)]}", "Input"],
+
+Cell[TextData[{"Con a = 0, Q = \:03b3 = 0: \:03a9 = \:221aM/r^{3/2}; con \:03b3 = 0 es la f\:00f3rmula de Kerr\:2013Newman. Para una part\:00edcula ", StyleBox["cargada", FontWeight->"Bold"], " (\:03ba = qQ_e) la condici\:00f3n de Euler\:2013Lagrange para r = cte es"}], "Text"],
+
+Cell["u^t (g_tt' + 2 g_t\:03c6' \:03a9 + g_\:03c6\:03c6' \:03a9\:00b2) = \:22122\:03ba (1 \:2212 a\:03a9)/r\:00b2,    (u^t)\:207b\:00b2 = \:2212(g_tt + 2g_t\:03c6 \:03a9 + g_\:03c6\:03c6 \:03a9\:00b2)        (R.10)", "DisplayFormula"],
+
+Cell[TextData[{"Al elevar al cuadrado queda una ", StyleBox["cu\:00e1rtica en \:03a9", FontWeight->"Bold"], "; se elige la ra\:00edz real que cumple el signo de (R.10) y est\:00e1 conectada con la kepleriana. Despu\:00e9s E = \:2212u^t(g_tt + g_t\:03c6\:03a9) + \:03ba/r y L = u^t(g_t\:03c6 + g_\:03c6\:03c6\:03a9) + a\:03ba/r."}], "Text"],
+
+Cell["circ[x0_?NumericQ, a0_, Q0_, k0_, G0_] := Module[{x, aa, QQ, k, G, gg, dg, f, nn, h, Ws, W, ut, En0, L0},\n  {x, aa, QQ, k, G} = SetPrecision[{x0, a0, Q0, k0, G0}, 40];\n  gg = {geq[[1, 1]], geq[[1, 4]], geq[[4, 4]]} /. {M -> 1, a -> aa, Q -> QQ, \\[Gamma] -> G};\n  dg = D[gg, r] /. r -> x; gg = gg /. r -> x;\n  f = dg[[1]] + 2 dg[[2]] w + dg[[3]] w^2; nn = -(gg[[1]] + 2 gg[[2]] w + gg[[3]] w^2);\n  h = k (1 - aa w)/x^2;\n  Ws = Select[w /. NSolve[f^2 == 4 h^2 nn, w, Reals, WorkingPrecision -> 30],\n    (# > 0 && (nn /. w -> #) > 0 && Abs[(f/Sqrt[nn] + 2 h) /. w -> #] < 10^-12) &];\n  W = First[SortBy[Ws, Abs[# - (Sqrt[x - QQ^2 - G x^3/2]/(x^2 + aa Sqrt[x - QQ^2 - G x^3/2]))] &]];\n  ut = 1/Sqrt[nn /. w -> W];\n  En0 = -ut (gg[[1]] + gg[[2]] W) + k/x; L0 = ut (gg[[2]] + gg[[3]] W) + aa k/x;\n  N[<|\"W\" -> W, \"En\" -> En0, \"L\" -> L0, \"ut\" -> ut|>, 20]]", "Input"],
+
+Cell[TextData[{StyleBox["Comprobaci\:00f3n independiente", FontWeight->"Bold"], ": la \:00f3rbita debe cumplir R = R' = 0 con R de (R.8) en el ecuador (\:1d4a6 = (L \:2212 aE)\:00b2)."}], "Text"],
+
+Cell["Req[x_, aa_, QQ_, k_, G_, En0_, L0_] := ((x^2 + aa^2) En0 - aa L0 - k x)^2 - (x^2 - 2 x + aa^2 + QQ^2 - G x^3) (x^2 + (L0 - aa En0)^2);\nc1 = circ[9, 0.6, 0.3, 0.15, 0.001];\n{c1, Req[y, 0.6, 0.3, 0.15, 0.001, c1[\"En\"], c1[\"L\"]] /. y -> 9, D[Req[y, 0.6, 0.3, 0.15, 0.001, c1[\"En\"], c1[\"L\"]], y] /. y -> 9}", "Input"],
+
+Cell["7. ISCO y frecuencias epic\:00edclicas", "Section"],
+
+Cell["Con H = \:00bd g^\:03bc\:03bd P_\:03bc P_\:03bd, las frecuencias de peque\:00f1as oscilaciones medidas en el infinito son \:03c9_i\:00b2 = \:2202_i\:00b2H/(g_ii (u^t)\:00b2). En la \:00f3rbita circular R = R' = 0, as\:00ed que s\:00f3lo sobrevive R'', y la parte angular de (R.7) da la vertical:", "Text"],
+
+Cell["\:03a9_\:03c6 = u^\:03c6/u^t,    \:03a9_r\:00b2 = \:2212R''(r)/(2 r\:2074 (u^t)\:00b2),    \:03a9_\:03b8\:00b2 = [L\:00b2 \:2212 a\:00b2(E\:00b2 \:2212 1)]/(r\:2074 (u^t)\:00b2)        (R.11)", "DisplayFormula"],
+
+Cell[TextData[{"Con a = 0, u^\:03c6 = L/r\:00b2, as\:00ed que \:03a9_\:03b8 = L/(r\:00b2 u^t) = \:03a9_\:03c6: ", StyleBox["en el caso est\:00e1tico no hay precesi\:00f3n nodal", FontWeight->"Bold"], " (resultado de la parte observacional). Con a \:2260 0 aparece \:03a9_nod = \:03a9_\:03c6 \:2212 \:03a9_\:03b8 \:2248 2aM/r\:00b3 en campo d\:00e9bil: la precesi\:00f3n de ", StyleBox["Lense\:2013Thirring", FontWeight->"Bold"], "."}], "Text"],
+
+Cell["freqs[x_, aa_, QQ_, k_, G_] := Module[{c = circ[x, aa, QQ, k, G], En0, L0, ut, R2, gi},\n  {En0, L0, ut} = {c[\"En\"], c[\"L\"], c[\"ut\"]};\n  R2 = D[Req[y, aa, QQ, k, G, En0, L0], {y, 2}] /. y -> x;\n  {c[\"W\"], Sqrt[-R2/(2 x^4 ut^2)], Sqrt[(L0^2 - aa^2 (En0^2 - 1))/(x^4 ut^2)]}]\nkerrF[x_, aa_] := With[{Op = 1/(x^(3/2) + aa)},\n  {Op, Op Sqrt[1 - 6/x + 8 aa/x^(3/2) - 3 aa^2/x^2], Op Sqrt[1 - 4 aa/x^(3/2) + 3 aa^2/x^2]}]", "Input"],
+
+Cell["{chequeoN[\"Kerr a = 0.5, r = 7: (\\[CapitalOmega]_\\[Phi], \\[CapitalOmega]_r, \\[CapitalOmega]_\\[Theta]) vs Okazaki et al. 1987\", freqs[7, 0.5, 0, 0, 0], kerrF[7, 0.5]],\n chequeoN[\"Kerr a = 0.9, r = 4\", freqs[4, 0.9, 0, 0, 0], kerrF[4, 0.9]],\n chequeoN[\"a = 0 cargado: \\[CapitalOmega]_\\[Theta] = \\[CapitalOmega]_\\[Phi]\", freqs[9, 0, 0.3, 0.15, 0.001][[3]], freqs[9, 0, 0.3, 0.15, 0.001][[1]]]}", "Input"],
+
+Cell[TextData[{"Caso completo verificado en Python contra la ", StyleBox["integraci\:00f3n directa de las ecuaciones de Hamilton", FontWeight->"Bold"], " (a = 0.6, Q = 0.3, qQ_e = 0.15, \:03b3 = 0.001, r = 9M; acuerdo 10\:207b\:2078):"}], "Text"],
+
+Cell["chequeoN[\"(\\[CapitalOmega]_r, \\[CapitalOmega]_\\[Theta]) vs Python\", Rest[freqs[9, 0.6, 0.3, 0.15, 0.001]], {0.0218182905, 0.0315609090}]", "Input"],
+
+Cell["ISCO", "Subsection"],
+
+Cell["La ISCO es la ra\:00edz triple R = R' = R'' = 0. En Kerr se recupera la f\:00f3rmula de Bardeen, Press y Teukolsky (1972).", "Text"],
+
+Cell["isco[aa_, QQ_, k_, G_, x0_] := Module[{sol, c, p1, p2, p3, p4, y, e, l},\n  {p1, p2, p3, p4} = SetPrecision[{aa, QQ, k, G}, 40];\n  c = circ[x0, aa, QQ, k, G];\n  sol = FindRoot[{Req[y, p1, p2, p3, p4, e, l] == 0, D[Req[y, p1, p2, p3, p4, e, l], y] == 0, D[Req[y, p1, p2, p3, p4, e, l], {y, 2}] == 0},\n    {{y, SetPrecision[x0, 40]}, {e, SetPrecision[c[\"En\"], 40]}, {l, SetPrecision[c[\"L\"], 40]}}, WorkingPrecision -> 30];\n  y /. sol]\nbpt[aa_] := Module[{Z1 = 1 + (1 - aa^2)^(1/3) ((1 + aa)^(1/3) + (1 - aa)^(1/3)), Z2},\n  Z2 = Sqrt[3 aa^2 + Z1^2]; 3 + Z2 - Sqrt[(3 - Z1) (3 + Z1 + 2 Z2)]]\n{chequeoN[\"Kerr a = 0.5: ISCO vs BPT\", isco[0.5, 0, 0, 0, 4.2], bpt[0.5]],\n chequeoN[\"a = 0.4, Q = 0.3, qQ = 0.15, \\[Gamma] = 0.001 (Python 4.513383)\", isco[0.4, 0.3, 0.15, 0.001, 4.5], 4.513383],\n chequeoN[\"RN extremo: ISCO = 4M\", isco[0, 1, 0, 0, 4.1], 4]}", "Input"],
+
+Cell["Cuidado al citar: el chequeo con Python se pasa a 7 cifras (4.513383), as\:00ed que el \:2714 aqu\:00ed usa la tolerancia relativa de 10\:207b\:2078 sobre un n\:00famero redondeado; si sale \:26a0 con error ~10\:207b\:2077 es s\:00f3lo el redondeo.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell[TextData[{"Tabla (par\:00e1metros del Cap. 8: Q = 0.3, \:03b3 = 0.001). Con quintaesencia hay tambi\:00e9n un ", StyleBox["radio estable exterior", FontWeight->"Bold"], " (OSCO): las \:00f3rbitas estables viven en una ventana [ISCO, OSCO]. La rotaci\:00f3n agranda la ventana prograda por los dos lados:"}], "Text"],
+
+Cell["TableForm[{{0.0, 0.0, 5.97323, 24.6741, 5.97323, 24.6741}, {0.0, 0.29, 4.9242, 24.8529, 6.9685, 24.4719}, {0.0, 0.5, 4.09952, 24.9693, 7.67243, 24.3086}, {0.0, 0.7, 3.20814, 25.0709, 8.33745, 24.1381}, {0.0, 0.9, 1.99004, 25.1642, 9.00256, 23.9508}, {0.5, 0.0, 5.99991, 22.6849, 5.99991, 22.6849}, {0.5, 0.29, 4.93921, 22.8811, 7.01176, 22.46}, {0.5, 0.5, 4.10834, 23.0076, 7.73183, 22.276}, {0.5, 0.7, 3.21241, 23.1174, 8.41654, 22.0814}, {0.5, 0.9, 1.99061, 23.2175, 9.1069, 21.8645}}, TableHeadings -> {None, {\"q\", \"a\", \"ISCO pro\", \"OSCO pro\", \"ISCO retro\", \"OSCO retro\"}}]", "Input"],
+
+Cell["dat = Table[Prepend[32312.5/5.4 freqs[x, 0.29, 0.3, 0.15, 0.001], x], {x, 5., 22.5, 0.25}];\nListLogLogPlot[{dat[[All, {1, 2}]], dat[[All, {1, 3}]], dat[[All, {1, 4}]]}, Joined -> True, Frame -> True,\n BaseStyle -> {FontFamily -> \"EB Garamond\", FontSize -> 14}, ImageSize -> 560,\n FrameLabel -> {\"r/M\", \"\\[Nu] [Hz]  (M = 5.4 M\\[CircleDot])\"},\n PlotLegends -> {\"\\[Nu]_\\[Phi]\", \"\\[Nu]_r\", \"\\[Nu]_\\[Theta]\"}, PlotLabel -> \"a = 0.29, Q = 0.3, q = 0.5, \\[Gamma] = 0.001\"]", "Input"],
+
+Cell["8. QPOs de GRO J1655-40 con spin", "Section"],
+
+Cell[TextData[{"Modelo de precesi\:00f3n relativista completo (Stella y Vietri 1998\:20131999): \:03bd_U = \:03bd_\:03c6, \:03bd_L = \:03bd_\:03c6 \:2212 \:03bd_r y, ahora que hay rotaci\:00f3n, el QPO de ", StyleBox["baja frecuencia", FontWeight->"Bold"], " tipo C es la precesi\:00f3n nodal \:03bd_C = \:03bd_\:03c6 \:2212 \:03bd_\:03b8. Motta et al. (2014) midieron los tres a la vez: ", StyleBox["\:03bd_C = 17.3 \:00b1 0.1 Hz, \:03bd_L = 298 \:00b1 4 Hz, \:03bd_U = 441 \:00b1 2 Hz", FontWeight->"Bold"], " y obtuvieron, en Kerr, M = 5.31 \:00b1 0.07 M\:2609, a = 0.290 \:00b1 0.003, r = 5.68 \:00b1 0.04 M."}], "Text"],
+
+Cell["El encargo mencionaba 28.3 Hz para el QPO de baja frecuencia; el valor de Motta et al. (2014) es 17.3 Hz (con su soluci\:00f3n de Kerr el modelo da 17.5 Hz). En python/rot_mcmc.py el caso 'Kerr_C28' muestra lo que pasar\:00eda con 28.3 Hz: a \:2248 0.424.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["nu0 = 32312.5;\n    rp[Mbh_, x_, aa_, QQ_, k_, G_] := With[{f = freqs[x, aa, QQ, k, G]}, nu0/Mbh {f[[1]], f[[1]] - f[[2]], f[[1]] - f[[3]]}];\n    rp[5.31, 5.68, 0.290, 0, 0, 0]", "Input"],
+
+Cell["Resultado del MCMC (emcee, prior M = 5.4 \:00b1 0.3 M\:2609) en Kerr: M = 5.303 (+0.059/\:22120.059), a = 0.2861 (+0.0028/\:22120.0027), r = 5.679 M; \:03c7\:00b2_m\:00edn = 0.11. Las frecuencias del mejor ajuste:", "Text"],
+
+Cell["rp[5.304505677237998, 5.678017345012287, 0.2859838264669881, 0, 0, 0]", "Input"],
+
+Cell["post = Import[FileNameJoin[{NotebookDirectory[], \"..\", \"resultados\", \"posterior_GRO3_Kerr.csv\"}], \"CSV\", HeaderLines -> 1];\n    {Histogram[post[[All, 3]], 80, \"PDF\", FrameLabel -> {\"a/M\", \"densidad\"}, Frame -> True,\n      Epilog -> {Red, Line[{{0.29, 0}, {0.29, 1000}}]}, PlotLabel -> \"Kerr: posterior del spin\"],\n     ListPlot[post[[;; ;; 4, {3, 1}]], PlotStyle -> PointSize[0.003], FrameLabel -> {\"a/M\", \"M [M\\[CircleDot]]\"}, Frame -> True]}", "Input"],
+
+Cell["Modelo completo (M, r, a, Q, qQ, \:03b3): \:03c7\:00b2_m\:00edn = 0.00; a = 0.287 (+0.016/\:22120.026), Q/M < 0.90, \:03b3M < 1.2e-02 (95 %). Con tres frecuencias + la masa y seis par\:00e1metros el problema est\:00e1 degenerado, pero \:03bd_C fija a con mucha fuerza: el spin es el par\:00e1metro que mejor se mide.", "Text"],
+
+Cell["postF = Import[FileNameJoin[{NotebookDirectory[], \"..\", \"resultados\", \"posterior_GRO3_Full.csv\"}], \"CSV\", HeaderLines -> 1];\n    Grid[{{Histogram[postF[[All, 3]], 80, \"PDF\", FrameLabel -> {\"a/M\", \"\"}, Frame -> True],\n       Histogram[postF[[All, 4]], 80, \"PDF\", FrameLabel -> {\"Q/M\", \"\"}, Frame -> True]},\n      {Histogram[postF[[All, 5]], 80, \"PDF\", FrameLabel -> {\"qQ/M\", \"\"}, Frame -> True],\n       Histogram[10^3 postF[[All, 6]], 80, \"PDF\", FrameLabel -> {\"10^3 \\[Gamma]M\", \"\"}, Frame -> True]}}]", "Input"]
+},
+WindowSize->{1100, 900},
+StyleDefinitions->"Default.nb"
+]

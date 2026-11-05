@@ -1,0 +1,236 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["Cap\:00edtulo 4 \:2014 Vector conservado de Poincar\:00e9", "Title"],
+
+Cell["Cuaderno comentado \:00b7 Tesina \:00abMovimiento de part\:00edculas cargadas en un agujero negro di\:00f3nico rodeado por quintaesencia\:00bb \:00b7 Respaldo de las ecuaciones 4.1\:20134.27 y Figuras 4.1\:20134.2", "Subtitle"],
+
+Cell[TextData[{"Idea del cap\:00edtulo: en 1896, analizando los experimentos de Birkeland con part\:00edculas cargadas cerca de un im\:00e1n, ", StyleBox["Poincar\:00e9", FontWeight->"Bold"], " demostr\:00f3 que una carga en el campo de un polo magn\:00e9tico puntual ", StyleBox["no se mueve en un plano", FontWeight->"Bold"], ", sino sobre la superficie de un ", StyleBox["cono", FontWeight->"Bold"], ". La raz\:00f3n es que la fuerza de Lorentz q v \:00d7 B del monopolo no conserva el momento angular ordinario L\:20d7, pero s\:00ed la combinaci\:00f3n ", StyleBox["J\:20d7 = L\:20d7 \:2212 qQ_m r\:0302", FontWeight->"Bold"], ": el momento angular mec\:00e1nico m\:00e1s el momento angular \"almacenado\" en el campo electromagn\:00e9tico cruzado carga\:2013monopolo (McDonald 2015). En este cuaderno se construye J\:20d7, se demuestra que se conserva, se identifica la constante de Carter K con |L\:20d7| y se obtiene el semi\:00e1ngulo \:03b8_c del cono invariante."}], "Text"],
+
+Cell[TextData[{"Cada resultado se compara con la ecuaci\:00f3n impresa en la tesina usando ", StyleBox["chequeo[...]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], ", que responde \:2714 si la diferencia simplifica a cero. Las mismas identidades se verificaron antes en Python (python/verificacion_capitulo4.py)."}], "Text"],
+
+Cell["0. Preparaci\:00f3n", "Section"],
+
+Cell[TextData[{"Se borran las definiciones previas, se fijan los supuestos de simplificaci\:00f3n y se definen las mismas herramientas de los cap\:00edtulos anteriores: ", StyleBox["chequeo", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " (\:2714 o \:26a0) y ", StyleBox["ver", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " (notaci\:00f3n matem\:00e1tica, con puntos para las derivadas respecto de \:03c4)."}], "Text"],
+
+Cell["ClearAll[\"Global`*\"]", "Input"],
+
+Cell["$Assumptions = {0 < \\[Theta][\\[Tau]] < Pi, r[\\[Tau]] > 0, 0 < \\[Theta] < Pi, q \\[Element] Reals, Qm \\[Element] Reals,\n   J \\[Element] Reals, K > 0};", "Input"],
+
+Cell["chequeo[etiqueta_, expr_] := Module[{s = FullSimplify[expr]},\n  If[s === 0 || s === True || (ListQ[s] && Union[Flatten[{s}]] === {0}),\n   Row[{Style[\"\\[Checkmark] \", Darker@Green, Bold], etiqueta}],\n   Row[{Style[\"\\[WarningSign] \", Red, Bold], etiqueta, \"   residuo: \", s}]]]", "Input"],
+
+Cell["vis = {Derivative[1][f : (t | r | \\[Theta] | \\[Phi])][\\[Tau]] :> OverDot[f],\n   Derivative[2][f : (t | r | \\[Theta] | \\[Phi])][\\[Tau]] :> OverDot[f, 2],\n   (f : (t | r | \\[Theta] | \\[Phi]))[\\[Tau]] :> f,\n   Qm -> Subscript[\"Q\", \"m\"], Jmod -> \"\\[ScriptCapitalJ]\"};\nver[expr_] := TraditionalForm[expr /. vis]", "Input"],
+
+Cell["Estilo de los gr\:00e1ficos de la tesina (EB Garamond, sin grillas) y par\:00e1metros de las figuras del cap\:00edtulo: q = 0.5, Q_m = 0.64, K = 4 y J = 3 (los mismos de la Fig. 3.2).", "Text"],
+
+Cell["estilo = {BaseStyle -> {FontFamily -> \"EB Garamond\", FontSize -> 14}, ImageSize -> 620};\nSetOptions[#, Sequence @@ estilo, GridLines -> None] & /@ {Plot, ListLinePlot, LogLinearPlot};\nSetOptions[#, Sequence @@ estilo] & /@ {ParametricPlot3D};\ncEventos = RGBColor[0.85, 0.1, 0.1]; cCosmo = RGBColor[0.1, 0.25, 0.85];\nparC = {q -> 1/2, Qm -> 16/25, K -> 4, J -> 3};", "Input"],
+
+Cell[TextData[{"En este cap\:00edtulo hay dos \"J\": ", StyleBox["J", FontWeight->"Bold"], " (sin flecha) es el momento angular can\:00f3nico \:03a0_\:03c6, la constante de Hamilton-Jacobi del Cap\:00edtulo 3, y ", StyleBox["\:1d4a5 = |J\:20d7|", FontWeight->"Bold"], " es el m\:00f3dulo del vector de Poincar\:00e9. En el c\:00f3digo el segundo se llama ", StyleBox["Jmod", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], ". Al final de la secci\:00f3n 3 se muestra que J es la componente z de J\:20d7."}], "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["1. Vectores unitarios esf\:00e9ricos (ecs. 4.1\:20134.6)", "Section"],
+
+Cell["Los vectores unitarios de las coordenadas esf\:00e9ricas dependen s\:00f3lo de (\:03b8, \:03c6), que ahora son funciones de \:03c4 a lo largo de la trayectoria.", "Text"],
+
+Cell["rh = {Sin[\\[Theta][\\[Tau]]] Cos[\\[Phi][\\[Tau]]], Sin[\\[Theta][\\[Tau]]] Sin[\\[Phi][\\[Tau]]], Cos[\\[Theta][\\[Tau]]]};\nthh = {Cos[\\[Theta][\\[Tau]]] Cos[\\[Phi][\\[Tau]]], Cos[\\[Theta][\\[Tau]]] Sin[\\[Phi][\\[Tau]]], -Sin[\\[Theta][\\[Tau]]]};\nphh = {-Sin[\\[Phi][\\[Tau]]], Cos[\\[Phi][\\[Tau]]], 0};\nchequeo[\"base ortonormal: r\\[CircumflexAccent]\\[CenterDot]\\[Theta]\\[CircumflexAccent] = r\\[CircumflexAccent]\\[CenterDot]\\[Phi]\\[CircumflexAccent] = \\[Theta]\\[CircumflexAccent]\\[CenterDot]\\[Phi]\\[CircumflexAccent] = 0, normas 1\",\n  {rh . thh, rh . phh, thh . phh, rh . rh - 1, thh . thh - 1, phh . phh - 1}]", "Input"],
+
+Cell["r\:0302 = (sin \:03b8 cos \:03c6, sin \:03b8 sin \:03c6, cos \:03b8),  \:03b8\:0302 = (cos \:03b8 cos \:03c6, cos \:03b8 sin \:03c6, \:2212sin \:03b8),  \:03c6\:0302 = (\:2212sin \:03c6, cos \:03c6, 0)        (4.1\:20134.3)", "DisplayFormula"],
+
+Cell["Sus derivadas respecto de \:03c4, por la regla de la cadena:", "Text"],
+
+Cell["Column[{chequeo[\"4.4  dr\\[CircumflexAccent]/d\\[Tau] = \\[Theta]' \\[Theta]\\[CircumflexAccent] + sin\\[Theta] \\[Phi]' \\[Phi]\\[CircumflexAccent]\", D[rh, \\[Tau]] - (\\[Theta]'[\\[Tau]] thh + Sin[\\[Theta][\\[Tau]]] \\[Phi]'[\\[Tau]] phh)],\n  chequeo[\"4.5  d\\[Theta]\\[CircumflexAccent]/d\\[Tau] = -\\[Theta]' r\\[CircumflexAccent] + cos\\[Theta] \\[Phi]' \\[Phi]\\[CircumflexAccent]\", D[thh, \\[Tau]] - (-\\[Theta]'[\\[Tau]] rh + Cos[\\[Theta][\\[Tau]]] \\[Phi]'[\\[Tau]] phh)],\n  chequeo[\"4.6  d\\[Phi]\\[CircumflexAccent]/d\\[Tau] = -sin\\[Theta] \\[Phi]' r\\[CircumflexAccent] - cos\\[Theta] \\[Phi]' \\[Theta]\\[CircumflexAccent]\", D[phh, \\[Tau]] - (-Sin[\\[Theta][\\[Tau]]] \\[Phi]'[\\[Tau]] rh - Cos[\\[Theta][\\[Tau]]] \\[Phi]'[\\[Tau]] thh)]}]", "Input"],
+
+Cell["dr\:0302/d\:03c4 = \:03b8\:0307 \:03b8\:0302 + sin \:03b8 \:03c6\:0307 \:03c6\:0302,    d\:03b8\:0302/d\:03c4 = \:2212\:03b8\:0307 r\:0302 + cos \:03b8 \:03c6\:0307 \:03c6\:0302,    d\:03c6\:0302/d\:03c4 = \:2212sin \:03b8 \:03c6\:0307 r\:0302 \:2212 cos \:03b8 \:03c6\:0307 \:03b8\:0302        (4.4\:20134.6)", "DisplayFormula"],
+
+Cell["2. El momento angular orbital L\:20d7 (ecs. 4.7\:20134.12)", "Section"],
+
+Cell[TextData[{"L\:20d7 = r\:20d7 \:00d7 v\:20d7, con la velocidad por unidad de masa. ", StyleBox["Cross", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " es el producto vectorial. La velocidad tiene parte radial \:1e59 r\:0302 y parte angular r \:03b8\:0307 \:03b8\:0302 + r sin \:03b8 \:03c6\:0307 \:03c6\:0302, pero la radial no contribuye porque r\:20d7 \:00d7 r\:0302 = 0."}], "Text"],
+
+Cell["pos = r[\\[Tau]] rh;\nvel = D[pos, \\[Tau]];\nLv = Simplify[Cross[pos, vel]];\nColumn[{chequeo[\"4.7  L = r^2 \\[Theta]' \\[Phi]\\[CircumflexAccent] - r^2 sin\\[Theta] \\[Phi]' \\[Theta]\\[CircumflexAccent]\", Lv - (r[\\[Tau]]^2 \\[Theta]'[\\[Tau]] phh - r[\\[Tau]]^2 Sin[\\[Theta][\\[Tau]]] \\[Phi]'[\\[Tau]] thh)],\n  chequeo[\"L \\[UpTee] r\\[CircumflexAccent] (no hay componente radial)\", Lv . rh]}]", "Input"],
+
+Cell["L\:20d7 = r\:00b2 \:03b8\:0307 \:03c6\:0302 \:2212 r\:00b2 sin \:03b8 \:03c6\:0307 \:03b8\:0302        (4.7)", "DisplayFormula"],
+
+Cell[TextData[{StyleBox["Componente z.", FontWeight->"Bold"], " Como \:03c6\:0302_z = 0 y \:03b8\:0302_z = \:2212sin \:03b8, L_z = r\:00b2 sin\:00b2\:03b8 \:03c6\:0307: exactamente la parte \"geom\:00e9trica\" del momento can\:00f3nico \:03a0_\:03c6 = r\:00b2 sin\:00b2\:03b8 \:03c6\:0307 \:2212 qQ_m cos \:03b8 = J (ec. 3.28). La regla ", StyleBox["phidotJ", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " reemplaza \:03c6\:0307 usando esa conservaci\:00f3n."}], "Text"],
+
+Cell["phidotJ = \\[Phi]'[\\[Tau]] -> (J + q Qm Cos[\\[Theta][\\[Tau]]])/(r[\\[Tau]]^2 Sin[\\[Theta][\\[Tau]]]^2);\nColumn[{chequeo[\"4.8  L_z = r^2 sin^2\\[Theta] \\[Phi]'\", Lv[[3]] - r[\\[Tau]]^2 Sin[\\[Theta][\\[Tau]]]^2 \\[Phi]'[\\[Tau]]],\n  chequeo[\"4.9  L_z = J + qQm cos\\[Theta]\", (Lv[[3]] /. phidotJ) - (J + q Qm Cos[\\[Theta][\\[Tau]]])]}]", "Input"],
+
+Cell["L_z = r\:00b2 sin\:00b2\:03b8 \:03c6\:0307 = J + qQ_m cos \:03b8        (4.8\:20134.9)", "DisplayFormula"],
+
+Cell[TextData[{"L_z ", StyleBox["no", FontWeight->"Bold"], " es constante: depende de \:03b8(\:03c4), que oscila (Fig. 3.2). Lo que se conserva es la combinaci\:00f3n con el t\:00e9rmino magn\:00e9tico, \:03a0_\:03c6 = L_z \:2212 qQ_m cos \:03b8 = J."}], "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["Interpretaci\:00f3n f\:00edsica de la constante de Carter", "Subsection"],
+
+Cell[TextData[{"Como \:03b8\:0302 \:22a5 \:03c6\:0302, |L\:20d7|\:00b2 es la suma de los cuadrados de las dos componentes. Reemplazando L_z se obtiene ", StyleBox["exactamente", FontWeight->"Bold"], " la expresi\:00f3n 3.31 de K\:00b2:"}], "Text"],
+
+Cell["K2 = r[\\[Tau]]^4 \\[Theta]'[\\[Tau]]^2 + (J + q Qm Cos[\\[Theta][\\[Tau]]])^2/Sin[\\[Theta][\\[Tau]]]^2;\nL2 = Simplify[Lv . Lv];\nColumn[{ver[L2 == Simplify[L2 /. phidotJ]], chequeo[\"4.10\\[Dash]4.11  |L|^2 = r^4 \\[Theta]'^2 + (J + qQm cos\\[Theta])^2/sin^2\\[Theta] = K^2\", (L2 /. phidotJ) - K2]}]", "Input"],
+
+Cell["|L\:20d7|\:00b2 = r\:2074 \:03b8\:0307\:00b2 + L_z\:00b2/sin\:00b2\:03b8 = r\:2074 \:03b8\:0307\:00b2 + [J + qQ_m cos \:03b8]\:00b2/sin\:00b2\:03b8 = K\:00b2    \:21d2    |L\:20d7| = K        (4.10\:20134.12)", "DisplayFormula"],
+
+Cell[TextData[{"Es decir, la constante de separaci\:00f3n K del m\:00e9todo de Hamilton-Jacobi ", StyleBox["no es s\:00f3lo una constante matem\:00e1tica", FontWeight->"Bold"], ": es el m\:00f3dulo del momento angular orbital ordinario. L\:20d7 cambia de direcci\:00f3n, pero no de largo."}], "Text"],
+
+Cell["3. El vector de Poincar\:00e9 J\:20d7 (ecs. 4.13\:20134.20)", "Section"],
+
+Cell["Se deriva L\:20d7 respecto de \:03c4. Para eliminar las segundas derivadas se usan las ecuaciones de movimiento del Cap\:00edtulo 3: la ecuaci\:00f3n angular 3.30 da \:03b8\:0308, y la conservaci\:00f3n de \:03a0_\:03c6 (d/d\:03c4 \:03a0_\:03c6 = 0) da \:03c6\:0308.", "Text"],
+
+Cell["thddRule = \\[Theta]''[\\[Tau]] -> (-2 r[\\[Tau]] r'[\\[Tau]] \\[Theta]'[\\[Tau]] + r[\\[Tau]]^2 Sin[\\[Theta][\\[Tau]]] Cos[\\[Theta][\\[Tau]]] \\[Phi]'[\\[Tau]]^2 + q Qm Sin[\\[Theta][\\[Tau]]] \\[Phi]'[\\[Tau]])/r[\\[Tau]]^2;\nphddRule = First@Solve[D[r[\\[Tau]]^2 Sin[\\[Theta][\\[Tau]]]^2 \\[Phi]'[\\[Tau]] - q Qm Cos[\\[Theta][\\[Tau]]], \\[Tau]] == 0, \\[Phi]''[\\[Tau]]];\n{ver[thddRule], ver[phddRule]}", "Input"],
+
+Cell["dL = Simplify[D[Lv, \\[Tau]] /. thddRule /. phddRule];\nColumn[{ver[dL], chequeo[\"4.13\\[Dash]4.14  dL/d\\[Tau] = qQm (\\[Theta]' \\[Theta]\\[CircumflexAccent] + sin\\[Theta] \\[Phi]' \\[Phi]\\[CircumflexAccent]) = qQm dr\\[CircumflexAccent]/d\\[Tau]\", dL - q Qm D[rh, \\[Tau]]]}]", "Input"],
+
+Cell["dL\:20d7/d\:03c4 = qQ_m (\:03b8\:0307 \:03b8\:0302 + sin \:03b8 \:03c6\:0307 \:03c6\:0302) = qQ_m dr\:0302/d\:03c4        (4.13\:20134.14)", "DisplayFormula"],
+
+Cell[TextData[{"Interpretaci\:00f3n: es el ", StyleBox["torque de la fuerza de Lorentz", FontWeight->"Bold"], " del monopolo. Con el campo radial B\:20d7 = Q_m r\:20d7/r\:00b3, el torque r\:20d7 \:00d7 (q v\:20d7 \:00d7 B\:20d7) es exactamente qQ_m dr\:0302/d\:03c4 (identidad vectorial que se verifica aqu\:00ed en el espacio plano)."}], "Text"],
+
+Cell["Bmono = Qm pos/r[\\[Tau]]^3;\nchequeo[\"r \\[Times] (q v \\[Times] B) = qQm dr\\[CircumflexAccent]/d\\[Tau]\", Simplify[Cross[pos, q Cross[vel, Bmono]] - q Qm D[rh, \\[Tau]]]]", "Input"],
+
+Cell[TextData[{"Como qQ_m es constante, la ecuaci\:00f3n se integra de inmediato: L\:20d7 \:2212 qQ_m r\:0302 no cambia. \:00c9se es el ", StyleBox["vector de Poincar\:00e9", FontWeight->"Bold"], "."}], "Text"],
+
+Cell["dL\:20d7/d\:03c4 = qQ_m dr\:0302/d\:03c4   \:21d2   d/d\:03c4 (L\:20d7 \:2212 qQ_m r\:0302) = 0,    J\:20d7 \:2261 L\:20d7 \:2212 qQ_m r\:0302        (4.15\:20134.16)", "DisplayFormula"],
+
+Cell["Jv = Lv - q Qm rh;\nchequeo[\"4.15  dJ/d\\[Tau] = 0 (las tres componentes)\", Simplify[D[Jv, \\[Tau]] /. thddRule /. phddRule]]", "Input"],
+
+Cell["M\:00f3dulo de J\:20d7", "Subsection"],
+
+Cell["Como L\:20d7 \:22a5 r\:0302 en todo instante, el t\:00e9rmino cruzado de |L\:20d7 \:2212 qQ_m r\:0302|\:00b2 se anula:", "Text"],
+
+Cell["J2 = Simplify[Jv . Jv /. phidotJ];\nColumn[{chequeo[\"4.17  |J|^2 = |L|^2 - 2qQm (L\\[CenterDot]r\\[CircumflexAccent]) + q^2Qm^2 = K^2 + q^2Qm^2\", J2 - (K2 + q^2 Qm^2)]}]", "Input"],
+
+Cell["\:1d4a5\:00b2 = |J\:20d7|\:00b2 = |L\:20d7|\:00b2 \:2212 2qQ_m (L\:20d7\:00b7r\:0302) + q\:00b2Q_m\:00b2 = K\:00b2 + q\:00b2Q_m\:00b2    \:21d2    \:1d4a5 = \:221a(K\:00b2 + q\:00b2Q_m\:00b2)        (4.17\:20134.18)", "DisplayFormula"],
+
+Cell["Componente z de J\:20d7", "Subsection"],
+
+Cell[TextData[{"Con r\:0302_z = cos \:03b8, la dependencia en \:03b8 se cancela ", StyleBox["exactamente", FontWeight->"Bold"], ", para cualquier trayectoria \:03b8(\:03c4): la componente z del vector de Poincar\:00e9 es el momento angular can\:00f3nico J."}], "Text"],
+
+Cell["chequeo[\"4.19\\[Dash]4.20  J_z = L_z - qQm cos\\[Theta] = J\", (Jv[[3]] /. phidotJ) - J]", "Input"],
+
+Cell["J_z = L_z \:2212 qQ_m r\:0302_z = J + qQ_m cos \:03b8 \:2212 qQ_m cos \:03b8 = J        (4.19\:20134.20)", "DisplayFormula"],
+
+Cell["4. El cono invariante \:03b8_c (ecs. 4.21\:20134.24)", "Section"],
+
+Cell[TextData[{"Como r\:0302 \:00b7 L\:20d7 = 0 siempre, la proyecci\:00f3n de r\:0302 sobre J\:20d7 es una ", StyleBox["constante", FontWeight->"Bold"], ":"}], "Text"],
+
+Cell["chequeo[\"4.21  r\\[CircumflexAccent]\\[CenterDot]J = -qQm\", rh . Jv + q Qm]", "Input"],
+
+Cell["r\:0302 \:00b7 J\:20d7 = r\:0302 \:00b7 L\:20d7 \:2212 qQ_m (r\:0302 \:00b7 r\:0302) = \:2212qQ_m        (4.21)", "DisplayFormula"],
+
+Cell[TextData[{"Como J\:20d7 es fijo (en m\:00f3dulo y direcci\:00f3n), el \:00e1ngulo entre r\:0302 (que se mueve con la part\:00edcula) y J\:20d7 es constante: la part\:00edcula se mueve sobre la superficie de un ", StyleBox["cono", FontWeight->"Bold"], " de semi\:00e1ngulo \:03b8_c alrededor de J\:20d7, y no alrededor del eje z, que es arbitrario."}], "Text"],
+
+Cell["Jmod = Sqrt[K^2 + q^2 Qm^2];\ncosThc = -q Qm/Jmod;\nthc = ArcCos[cosThc];\nver[{Subscript[\"\\[Theta]\", \"c\"] == thc}]", "Input"],
+
+Cell["cos \:03b8_c = r\:0302\:00b7J\:20d7/\:1d4a5 = \:2212qQ_m/\:1d4a5 = \:2212qQ_m/\:221a(K\:00b2 + q\:00b2Q_m\:00b2),    \:03b8_c = arccos(\:2212qQ_m/\:1d4a5)        (4.22\:20134.24)", "DisplayFormula"],
+
+Cell[TextData[{StyleBox["Comprobaci\:00f3n con la ecuaci\:00f3n polar 3.24.", FontWeight->"Bold"], " En el marco alineado con J\:20d7 (donde J_z = \:1d4a5, es decir J = \:1d4a5), el cono es una \:00f3rbita de \:03b8 constante: \:03b8_c debe ser una ", StyleBox["ra\:00edz doble", FontWeight->"Bold"], " de \:0398(\:03b8) = K\:00b2 \:2212 csc\:00b2\:03b8 (J + qQ_m cos \:03b8)\:00b2, es decir \:0398(\:03b8_c) = \:0398'(\:03b8_c) = 0. As\:00ed la part\:00edcula queda en \:03b8 = \:03b8_c, sin oscilar."}], "Text"],
+
+Cell["ThetaPot[th_] := K^2 - Csc[th]^2 (J + q Qm Cos[th])^2;\nchequeo[\"marco alineado (J = \\[ScriptCapitalJ]): \\[CapitalTheta](\\[Theta]_c) = \\[CapitalTheta]'(\\[Theta]_c) = 0\",\n  Simplify[{ThetaPot[th], D[ThetaPot[th], th]} /. J -> Jmod /. th -> thc, q Qm > 0]]", "Input"],
+
+Cell["L\:00edmite neutro q \:2192 0: cos \:03b8_c \:2192 0, \:03b8_c \:2192 \:03c0/2. Se recupera el plano ecuatorial.", "Text"],
+
+Cell["chequeo[\"q -> 0:  \\[Theta]_c -> \\[Pi]/2\", Limit[thc, q -> 0] - Pi/2]", "Input"],
+
+Cell["Con los par\:00e1metros de la tesina:", "Text"],
+
+Cell["{N[thc /. parC]/Degree, N[Jmod /. parC]}", "Input"],
+
+Cell["5. Reg\:00edmenes l\:00edmite (ecs. 4.25\:20134.27)", "Section"],
+
+Cell[TextData[{"La apertura del cono depende de ", StyleBox["un solo", FontWeight->"Bold"], " par\:00e1metro adimensional, \:03b5 \:2261 qQ_m/K: el cociente entre el acoplamiento carga\:2013monopolo y el momento angular orbital. Con qQ_m = \:03b5K, cos \:03b8_c = \:2212\:03b5/\:221a(1 + \:03b5\:00b2)."}], "Text"],
+
+Cell["cosEps = Simplify[cosThc /. q -> \\[Epsilon] K/Qm, K > 0]", "Input"],
+
+Cell["|K| \:226b |qQ_m|: domina el momento angular orbital", "Subsection"],
+
+Cell[TextData[{"Serie de Taylor en \:03b5 \:2192 0 (", StyleBox["Series[..., {\:03b5, 0, 5}]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " desarrolla hasta orden \:03b5\:2075; ", StyleBox["Normal", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " quita el O(\:03b5\:2076)):"}], "Text"],
+
+Cell["Column[{ver[Series[cosEps, {\\[Epsilon], 0, 5}]], ver[Series[ArcCos[cosEps], {\\[Epsilon], 0, 4}]],\n  chequeo[\"4.25\", Normal[Series[cosEps, {\\[Epsilon], 0, 4}]] - (-\\[Epsilon] + \\[Epsilon]^3/2)],\n  chequeo[\"4.26\", Normal[Series[ArcCos[cosEps], {\\[Epsilon], 0, 4}]] - (Pi/2 + \\[Epsilon] - \\[Epsilon]^3/3)]}]", "Input"],
+
+Cell["cos \:03b8_c = \:2212qQ_m/K + \:00bd(qQ_m/K)\:00b3 + O(\:03b5\:2075),    \:03b8_c \:2248 \:03c0/2 + qQ_m/K \:2212 \:2153(qQ_m/K)\:00b3        (4.25\:20134.26)", "DisplayFormula"],
+
+Cell[TextData[{"La serie 4.26 tiene una ", StyleBox["forma cerrada exacta", FontWeight->"Bold"], " (que no aparece en el texto): arccos(\:2212\:03b5/\:221a(1+\:03b5\:00b2)) = \:03c0/2 + arctan \:03b5, y la serie de arctan \:03b5 es justamente \:03b5 \:2212 \:03b5\:00b3/3 + \:2026 Es decir, \:03b8_c = \:03c0/2 + arctan(qQ_m/K)."}], "Text"],
+
+Cell[TextData[{"Para demostrarlo para ", StyleBox["todo", FontWeight->"Bold"], " \:03b5 basta ver que la diferencia tiene derivada nula y vale 0 en \:03b5 = 0. ", StyleBox["FullSimplify", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " no reconoce sola la identidad arcsin(\:03b5/\:221a(1+\:03b5\:00b2)) = arctan \:03b5."}], "Text"],
+
+Cell["difArc = ArcCos[cosEps] - (Pi/2 + ArcTan[\\[Epsilon]]);\nchequeo[\"\\[Theta]_c = \\[Pi]/2 + arctan(qQm/K)  (exacto, para todo \\[Epsilon])\", {Simplify[D[difArc, \\[Epsilon]], \\[Epsilon] \\[Element] Reals], difArc /. \\[Epsilon] -> 0}]", "Input"],
+
+Cell["Es el r\:00e9gimen de part\:00edcula r\:00e1pida o lejana, o de acoplamiento d\:00e9bil: el cono se abre casi hasta \:03c0/2 y la \:00f3rbita es casi ecuatorial respecto de J\:20d7. El t\:00e9rmino lineal qQ_m/K es la inclinaci\:00f3n de primer orden que induce el monopolo.", "Text"],
+
+Cell["|K| \:226a |qQ_m|: domina el acoplamiento carga\:2013monopolo", "Subsection"],
+
+Cell["Ahora el par\:00e1metro peque\:00f1o es \:03b7 \:2261 1/\:03b5 = K/(qQ_m). Tomando q > 0 y Q_m > 0 (as\:00ed Mathematica puede simplificar \:221a(q\:00b2Q_m\:00b2) = qQ_m), cos \:03b8_c = \:22121/\:221a(1 + \:03b7\:00b2):", "Text"],
+
+Cell["cosEta = Simplify[cosThc /. K -> \\[Eta] q Qm, q > 0 && Qm > 0 && \\[Eta] > 0];\nColumn[{ver[Series[cosEta, {\\[Eta], 0, 4}]], chequeo[\"4.27 (qQm > 0)\", Normal[Series[cosEta, {\\[Eta], 0, 2}]] - (-(1 - \\[Eta]^2/2))]}]", "Input"],
+
+Cell["cos \:03b8_c \:2248 \:2212sgn(qQ_m) [ 1 \:2212 \:00bd (K/qQ_m)\:00b2 ]        (4.27)", "DisplayFormula"],
+
+Cell["\:03b8_c \:2192 0 o \:03c0 seg\:00fan el signo de qQ_m: el cono colapsa sobre el propio eje J\:20d7. En el caso exacto K = 0 (ca\:00edda radial pura, Secci\:00f3n 7.2) cos \:03b8_c = \:22131 y la part\:00edcula cae a lo largo de esa recta.", "Text"],
+
+Cell["chequeo[\"K = 0:  cos\\[Theta]_c = -1 (qQm > 0)\", Simplify[cosThc /. K -> 0, q Qm > 0] + 1]", "Input"],
+
+Cell["Visualizaci\:00f3n de los dos reg\:00edmenes", "Subsection"],
+
+Cell[TextData[{"\:03b8_c exacto en funci\:00f3n de \:03b5 (escala logar\:00edtmica, ", StyleBox["LogLinearPlot", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], ") junto a las dos aproximaciones. La transici\:00f3n entre el r\:00e9gimen \"casi ecuatorial\" y el \"casi axial\" ocurre en \:03b5 ~ 1, es decir |K| ~ |qQ_m|."}], "Text"],
+
+Cell["figReg = LogLinearPlot[{(Pi/2 + ArcTan[e])/Degree, (Pi/2 + e - e^3/3)/Degree, ArcCos[-(1 - 1/(2 e^2))]/Degree}, {e, 0.01, 100},\n  Frame -> True, PlotRange -> {85, 185},\n  PlotStyle -> {{Black, AbsoluteThickness[2]}, {cCosmo, Dashed}, {cEventos, Dashed}},\n  FrameLabel -> {\"\\[Epsilon] = qQ_m/K\", \"\\[Theta]_c (grados)\"},\n  PlotLegends -> Placed[LineLegend[{\"exacto: \\[Pi]/2 + arctan \\[Epsilon]\", \"4.26 (\\[Epsilon] \\[RightArrow] 0)\", \"4.27 (\\[Epsilon] \\[RightArrow] \\[Infinity])\"}], {0.25, 0.8}],\n  Epilog -> {Gray, Dotted, Line[{{Log[1], 85}, {Log[1], 185}}]},\n  PlotLabel -> \"Semi\\[AAcute]ngulo del cono: r\\[EAcute]gimen ecuatorial y r\\[EAcute]gimen axial\"]", "Input"],
+
+Cell["6. Figura 4.1 \:2014 \:03b8_c en funci\:00f3n de la carga q", "Section"],
+
+Cell["Semi\:00e1ngulo del cono en funci\:00f3n de q, con K = 4 y Q_m = 0.64 fijos. En q \:2192 0 se recupera el plano ecuatorial (90\:00b0). El punto q = 0.5, que se usa en las dem\:00e1s figuras, se marca en rojo.", "Text"],
+
+Cell["thcq[qq_] := ArcCos[-qq Qm/Sqrt[K^2 + qq^2 Qm^2]]/Degree /. parC;\nfig41 = Plot[thcq[qq], {qq, -1, 1}, Frame -> True, PlotRange -> {70, 120}, PlotStyle -> {Black, AbsoluteThickness[2]},\n  FrameLabel -> {\"q\", \"\\[Theta]_c (\\[Degree])\"},\n  Epilog -> {Gray, Dashed, Line[{{-1, 90}, {1, 90}}], Red, PointSize[0.015], Point[{0.5, thcq[0.5]}],\n    Text[Row[{\"q = 0.5,  \\[Theta]_c = \", NumberForm[thcq[0.5], {5, 3}], \"\\[Degree]\"}], {0.5, thcq[0.5] + 4}],\n    Black, Text[\"q \\[RightArrow] 0:  \\[Theta]_c \\[RightArrow] 90\\[Degree]\", {-0.5, 93}]},\n  PlotLabel -> \"Semi\\[AAcute]ngulo del cono invariante \\[Theta]_c vs. q  (K = 4, Q_m = 0.64)\"]", "Input"],
+
+Cell["chequeo[\"Fig. 4.1: \\[Theta]_c(q = 0.5) = 94.574\\[Degree]\", Abs[thcq[0.5] - 94.574] < 10^-3]", "Input"],
+
+Cell["7. Figura 4.2 \:2014 El cono visto desde dos marcos", "Section"],
+
+Cell[TextData[{"En el ", StyleBox["marco alineado con J\:20d7", FontWeight->"Bold"], " la part\:00edcula recorre un cono geom\:00e9trico exacto, sin nutaci\:00f3n. En el ", StyleBox["marco original", FontWeight->"Bold"], ", cuyo eje z no coincide con J\:20d7, el mismo movimiento se ve como una oscilaci\:00f3n (nutaci\:00f3n) de \:03b8 entre los bordes de la banda de la Fig. 3.2."}], "Text"],
+
+Cell["Movimiento en el marco alineado", "Subsection"],
+
+Cell[TextData[{"Se usa el ", StyleBox["tiempo de Mino", FontWeight->"Bold"], " \:03bb, con d\:03bb = d\:03c4/r\:00b2, que se introduce en el Cap\:00edtulo 5. En el marco alineado (J = \:1d4a5 y \:03b8 = \:03b8_c), la ecuaci\:00f3n azimutal 3.25 da d\:03c6'/d\:03bb = r\:00b2 \:03c6\:0307 = (\:1d4a5 + qQ_m cos \:03b8_c)/sin\:00b2\:03b8_c. Simplificando, el giro alrededor de J\:20d7 es ", StyleBox["uniforme", FontWeight->"Bold"], " con velocidad angular \:1d4a5."}], "Text"],
+
+Cell["chequeo[\"d\\[Phi]'/d\\[Lambda] = (\\[ScriptCapitalJ] + qQm cos\\[Theta]_c)/sin^2\\[Theta]_c = \\[ScriptCapitalJ]\", (Jmod + q Qm cosThc)/(1 - cosThc^2) - Jmod]", "Input"],
+
+Cell["El \:00e1ngulo \:03b1 entre J\:20d7 y el eje z original sale de J_z = J = \:1d4a5 cos \:03b1. Entonces \:03b8, medido desde z, oscila entre \:03b8_c \:2212 \:03b1 y \:03b8_c + \:03b1. Con los par\:00e1metros de la tesina deber\:00edan salir exactamente los bordes 52.96\:00b0 y 136.19\:00b0 de la Fig. 3.2.", "Text"],
+
+Cell["alpha = ArcCos[J/Jmod];\n{N[alpha /. parC]/Degree, N[(thc - alpha) /. parC]/Degree, N[(thc + alpha) /. parC]/Degree}", "Input"],
+
+Cell["chequeo[\"nutaci\\[OAcute]n \\[Theta]_c \\[MinusPlus] \\[Alpha] = 52.96\\[Degree], 136.19\\[Degree] (los bordes de la Fig. 3.2)\",\n  Max[Abs[Round[N[{thc - alpha, thc + alpha} /. parC]/Degree, 0.01] - {52.96, 136.19}]] < 10^-6]", "Input"],
+
+Cell[TextData[{"La trayectoria angular: en el marco alineado r\:0302' = (sin \:03b8_c cos \:1d4a5\:03bb, sin \:03b8_c sin \:1d4a5\:03bb, cos \:03b8_c). Para pasar al marco original se rota en \:03b1 alrededor del eje y (", StyleBox["RotationMatrix[\:03b1, {0, 1, 0}]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], ")."}], "Text"],
+
+Cell["{thcN, alN, JN} = N[{thc, alpha, Jmod} /. parC];\nrAlin[l_] := {Sin[thcN] Cos[JN l], Sin[thcN] Sin[JN l], Cos[thcN]};\nrOrig[l_] := RotationMatrix[alN, {0, 1, 0}] . rAlin[l];\nthOrig[l_] := ArcCos[rOrig[l][[3]]];", "Input"],
+
+Cell[TextData[{StyleBox["Comprobaci\:00f3n clave:", FontWeight->"Bold"], " el \:03b8(\:03bb) que resulta de rotar el cono debe satisfacer la ecuaci\:00f3n polar 3.24 escrita en tiempo de Mino, (d\:03b8/d\:03bb)\:00b2 = \:0398(\:03b8), con J = 3 en el marco original. Se compara en 200 instantes."}], "Text"],
+
+Cell["resid = Table[(thOrig'[l])^2 - (ThetaPot[thOrig[l]] /. parC), {l, 0.01, 2 Pi/JN - 0.01, (2 Pi/JN)/200}];\nchequeo[\"(d\\[Theta]/d\\[Lambda])^2 = \\[CapitalTheta](\\[Theta]) en el marco original (m\\[AAcute]x. residuo < 10^-8)\", Max[Abs[resid]] < 10^-8]", "Input"],
+
+Cell[TextData[{"Figura: se dibuja la ", StyleBox["direcci\:00f3n", FontWeight->"Bold"], " r\:0302(\:03bb) de la part\:00edcula (la trayectoria angular sobre la esfera unitaria). A la izquierda el marco alineado: cono gris, J\:20d7 en rojo y la trayectoria en azul. A la derecha el mismo movimiento con el eje z original (negro). Como \:03b8_c = 94.57\:00b0 apenas supera 90\:00b0, el cono es ", StyleBox["casi plano", FontWeight->"Bold"], ". ", StyleBox["GeometricTransformation", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " rota el cono para dibujarlo en el marco original."}], "Text"],
+
+Cell["cono[R_] := ParametricPlot3D[{u Sin[thcN] Cos[p], u Sin[thcN] Sin[p], u Cos[thcN]}, {u, 0, R}, {p, 0, 2 Pi},\n   Mesh -> None, PlotStyle -> Directive[Gray, Opacity[0.25]]];\nflecha[v_, col_] := Graphics3D[{col, Thickness[0.008], Arrowheads[0.05], Arrow[{{0, 0, 0}, v}]}];\nizq = Show[cono[1.2], ParametricPlot3D[rAlin[l], {l, 0, 2 Pi/JN}, PlotStyle -> Directive[cCosmo, AbsoluteThickness[3]]],\n   flecha[{0, 0, 1.4}, Red], Graphics3D[{Red, Text[Style[\"J\", Bold, 16], {0, 0, 1.55}]}],\n   PlotRange -> 1.6, Boxed -> False, Axes -> False, ViewPoint -> {2.5, -1.5, 1.0}, ImageSize -> 420,\n   PlotLabel -> Column[{\"Marco alineado con el vector de Poincar\\[EAcute]\", Row[{\"cono perfecto, \\[Theta]_c = \", NumberForm[thcN/Degree, {5, 3}], \"\\[Degree], sin nutaci\\[OAcute]n\"}]}, Alignment -> Center]];\nder = Show[ParametricPlot3D[rOrig[l], {l, 0, 2 Pi/JN}, PlotStyle -> Directive[cCosmo, AbsoluteThickness[3]]],\n   Graphics3D[{GeometricTransformation[First@cono[1.2], RotationMatrix[alN, {0, 1, 0}]]}],\n   flecha[RotationMatrix[alN, {0, 1, 0}] . {0, 0, 1.4}, Red], flecha[{0, 0, 1.4}, Black],\n   Graphics3D[{Black, Text[Style[\"z\", Bold, 16], {0, 0, 1.55}]}],\n   PlotRange -> 1.6, Boxed -> False, Axes -> False, ViewPoint -> {2.5, -1.5, 1.0}, ImageSize -> 420,\n   PlotLabel -> Column[{\"Mismo movimiento, visto desde el eje z original\", \"\\[Theta] nuta entre 52.96\\[Degree] y 136.19\\[Degree]\"}, Alignment -> Center]];\nfig42 = GraphicsRow[{izq, der}, ImageSize -> 900]", "Input"],
+
+Cell["\:03b8(\:03bb) en el marco original: oscila entre \:03b8_c \:2212 \:03b1 y \:03b8_c + \:03b1, con per\:00edodo 2\:03c0/\:1d4a5 en tiempo de Mino (es el resultado del Cap\:00edtulo 5).", "Text"],
+
+Cell["Plot[thOrig[l]/Degree, {l, 0, 2 (2 Pi/JN)}, Frame -> True, PlotStyle -> {cCosmo, AbsoluteThickness[2]},\n  FrameLabel -> {\"\\[Lambda] (tiempo de Mino)\", \"\\[Theta] (grados)\"}, PlotRange -> {40, 150},\n  Epilog -> {Gray, Dashed, Line[{{0, (thcN - alN)/Degree}, {4 Pi/JN, (thcN - alN)/Degree}}], Line[{{0, (thcN + alN)/Degree}, {4 Pi/JN, (thcN + alN)/Degree}}],\n    Dotted, Line[{{0, thcN/Degree}, {4 Pi/JN, thcN/Degree}}]},\n  PlotLabel -> \"Nutaci\\[OAcute]n de \\[Theta] vista desde el eje z original\", ImageSize -> 520]", "Input"],
+
+Cell["8. (extra) J\:20d7 se conserva a lo largo de una \:00f3rbita real", "Section"],
+
+Cell["Visualizaci\:00f3n adicional, que no es una figura de la tesina. Se integra num\:00e9ricamente una \:00f3rbita completa del Cap\:00edtulo 3 (las ecuaciones de Euler-Lagrange en B(r) con M = 1, Q = 0.8, \:03b3 = 0.05, \:00f3rbita de dispersi\:00f3n E = 0.85, K = 4, J = 3) y se eval\:00faan L\:20d7 y J\:20d7 a lo largo de ella. L\:20d7 cambia de direcci\:00f3n (precesa); J\:20d7 queda fijo.", "Text"],
+
+Cell["par = {M -> 1, Q -> 4/5, Qe -> 12/25, Qm -> 16/25, \\[Gamma] -> 1/20, m -> 1, q -> 1/2, K -> 4, J -> 3, En -> 85/100};\nBfun = Function[x, 1 - 2 M/x + Q^2/x^2 - \\[Gamma] x];\nXc = {t[\\[Tau]], r[\\[Tau]], \\[Theta][\\[Tau]], \\[Phi][\\[Tau]]}; Xd = D[Xc, \\[Tau]];\ngX = DiagonalMatrix[{-B[r[\\[Tau]]], 1/B[r[\\[Tau]]], r[\\[Tau]]^2, r[\\[Tau]]^2 Sin[\\[Theta][\\[Tau]]]^2}];\nLag = 1/2 Xd . gX . Xd + q {-Qe/r[\\[Tau]], 0, 0, -Qm Cos[\\[Theta][\\[Tau]]]} . Xd;\nEL = Table[D[D[Lag, Xd[[i]]], \\[Tau]] - D[Lag, Xc[[i]]], {i, 4}] /. B -> Bfun /. par;", "Input"],
+
+Cell["Condiciones iniciales en r\:2080 = 10, \:03b8\:2080 = \:03c0/2, con la part\:00edcula entrando. Son las mismas del Cap\:00edtulo 3, sacadas de las integrales primeras 3.16, 3.24, 3.25 y 3.26.", "Text"],
+
+Cell["r0 = 10; th0 = Pi/2;\nic = {t[0] == 0, r[0] == r0, \\[Theta][0] == th0, \\[Phi][0] == 0,\n   t'[0] == ((En - q Qe/r0)/Bfun[r0] /. par),\n   r'[0] == -Sqrt[(En - q Qe/r0)^2 - Bfun[r0] (m^2 + K^2/r0^2) /. par],\n   \\[Theta]'[0] == Sqrt[ThetaPot[th0] /. par]/r0^2,\n   \\[Phi]'[0] == ((J + q Qm Cos[th0])/(r0^2 Sin[th0]^2) /. par)};\nsolN = First@NDSolve[Join[Thread[EL == 0], ic, {WhenEvent[r[\\[Tau]] > 12, \"StopIntegration\"]}],\n   {t, r, \\[Theta], \\[Phi]}, {\\[Tau], 0, 200}, AccuracyGoal -> 14, PrecisionGoal -> 14, WorkingPrecision -> 25];\ntauF = (r /. solN)[\"Domain\"][[1, 2]]", "Input"],
+
+Cell["LvN[s_?NumericQ] := Lv /. solN /. \\[Tau] -> s;\nJvN[s_?NumericQ] := (Lv - q Qm rh /. par) /. solN /. \\[Tau] -> s;\ntab = Table[{s, LvN[s], JvN[s]}, {s, 0, tauF, tauF/300}];\nJref = JvN[0];\n{N[Jref], N[Norm[Jref]], N[Sqrt[16 + (8/25)^2]]}", "Input"],
+
+Cell["Column[{chequeo[\"J constante a lo largo de la \\[OAcute]rbita (desviaci\\[OAcute]n < 10^-8)\", Max[Norm[#[[3]] - Jref] & /@ tab] < 10^-8],\n  chequeo[\"|J| = Sqrt[K^2 + q^2Qm^2] y J_z = J = 3\", Max[Abs[{Norm[Jref] - Sqrt[16 + (8/25)^2], Jref[[3]] - 3}]] < 10^-8],\n  chequeo[\"|L| = K = 4 en todo instante (L s\\[OAcute]lo gira)\", Max[Abs[Norm[#[[2]]] - 4] & /@ tab] < 10^-8]}]", "Input"],
+
+Cell["ListLinePlot[Join[Table[{#[[1]], #[[2, k]]} & /@ tab, {k, 3}], Table[{#[[1]], #[[3, k]]} & /@ tab, {k, 3}]],\n  PlotStyle -> {{cCosmo, Dashed}, {cEventos, Dashed}, {Black, Dashed}, cCosmo, cEventos, Black},\n  Frame -> True, FrameLabel -> {\"\\[Tau]\", None},\n  PlotLegends -> {\"L_x\", \"L_y\", \"L_z\", \"J_x\", \"J_y\", \"J_z\"},\n  PlotLabel -> \"Componentes de L (segmentadas, var\\[IAcute]an) y de J (continuas, constantes)\", ImageSize -> 620]", "Input"],
+
+Cell["9. Resumen", "Section"],
+
+Cell["Grid[Prepend[{Style[#1, Gray], Style[ver[#2], 15]} & @@@ {\n    {\"4.7\", \"L\" == r^2 OverDot[\\[Theta]] \"\\[Phi]\\[CircumflexAccent]\" - r^2 Sin[\\[Theta]] OverDot[\\[Phi]] \"\\[Theta]\\[CircumflexAccent]\"},\n    {\"4.9\", Subscript[\"L\", \"z\"] == J + q Qm Cos[\\[Theta]]},\n    {\"4.12\", \"|L|\" == K},\n    {\"4.15\", \"dL/d\\[Tau]\" == q Qm \"dr\\[CircumflexAccent]/d\\[Tau]\"},\n    {\"4.16\", \"J\" == \"L\" - q Qm \"r\\[CircumflexAccent]\"},\n    {\"4.18\", \"\\[ScriptCapitalJ]\" == Jmod},\n    {\"4.20\", Subscript[\"J\", \"z\"] == J},\n    {\"4.21\", \"r\\[CircumflexAccent]\\[CenterDot]J\" == -q Qm},\n    {\"4.23\", Cos[Subscript[\"\\[Theta]\", \"c\"]] == cosThc},\n    {\"4.26\", Subscript[\"\\[Theta]\", \"c\"] == Pi/2 + ArcTan[q Qm/K]}},\n   {Style[\"Ec.\", Bold], Style[\"Resultado obtenido\", Bold]}],\n Alignment -> Left, Frame -> All, FrameStyle -> LightGray, Spacings -> {2, 1}]", "Input"],
+
+Cell[TextData[{StyleBox["Conclusi\:00f3n:", FontWeight->"Bold"], " se demostr\:00f3, usando las ecuaciones de movimiento del Cap\:00edtulo 3, que J\:20d7 = L\:20d7 \:2212 qQ_m r\:0302 se conserva; que la constante de Carter es K = |L\:20d7|; que \:1d4a5 = \:221a(K\:00b2 + q\:00b2Q_m\:00b2) y J_z = J; y que la part\:00edcula se mueve sobre un cono de semi\:00e1ngulo \:03b8_c = arccos(\:2212qQ_m/\:1d4a5) alrededor de J\:20d7 (94.574\:00b0 con los par\:00e1metros de la tesina). Resultados adicionales que no est\:00e1n expl\:00edcitos en el texto: la forma cerrada \:03b8_c = \:03c0/2 + arctan(qQ_m/K); la nutaci\:00f3n vista desde z, \:03b8_c \:2213 \:03b1 con cos \:03b1 = J/\:1d4a5, que reproduce exactamente la banda de la Fig. 3.2; y la conservaci\:00f3n num\:00e9rica de J\:20d7 a lo largo de una \:00f3rbita real."}], "Text"]
+},
+WindowSize->{1100, 900},
+StyleDefinitions->"Default.nb"
+]

@@ -1,0 +1,40 @@
+OK    Delta = r^2 - 2Mr + a^2 + Q^2 - gamma r^3
+OK    a=0: g_tt = -B(r)
+OK    a=0: g_rr = 1/B(r)
+OK    a=0: g_phph = r^2 sin^2
+OK    a=0: g_tph = 0
+OK    a=0: A_t = -Qe/r (convencion de la tesina)
+OK    a=0: A_phi = -Qm cos th
+OK    gamma=0: g_tt de Kerr-Newman
+OK    gamma=0: g_tph de Kerr-Newman
+OK    gamma=0: g_phph de Kerr-Newman
+OK    gamma=0: g_rr de Kerr-Newman
+OK    Q=gamma=0: g_tt de Kerr = -(1 - 2Mr/Sigma)
+OK    Delta = r^2 + a^2 - 2 m(r) r,  m(r) = M - Q^2/2r + gamma r^2/2
+OK    g_tt = -(1 - 2 m(r) r/Sigma)
+OK    det g = -Sigma^2 sin^2 th
+OK    (g g^-1 - 1)[00] = 0
+OK    (g g^-1 - 1)[01] = 0
+OK    (g g^-1 - 1)[02] = 0
+OK    (g g^-1 - 1)[03] = 0
+OK    (g g^-1 - 1)[10] = 0
+OK    (g g^-1 - 1)[11] = 0
+OK    (g g^-1 - 1)[12] = 0
+OK    (g g^-1 - 1)[13] = 0
+OK    (g g^-1 - 1)[20] = 0
+OK    (g g^-1 - 1)[21] = 0
+OK    (g g^-1 - 1)[22] = 0
+OK    (g g^-1 - 1)[23] = 0
+OK    (g g^-1 - 1)[30] = 0
+OK    (g g^-1 - 1)[31] = 0
+OK    (g g^-1 - 1)[32] = 0
+OK    (g g^-1 - 1)[33] = 0
+OK    Maxwell en vacio d_mu(sqrt(-g) F^(mu 0)) = 0 para todo Delta(r)
+OK    Maxwell en vacio d_mu(sqrt(-g) F^(mu 1)) = 0 para todo Delta(r)
+OK    Maxwell en vacio d_mu(sqrt(-g) F^(mu 2)) = 0 para todo Delta(r)
+OK    Maxwell en vacio d_mu(sqrt(-g) F^(mu 3)) = 0 para todo Delta(r)
+OK    F_rt r^2 -> Qe (carga electrica, r -> oo)
+OK    F_th ph -> Qm sin th (r -> oo): carga magnetica
+OK    (r^2+a^2) A_t + a A_phi = -Qe r   (solo r)
+OK    A_phi + a sin^2 A_t = -Qm cos th  (solo th)
+OK    Sigma(2H + m^2) = -R(r)/Delta + Theta(th) + Delta p_r^2 + p_th^2  (separable)

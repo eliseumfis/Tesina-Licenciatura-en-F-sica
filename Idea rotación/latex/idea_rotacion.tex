@@ -1,0 +1,415 @@
+% Idea aparte: el agujero negro diónico con quintaesencia en rotación.
+% Borrador autocontenido (compila con pdflatex). Figuras en ../figuras, números en ../resultados.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx,booktabs}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\graphicspath{{../figuras/}}
+\newcommand{\dd}{\mathrm{d}}
+\renewcommand{\theequation}{R.\arabic{equation}}
+
+\title{Idea: rotación\\[2pt]\large Partículas cargadas en un agujero negro de Kerr--Newman diónico rodeado de quintaesencia}
+\author{Mauro Jélvez}
+\date{Borrador, 29 de octubre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Se genera, con el algoritmo de Newman--Janis en la variante de Azreg-Aïnou usada por
+Toshmatov et al.\ \citep{Toshmatov2017}, la versión rotante del agujero negro diónico de la tesina,
+$B(r)=1-2M/r+Q^2/r^2-\gamma r$ ($w=-2/3$). Se obtienen en forma cerrada los horizontes (incluido
+el cosmológico), el spin máximo y la ergorregión, que resulta doble: una interior y otra
+cosmológica. La ecuación de Hamilton--Jacobi de una partícula cargada sigue siendo separable
+(constante de Carter) para cualquier $Q_e$, $Q_m$, $\gamma$; se discute cuándo se pierde. Para
+$qQ_m=0$ se calculan las órbitas circulares ecuatoriales, la ISCO, el radio estable exterior y
+las tres frecuencias epicíclicas. Con rotación la precesión nodal $\nu_\phi-\nu_\theta$ deja de
+ser cero, lo que permite ajustar los tres QPOs simultáneos de GRO J1655-40. Todo está verificado
+en Python (\texttt{python/verificacion\_rotacion\_*.py}) y respaldado en Mathematica
+(\texttt{wolfram/Rotacion\_KNdQ.nb}).
+\end{abstract}
+
+\section{La métrica rotante}
+
+\subsection{Newman--Janis sin complejificar $B(r)$}
+Se parte de la métrica estática de la tesina en coordenadas de Eddington--Finkelstein avanzadas,
+$\dd u=\dd t-\dd r/B$:
+\begin{equation}
+\dd s^2=-B(r)\,\dd u^2-2\,\dd u\,\dd r+r^2\dd\Omega^2,\qquad
+B(r)=1-\frac{2M}{r}+\frac{Q^2}{r^2}-\gamma r,\qquad Q^2=Q_e^2+Q_m^2 .
+\end{equation}
+Su inversa se escribe con una tétrada nula,
+$g^{\mu\nu}=-l^\mu n^\nu-l^\nu n^\mu+m^\mu\bar m^\nu+m^\nu\bar m^\mu$, con
+\begin{equation}
+l^\mu=\delta^\mu_r,\qquad n^\mu=\delta^\mu_u-\tfrac12 B\,\delta^\mu_r,\qquad
+m^\mu=\frac{1}{\sqrt2\,r}\Big(\delta^\mu_\theta+\frac{i}{\sin\theta}\delta^\mu_\phi\Big).
+\end{equation}
+La transformación compleja $r\to r+ia\cos\theta$, $u\to u-ia\cos\theta$ lleva la tétrada a
+\begin{equation}
+l^\mu=\delta^\mu_r,\quad n^\mu=\delta^\mu_u-\tfrac12F\,\delta^\mu_r,\quad
+m^\mu=\frac{1}{\sqrt2\,(r+ia\cos\theta)}\Big(ia\sin\theta(\delta^\mu_u-\delta^\mu_r)+\delta^\mu_\theta+\frac{i}{\sin\theta}\delta^\mu_\phi\Big),
+\end{equation}
+donde $B(r)\to F(r,\theta)$ y $r^2\to\Sigma=r^2+a^2\cos^2\theta$. En el algoritmo original $F$ se
+obtiene complejificando cada potencia de $r$ en $B$, lo que no tiene una prescripción única para
+$\gamma r$. Azreg-Aïnou \citep{AzregAinou2014} y Toshmatov et al.\ \citep{Toshmatov2017} exigen en
+cambio que exista el paso a Boyer--Lindquist,
+$\dd u=\dd t-\frac{r^2+a^2}{\Delta}\dd r$, $\dd\phi\to\dd\phi-\frac{a}{\Delta}\dd r$, con funciones
+\emph{sólo de $r$}. Eso fija
+\begin{equation}
+F(r,\theta)=\frac{r^2B(r)+a^2\cos^2\theta}{\Sigma},\qquad
+\Delta(r)\equiv r^2B(r)+a^2=r^2-2Mr+a^2+Q^2-\gamma r^3 . \label{eq:Delta}
+\end{equation}
+El resultado es
+\begin{equation}
+\dd s^2=-\frac{\Delta-a^2\sin^2\theta}{\Sigma}\dd t^2+\frac{\Sigma}{\Delta}\dd r^2+\Sigma\,\dd\theta^2
+-\frac{2a\sin^2\theta\,(r^2+a^2-\Delta)}{\Sigma}\dd t\,\dd\phi
++\frac{\sin^2\theta\,[(r^2+a^2)^2-a^2\Delta\sin^2\theta]}{\Sigma}\dd\phi^2 , \label{eq:metrica}
+\end{equation}
+que es la ec.\ (1)--(2) de Sun et al.\ \citep{Sun2022} y de Benavides-Gallego et al.\
+\citep{BenavidesGallego2020} con carga de Maxwell, y la de Toshmatov et al.\ con $w=-2/3$
+($-\alpha r^{1-3w}=-\gamma r^3$). Equivalentemente, es Kerr con una masa que depende de $r$:
+\begin{equation}
+\Delta=r^2-2m(r)\,r+a^2,\qquad m(r)=M-\frac{Q^2}{2r}+\frac{\gamma r^2}{2},\qquad
+g_{tt}=-\Big(1-\frac{2m(r)r}{\Sigma}\Big).
+\end{equation}
+
+\paragraph{Límites (verificados).} $a=0$: $\mathrm{diag}(-B,1/B,r^2,r^2\sin^2\theta)$, la métrica de
+la tesina. $\gamma=0$: Kerr--Newman en Boyer--Lindquist, $g_{tt}=-1+(2Mr-Q^2)/\Sigma$,
+$g_{t\phi}=-a\sin^2\theta(2Mr-Q^2)/\Sigma$. $Q=\gamma=0$: Kerr. Además
+$\det g=-\Sigma^2\sin^2\theta$, independiente de $\Delta$, y la inversa es
+\begin{equation}
+g^{tt}=-\frac{(r^2+a^2)^2-a^2\Delta\sin^2\theta}{\Sigma\Delta},\quad
+g^{t\phi}=-\frac{a(r^2+a^2-\Delta)}{\Sigma\Delta},\quad
+g^{\phi\phi}=\frac{\Delta-a^2\sin^2\theta}{\Sigma\Delta\sin^2\theta},\quad
+g^{rr}=\frac{\Delta}{\Sigma},\quad g^{\theta\theta}=\frac1\Sigma .
+\end{equation}
+
+\subsection{Potencial vectorial}
+El potencial de la tesina es $A=-\frac{Q_e}{r}\dd t-Q_m\cos\theta\,\dd\phi$ (Cap.~2, convención
+$A_t=-Q_e/r$). La misma transformación compleja, más la dualidad para la parte magnética, da el
+potencial diónico de Kerr--Newman \citep{Carter1968}:
+\begin{equation}
+A=-\frac{Q_e r}{\Sigma}\big(\dd t-a\sin^2\theta\,\dd\phi\big)
++\frac{Q_m\cos\theta}{\Sigma}\big(a\,\dd t-(r^2+a^2)\dd\phi\big). \label{eq:A}
+\end{equation}
+Con $a=0$ vuelve $A_t=-Q_e/r$, $A_\phi=-Q_m\cos\theta$. Las ecuaciones de Maxwell sin fuentes,
+$\partial_\mu(\sqrt{-g}F^{\mu\nu})=0$ con $\sqrt{-g}=\Sigma\sin\theta$, \textbf{se cumplen para
+cualquier $\Delta(r)$}: $\Delta$ se cancela en $\sqrt{-g}F^{\mu\nu}$ (verificado en SymPy y en el
+\texttt{.nb}). La quintaesencia no obliga, por lo tanto, a modificar~\eqref{eq:A}. Lo que no es
+exacto es el lado de Einstein: $G_{\mu\nu}-8\pi T^{\rm (EM)}_{\mu\nu}$ es un fluido anisótropo
+efectivo que sólo coincide con el de Kiselev en $a=0$, como en toda métrica de Newman--Janis con
+materia \citep{Toshmatov2017}.
+
+Dos identidades que serán la clave de la separabilidad:
+\begin{equation}
+(r^2+a^2)A_t+aA_\phi=-Q_e r,\qquad A_\phi+a\sin^2\theta\,A_t=-Q_m\cos\theta . \label{eq:identidades}
+\end{equation}
+Por ejemplo, la primera: el numerador es
+$-Q_er(r^2+a^2)+aQ_m\cos\theta(r^2+a^2)+aQ_era\sin^2\theta-aQ_m\cos\theta(r^2+a^2)
+=-Q_er(r^2+a^2\cos^2\theta)=-Q_er\Sigma$.
+
+\section{Horizontes y ergorregión}
+
+\subsection{Horizontes}
+Los horizontes son los ceros de $g^{rr}=\Delta/\Sigma$. Por~\eqref{eq:Delta},
+\begin{equation}
+-\gamma r^3+r^2-2Mr+(Q^2+a^2)=0 , \label{eq:horizontes}
+\end{equation}
+que es \emph{la cúbica estática de la tesina con $Q^2\to Q^2+a^2$}. Con $r=y+1/(3\gamma)$ queda
+$y^3+py+\tilde q=0$ con
+\begin{equation}
+p=\frac{2M}{\gamma}-\frac{1}{3\gamma^2},\qquad
+\tilde q=-\frac{2}{27\gamma^3}+\frac{2M}{3\gamma^2}-\frac{Q^2+a^2}{\gamma},\qquad
+y_k=2\sqrt{-\frac p3}\cos\!\Big[\frac13\arccos\!\Big(\frac{3\tilde q}{2p}\sqrt{-\frac3p}\Big)-\frac{2\pi k}{3}\Big],
+\end{equation}
+$k=0,1,2$, que dan $r_c>r_+>r_-$ (horizonte cosmológico, de eventos y de Cauchy). El spin acerca
+$r_-$ y $r_+$ y aleja un poco $r_c$ (Fig.~\ref{fig:horizontes}).
+
+\paragraph{Spin máximo.} El extremo es $\Delta=\Delta'=0$. De
+$\Delta'=-3\gamma r^2+2r-2M=0$ la raíz interior es $r_e=\frac{1-\sqrt{1-6\gamma M}}{3\gamma}$, y
+\begin{equation}
+(Q^2+a^2)_{\max}=2Mr_e-r_e^2+\gamma r_e^3=M^2+\gamma M^3+\tfrac94\gamma^2M^4+O(\gamma^3).
+\label{eq:amax}
+\end{equation}
+La quintaesencia \emph{permite más spin} que Kerr--Newman. Con los valores por defecto
+($M=1$, $Q=0.8$, $\gamma=0.05$): $r_e=1.088933$, $(Q^2+a^2)_{\max}=1.056652$ y
+$a_{\max}=0.645486$ (igual a la búsqueda numérica). Con los del Cap.~8 ($Q=0.3$,
+$\gamma=0.001$): $a_{\max}=0.954464$.
+
+\begin{table}[h]\centering
+\begin{tabular}{cccccc}\toprule
+$a$ & $r_-$ & $r_+$ & $r_c$ & $\Omega_H=a/(r_+^2+a^2)$ \\\midrule
+0     & 0.397391 & 1.810343 & 17.792266 & 0 \\
+0.2   & 0.430792 & 1.774065 & 17.795143 & 0.062749\\
+0.4   & 0.543881 & 1.652358 & 17.803761 & 0.138395\\
+0.6   & 0.830702 & 1.351213 & 17.818085 & 0.274502\\\bottomrule
+\end{tabular}
+\caption{Horizontes con $M=1$, $Q=0.8$, $\gamma=0.05$.}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{fig_rot_horizontes.pdf}
+\caption{Izquierda: $\Delta(r)$; para $a>a_{\max}$ desaparecen $r_\pm$ (singularidad desnuda) pero
+$r_c$ sigue. Derecha: horizontes en función de $a$.}\label{fig:horizontes}
+\end{figure}
+
+\subsection{Ergorregión}
+$\partial_t$ deja de ser temporal donde $g_{tt}=0$, es decir $\Delta=a^2\sin^2\theta$:
+\begin{equation}
+-\gamma r^3+r^2-2Mr+Q^2+a^2\cos^2\theta=0 , \label{eq:ergo}
+\end{equation}
+otra vez la cúbica estática, con $Q^2\to Q^2+a^2\cos^2\theta$. Consecuencias:
+(i) en los polos la ergosuperficie toca $r_+$; (ii) en el ecuador coincide con el horizonte
+estático de carga $Q$, $r_E(\pi/2)=1.810343$ \emph{para todo $a$}; (iii) la raíz mayor de
+\eqref{eq:ergo} es menor que $r_c$ (el polinomio decrece allí y crece con el término constante),
+de modo que existe una segunda \textbf{ergorregión cosmológica} $r_{E,c}(\theta)<r<r_c$, como en
+Kerr--de Sitter. Es delgada: $0.0065M$ con $a=0.3$ y $0.03M$ con $a=0.64$ en el ecuador
+(Fig.~\ref{fig:ergo}). La velocidad angular del horizonte es $\Omega_H=-g_{t\phi}/g_{\phi\phi}|_{r_+}
+=a/(r_+^2+a^2)$, como en Kerr.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{fig_rot_ergorregion.pdf}
+\caption{Ergorregión interior (naranjo) para $a=0.4$ y $a=0.64$; en negro el interior de $r_+$,
+en línea blanca $r_-$. Derecha: espesor de la ergorregión cosmológica.}\label{fig:ergo}
+\end{figure}
+
+\section{Ecuaciones de movimiento}
+
+\subsection{Hamilton--Jacobi y constante de Carter}
+Con $\mathcal L=\frac12g_{\mu\nu}\dot x^\mu\dot x^\nu+qA_\mu\dot x^\mu$ (Cap.~3), el hamiltoniano
+es $H=\frac12g^{\mu\nu}P_\mu P_\nu$ con $P_\mu=p_\mu-qA_\mu$, $p_t=-E$, $p_\phi=L$, y
+$H=-\frac12m^2$. Sustituyendo la inversa y usando~\eqref{eq:identidades}:
+\begin{align}
+(r^2+a^2)P_t+aP_\phi&=-(r^2+a^2)E+aL+qQ_er,\\
+P_\phi+a\sin^2\theta\,P_t&=L-aE\sin^2\theta+qQ_m\cos\theta .
+\end{align}
+La forma cuadrática $g^{tt}P_t^2+2g^{t\phi}P_tP_\phi+g^{\phi\phi}P_\phi^2$ de Kerr se reescribe
+como $\frac{1}{\Sigma}\big[-\frac{((r^2+a^2)P_t+aP_\phi)^2}{\Delta}
++\frac{(P_\phi+a\sin^2\theta P_t)^2}{\sin^2\theta}\big]$ (esto sólo usa la forma de la inversa,
+válida para cualquier $\Delta$), así que
+\begin{equation}
+\Sigma\,(2H+m^2)=-\frac{\big[(r^2+a^2)E-aL-qQ_er\big]^2}{\Delta}+\Delta p_r^2+m^2r^2
++\frac{(L-aE\sin^2\theta+qQ_m\cos\theta)^2}{\sin^2\theta}+p_\theta^2+m^2a^2\cos^2\theta=0 .
+\end{equation}
+Con $S=-Et+L\phi+S_r(r)+S_\theta(\theta)$ la ecuación se separa con la constante de Carter
+$\mathcal K$:
+\begin{align}
+\Delta\Big(\frac{\dd S_r}{\dd r}\Big)^2&=\frac{[(r^2+a^2)E-aL-qQ_er]^2}{\Delta}-m^2r^2-\mathcal K,\\
+\Big(\frac{\dd S_\theta}{\dd\theta}\Big)^2&=\mathcal K-\frac{(L-aE\sin^2\theta+qQ_m\cos\theta)^2}{\sin^2\theta}-m^2a^2\cos^2\theta ,
+\end{align}
+y las ecuaciones de primer orden ($\Sigma\dot r=\Delta\,\partial_rS$, $\Sigma\dot\theta=\partial_\theta S$):
+\begin{equation}
+\Sigma^2\dot r^2=R(r)\equiv[(r^2+a^2)E-aL-qQ_er]^2-\Delta\,(m^2r^2+\mathcal K),\qquad
+\Sigma^2\dot\theta^2=\Theta(\theta). \label{eq:R}
+\end{equation}
+Con $a=0$ se recupera la separación del Cap.~3 ($J\equiv L$, $K^2\equiv\mathcal K$, término
+$(J+qQ_m\cos\theta)^2/\sin^2\theta$ de la ec.~3.22).
+
+\subsection{¿Cuándo se pierde la separabilidad?}
+\begin{enumerate}
+\item \textbf{Nunca, para la métrica~\eqref{eq:metrica} y el potencial~\eqref{eq:A}}, para
+cualquier $Q_e$, $Q_m$, $\gamma$ (y cualquier $w$): basta que $\Delta$ dependa sólo de $r$ y que
+valgan las identidades~\eqref{eq:identidades}.
+\item \textbf{Si el potencial no se rota con la métrica.} Con el potencial estático
+$A=(-Q_e/r,0,0,-Q_m\cos\theta)$ en la métrica rotante, $\partial_r\partial_\theta(\Sigma H)\neq0$;
+su numerador es proporcional a $aq$ y contiene términos $Q_eQ_m$, $Q_e\cos\theta$ y
+$Q_m\cos\theta$ (calculado en el \texttt{.nb}, sección~5). Con rotación \emph{y} partícula
+cargada ya no hay constante de Carter, ni siquiera con $Q_m=0$.
+\item \textbf{Si se complejifican las funciones de $r$} (versión original de Newman--Janis):
+$m(r)\to m(r,\theta)$ y $\Delta$ depende de $\theta$; la separabilidad se pierde incluso para
+geodésicas neutras. Por eso se usa la variante de Azreg-Aïnou.
+\item \textbf{El plano ecuatorial con $qQ_m\neq0$.} La separabilidad se mantiene, pero
+$\Theta'(\pi/2)=2qQ_m(L-aE)\neq0$: no hay órbitas ecuatoriales y el movimiento vive en un cono,
+como en los Caps.~4 y~8. En lo que sigue se toma $qQ_m=0$; el monopolo sigue entrando en la
+métrica a través de $Q^2$.
+\end{enumerate}
+
+\section{Órbitas circulares ecuatoriales}
+En $\theta=\pi/2$ ($\Sigma=r^2$): $g_{tt}=-B$, $g_{t\phi}=-a(1-B)$,
+$g_{\phi\phi}=r^2+a^2+a^2(1-B)$, $A_t=-Q_e/r$, $A_\phi=aQ_e/r$, y con $\kappa\equiv qQ_e$,
+\begin{equation}
+P_t=-E+\frac\kappa r,\qquad P_\phi=L-\frac{a\kappa}{r},\qquad
+R(r)=[(r^2+a^2)E-aL-\kappa r]^2-\Delta\,[r^2+(L-aE)^2]
+\end{equation}
+($m=1$, $\mathcal K=(L-aE)^2$ para movimiento ecuatorial).
+
+\paragraph{Partícula neutra.} La ecuación de Euler--Lagrange radial para $r=$ cte,
+$\partial_rg_{\mu\nu}u^\mu u^\nu=0$, con $g_{tt}'=-B'$, $g_{t\phi}'=aB'$,
+$g_{\phi\phi}'=2r-a^2B'$ queda
+$-B'(1-a\Omega)^2+2r\Omega^2=0$, es decir $\Omega/(1-a\Omega)=\pm\sqrt{B'/(2r)}$, y
+\begin{equation}
+\Omega_K=\pm\frac{\sqrt{Mr-Q^2-\gamma r^3/2}}{r^2\pm a\sqrt{Mr-Q^2-\gamma r^3/2}} . \label{eq:OmegaK}
+\end{equation}
+Con $\gamma=0$ es la fórmula de Kerr--Newman; con $a=0$, $\Omega_K^2=B'/(2r)$ (Cap.~8). El
+término $-\gamma r^3/2$ hace que no haya órbitas circulares más allá de
+$Mr-Q^2=\gamma r^3/2$.
+
+\paragraph{Partícula cargada.} Con
+$\mathcal L$ de la tesina, $\frac{\dd}{\dd\tau}(g_{r\nu}\dot x^\nu)=\frac12\partial_rg_{\mu\nu}\dot x^\mu\dot x^\nu
++q\partial_rA_\mu\dot x^\mu$. Para $r=$ cte, $u^\mu=u^t(1,0,0,\Omega)$,
+$qA_t'=\kappa/r^2$, $qA_\phi'=-a\kappa/r^2$:
+\begin{equation}
+u^t\big(g_{tt}'+2g_{t\phi}'\Omega+g_{\phi\phi}'\Omega^2\big)=-\frac{2\kappa(1-a\Omega)}{r^2},\qquad
+(u^t)^{-2}=-(g_{tt}+2g_{t\phi}\Omega+g_{\phi\phi}\Omega^2). \label{eq:equilibrio}
+\end{equation}
+Elevando al cuadrado se obtiene una cuártica en $\Omega$; de sus raíces se toma la real que
+cumple el signo de~\eqref{eq:equilibrio}, tiene $u^t$ real y está conectada con la kepleriana.
+Luego
+\begin{equation}
+E=-u^t(g_{tt}+g_{t\phi}\Omega)+\frac\kappa r,\qquad L=u^t(g_{t\phi}+g_{\phi\phi}\Omega)+\frac{a\kappa}{r}.
+\end{equation}
+Comprobado: (i) cumplen $R=R'=0$ (contra \texttt{fsolve}, $10^{-14}$); (ii) con $a=0$ coinciden
+con la solución cerrada de la parte observacional (cuadrática en $w=\sqrt{1+J^2/r^2}$).
+
+\subsection{Frecuencias epicíclicas}
+Escribiendo $H=\frac12(g^{rr}p_r^2+g^{\theta\theta}p_\theta^2)+H_{\rm pot}(r,\theta)$, las
+frecuencias de pequeñas oscilaciones medidas en el infinito son
+$\Omega_i^2=\partial_i^2H_{\rm pot}/[g_{ii}(u^t)^2]$. Como $2H_{\rm pot}=U/\Sigma$ con $U=-R/\Delta$
+en el ecuador y $U=U'=0$ en la órbita, $\partial_r^2H_{\rm pot}=-R''/(2r^2\Delta)$; para $\theta$,
+con $x=\cos\theta$, $(L-aE(1-x^2))^2/(1-x^2)+a^2x^2=(L-aE)^2+x^2[L^2-a^2(E^2-1)]+O(x^4)$. Así:
+\begin{equation}
+\Omega_\phi=\frac{u^\phi}{u^t},\qquad
+\Omega_r^2=-\frac{R''(r)}{2r^4(u^t)^2},\qquad
+\Omega_\theta^2=\frac{L^2-a^2(E^2-1)}{r^4(u^t)^2}, \label{eq:frecuencias}
+\end{equation}
+con $\nu_i=\Omega_i/(2\pi)$. El acoplamiento de Coulomb entra en $E$, $L$, $u^t$ y $R''$, pero no
+en la forma de $\Omega_\theta$ (con $qQ_m=0$ el potencial no depende de $\theta$ en las
+combinaciones~\eqref{eq:identidades}).
+
+\paragraph{Verificación.} Con $Q=\gamma=\kappa=0$ se reproducen las fórmulas de Kerr
+\citep{Okazaki1987}, $\Omega_\phi=(r^{3/2}+a)^{-1}$,
+$\Omega_r^2=\Omega_\phi^2(1-6/r+8a/r^{3/2}-3a^2/r^2)$,
+$\Omega_\theta^2=\Omega_\phi^2(1-4a/r^{3/2}+3a^2/r^2)$ ($3\times10^{-14}$). Con $a=0$:
+$u^\phi=L/r^2$, así que $\Omega_\theta=\Omega_\phi$ \emph{exacto} para cualquier $Q$, $q$,
+$\gamma$: el caso estático no tiene precesión nodal. Y con todos los parámetros a la vez
+($a=0.6$, $Q=0.3$, $qQ_e=0.15$, $\gamma=0.001$, $r=9M$) se integraron las ecuaciones de Hamilton
+completas en $(r,\theta)$ para una órbita perturbada en $10^{-5}$: los periodos medidos coinciden
+con~\eqref{eq:frecuencias} a $3\times10^{-9}$ ($\Omega_r$) y $9\times10^{-8}$ ($\Omega_\theta$).
+En campo débil, $\Omega_\phi-\Omega_\theta\simeq2aM/r^3$: la precesión de Lense--Thirring.
+
+\subsection{ISCO y radio estable exterior}
+La ISCO es la raíz triple $R=R'=R''=0$ ($\Omega_r^2=0$). Con $Q=\gamma=0$ se recupera la
+fórmula de Bardeen, Press y Teukolsky \citep{Bardeen1972} ($10^{-14}$), y con $a=\gamma=0$,
+$Q=M$, la ISCO de Reissner--Nordström extremo, $4M$. Con quintaesencia $\Omega_r^2$ vuelve a ser
+negativa a radio grande: hay un \textbf{radio estable exterior} (OSCO) y las órbitas estables
+viven en una ventana. Con los parámetros del Cap.~8 y $a=0$ la ventana es $(5.973,\,24.674)$, la
+misma del Cap.~8. La rotación la agranda por los dos lados para órbitas progradas
+(Tabla~\ref{tab:isco}, Fig.~\ref{fig:isco}).
+
+\begin{table}[h]\centering
+\begin{tabular}{cccccc}\toprule
+$q$ & $a$ & ISCO pro & OSCO pro & ISCO retro & OSCO retro\\\midrule
+0   & 0    & 5.97323 & 24.674 & 5.97323 & 24.674\\
+0   & 0.29 & 4.92420 & 24.853 & 6.96850 & 24.472\\
+0   & 0.5  & 4.09952 & 24.969 & 7.67243 & 24.309\\
+0   & 0.9  & 1.99004 & 25.164 & 9.00256 & 23.951\\
+0.5 & 0    & 5.99991 & 22.685 & 5.99991 & 22.685\\
+0.5 & 0.29 & 4.93921 & 22.881 & 7.01176 & 22.460\\
+0.5 & 0.9  & 1.99061 & 23.218 & 9.10690 & 21.865\\\bottomrule
+\end{tabular}
+\caption{ISCO y OSCO ($M=1$, $Q=Q_e=0.3$, $Q_m=0$, $\gamma=0.001$; $q$ es la carga específica).
+Verificadas contra la raíz triple de $R$ en Python y Mathematica.}\label{tab:isco}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{fig_rot_isco.pdf}
+\caption{ISCO y OSCO en función de $a$. La línea punteada gris es Kerr.}\label{fig:isco}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{fig_rot_frecuencias.pdf}
+\caption{Frecuencias epicíclicas (en Hz para $M=5.4\,M_\odot$). Izquierda: perfiles entre la ISCO
+y la OSCO. Derecha: dependencia con el spin en $r=6M$; la precesión nodal crece
+linealmente con $a$.}\label{fig:frecuencias}
+\end{figure}
+
+\section{Parte observacional: QPOs de GRO J1655-40 con spin}
+\subsection{Modelo y datos}
+El modelo de precesión relativista \citep{StellaVietri1998} asigna a los QPOs de una binaria de
+rayos X las frecuencias de la órbita circular en un radio $r$:
+\begin{equation}
+\nu_U=\nu_\phi,\qquad \nu_L=\nu_{\rm per}=\nu_\phi-\nu_r,\qquad \nu_C=\nu_{\rm nod}=\nu_\phi-\nu_\theta .
+\end{equation}
+En el caso estático $\nu_{\rm nod}=0$ exacto, por lo que el QPO de baja frecuencia (tipo C) quedaba
+fuera de la parte observacional. Con rotación entra con las frecuencias~\eqref{eq:frecuencias}.
+Motta et al.\ \citep{Motta2014} midieron en GRO J1655-40 los tres QPOs a la vez:
+$\nu_C=17.3\pm0.1$~Hz, $\nu_L=298\pm4$~Hz y $\nu_U=441\pm2$~Hz. En Kerr obtuvieron
+$M=5.31\pm0.07\,M_\odot$, $a=0.290\pm0.003$ y $r=5.68\pm0.04\,M$. Se usa la misma
+verosimilitud gaussiana de la parte observacional y el prior de masa dinámica
+$M=5.4\pm0.3\,M_\odot$ \citep{Beer2002}, con \texttt{emcee} (48 caminantes, 40\,000 pasos;
+120\,000 para el modelo completo; en todos los casos los pasos superan $240\,\tau$).
+
+\subsection{Resultados}
+\begin{table}[h]\centering
+\begin{tabular}{llll}\toprule
+Modelo & parámetros libres & $\chi^2_{\min}$ & resultado (mediana, $1\sigma$ o 90\,\%)\\\midrule
+Kerr & $M,r,a$ & 0.11 & $M=5.30\pm0.06$, $a=0.2861^{+0.0028}_{-0.0027}$, $r=5.679^{+0.034}_{-0.032}$\\
+KN & $+\,Q$ & 0.00 & $a=0.279^{+0.007}_{-0.013}$, $Q/M\in(0.03,\,0.52)$\\
+Kq & $+\,qQ$ & 0.00 & $a=0.287\pm0.003$, $qQ/M\in(-0.45,\,0.14)$\\
+KK & $+\,\gamma$ & 0.11 & $a=0.287\pm0.003$, $\gamma M<2.2\times10^{-3}$\\
+Completo & $+\,Q,qQ,\gamma$ & 0.00 & $a=0.287^{+0.016}_{-0.026}$ (degenerado)\\\midrule
+Kerr, $\nu_C=28.3$ Hz & $M,r,a$ & 4.3 & $M=6.01$, $a=0.424$, $r=5.17$\\bottomrule
+\end{tabular}
+\caption{Ajuste a los tres QPOs de GRO J1655-40. Los intervalos entre paréntesis son del 5 al
+95\,\%.}\label{tab:mcmc}
+\end{table}
+
+\begin{enumerate}
+\item \textbf{Kerr reproduce a Motta et al.} $M=5.30\pm0.06\,M_\odot$, $a=0.286\pm0.003$,
+$r=5.68\pm0.03\,M$, a $1\sigma$ de sus valores (Fig.~\ref{fig:cornerKerr}). El mejor ajuste da
+$(\nu_U,\nu_L,\nu_C)=(440.9,\,298.2,\,17.30)$~Hz. La diferencia de $0.004$ en $a$ se debe al
+prior de masa, que ellos no usaron.
+\item \textbf{El spin resuelve la tensión de Schwarzschild.} Con sólo los dos QPOs gemelos (como
+en la parte observacional), Kerr ajusta las tres fuentes con $\chi^2_{\min}=0$:
+$a=0.30\pm0.06$ (GRO J1655-40), $0.37\pm0.07$ (XTE J1550-564) y $0.13^{+0.18}_{-0.23}$
+(GRS 1915+105), contra $\chi^2=15$ en Schwarzschild. El QPO de baja frecuencia reduce el error
+en $a$ en un factor 20.
+\item \textbf{$\nu_C$ fija el spin en todos los modelos.} Agregar $Q$, $qQ$ o $\gamma$ casi no
+cambia $a$ (Fig.~\ref{fig:spin}): la precesión nodal depende sobre todo de $a$, y los otros
+parámetros se compensan con $M$ y $r$.
+\item \textbf{Cotas.} La carga no se mide con tres frecuencias: con la masa como prior,
+$Q/M\lesssim0.5$ y $-0.45<qQ/M<0.14$ (90\,\%). La quintaesencia queda en
+$\gamma M<2.2\times10^{-3}$ (95\,\%), del mismo orden que la cota de la parte observacional ($8.5	imes10^{-4}$ para esta fuente sin spin).
+\item \textbf{El modelo completo está degenerado.} Seis parámetros contra tres frecuencias y la
+masa: el posterior lo dominan el volumen y los límites del prior. Su preferencia por $\gamma>0$ y
+$qQ<0$ ($\gamma M\in(0.0024,\,0.012)$, $P(qQ<0)=0.99$) no es una detección: Kerr ya ajusta con
+$\chi^2=0.11$, y ninguno de los modelos extendidos mejora $\chi^2$ en más que eso.
+\item \textbf{Control con $\nu_C=28.3$~Hz} (valor del encargo, que no es el de Motta et al.):
+el ajuste empeora ($\chi^2=4.3$) y empuja a $a=0.42$ y $M=6.0\,M_\odot$, a $2\sigma$ del prior
+de masa.
+\end{enumerate}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.62\textwidth]{fig_rot_corner_Kerr.pdf}
+\caption{Posterior de Kerr para GRO J1655-40 con los tres QPOs. En rojo, Motta et al.\ (2014).}
+\label{fig:cornerKerr}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.62\textwidth]{fig_rot_spin_modelos.pdf}
+\caption{Posterior del spin en cada modelo.}\label{fig:spin}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.85\textwidth]{fig_rot_corner_Full.pdf}
+\caption{Posterior del modelo completo (degenerado).}\label{fig:cornerFull}
+\end{figure}
+
+\begin{thebibliography}{99}
+\bibitem[Azreg-Aïnou(2014)]{AzregAinou2014} Azreg-Aïnou, M. 2014, Phys.\ Rev.\ D, 90, 064041.
+\bibitem[Bardeen et~al.(1972)]{Bardeen1972} Bardeen, J.~M., Press, W.~H., \& Teukolsky, S.~A. 1972, ApJ, 178, 347.
+\bibitem[Beer \& Podsiadlowski(2002)]{Beer2002} Beer, M.~E., \& Podsiadlowski, P. 2002, MNRAS, 331, 351.
+\bibitem[Benavides-Gallego et~al.(2020)]{BenavidesGallego2020} Benavides-Gallego, C.~A., Abdujabbarov, A., \& Bambi, C. 2020, Phys.\ Rev.\ D, 101, 044038.
+\bibitem[Carter(1968)]{Carter1968} Carter, B. 1968, Phys.\ Rev., 174, 1559.
+\bibitem[Motta et~al.(2014)]{Motta2014} Motta, S.~E., Belloni, T.~M., Stella, L., Muñoz-Darias, T., \& Fender, R. 2014, MNRAS, 437, 2554.
+\bibitem[Okazaki et~al.(1987)]{Okazaki1987} Okazaki, A.~T., Kato, S., \& Fukue, J. 1987, PASJ, 39, 457.
+\bibitem[Stella \& Vietri(1998)]{StellaVietri1998} Stella, L., \& Vietri, M. 1998, ApJ, 492, L59; 1999, Phys.\ Rev.\ Lett., 82, 17.
+\bibitem[Sun et~al.(2022)]{Sun2022} Sun, C., Liu, Y., Qian, W.-L., \& Yue, R. 2022, Chin.\ Phys.\ C, 46, 065103.
+\bibitem[Toshmatov et~al.(2017)]{Toshmatov2017} Toshmatov, B., Stuchlík, Z., \& Ahmedov, B. 2017, Eur.\ Phys.\ J.\ Plus, 132, 98.
+\end{thebibliography}
+\end{document}
