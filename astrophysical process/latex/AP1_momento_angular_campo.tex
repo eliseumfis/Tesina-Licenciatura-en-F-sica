@@ -1,0 +1,483 @@
+\input{preambulo}
+\title{\textbf{Astrophysical Processes aplicado a la tesina}\\[4pt]
+\large Documento 1: el momento angular del campo electromagnético\\ y el vector de Poincaré del dión}
+\author{Respaldo: \texttt{python/verificacion.py} (chequeos AP1.x), \texttt{python/figuras\_ap1.py},\\
+\texttt{wolfram/AP1\_MomentoAngularCampo.nb}}
+\date{2 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent En el Capítulo~4 de la tesina, el vector conservado de Poincaré $\vJ=\vL-qQ_m\rhat$ se obtiene
+integrando la ecuación del torque. Aquí se muestra de dónde sale físicamente el término $-qQ_m\rhat$.
+Es el momento angular guardado en el campo electromagnético cruzado de la carga de prueba y el monopolo
+(Thomson, 1904). Se usa la densidad de momento del campo, $\mathbf g=\vE\times\vB/4\pi c$ (Rybicki y
+Lightman, Cap.~2). El cálculo se hace primero en espacio plano, en forma exacta y para cualquier
+movimiento de la carga. Después se generaliza al agujero negro diónico con quintaesencia mediante la
+corriente de Killing $T^t{}_\varphi$. El resultado nuevo es que, en el espacio curvo, solo una fracción
+$1-\kappa_+-\kappa_{++}$ del momento angular $-qQ_m$ queda en el campo entre los horizontes. El resto lo
+\emph{absorben} el horizonte de eventos y el horizonte cosmológico. Las fracciones $\kappa$ se calculan
+resolviendo el modo dipolar de la ecuación de Maxwell estática. En Schwarzschild hay una forma cerrada
+exacta, que sirve de control.
+\end{abstract}
+
+\tableofcontents
+
+%=====================================================================
+\section{Motivación y convenciones}
+
+La tesina usa $G=c=1$, unidades gaussianas, signatura $(-,+,+,+)$ y
+\begin{equation}
+\dd s^2=-B\,\dd t^2+\frac{\dd r^2}{B}+r^2\dd\Omega^2,\qquad
+B(r)=1-\frac{2M}{r}+\frac{Q^2}{r^2}-\gamma r,\qquad
+A_\mu=\Bigl(-\frac{Q_e}{r},\,0,\,0,\,-Q_m\cos\theta\Bigr),
+\label{eq:metrica}
+\end{equation}
+con $Q^2=Q_e^2+Q_m^2$. En el Capítulo~3 la separación de Hamilton--Jacobi da el momento canónico
+azimutal (por unidad de masa, $m=1$)
+\begin{equation}
+\Pi_\varphi=r^2\sin^2\theta\,\dot\varphi+qA_\varphi=r^2\sin^2\theta\,\dot\varphi-qQ_m\cos\theta=J ,
+\label{eq:Piphi}
+\end{equation}
+y en el Capítulo~4 se demuestra, derivando $\vL=\vr\times\vv$ con las ecuaciones de movimiento, que
+\begin{equation}
+\frac{\dd\vL}{\dd\tau}=qQ_m\frac{\dd\rhat}{\dd\tau}
+\quad\Longrightarrow\quad
+\vJ\equiv\vL-qQ_m\rhat=\text{constante},\qquad
+|\vJ|=\cJ=\sqrt{K^2+q^2Q_m^2},\qquad \rhat\cdot\vJ=-qQ_m .
+\label{eq:poincare}
+\end{equation}
+La partícula se mueve sobre un cono de semiángulo $\cos\theta_c=-qQ_m/\cJ$ alrededor de $\vJ$.
+
+\paragraph{La pregunta.} $\vL$ es el momento angular \emph{mecánico}. ¿Qué es $-qQ_m\rhat$? No es una
+propiedad de la partícula sola, porque depende de dónde está respecto del monopolo. La respuesta clásica
+(Thomson 1904; Poincaré 1896; ver también Jackson, problema~6.18) es que es el momento angular del campo
+electromagnético. Este documento lo demuestra con todo detalle y lo extiende al espacio curvo de la tesina.
+
+%=====================================================================
+\section{Momento y momento angular del campo (Rybicki y Lightman, Cap.~2)}
+
+\subsection{Conservación del momento lineal}
+
+Las ecuaciones de Maxwell en unidades gaussianas son
+\begin{equation}
+\nabla\cdot\vE=4\pi\rho,\quad \nabla\cdot\vB=4\pi\rho_m,\quad
+\nabla\times\vE=-\frac1c\partial_t\vB-\frac{4\pi}{c}\mathbf j_m,\quad
+\nabla\times\vB=\frac1c\partial_t\vE+\frac{4\pi}{c}\mathbf j .
+\label{eq:maxwell}
+\end{equation}
+Se incluyen las fuentes magnéticas $\rho_m$ y $\mathbf j_m$ porque el dión las tiene. La fuerza sobre la
+materia, por unidad de volumen, es
+$\mathbf f=\rho\vE+\mathbf j\times\vB/c+\rho_m\vB-\mathbf j_m\times\vE/c$. Usando \eqref{eq:maxwell}
+para eliminar las fuentes,
+\begin{align}
+\mathbf f&=\frac{1}{4\pi}\Bigl[\vE(\nabla\cdot\vE)+\vB(\nabla\cdot\vB)
+-\vE\times(\nabla\times\vE)-\vB\times(\nabla\times\vB)\Bigr]
+-\frac{1}{4\pi c}\bigl(\partial_t\vE\times\vB+\vE\times\partial_t\vB\bigr)\notag\\
+&=\nabla\cdot\mathsf T-\frac{\partial}{\partial t}\Bigl(\frac{\vE\times\vB}{4\pi c}\Bigr),
+\label{eq:fuerza}
+\end{align}
+donde $\mathsf T_{ij}=\frac1{4\pi}\bigl[E_iE_j+B_iB_j-\tfrac12\delta_{ij}(E^2+B^2)\bigr]$ es el tensor de
+Maxwell. En la segunda igualdad se usó la identidad
+$\vE(\nabla\cdot\vE)-\vE\times(\nabla\times\vE)=\nabla\cdot(\vE\vE)-\tfrac12\nabla E^2$, y lo mismo
+para $\vB$. Integrando en un volumen $V$,
+\begin{equation}
+\frac{\dd}{\dd t}\Bigl(\mathbf P_{\rm mec}+\int_V\mathbf g\,\dd^3x\Bigr)=\oint_{\partial V}\mathsf T\cdot\dd\mathbf S,
+\qquad \mathbf g\equiv\frac{\vE\times\vB}{4\pi c}=\frac{\mathbf S_{\rm Poynting}}{c^2}.
+\label{eq:gdens}
+\end{equation}
+Es decir, $\mathbf g$ es la densidad de momento lineal del campo. El vector de Poynting
+$\mathbf S=(c/4\pi)\vE\times\vB$ del Cap.~2 de R\&L es $c^2\mathbf g$.
+
+\subsection{Momento angular}
+
+Tomando $\vr\times$ de \eqref{eq:fuerza} se obtiene la conservación del momento angular total, con
+densidad de momento angular del campo $\bm\ell=\vr\times\mathbf g$:
+\begin{equation}
+\vL_{\rm campo}=\frac{1}{4\pi c}\int\vr\times(\vE\times\vB)\,\dd^3x .
+\label{eq:Lcampo}
+\end{equation}
+Desde aquí, $c=1$.
+
+%=====================================================================
+\section{Carga y monopolo en espacio plano: el cálculo de Thomson}
+\label{sec:thomson}
+
+\subsection{Una identidad vectorial}
+Sea un monopolo $g$ en el origen, $\vB=g\,\vr/r^3=g\,\rhat/r^2$, y un campo eléctrico \emph{arbitrario}
+$\vE$ (no necesariamente estático). Con $\vr\times(\vE\times\vB)=\vE(\vr\cdot\vB)-\vB(\vr\cdot\vE)$ y
+$\vr\cdot\vB=g/r$,
+\begin{equation}
+\vr\times(\vE\times\vB)=\frac{g}{r}\bigl[\vE-\rhat(\rhat\cdot\vE)\bigr].
+\end{equation}
+Por otro lado, las derivadas del vector unitario radial son
+\begin{equation}
+\partial_j\hat r_i=\partial_j\frac{x_i}{r}=\frac{\delta_{ij}}{r}-\frac{x_ix_j}{r^3}
+=\frac{1}{r}\bigl(\delta_{ij}-\hat r_i\hat r_j\bigr),
+\end{equation}
+así que $E_j\partial_j\hat r_i=\frac1r[E_i-\hat r_i(\rhat\cdot\vE)]$. Comparando,
+\begin{equation}
+\boxed{\;\vr\times(\vE\times\vB)=g\,(\vE\cdot\nabla)\rhat\;}
+\qquad\text{(chequeo AP1.3, simbólico).}
+\label{eq:identidad}
+\end{equation}
+
+\subsection{Integración por partes}
+Como $E_j\partial_j\hat r_i=\partial_j(\hat r_iE_j)-\hat r_i\,\partial_jE_j$ (AP1.4), y usando la ley de
+Gauss $\nabla\cdot\vE=4\pi\rho$,
+\begin{equation}
+L_{{\rm campo},i}(V)=\frac{g}{4\pi}\int_V E_j\partial_j\hat r_i\,\dd^3x
+=\frac{g}{4\pi}\oint_{\partial V}\hat r_i\,\vE\cdot\dd\mathbf S\;-\;g\int_V\hat r_i\,\rho\,\dd^3x .
+\label{eq:partes}
+\end{equation}
+Para una carga puntual en $\vr_q$, $\rho=q\,\delta^3(\vr-\vr_q)$, el segundo término es $-qg\,\rhat_q$.
+Si $V$ es todo el espacio, el término de superficie se anula: a gran distancia el flujo del campo es
+el de una carga puntual en el origen, más un dipolo que decae como $1/R$ (se verá enseguida). Por lo tanto
+\begin{resultado}[Resultado AP1.A (Thomson)]
+\begin{equation}
+\vL_{\rm campo}=-\frac{qg}{c}\,\rhat_q ,
+\label{eq:thomson}
+\end{equation}
+con $\rhat_q$ apuntando \emph{del monopolo a la carga}. El resultado no depende de la distancia
+$|\vr_q|$ ni de la forma detallada de $\vE$. Solo usa (i) la ley de Gauss y (ii) que $\vB$ es el campo
+radial de un monopolo. Por eso vale también para una carga en movimiento arbitrario (campo retardado de
+Liénard--Wiechert): la parte de radiación de $\vE$ es transversal y su flujo radial sobre una esfera
+lejana decae como $1/R^2$.
+\end{resultado}
+
+\paragraph{Identificación con la tesina.} Con $g\to Q_m$, $c=1$ y por unidad de masa, \eqref{eq:thomson}
+es exactamente $-qQ_m\rhat$. Entonces el vector de Poincaré \eqref{eq:poincare} es el \textbf{momento
+angular total}:
+\begin{equation}
+\vJ=\vL_{\rm mec}+\vL_{\rm campo}.
+\end{equation}
+Su conservación es la conservación del momento angular total del sistema carga + campo. Esta
+conservación existe porque el sistema completo (monopolo fijo + carga) es invariante ante rotaciones
+alrededor del origen, aunque la fuerza de Lorentz $q\vv\times\vB$ no sea central. La Fig.~\ref{fig:densidad}
+muestra la densidad de momento del campo, que \emph{circula} alrededor del eje carga--monopolo, y la
+densidad de $L_z$. Esta última tiene signo único: por eso su integral no se cancela.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{../figuras/fig_ap1_densidad.pdf}
+\caption{Carga $q$ en $z=a$ y monopolo $g$ en el origen, en el plano $y=0$. (a)~Componente azimutal de
+$\mathbf g=\vE\times\vB/4\pi$, perpendicular al plano: el momento del campo circula alrededor del eje
+$z$, con sentidos opuestos a cada lado. (b)~Densidad de $L_z$ con el peso $2\pi\rho$, de modo que
+$\int\!\!\int(2\pi\rho\,\ell_z)\,\dd\rho\,\dd z=L_z$. Es negativa en todas partes y su integral vale
+$-qg$. Líneas: campo eléctrico de la carga. Escala logarítmica simétrica.}
+\label{fig:densidad}
+\end{figure}
+
+\subsection{¿Dónde está el momento angular? Esfera de radio finito}
+Para ver cómo se distribuye, se evalúa \eqref{eq:partes} en una bola de radio $R$ centrada en el
+monopolo, con la carga en $\vr_q=a\hat z$. El potencial de la carga se desarrolla en polinomios de
+Legendre:
+\begin{equation}
+\Phi(r,\theta)=\sum_{\ell\ge0}q\,\frac{r_<^\ell}{r_>^{\ell+1}}P_\ell(\cos\theta),\qquad
+r_<=\min(r,a),\ r_>=\max(r,a).
+\end{equation}
+En la integral de superficie $\oint\hat z\cdot\rhat\,E_r\,R^2\dd\Omega=\oint\cos\theta\,E_rR^2\dd\Omega$
+solo contribuye $\ell=1$, por la ortogonalidad $\int_{-1}^1xP_\ell\,\dd x=\tfrac23\delta_{\ell1}$. Con
+$E_r=-\partial_r\Phi$:
+\begin{equation}
+E_r^{(\ell=1)}=\begin{cases}-q\cos\theta/a^2,& R<a\\[2pt] 2qa\cos\theta/R^3,& R>a\end{cases}
+\qquad\Longrightarrow\qquad
+\frac{g}{4\pi}\oint\cos\theta\,E_rR^2\dd\Omega=
+\begin{cases}-\dfrac{qgR^2}{3a^2},& R<a\\[6pt] +\dfrac{2qga}{3R},& R>a\end{cases}
+\end{equation}
+Si $R<a$ la bola no contiene la carga y el término de volumen de \eqref{eq:partes} no aparece. Si $R>a$
+aporta $-qg$. En total
+\begin{equation}
+L_z^{\rm campo}(R)=\begin{cases}-\dfrac{qg}{3}\Bigl(\dfrac{R}{a}\Bigr)^2,& R<a,\\[8pt]
+-qg\Bigl(1-\dfrac{2a}{3R}\Bigr),& R>a .\end{cases}
+\label{eq:LzR}
+\end{equation}
+La función es continua en $R=a$, donde vale $-qg/3$. La Fig.~\ref{fig:LzR} compara \eqref{eq:LzR} con
+una cuadratura directa de \eqref{eq:Lcampo} (chequeos AP1.6, error $<10^{-7}$). Solo un tercio del
+momento angular está dentro de la esfera que pasa por la carga. El resto está repartido en una región
+grande: a $R=10a$ todavía falta el 6.7\,\%. El momento angular del campo es \emph{no local}, y esto
+será clave en el espacio curvo, donde los horizontes cortan la región de integración.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.66\textwidth]{../figuras/fig_ap1_LzR.pdf}
+\caption{Momento angular del campo contenido en una esfera de radio $R$ centrada en el monopolo, con la
+carga a distancia $a$. Curva: fórmula cerrada \eqref{eq:LzR}. Puntos: integración numérica directa de
+$\frac1{4\pi}\int\vr\times(\vE\times\vB)$.}
+\label{fig:LzR}
+\end{figure}
+
+\subsection{Conservación: el torque se compensa exactamente}
+Derivando \eqref{eq:thomson} respecto del tiempo, $\dot\vL_{\rm campo}=-qg\,\dot{\rhat}_q$. Por otro lado,
+el torque de la fuerza de Lorentz sobre la partícula es
+\begin{equation}
+\dot\vL_{\rm mec}=\vr\times\Bigl(q\,\vv\times\frac{g\vr}{r^3}\Bigr)=\frac{qg}{r^3}\bigl[\vv\,r^2-\vr(\vr\cdot\vv)\bigr]
+=qg\,\frac{\dd\rhat}{\dd t},
+\label{eq:torque}
+\end{equation}
+que es la ecuación~4.14 de la tesina. Por lo tanto $\dot\vL_{\rm mec}+\dot\vL_{\rm campo}=0$
+\emph{exactamente}. La Fig.~\ref{fig:poincare} muestra la geometría: $\vL$ (verde) es perpendicular a
+$\rhat$ y gira con la partícula, $\vL_{\rm campo}=-qQ_m\rhat$ (rojo) también gira, y su suma $\vJ$
+(negro) está fija. De $\rhat\cdot\vL=0$ sale $\rhat\cdot\vJ=-qQ_m$, el cono de la tesina.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{../figuras/fig_ap1_poincare.pdf}
+\caption{Descomposición $\vJ=\vL+\vL_{\rm campo}$ en tres instantes. Izquierda: parámetros de la tesina
+($K=4$, $q=0.5$, $Q_m=0.64$), con un cono casi plano. Derecha: caso ilustrativo $K=qQ_m$
+($\theta_c=135^\circ$), donde el triángulo de vectores se ve claramente. El rojo cierra exactamente cada
+triángulo en la punta de $\vJ$.}
+\label{fig:poincare}
+\end{figure}
+
+\subsection{Momento canónico, gauge y cuantización de Dirac}
+El potencial de la tesina, $A_\varphi=-Q_m\cos\theta$, da
+$\nabla\times\mathbf A=Q_m\rhat/r^2$. Sin embargo, es singular en los dos semiejes $\theta=0,\pi$
+(cuerdas de Dirac). La componente $z$ del momento angular del campo es
+\begin{equation}
+(\vL_{\rm campo})_z=-qQ_m\cos\theta=qA_\varphi ,
+\label{eq:qAphi}
+\end{equation}
+así que el momento canónico \eqref{eq:Piphi} es literalmente
+$\Pi_\varphi=(\vL_{\rm mec})_z+(\vL_{\rm campo})_z=J_z$, que es la ecuación~4.20 de la tesina. Con otro gauge, por
+ejemplo $A_\varphi=Q_m(1-\cos\theta)$ (cuerda solo en $\theta=\pi$), $\Pi_\varphi$ cambia en la constante
+$qQ_m$, pero $\vJ$ no cambia. El momento angular físico es el de \eqref{eq:thomson}.
+
+En mecánica cuántica, las componentes de $\vJ$ generan rotaciones, así que $J_z$ tiene autovalores
+semienteros en unidades de $\hbar$. Como el término $qg/c$ es la proyección de $\vJ$ sobre $\rhat$,
+\begin{equation}
+\frac{qg}{c}=\frac{n\hbar}{2},\qquad n\in\mathbb Z\quad\text{(cuantización de Dirac--Saha)}.
+\end{equation}
+Para un electrón, $g_D=\hbar c/2e=e/2\alpha\approx68.5\,e$. En la tesina, $qQ_m$ es el producto de
+una carga \emph{específica} enorme ($q/m\sim10^{21}$ para el electrón, en unidades geométricas) por una
+carga magnética específica minúscula del agujero negro. Por eso los valores $qQ_m\sim0.3$ son físicamente
+razonables, y la condición de Dirac solo restringe cuál puede ser el valor microscópico de $Q_m$.
+
+%=====================================================================
+\section{Generalización al agujero negro diónico con quintaesencia}
+\label{sec:curvo}
+
+\subsection{Corriente de Killing y momento angular del campo}
+En un espacio con el vector de Killing $\xi=\partial_\varphi$, la corriente $\mathcal J^\mu=T^\mu{}_\nu\xi^\nu$
+se conserva ($\nabla_\mu\mathcal J^\mu=0$ en ausencia de fuentes). Su carga es la componente del momento
+angular a lo largo del eje de simetría:
+\begin{equation}
+J_z^{\rm campo}=\int_\Sigma T^t{}_\varphi\,\sqrt{-g}\,\dd r\,\dd\theta\,\dd\varphi ,
+\qquad
+T^\mu{}_\nu=\frac{1}{4\pi}\Bigl(F^{\mu\alpha}F_{\nu\alpha}-\tfrac14\delta^\mu_\nu F_{\alpha\beta}F^{\alpha\beta}\Bigr).
+\label{eq:Killing}
+\end{equation}
+En la métrica \eqref{eq:metrica}, $\sqrt{-g}=r^2\sin\theta$ (el factor $B$ se cancela). $\Sigma$ es la región
+entre el horizonte de eventos $r_+$ y el horizonte cosmológico $r_{++}$: la quintaesencia no deja un
+infinito asintótico.
+
+Sea $\Phi(r,\theta)\equiv-A_t$ el potencial de la carga de prueba (estática o cuasiestática). El campo
+total es la suma de la carga más el dión. El tensor $T^t{}_\varphi$ solo recibe el término cruzado
+\emph{carga eléctrica $\times$ monopolo}, por tres razones: $\delta^t_\varphi=0$; $F_{\varphi\alpha}$
+solo es no nulo para $\alpha=\theta$, con $F_{\varphi\theta}=-\partial_\theta A_\varphi=-Q_m\sin\theta$;
+y el campo eléctrico propio del dión es radial, así que no tiene $F^{t\theta}$. Con
+$F^{t\theta}=g^{tt}g^{\theta\theta}F_{t\theta}=-\partial_\theta\Phi/(Br^2)$,
+\begin{equation}
+\sqrt{-g}\,T^t{}_\varphi=\frac{1}{4\pi}\Bigl(-\frac{\partial_\theta\Phi}{Br^2}\Bigr)(-Q_m\sin\theta)\,r^2\sin\theta
+=\frac{Q_m}{4\pi}\,\frac{\sin^2\theta\,\partial_\theta\Phi}{B(r)}
+\qquad\text{(AP1.10)}.
+\label{eq:Ttphi}
+\end{equation}
+
+\subsection{La ecuación de Maxwell estática y su desarrollo multipolar}
+Con $\nabla_\mu F^{\mu\nu}=-4\pi j^\nu$, la componente $\nu=t$ es
+$\partial_i(\sqrt{-g}F^{it})=-4\pi\sqrt{-g}\,j^t$. Con $g^{rr}g^{tt}=-1$ y
+$g^{\theta\theta}g^{tt}=-1/(r^2B)$ (AP1.11):
+\begin{equation}
+\partial_r\bigl(r^2\partial_r\Phi\bigr)+\frac{1}{B\sin\theta}\partial_\theta\bigl(\sin\theta\,\partial_\theta\Phi\bigr)
+=-4\pi r^2j^t .
+\label{eq:maxwellcurvo}
+\end{equation}
+Para una carga en reposo en $(r_0,\theta=0)$, $r^2j^t=q\,\delta(r-r_0)\,\delta_\Omega$, con
+$\delta_\Omega=\sum_\ell\frac{2\ell+1}{4\pi}P_\ell(\cos\theta)$. Con $\Phi=\sum_\ell\Phi_\ell(r)P_\ell(\cos\theta)$
+y $\frac1{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta P_\ell)=-\ell(\ell+1)P_\ell$:
+\begin{equation}
+\frac{\dd}{\dd r}\Bigl(r^2\frac{\dd\Phi_\ell}{\dd r}\Bigr)-\frac{\ell(\ell+1)}{B(r)}\Phi_\ell=-(2\ell+1)\,q\,\delta(r-r_0).
+\label{eq:modo}
+\end{equation}
+Para $B=1$ se recupera $\Phi_\ell=q\,r_<^\ell/r_>^{\ell+1}$, con un salto de $r^2\Phi_\ell'$ en $r_0$ igual a
+$-(2\ell+1)q$.
+
+\paragraph{Condiciones de borde.} La invariante $F_{\mu\nu}F^{\mu\nu}$ contiene
+$2g^{tt}g^{\theta\theta}F_{t\theta}^2=-2(\partial_\theta\Phi)^2/(Br^2)$. Para que sea finita en un horizonte
+($B\to0$), los modos con $\ell\ge1$ deben anularse allí:
+\begin{equation}
+\Phi_\ell(r_+)=\Phi_\ell(r_{++})=0\qquad(\ell\ge1).
+\end{equation}
+
+\subsection{Solo el dipolo lleva momento angular}
+Integrando \eqref{eq:Ttphi} en $\varphi$ y en $\theta$, con $x=\cos\theta$:
+\begin{equation}
+\int_0^\pi\sin^2\theta\,\partial_\theta P_\ell(\cos\theta)\,\dd\theta=-\int_{-1}^1(1-x^2)P_\ell'(x)\,\dd x
+=-2\int_{-1}^1xP_\ell\,\dd x=-\frac43\,\delta_{\ell1}
+\qquad\text{(AP1.13)}.
+\end{equation}
+Entonces
+\begin{equation}
+\boxed{\;J_z^{\rm campo}=-\frac{2Q_m}{3}\int_{r_+}^{r_{++}}\frac{\Phi_1(r)}{B(r)}\,\dd r\;}
+\label{eq:JzPhi1}
+\end{equation}
+\emph{Control plano:} con $\Phi_1=q\,r_</r_>^2$ en $(0,\infty)$,
+$\int_0^\infty\Phi_1\,\dd r=q\bigl(\int_0^{r_0}\frac{r}{r_0^2}\dd r+\int_{r_0}^\infty\frac{r_0}{r^2}\dd r\bigr)=\tfrac32q$
+y $J_z^{\rm campo}=-qQ_m$, que es \eqref{eq:thomson}.
+
+\subsection{La identidad de Gauss y las fracciones absorbidas por los horizontes}
+La ecuación \eqref{eq:modo} con $\ell=1$ da $\Phi_1/B=\tfrac12\bigl[(r^2\Phi_1')'+3q\,\delta(r-r_0)\bigr]$.
+Al integrar entre los horizontes:
+\begin{equation}
+J_z^{\rm campo}=-qQ_m-\frac{Q_m}{3}\Bigl[r^2\Phi_1'\Bigr]_{r_+}^{r_{++}}
+\equiv-qQ_m\bigl(1-\kappa_+-\kappa_{++}\bigr),
+\end{equation}
+\begin{equation}
+\kappa_+=\frac{r_+^2\Phi_1'(r_+)}{3q},\quad \kappa_{++}=-\frac{r_{++}^2\Phi_1'(r_{++})}{3q}.
+\label{eq:kappas}
+\end{equation}
+La cantidad $D(r)=r^2\Phi_1'$ es (salvo un factor) el \emph{momento dipolar del flujo eléctrico} que
+atraviesa la esfera de radio $r$. Es el análogo curvo del término de superficie de
+\eqref{eq:partes} reaparece aquí evaluado en los dos horizontes. En el espacio plano, $D(0)=D(\infty)=0$
+y no hay pérdida. En el agujero negro, en cambio, el campo de la carga \emph{atraviesa} los horizontes de
+forma no uniforme. Las dos fracciones son positivas: $\Phi_1$ crece desde cero al alejarse de $r_+$ y
+decrece hacia cero al acercarse a $r_{++}$.
+
+\begin{resultado}[Resultado AP1.B (nuevo)]
+En el agujero negro diónico con quintaesencia, el momento angular del campo \emph{fuera} de los
+horizontes es
+\begin{equation}
+\vL_{\rm campo}=-qQ_m\,\bigl[1-\kappa_+(r_0)-\kappa_{++}(r_0)\bigr]\,\rhat_q ,
+\end{equation}
+con $\kappa_\pm$ dados por \eqref{eq:kappas}. La parte $-qQ_m(\kappa_++\kappa_{++})\rhat_q$ la llevan los
+horizontes. En el lenguaje del \emph{paradigma de la membrana}, cada horizonte adquiere una densidad
+superficial de carga $\sigma_H=E_{\hat r}/4\pi$ no uniforme. Esa carga, inmersa en el campo radial del
+monopolo, tiene su propio momento angular de Thomson. La suma partícula + campo + horizontes sigue
+siendo el $\vJ$ conservado de la tesina, porque las ecuaciones de movimiento de la partícula de prueba
+no dependen de dónde esté guardado el momento angular.
+\end{resultado}
+
+La verificación AP1.19 compara la integral directa \eqref{eq:JzPhi1} con la identidad \eqref{eq:kappas}.
+Coinciden a $10^{-8}$ para $r_0=3$, $6$ y $10$.
+
+\subsection{Caso exacto: Schwarzschild}
+Con $Q=\gamma=0$ ($B=1-2M/r$), la ecuación homogénea $(r^2\Phi')'-2\Phi/B=0$ tiene la solución regular
+en el horizonte
+\begin{equation}
+\Phi_{\rm in}(r)=r-2M\qquad\text{(AP1.16: }(r^2)'=2r=2(r-2M)/B\text{)}.
+\end{equation}
+La segunda solución sale por reducción de orden. El wronskiano cumple $r^2W={\rm cte}$, así que
+\begin{align}
+\Phi_{\rm out}(r)&=4M^3(r-2M)\int_r^\infty\frac{\dd s}{s^2(s-2M)^2}.
+\end{align}
+Por fracciones parciales, $\frac{1}{s^2(s-a)^2}=\frac{2}{a^3}\bigl(\frac1s-\frac1{s-a}\bigr)+\frac{1}{a^2s^2}+\frac{1}{a^2(s-a)^2}$
+con $a=2M$. Integrando,
+\begin{equation}
+\Phi_{\rm out}(r)=(r-2M)\ln\Bigl(1-\frac{2M}{r}\Bigr)+2M-\frac{2M^2}{r}
+=\frac{4M^3}{3r^2}+O(r^{-3}),
+\qquad r^2W[\Phi_{\rm in},\Phi_{\rm out}]=-4M^3
+\label{eq:Phiout}
+\end{equation}
+(AP1.17 y AP1.18). La función de Green que cumple el salto $-3q$ es
+$\Phi_1=\frac{3q}{4M^3}\Phi_{\rm in}(r_<)\Phi_{\rm out}(r_>)$, y entonces $D(r_+)=\frac{3q}{4M^3}\Phi_{\rm out}(r_0)(2M)^2$:
+\begin{equation}
+\boxed{\;\kappa_+^{\rm Schw}(r_0)=\frac{\Phi_{\rm out}(r_0)}{M}=\Bigl(\frac{r_0}{M}-2\Bigr)\ln\Bigl(1-\frac{2M}{r_0}\Bigr)+2-\frac{2M}{r_0}
+\;\xrightarrow{r_0\gg M}\;\frac43\Bigl(\frac{M}{r_0}\Bigr)^2\;}
+\label{eq:kappaSchw}
+\end{equation}
+Esta fórmula vale 1 en $r_0=2M$: una carga en el horizonte le cede \emph{todo} el momento angular del
+campo. Lejos, la fracción decae como $(M/r_0)^2$. El código numérico la reproduce con error $<10^{-6}$
+(AP1.20) y sirve como control del integrador.
+
+\subsection{Resultados numéricos}
+La Fig.~\ref{fig:Phi1} muestra el modo dipolar para tres posiciones de la carga, con los parámetros por
+defecto. Cerca de cada horizonte el potencial se ve obligado a anularse, y eso dobla las curvas respecto
+del caso plano. La Fig.~\ref{fig:kappas} muestra las fracciones en función de $r_0$.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.8\textwidth]{../figuras/fig_ap1_Phi1.pdf}
+\caption{Modo $\ell=1$ del potencial de una carga $q=0.5$ en $r_0$, en el agujero negro con los parámetros
+por defecto ($r_+=1.810$, $r_{++}=17.792$). Sólido: solución de \eqref{eq:modo} con $\Phi_1=0$ en ambos
+horizontes. Discontinuo: espacio plano.}
+\label{fig:Phi1}
+\end{figure}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{../figuras/fig_ap1_kappas.pdf}
+\caption{Reparto del momento angular $-qQ_m$ entre el campo fuera de los horizontes (negro), el horizonte
+de eventos (rojo) y el horizonte cosmológico (azul), en función de la posición de la carga. Discontinuo:
+fórmula exacta \eqref{eq:kappaSchw} de Schwarzschild ($M=1$). A la derecha, con $\gamma=0.001$ y
+$Q=0.3$, coincide con la curva roja cerca de $r_+$, como corresponde.}
+\label{fig:kappas}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{cccccc}
+\toprule
+juego & $r_0/M$ & $\kappa_+$ & $\kappa_{++}$ & $J_z^{\rm campo}$ & $J_z^{\rm campo}/(-qQ_m)$\\
+\midrule
+defecto & 3.0 & 0.1163 & 0.0154 & $-0.27787$ & 0.868\\
+defecto & 4.58 & -- & -- & -- & 0.924 (máximo)\\
+defecto & 6.0 & 0.0152 & 0.0740 & $-0.29144$ & 0.911\\
+defecto & 10.0 & 0.0030 & 0.1951 & $-0.25659$ & 0.802\\
+Cap.~8 & 20.5 & -- & -- & -- & 0.991 (máximo)\\
+\bottomrule
+\end{tabular}
+\caption{Fracciones del momento angular del campo ($q=0.5$, $Q_m=0.64$, $-qQ_m=-0.32$ en el juego por
+defecto; $Q_m=0.24$ en el juego Cap.~8).}
+\end{table}
+
+\paragraph{Lectura física.}
+\begin{itemize}
+\item Con los parámetros por defecto, los dos horizontes están cerca ($r_{++}/r_+\approx10$) y \emph{nunca}
+más del 92\,\% del momento angular de Thomson queda en el campo. Las órbitas circulares de la tesina
+están en $r\in(2.71,5.42)$; ahí la fracción en el campo está entre 0.83 y 0.92.
+\item Con $\gamma=0.001$ el horizonte cosmológico está en $r_{++}\approx998$ y hay una meseta amplia
+para $5\le r_0\le200$ la fracción supera 0.93. En la ventana de órbitas estables, $r\in(5.98,23.5)$,
+el campo lleva entre 96 y 99\,\%.
+\item El término $-qQ_m\rhat$ de la tesina es el momento angular \emph{total} no mecánico. Que una parte
+esté guardada en los horizontes no cambia la dinámica de la partícula de prueba, pero sí cambia la
+interpretación. Además, solo el campo fuera de los horizontes es observable.
+\end{itemize}
+
+\begin{nota}
+\textbf{Límites de validez.} (i) Las fracciones $\kappa$ se calcularon con el campo \emph{estático} de la
+carga. Para una carga en órbita se necesitaría la solución dependiente del tiempo, pero la identidad
+\eqref{eq:JzPhi1} sigue valiendo con el modo dipolar instantáneo, siempre que la velocidad orbital sea
+pequeña frente a la escala de luz del sistema. (ii) Se despreció el momento angular de orden $q^2$ (campo
+de la carga consigo misma), coherente con la aproximación de partícula de prueba. (iii) El resultado
+plano \eqref{eq:thomson} es exacto para cualquier movimiento.
+\end{nota}
+
+%=====================================================================
+\section{Resumen}
+\begin{enumerate}
+\item El término $-qQ_m\rhat$ del vector de Poincaré es el momento angular del campo electromagnético
+cruzado carga--monopolo, $\frac{1}{4\pi}\int\vr\times(\vE\times\vB)$. Se obtiene de forma exacta con la
+identidad \eqref{eq:identidad}, una integración por partes y la ley de Gauss.
+\item La conservación de $\vJ$ (ec.~4.15 de la tesina) es la conservación del momento angular total.
+$qA_\varphi=-qQ_m\cos\theta$ es su componente $z$ en el gauge de la tesina.
+\item En el agujero negro, el momento angular del campo entre los horizontes es
+$-qQ_m(1-\kappa_+-\kappa_{++})\rhat$. Las fracciones se calculan con el modo dipolar de la ecuación de
+Maxwell estática. En Schwarzschild, $\kappa_+=(r_0/M-2)\ln(1-2M/r_0)+2-2M/r_0$.
+\end{enumerate}
+
+\section*{Verificación y respaldos}
+\texttt{python/verificacion.py} contiene 57 chequeos (0 fallas). Los de este documento son AP1.3--AP1.20:
+identidades simbólicas en SymPy, la cuadratura directa del momento angular del campo, la ecuación de
+Maxwell curva derivada desde $F_{\mu\nu}$, la proyección angular, las soluciones de Schwarzschild y la
+coincidencia de la integral directa con la identidad de Gauss. El cuaderno
+\texttt{wolfram/AP1\_MomentoAngularCampo.nb} repite cada paso en Mathematica.
+
+\section*{Referencias}
+\small
+J.~J.~Thomson, \emph{Elements of the Mathematical Theory of Electricity and Magnetism} (1904), §284.
+H.~Poincaré, C.~R.~Acad.~Sci.~\textbf{123}, 530 (1896).
+P.~A.~M.~Dirac, Proc.~R.~Soc.~A~\textbf{133}, 60 (1931).
+J.~D.~Jackson, \emph{Classical Electrodynamics}, 3.ª ed., §6.7 y problema 6.18.
+G.~B.~Rybicki y A.~P.~Lightman, \emph{Radiative Processes in Astrophysics}, Cap.~2.
+K.~T.~McDonald, \emph{Birkeland, Darboux and Poincaré: Motion of an Electric Charge in the Field of a
+Magnetic Pole} (2015).
+K.~S.~Thorne, R.~H.~Price y D.~A.~Macdonald, \emph{Black Holes: The Membrane Paradigm} (1986).
+E.~T.~Copson, Proc.~R.~Soc.~A~\textbf{118}, 184 (1928); B.~Linet, J.~Phys.~A~\textbf{9}, 1081 (1976).
+\end{document}

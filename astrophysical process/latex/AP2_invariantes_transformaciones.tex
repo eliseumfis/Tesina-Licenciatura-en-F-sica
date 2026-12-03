@@ -1,0 +1,291 @@
+\input{preambulo}
+\title{\textbf{Astrophysical Processes aplicado a la tesina}\\[4pt]
+\large Documento 2: invariantes del campo del dión, dualidad electromagnética\\ y transformación de campos y frecuencias}
+\author{Respaldo: \texttt{python/verificacion.py} (chequeos AP2.x), \texttt{python/figuras\_ap234.py},\\
+\texttt{wolfram/AP2\_InvariantesTransformaciones.nb}}
+\date{2 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Aquí se aplica el Capítulo~4 de Rybicki y Lightman (covariancia relativista) al campo del
+agujero negro diónico, en cuatro pasos. (i)~Se calculan en forma exacta los dos invariantes de Lorentz,
+$F_{\mu\nu}F^{\mu\nu}=2(Q_m^2-Q_e^2)/r^4$ y $F_{\mu\nu}{}^\star F^{\mu\nu}=4Q_eQ_m/r^4$. Como el segundo
+no es nulo, ningún observador ve un campo puramente eléctrico ni puramente magnético. (ii)~Se muestra que
+la geometría depende solo de $Q^2$ (invariancia de dualidad), mientras que la dinámica de la partícula de
+prueba depende exactamente de los dos invariantes de dualidad $k=qQ_e$ (producto escalar) y $\mu=qQ_m$
+(producto cruz). (iii)~Se obtienen los campos en el sistema en reposo de una partícula en órbita circular
+sobre el cono de Poincaré: $|\vE'|^2=\gamma^2(Q_e^2+v^2Q_m^2)/r^4$. Esta cantidad es la que fija la
+potencia de Larmor del Documento~3. (iv)~Se combina la transformación de Lorentz de la frecuencia con el
+corrimiento gravitacional para obtener el factor $g$ que conecta la emisión en la órbita con un
+observador estático. La quintaesencia obliga a elegir ese observador en el radio estático $r_s$, donde
+$B'(r_s)=0$.
+\end{abstract}
+\tableofcontents
+
+%=====================================================================
+\section{El tensor de Faraday del dión}
+Con $A_\mu=(-Q_e/r,0,0,-Q_m\cos\theta)$ y $F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$, las únicas
+componentes no nulas son
+\begin{equation}
+F_{rt}=-F_{tr}=\partial_rA_t=\frac{Q_e}{r^2},\qquad
+F_{\theta\varphi}=-F_{\varphi\theta}=\partial_\theta A_\varphi=Q_m\sin\theta .
+\label{eq:F}
+\end{equation}
+Con índices arriba, usando $g^{tt}=-1/B$, $g^{rr}=B$, $g^{\theta\theta}=1/r^2$ y
+$g^{\varphi\varphi}=1/(r^2\sin^2\theta)$:
+\begin{equation}
+F^{rt}=g^{rr}g^{tt}F_{rt}=-\frac{Q_e}{r^2},\qquad
+F^{\theta\varphi}=\frac{Q_m\sin\theta}{r^4\sin^2\theta}=\frac{Q_m}{r^4\sin\theta}.
+\end{equation}
+
+\subsection{Campos medidos por el observador estático}
+El observador estático tiene la tétrada ortonormal
+\begin{equation}
+e_{\hat t}=\frac{1}{\sqrt B}\partial_t,\quad e_{\hat r}=\sqrt B\,\partial_r,\quad
+e_{\hat\theta}=\frac1r\partial_\theta,\quad e_{\hat\varphi}=\frac{1}{r\sin\theta}\partial_\varphi .
+\end{equation}
+Sus campos son $E_{\hat i}=F_{\hat i\hat t}$ y $B_{\hat i}=\tfrac12\epsilon_{ijk}F_{\hat j\hat k}$. Los
+factores $\sqrt B$ y $1/\sqrt B$ se cancelan:
+\begin{equation}
+E_{\hat r}=F_{rt}\,(\sqrt B)\Bigl(\frac{1}{\sqrt B}\Bigr)=\frac{Q_e}{r^2},\qquad
+B_{\hat r}=F_{\hat\theta\hat\varphi}=\frac{F_{\theta\varphi}}{r\cdot r\sin\theta}=\frac{Q_m}{r^2}
+\qquad\text{(AP2.6, AP2.7)}.
+\label{eq:EBest}
+\end{equation}
+Los dos campos son radiales y tienen la forma coulombiana \emph{exacta}, sin correcciones de la métrica.
+Por lo tanto $\vE\times\vB=0$: el dión, por sí solo, no tiene flujo de Poynting ni momento angular de
+campo. En el Documento~1 todo el momento angular del campo venía del término cruzado con la carga de
+prueba.
+
+%=====================================================================
+\section{Los dos invariantes de Lorentz}
+Rybicki y Lightman (Cap.~4) muestran que, de $F_{\mu\nu}$, se pueden formar dos escalares independientes:
+\begin{equation}
+\mathcal I_1=F_{\mu\nu}F^{\mu\nu}=2(B^2-E^2),\qquad
+\mathcal I_2=F_{\mu\nu}{}^\star F^{\mu\nu}=4\,\vE\cdot\vB,
+\qquad {}^\star F^{\mu\nu}=\tfrac12\epsilon^{\mu\nu\alpha\beta}F_{\alpha\beta},
+\end{equation}
+con la convención $\epsilon_{tr\theta\varphi}=+\sqrt{-g}$. Para el dión, sumando sobre los cuatro pares
+no nulos de \eqref{eq:F},
+\begin{align}
+\mathcal I_1&=2F_{rt}F^{rt}+2F_{\theta\varphi}F^{\theta\varphi}
+=2\frac{Q_e}{r^2}\Bigl(-\frac{Q_e}{r^2}\Bigr)+2Q_m\sin\theta\frac{Q_m}{r^4\sin\theta}
+=\frac{2(Q_m^2-Q_e^2)}{r^4}\qquad\text{(AP2.3)},\label{eq:I1}\\
+\mathcal I_2&=\frac{4Q_eQ_m}{r^4}\qquad\text{(AP2.4, con }\sqrt{-g}=r^2\sin\theta\text{)}.\label{eq:I2}
+\end{align}
+Ambos coinciden con \eqref{eq:EBest}: $B^2-E^2=(Q_m^2-Q_e^2)/r^4$ y $\vE\cdot\vB=Q_eQ_m/r^4$.
+
+\paragraph{Consecuencias.}
+\begin{enumerate}
+\item Como $\mathcal I_2\neq0$ (si $Q_eQ_m\neq0$), ningún observador local puede anular ni $\vE$ ni $\vB$.
+Un boost puede cambiar los módulos, pero $\vE\cdot\vB$ queda fijo.
+\item Existe una familia de observadores para los que $\vE\parallel\vB$. Para ellos los campos tienen sus
+valores \emph{propios} $E_0$ y $B_0$, que resuelven $E_0^2-B_0^2=E^2-B^2$ y $E_0B_0=\vE\cdot\vB$:
+\begin{equation}
+E_0^2=\tfrac12\Bigl[(E^2-B^2)+\sqrt{(E^2-B^2)^2+4(\vE\cdot\vB)^2}\Bigr]=\frac{Q_e^2}{r^4},\qquad B_0=\frac{Q_m}{r^2}.
+\end{equation}
+El observador estático ya es uno de ellos (y también cualquiera que se mueva \emph{radialmente} respecto
+de él, porque un boost paralelo a los campos no los cambia). Los demás observadores ven campos más
+intensos en ambos sentidos: $|\vE'|\ge E_0$ y $|\vB'|\ge B_0$.
+\end{enumerate}
+La Fig.~\ref{fig:inv} muestra los invariantes normalizados en función del ángulo de dualidad.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.62\textwidth]{../figuras/fig_ap2_invariantes.pdf}
+\caption{Invariantes del campo del dión, normalizados con $r^4/2Q^2$, en función del ángulo de dualidad
+$\beta_d=\arctan(Q_m/Q_e)$. La tesina ($\beta_d=53.13^\circ$) tiene $\mathcal I_1>0$: es
+\emph{predominantemente magnética}, porque $Q_m>Q_e$.}
+\label{fig:inv}
+\end{figure}
+
+%=====================================================================
+\section{Dualidad electromagnética}
+\subsection{La rotación de dualidad}
+Las ecuaciones de Maxwell en vacío son invariantes bajo
+\begin{equation}
+\vE\to\vE\cos\alpha-\vB\sin\alpha,\qquad \vB\to\vE\sin\alpha+\vB\cos\alpha
+\end{equation}
+(en forma covariante, $F\to F\cos\alpha-{}^\star F\sin\alpha$). Con fuentes, también hay que rotar las
+cargas: $(Q_e,Q_m)\to(Q_e\cos\alpha-Q_m\sin\alpha,\ Q_e\sin\alpha+Q_m\cos\alpha)$. El tensor de
+energía--momento es cuadrático y es invariante:
+\begin{equation}
+T^t{}_t=-\frac{E^2+B^2}{8\pi}=-\frac{Q_e^2+Q_m^2}{8\pi r^4}=-\frac{Q^2}{8\pi r^4}\qquad\text{(AP2.9)}.
+\end{equation}
+Por eso la métrica de la tesina solo contiene $Q^2$: la geometría no distingue un agujero eléctrico de uno
+magnético ni de un dión con el mismo $Q$.
+
+\subsection{La partícula de prueba rompe la dualidad, salvo por dos invariantes}
+La fuerza de Lorentz generalizada sobre una partícula con cargas $(q_e,q_m)$ es
+$m\,a^\mu=(q_eF^\mu{}_\nu-q_m{}^\star F^\mu{}_\nu)u^\nu$. Rotando a la vez el dión y la partícula, las
+ecuaciones de movimiento no cambian. En el sector radial (Coulomb) entra la combinación
+$q_eQ_e+q_mQ_m$, y en el angular (Poincaré) entra $q_eQ_m-q_mQ_e$. Ambas son invariantes ante la misma
+rotación (AP2.16, AP2.17):
+\begin{equation}
+\boxed{\;k\equiv q_eQ_e+q_mQ_m\ \ (\text{producto escalar}),\qquad
+\mu\equiv q_eQ_m-q_mQ_e\ \ (\text{producto cruz})\;}
+\label{eq:kmu}
+\end{equation}
+En la tesina la partícula es puramente eléctrica ($q_m=0$), así que $k=qQ_e$ y $\mu=qQ_m$. Son
+exactamente las dos combinaciones que aparecen en el Cap.~3: el potencial efectivo contiene
+$(E-k/r)^2$ y el cono de Poincaré contiene $\cos\theta_c=-\mu/\cJ$.
+
+\begin{resultado}[Resultado AP2.A]
+La física completa de la tesina depende de $(M,\gamma,Q^2)$ a través de la métrica y de los dos
+invariantes de dualidad $(k,\mu)$ a través del acoplamiento. Un agujero negro de Reissner--Nordström
+puramente eléctrico con carga $Q$ y un dión con el mismo $Q$ tienen la misma geometría. Sin embargo, la
+\emph{misma} partícula siente en ellos $(k,\mu)=(qQ,0)$ o $(qQ_e,qQ_m)$, que son distintos. La
+Fig.~\ref{fig:dual} muestra el plano de dualidad con los valores de la tesina.
+\end{resultado}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.5\textwidth]{../figuras/fig_ap2_dualidad.pdf}
+\caption{Plano de cargas: el dión (azul) y la partícula de prueba (rojo). $k=\vec q\cdot\vec Q$ y
+$\mu=\vec q\times\vec Q$ son invariantes ante rotaciones de dualidad simultáneas.}
+\label{fig:dual}
+\end{figure}
+
+%=====================================================================
+\section{Campos en el sistema en reposo de la partícula}
+\subsection{Transformación de Lorentz de los campos}
+Para un boost con velocidad $\vv$ (con $c=1$), R\&L (Cap.~4) dan
+\begin{equation}
+\vE'_\parallel=\vE_\parallel,\quad \vB'_\parallel=\vB_\parallel,\quad
+\vE'_\perp=\gamma(\vE+\vv\times\vB)_\perp,\quad \vB'_\perp=\gamma(\vB-\vv\times\vE)_\perp .
+\label{eq:boost}
+\end{equation}
+
+\subsection{Órbitas circulares sobre el cono}
+En el marco alineado con el vector de Poincaré $\vJ$, una órbita circular está en $\theta=\theta_c$, con
+$\dot\varphi=\cJ/r^2$ constante (Cap.~4 de la tesina y Documento~4). Para el observador estático local,
+la partícula se mueve en la dirección $\hat\varphi$ con velocidad
+\begin{equation}
+v=\frac{u^{\hat\varphi}}{u^{\hat t}}=\frac{r\sin\theta_c\,\dot\varphi}{\sqrt B\,\dot t}
+=\frac{K}{r\,w},\qquad \gamma=u^{\hat t}=\sqrt B\,\dot t=w\equiv\sqrt{1+K^2/r^2},
+\label{eq:vgamma}
+\end{equation}
+donde se usaron $\sin\theta_c=K/\cJ$, $B\dot t=E-k/r=\sqrt Bw$ y las ecuaciones de la órbita circular
+(ver Documento~3). Como $\vv=v\hat\varphi$ es perpendicular a los campos radiales,
+$\vv\times\vB=vB\,(\hat\varphi\times\rhat)=vB\,\hat\theta$, y \eqref{eq:boost} da
+\begin{equation}
+\vE'=\gamma\frac{Q_e}{r^2}\rhat+\gamma v\frac{Q_m}{r^2}\hat\theta,\qquad
+\vB'=\gamma\frac{Q_m}{r^2}\rhat-\gamma v\frac{Q_e}{r^2}\hat\theta .
+\label{eq:campos_reposo}
+\end{equation}
+\emph{Control de invariantes} (AP2.12, AP2.13):
+$E'^2-B'^2=\gamma^2(1-v^2)(Q_e^2-Q_m^2)/r^4=(Q_e^2-Q_m^2)/r^4$ y
+$\vE'\cdot\vB'=\gamma^2(1-v^2)Q_eQ_m/r^4=Q_eQ_m/r^4$. Sobre toda la familia de órbitas circulares, el
+residuo numérico es menor que $10^{-14}$.
+
+\paragraph{Interpretación.} En el sistema de la partícula aparece un campo eléctrico
+\emph{transversal} $\gamma vQ_m/r^2$, generado por el monopolo magnético. Es el campo motional
+$\vv\times\vB$, y su fuerza $q\vE'_\theta$ es justamente la que mantiene la partícula sobre el cono.
+La Fig.~\ref{fig:reposo} muestra las cuatro componentes a lo largo de la familia circular.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{../figuras/fig_ap2_campos_reposo.pdf}
+\caption{Componentes de $\vE'$ y $\vB'$ (multiplicadas por $r^2$) en el sistema en reposo de la partícula,
+en órbitas circulares. Líneas punteadas: $Q_e$ y $Q_m$, los valores del observador estático. Franja
+verde: ventana de órbitas estables ($5.985<r<23.50$ en el juego Cap.~8; con los parámetros por defecto no
+hay órbitas circulares estables). Las componentes transversales se anulan en el borde exterior de la
+familia, donde $K\to0$ y la carga queda en reposo.}
+\label{fig:reposo}
+\end{figure}
+
+\subsection{La cuadriaceleración es el campo eléctrico en reposo}
+La ecuación de movimiento $a^\mu=(q/m)F^\mu{}_\nu u^\nu$ evaluada en el sistema en reposo
+($u^{\hat\mu}=(1,0,0,0)$) da $a^{\hat i}=(q/m)F^{\hat i}{}_{\hat t}=(q/m)E'^{\hat i}$:
+\begin{equation}
+\boxed{\;a_\mu a^\mu=\Bigl(\frac qm\Bigr)^2|\vE'|^2=\Bigl(\frac qm\Bigr)^2\frac{\gamma^2(Q_e^2+v^2Q_m^2)}{r^4}\;}
+\qquad\text{(AP2.14, verificado con la tétrada completa)}.
+\label{eq:aE}
+\end{equation}
+Es el puente al Documento~3. La potencia de Larmor, $P=\tfrac23q^2a^2$, la fija el campo eléctrico que
+la partícula ve en su propio sistema. La gravedad no aporta nada, porque en caída libre no hay
+aceleración.
+
+%=====================================================================
+\section{Transformación de frecuencias e intensidades}
+\subsection{Corrimiento Doppler relativista + gravitacional}
+Un fotón con cuadrivector $k^\mu$ tiene la frecuencia $\omega=-k_\mu u^\mu$ medida por un observador de
+cuadrivelocidad $u^\mu$. En el sistema estático local, la partícula emite con frecuencia $\omega_{\rm em}$
+(en su sistema) y el fotón sale formando un ángulo $\psi$ con $\vv$. El efecto Doppler de R\&L (Cap.~4) da
+\begin{equation}
+\omega_{\rm est}(r)=\frac{\omega_{\rm em}}{\gamma(1-v\cos\psi)} .
+\end{equation}
+Como $\partial_t$ es de Killing, $-k_t$ se conserva. Un observador estático en $r$ mide
+$\omega_{\rm est}=-k_t/\sqrt{B(r)}$, así que entre dos observadores estáticos
+$\omega_{\rm obs}/\omega_{\rm est}=\sqrt{B(r)/B(r_{\rm obs})}$, independiente de la trayectoria del fotón.
+Juntando ambos factores,
+\begin{equation}
+\boxed{\;g\equiv\frac{\omega_{\rm obs}}{\omega_{\rm em}}=\sqrt{\frac{B(r)}{B(r_{\rm obs})}}\;\frac{1}{\gamma(1-v\cos\psi)}\;}
+\qquad
+g_\pm=\sqrt{\frac{B}{B_{\rm obs}}}\sqrt{\frac{1\pm v}{1\mp v}},\quad g_\perp=\sqrt{\frac{B}{B_{\rm obs}}}\frac1\gamma .
+\label{eq:g}
+\end{equation}
+
+\subsection{¿Dónde se pone el observador?}
+Por la quintaesencia, $B\to-\infty$ y no hay observadores estáticos más allá de $r_{++}$. El observador
+natural es el del \textbf{radio estático} $r_s$, donde la atracción del agujero negro equilibra la
+repulsión de la quintaesencia: $B'(r_s)=0$, es decir, $-\gamma r_s^3+2Mr_s-2Q^2=0$. Allí $B$ es máximo,
+y por lo tanto el corrimiento gravitacional hacia ese observador es el \emph{menor} posible. Es el
+análogo, en este espacio-tiempo, del observador en el infinito:
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+juego & $r_s/M$ & $B(r_s)$ & horizontes $r_+,\ r_{++}$\\
+\midrule
+defecto & 5.976 & 0.3844 & 1.810, 17.79\\
+Cap.~8 & 44.68 & 0.9106 & 1.958, 998.0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Con los parámetros por defecto, la quintaesencia es fuerte: incluso el observador estático más favorable
+ve todo corrido al rojo, con $\sqrt{B(r_s)}=0.62$.
+
+\subsection{Intensidad: el invariante $I_\nu/\nu^3$}
+R\&L (Cap.~4) demuestran que $I_\nu/\nu^3$ es invariante, y el argumento vale en espacio curvo a lo largo
+de cada rayo (teorema de Liouville). Entonces
+\begin{equation}
+I_{\nu,\rm obs}=g^3\,I_{\nu/g,\rm em},\qquad I_{\rm obs}=\int I_\nu\,\dd\nu=g^4\,I_{\rm em}.
+\label{eq:Inu}
+\end{equation}
+La Fig.~\ref{fig:g} muestra $g$ en la familia circular. Cerca de la esfera de fotones, el haz delantero
+llega con $g_+>1$ aunque haya corrimiento gravitacional: el efecto Doppler gana. El trasero, en cambio,
+se apaga ($g_-^4\to0$).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{../figuras/fig_ap2_corrimiento.pdf}
+\caption{Factor de corrimiento \eqref{eq:g} hacia el observador estático en $r_s$, para la emisión
+tangencial hacia adelante ($g_+$), hacia atrás ($g_-$) y transversal ($g_\perp$, corrimiento al rojo
+transversal puro). Punteado: solo el factor gravitacional.}
+\label{fig:g}
+\end{figure}
+
+%=====================================================================
+\section{Resumen}
+\begin{enumerate}
+\item $E_{\hat r}=Q_e/r^2$ y $B_{\hat r}=Q_m/r^2$ son exactos para el observador estático. Los
+invariantes son $2(Q_m^2-Q_e^2)/r^4$ y $4Q_eQ_m/r^4$. El dión no puede verse como puramente eléctrico ni
+como puramente magnético.
+\item La métrica depende solo de $Q^2$. El movimiento depende de $k=qQ_e$ y $\mu=qQ_m$, los dos
+invariantes de dualidad (producto escalar y producto cruz de las cargas).
+\item En una órbita circular, la partícula ve $\vE'=\gamma(Q_e\rhat+vQ_m\hat\theta)/r^2$, y
+$a^2=(q/m)^2|\vE'|^2$.
+\item $g=\sqrt{B/B_{\rm obs}}/[\gamma(1-v\cos\psi)]$, con el observador natural en el radio estático
+$r_s$.
+\end{enumerate}
+
+\section*{Verificación y respaldos}
+Chequeos AP2.3--AP2.20 en \texttt{python/verificacion.py}: invariantes calculados desde $F_{\mu\nu}$ en la
+métrica completa, con el tensor de Levi-Civita covariante; campos de la tétrada; $T^t{}_t$; invariancia
+ante boosts; $|\vE'|^2$ con la tétrada de la partícula; y los dos invariantes de dualidad. El cuaderno
+\texttt{wolfram/AP2\_InvariantesTransformaciones.nb} repite los cálculos.
+
+\section*{Referencias}
+\small G.~B.~Rybicki y A.~P.~Lightman, \emph{Radiative Processes in Astrophysics}, Cap.~4.
+J.~D.~Jackson, \emph{Classical Electrodynamics}, §6.11 (dualidad) y §11.10.
+C.~W.~Misner, K.~S.~Thorne y J.~A.~Wheeler, \emph{Gravitation}, §20.6 y §22.6.
+V.~V.~Kiselev, Class.~Quantum Grav.~\textbf{20}, 1187 (2003).
+\end{document}

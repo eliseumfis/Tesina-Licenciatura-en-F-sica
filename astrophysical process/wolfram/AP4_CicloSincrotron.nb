@@ -1,0 +1,42 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["AP4 \:2014 Ciclo-sincrotr\:00f3n sobre el cono de Poincar\:00e9", "Title"],
+
+Cell["Astrophysical Processes aplicado a la tesina \:00b7 Respaldo del Documento 4 (chequeos AP4.x)", "Subtitle"],
+
+Cell["0. Preparaci\:00f3n", "Section"],
+
+Cell["ClearAll[\"Global`*\"]\nchequeo[etiqueta_, expr_] := Module[{s = FullSimplify[expr]},\n  If[s === 0 || s === True || (ListQ[s] && Union[Flatten[{s}]] === {0}) || (ListQ[s] && Union[Flatten[{s}]] === {True}),\n   Row[{Style[\"\\[Checkmark] \", Darker@Green, Bold], etiqueta}],\n   Row[{Style[\"\\[WarningSign] \", Red, Bold], etiqueta, \"   residuo: \", s}]]]\nestilo = {BaseStyle -> {FontFamily -> \"EB Garamond\", FontSize -> 14}, ImageSize -> 600, Frame -> True, GridLines -> None};\ncRojo = RGBColor[0.75, 0.22, 0.17]; cAzul = RGBColor[0.12, 0.35, 0.65]; cVerde = RGBColor[0.18, 0.55, 0.34];", "Input"],
+
+Cell["1. Equilibrio sobre el cono y girofrecuencia (AP4.2, AP4.5)", "Section"],
+
+Cell["Jm = Sqrt[K^2 + mu^2]; cth = -mu/Jm; sth = K/Jm; phd = Jm/r^2;\nColumn[{chequeo[\"AP4.2  r^2 sin\\[Theta]c cos\\[Theta]c \\[Phi]'^2 + \\[Mu] sin\\[Theta]c \\[Phi]' = 0\", r^2 sth cth phd^2 + mu sth phd],\n  chequeo[\"AP4.5  \\[CapitalOmega]_loc/\\[Omega]_B = (\\[Phi]'/\\[Gamma])/(\\[Mu]/(\\[Gamma] r^2)) = 1/|cos\\[Theta]c|\", Simplify[(phd/g)/(mu/(g r^2)) - 1/Abs[cth], mu > 0 && K > 0]]}]", "Input"],
+
+Cell["2. F\:00f3rmula de Schott (AP4.10, AP4.11)", "Section"],
+
+Cell["Se usa J\:2032_\:03bd = (J_{\:03bd\:22121} \:2212 J_{\:03bd+1})/2 y la serie exacta \:222b\:2080\:02e3 J_\:03bd = 2 \:03a3_k J_{\:03bd+2k+1}(x), que converge r\:00e1pido porque x = 2n\:03b2 < 2n (mucho m\:00e1s r\:00e1pido que NIntegrate).", "Text"],
+
+Cell["dJ[nu_, x_] := (BesselJ[nu - 1, x] - BesselJ[nu + 1, x])/2;\nintJ[nu_, x_?NumericQ] := 2 Total[BesselJ[nu + 2 Range[0, 60] + 1, x]];\nPn[n_, b_] := n/b (2 b^2 dJ[2 n, 2 n b] - (1 - b^2) intJ[2 n, 2 n b]);\nPtot[b_] := 2/3 b^2/(1 - b^2)^2;\nTableForm[Table[{b, Total[Table[Pn[n, b], {n, 1, If[b < 0.6, 60, 150]}]], Ptot[b]}, {b, {0.2, 0.5, 0.8}}],\n TableHeadings -> {None, {\"\\[Beta]\", \"\\[Sum] P_n\", \"(2/3)\\[Gamma]^4\\[Beta]^2\"}}]", "Input"],
+
+Cell["chequeo[\"AP4.11  \\[Beta] -> 0: P_1 -> (2/3)\\[Beta]^2\", Abs[Pn[1, 0.01]/(2/3 0.01^2) - 1] < 10^-3]", "Input"],
+
+Cell["3. Envolvente sincrotr\:00f3n (AP4.13, AP4.14)", "Section"],
+
+Cell["Fs[x_?NumericQ] := x NIntegrate[BesselK[5/3, s], {s, x, Infinity}];\nGs[x_] := x BesselK[2/3, x];\n{NIntegrate[s^2/2 BesselK[5/3, s], {s, 0, Infinity}], 8 Pi/(9 Sqrt[3.])}  (* \\[Integral]F dx, intercambiando el orden *)", "Input"],
+
+Cell["b = 0.99; gg = 1/Sqrt[1 - b^2];\nTable[{n, Pn[n, b]/(Sqrt[3]/(2 Pi) gg Fs[n/(1.5 gg^3)])}, {n, {5, 20, 60}}] // TableForm", "Input"],
+
+Cell["Python: cocientes Schott/envolvente = 0.953, 0.981, 0.989 en n = 5, 20, 60.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["LogLinearPlot[{Fs[x], Gs[x], Gs[x]/Fs[x]}, {x, 0.001, 8}, Sequence @@ estilo, PlotRange -> {0, 1.05},\n PlotStyle -> {Black, cAzul, {cRojo, Dashed}}, PlotLegends -> {\"F(x)\", \"G(x)\", \"\\[CapitalPi] = G/F\"},\n FrameLabel -> {\"x = \\[Omega]/\\[Omega]c\", \"\"}, PlotLabel -> \"Funciones del sincrotr\\[OAcute]n\"]", "Input"],
+
+Cell["4. N\:00fameros f\:00edsicos (M = 10 M_sun)", "Section"],
+
+Cell["tM = 6.674*^-11 10 1.98847*^30/2.99792458*^8^3;\nnuB[r_, mu_] := mu/(2 Pi r^2)/tM;\n{tM, nuB[6, 0.12]}", "Input"],
+
+Cell["Python: GM/c\:00b3 = 49.26 \:03bcs; \:03bd_B(r = 6, \:03bc = 0.12) = 10.77 Hz; fundamental de la ISCO en r_s: 220 Hz.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]]
+},
+WindowSize->{1100, 900},
+StyleDefinitions->"Default.nb"
+]

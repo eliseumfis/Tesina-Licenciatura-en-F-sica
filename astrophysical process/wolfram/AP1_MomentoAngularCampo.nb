@@ -1,0 +1,66 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["AP1 \:2014 Momento angular del campo y vector de Poincar\:00e9", "Title"],
+
+Cell["Astrophysical Processes aplicado a la tesina \:00b7 Respaldo del Documento 1 (chequeos AP1.x)", "Subtitle"],
+
+Cell[TextData[{"Objetivo: mostrar que el t\:00e9rmino ", StyleBox["\:2212qQ_m r\:0302", FontWeight->"Bold"], " del vector de Poincar\:00e9 J\:20d7 = L\:20d7 \:2212 qQ_m r\:0302 es el ", StyleBox["momento angular del campo electromagn\:00e9tico", FontWeight->"Bold"], " cruzado carga\:2013monopolo (Thomson 1904), y calcular qu\:00e9 fracci\:00f3n de \:00e9l queda fuera de los horizontes en el agujero negro di\:00f3nico con quintaesencia."}], "Text"],
+
+Cell["0. Preparaci\:00f3n", "Section"],
+
+Cell[TextData[{StyleBox["chequeo", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " responde \:2714 si la expresi\:00f3n simplifica a cero (o a True). Se definen la m\:00e9trica y los dos juegos de par\:00e1metros: por defecto y Cap. 8."}], "Text"],
+
+Cell["ClearAll[\"Global`*\"]\nchequeo[etiqueta_, expr_] := Module[{s = FullSimplify[expr]},\n  If[s === 0 || s === True || (ListQ[s] && Union[Flatten[{s}]] === {0}) || (ListQ[s] && Union[Flatten[{s}]] === {True}),\n   Row[{Style[\"\\[Checkmark] \", Darker@Green, Bold], etiqueta}],\n   Row[{Style[\"\\[WarningSign] \", Red, Bold], etiqueta, \"   residuo: \", s}]]]\nestilo = {BaseStyle -> {FontFamily -> \"EB Garamond\", FontSize -> 14}, ImageSize -> 600, Frame -> True, GridLines -> None};\ncRojo = RGBColor[0.75, 0.22, 0.17]; cAzul = RGBColor[0.12, 0.35, 0.65]; cVerde = RGBColor[0.18, 0.55, 0.34];", "Input"],
+
+Cell["Bf[r_] := 1 - 2 M/r + Q^2/r^2 - \\[Gamma] r;\ncoords = {t, r, \\[Theta], \\[Phi]};\ngdn = DiagonalMatrix[{-Bf[r], 1/Bf[r], r^2, r^2 Sin[\\[Theta]]^2}];\ngup = Inverse[gdn];\nsqrtg = r^2 Sin[\\[Theta]];\nparDef = {M -> 1, Q -> 4/5, Qe -> 12/25, Qm -> 16/25, \\[Gamma] -> 1/20, q -> 1/2, m -> 1};\nparCap8 = {M -> 1, Q -> 3/10, Qe -> 18/100, Qm -> 24/100, \\[Gamma] -> 1/1000, q -> 1/2, m -> 1};", "Input"],
+
+Cell["1. La identidad vectorial (AP1.3)", "Section"],
+
+Cell[TextData[{"Monopolo g en el origen, campo el\:00e9ctrico ", StyleBox["arbitrario", FontWeight->"Bold"], " E\:20d7(x\:20d7). Se compara r\:20d7 \:00d7 (E\:20d7 \:00d7 B\:20d7) con g (E\:20d7\:00b7\:2207) r\:0302 componente a componente."}], "Text"],
+
+Cell["X3 = {x, y, z}; rr = Sqrt[x^2 + y^2 + z^2]; rh = X3/rr;\nEv = {E1[x, y, z], E2[x, y, z], E3[x, y, z]}; Bv = g X3/rr^3;\nlhs = Cross[X3, Cross[Ev, Bv]];\nrhs = Table[g Sum[Ev[[j]] D[rh[[i]], X3[[j]]], {j, 3}], {i, 3}];\nchequeo[\"AP1.3  r \\[Times] (E \\[Times] B) = g (E\\[CenterDot]\\[Del]) r\\[CircumflexAccent]\", Simplify[lhs - rhs]]", "Input"],
+
+Cell["r\:20d7 \:00d7 (E\:20d7 \:00d7 B\:20d7) = g (E\:20d7\:00b7\:2207) r\:0302        (3.3)", "DisplayFormula"],
+
+Cell["Integrando por partes con la ley de Gauss \:2207\:00b7E\:20d7 = 4\:03c0q \:03b4\:00b3(r\:20d7 \:2212 r\:20d7_q), el t\:00e9rmino de volumen da \:2212qg r\:0302_q.", "Text"],
+
+Cell["2. Momento angular dentro de una esfera de radio R", "Section"],
+
+Cell["Carga en z = a. F\:00f3rmula cerrada (ec. 3.9) contra una integraci\:00f3n num\:00e9rica directa de (1/4\:03c0) \:222b (r\:20d7 \:00d7 (E\:20d7 \:00d7 B\:20d7))_z en la bola, en coordenadas esf\:00e9ricas (ya integrado en \:03c6).", "Text"],
+
+Cell["LzCerrada[R_, a_] := If[R > a, -(1 - 2 a/(3 R)), -R^2/(3 a^2)];\ndens[r_, th_, a_] := Module[{dx = r Sin[th], dz = r Cos[th] - a, d3, Ex, Ez},\n   d3 = (dx^2 + dz^2)^(3/2); Ex = dx/d3; Ez = dz/d3;\n   1/2 (Ez - Cos[th] (Sin[th] Ex + Cos[th] Ez)) r Sin[th]];\nLzNum[R_, a_] := If[R > a,\n   NIntegrate[dens[r, th, a], {r, 0, a, R}, {th, 0, Pi}, Method -> \"LocalAdaptive\", PrecisionGoal -> 7],\n   NIntegrate[dens[r, th, a], {r, 0, R}, {th, 0, Pi}, PrecisionGoal -> 7]];\ntabla = Table[{R, LzCerrada[R, 1.], LzNum[R, 1.]}, {R, {0.5, 0.9, 1.6, 4.}}];\nTableForm[tabla, TableHeadings -> {None, {\"R/a\", \"cerrada\", \"num\\[EAcute]rica\"}}]", "Input"],
+
+Cell["chequeo[\"AP1.6  cerrada = cuadratura (4 radios)\", Max[Abs[tabla[[All, 2]] - tabla[[All, 3]]]] < 10^-5]", "Input"],
+
+Cell["Plot[-LzCerrada[R, 1], {R, 0, 8}, Sequence @@ estilo, PlotStyle -> {Black, AbsoluteThickness[2]},\n Epilog -> {cRojo, PointSize[0.015], Point[{#[[1]], -#[[3]]} & /@ tabla], Gray, Dashed, Line[{{0, 1}, {8, 1}}]},\n FrameLabel -> {\"R/a\", \"-L_z(R)/qg\"}, PlotLabel -> \"Momento angular del campo dentro de la esfera\"]", "Input"],
+
+Cell["3. Espacio curvo: T^t_\:03c6 y la ecuaci\:00f3n de Maxwell (AP1.10\:2013AP1.13)", "Section"],
+
+Cell["A = {-Phi[r, \\[Theta]], 0, 0, -Qm Cos[\\[Theta]]};\nFdn = Table[D[A[[b]], coords[[a]]] - D[A[[a]], coords[[b]]], {a, 4}, {b, 4}];\nFup = gup . Fdn . gup;\nTtphi = Sum[Fup[[1, al]] Fdn[[4, al]], {al, 4}]/(4 Pi);\nchequeo[\"AP1.10  sqrt(-g) T^t_\\[Phi] = (Qm/4\\[Pi]) sin^2\\[Theta] \\[PartialD]_\\[Theta]\\[CapitalPhi]/B\", sqrtg Ttphi - Qm/(4 Pi) Sin[\\[Theta]]^2 D[Phi[r, \\[Theta]], \\[Theta]]/Bf[r]]", "Input"],
+
+Cell["gauss = Sum[D[sqrtg Fup[[i, 1]], coords[[i]]], {i, 2, 4}];\nchequeo[\"AP1.11  Gauss curvo\", gauss - (Sin[\\[Theta]] D[r^2 D[Phi[r, \\[Theta]], r], r] + D[Sin[\\[Theta]] D[Phi[r, \\[Theta]], \\[Theta]], \\[Theta]]/Bf[r])]", "Input"],
+
+Cell["chequeo[\"AP1.13  \\[Integral] sin^2\\[Theta] dP_l/d\\[Theta] = -(4/3) \\[Delta]_l1\",\n Table[Integrate[Sin[\\[Theta]]^2 D[LegendreP[l, Cos[\\[Theta]]], \\[Theta]], {\\[Theta], 0, Pi}], {l, 0, 5}] - {0, -4/3, 0, 0, 0, 0}]", "Input"],
+
+Cell["J_z^campo = \:2212(2Q_m/3) \:222b \:03a6\:2081(r)/B(r) dr = \:2212qQ_m (1 \:2212 \:03ba\:208a \:2212 \:03ba\:208a\:208a)        (4.8, 4.9)", "DisplayFormula"],
+
+Cell["4. Schwarzschild exacto (AP1.16\:2013AP1.18)", "Section"],
+
+Cell["BS = 1 - 2 M/r; ode[f_] := D[r^2 D[f, r], r] - 2 f/BS;\nPhiIn = r - 2 M; PhiOut = (r - 2 M) Log[1 - 2 M/r] + 2 M - 2 M^2/r;\nColumn[{chequeo[\"AP1.16  \\[CapitalPhi]_in = r - 2M\", ode[PhiIn]],\n  chequeo[\"AP1.17  \\[CapitalPhi]_out\", ode[PhiOut]],\n  chequeo[\"AP1.18  r^2 W = -4M^3\", r^2 (PhiIn D[PhiOut, r] - D[PhiIn, r] PhiOut) + 4 M^3],\n  Series[PhiOut /. M -> 1, {r, Infinity, 3}]}]", "Input"],
+
+Cell["kappaS[r0_] := (r0 - 2) Log[1 - 2/r0] + 2 - 2/r0;\nLogLinearPlot[kappaS[r0], {r0, 2.001, 100}, Sequence @@ estilo, PlotStyle -> {cRojo, AbsoluteThickness[2]},\n FrameLabel -> {\"r0/M\", \"\\[Kappa]_+\"}, PlotLabel -> \"Fracci\\[OAcute]n absorbida por el horizonte (Schwarzschild exacto)\"]", "Input"],
+
+Cell["5. Juego por defecto: modo dipolar num\:00e9rico y fracciones", "Section"],
+
+Cell["Se resuelve (r\:00b2\:03a6\:2081\:2032)\:2032 \:2212 2\:03a6\:2081/B = \:22123q \:03b4(r \:2212 r\:2080) con \:03a6\:2081(r\:208a) = \:03a6\:2081(r\:208a\:208a) = 0. Cada soluci\:00f3n homog\:00e9nea se arranca en su horizonte con \:03a6\:2081\:2032 = 1 (y el t\:00e9rmino siguiente de la serie) y se empalma en r\:2080.", "Text"],
+
+Cell["hor = Sort[r /. NSolve[(r^2 Bf[r] /. parDef) == 0 && r > 0, r, WorkingPrecision -> 30]]\n{rp, rpp} = hor[[{2, 3}]];", "Input"],
+
+Cell["solH[rh_, sg_, r0_] := Module[{eps = 10^-8 rh, Bp = (D[Bf[r], r] /. parDef) /. r -> rh},\n   NDSolveValue[{f'[r] == y[r]/r^2, y'[r] == 2 f[r]/(Bf[r] /. parDef), f[rh + sg eps] == sg eps,\n     y[rh + sg eps] == rh^2 + 2/Bp sg eps}, {f, y}, {r, rh + sg eps, r0}, WorkingPrecision -> 25, PrecisionGoal -> 14]];\nkappas[r0_] := Module[{a, b, c1, c2, qq = 1/2},\n   a = solH[rp, 1, r0]; b = solH[rpp, -1, r0];\n   {c1, c2} = LinearSolve[{{a[[1]][r0], -b[[1]][r0]}, {-a[[2]][r0], b[[2]][r0]}}, {0, -3 qq}];\n   {c1 rp^2/(3 qq), -c2 rpp^2/(3 qq)}];\nTableForm[Table[Prepend[N[#, 6], r0] &@{Sequence @@ kappas[r0], 1 - Total[kappas[r0]]}, {r0, {3, 6, 10}}],\n TableHeadings -> {None, {\"r0\", \"\\[Kappa]+\", \"\\[Kappa]++\", \"fracci\\[OAcute]n en el campo\"}}]", "Input"],
+
+Cell["Python (verificacion.py) da para r\:2080 = 3, 6, 10: fracci\:00f3n en el campo 0.8683, 0.9108, 0.8018 (\:03ba\:208a = 0.1163, 0.0152, 0.0030; \:03ba\:208a\:208a = 0.0154, 0.0740, 0.1951).", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]]
+},
+WindowSize->{1100, 900},
+StyleDefinitions->"Default.nb"
+]

@@ -1,0 +1,44 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["AP3 \:2014 Larmor covariante en el agujero negro di\:00f3nico", "Title"],
+
+Cell["Astrophysical Processes aplicado a la tesina \:00b7 Respaldo del Documento 3 (chequeos AP3.x)", "Subtitle"],
+
+Cell["0. Preparaci\:00f3n", "Section"],
+
+Cell["ClearAll[\"Global`*\"]\nchequeo[etiqueta_, expr_] := Module[{s = FullSimplify[expr]},\n  If[s === 0 || s === True || (ListQ[s] && Union[Flatten[{s}]] === {0}) || (ListQ[s] && Union[Flatten[{s}]] === {True}),\n   Row[{Style[\"\\[Checkmark] \", Darker@Green, Bold], etiqueta}],\n   Row[{Style[\"\\[WarningSign] \", Red, Bold], etiqueta, \"   residuo: \", s}]]]\nestilo = {BaseStyle -> {FontFamily -> \"EB Garamond\", FontSize -> 14}, ImageSize -> 600, Frame -> True, GridLines -> None};\ncRojo = RGBColor[0.75, 0.22, 0.17]; cAzul = RGBColor[0.12, 0.35, 0.65]; cVerde = RGBColor[0.18, 0.55, 0.34];", "Input"],
+
+Cell["Bf[r_] := 1 - 2 M/r + Q^2/r^2 - \\[Gamma] r;\ncoords = {t, r, \\[Theta], \\[Phi]};\ngdn = DiagonalMatrix[{-Bf[r], 1/Bf[r], r^2, r^2 Sin[\\[Theta]]^2}];\ngup = Inverse[gdn];\nsqrtg = r^2 Sin[\\[Theta]];\nparDef = {M -> 1, Q -> 4/5, Qe -> 12/25, Qm -> 16/25, \\[Gamma] -> 1/20, q -> 1/2, m -> 1};\nparCap8 = {M -> 1, Q -> 3/10, Qe -> 18/100, Qm -> 24/100, \\[Gamma] -> 1/1000, q -> 1/2, m -> 1};", "Input"],
+
+Cell["1. a^\:03bc = (q/m) F^\:03bc_\:03bd u^\:03bd y su norma (AP3.6)", "Section"],
+
+Cell["Ad = {-Qe/r, 0, 0, -Qm Cos[\\[Theta]]};\nFd = Table[D[Ad[[b]], coords[[a]]] - D[Ad[[a]], coords[[b]]], {a, 4}, {b, 4}];\nu = {td, rd, thd, phd};\nau = (q/m) gup . Fd . u;\na2 = Simplify[au . gdn . au];\nchequeo[\"AP3.6\", a2 - (q/m)^2 (Qe^2/r^4 (Bf[r] td^2 - rd^2/Bf[r]) + Qm^2/r^2 (thd^2 + Sin[\\[Theta]]^2 phd^2))]", "Input"],
+
+Cell["2. Uso de las constantes de movimiento (AP3.8\:2013AP3.9)", "Section"],
+
+Cell["reglas = {td -> X/Bf[r], rd^2 -> X^2 - Bf[r] (1 + K^2/r^2)};\nele = Simplify[(Bf[r] td^2 - rd^2/Bf[r]) /. reglas];\nchequeo[\"AP3.8  B tdot^2 - rdot^2/B = 1 + K^2/r^2\", ele - (1 + K^2/r^2)]", "Input"],
+
+Cell["a_\:03bc a^\:03bc = (q/m)\:00b2 [ Q_e\:00b2/r\:2074 + Q\:00b2 K\:00b2/r\:2076 ]   (cualquier \:00f3rbita)        (2.4)", "DisplayFormula"],
+
+Cell["3. Verificaci\:00f3n con una \:00f3rbita 3D integrada (Lorentz completo)", "Section"],
+
+Cell["p8 = parCap8 /. Rule[a_, b_] :> Rule[a, N[b]];\nB8[r_] = Bf[r] /. p8; k8 = q Qe /. p8; mu8 = q Qm /. p8;\nr0 = 12.; K0 = 4.3; th0 = Pi/2 - 0.3; rd0 = 0.02; thd0 = 0.3 K0/r0^2;\nphd0 = Sqrt[K0^2/r0^4 - thd0^2]/Sin[th0]; X0 = Sqrt[rd0^2 + B8[r0] (1 + K0^2/r0^2)];\neqs = {t''[s] == -B8'[r[s]]/B8[r[s]] t'[s] r'[s] + k8/(B8[r[s]] r[s]^2) r'[s],\n   r''[s] == -B8[r[s]] B8'[r[s]]/2 t'[s]^2 + B8'[r[s]]/(2 B8[r[s]]) r'[s]^2 + B8[r[s]] r[s] (\\[Theta]'[s]^2 + Sin[\\[Theta][s]]^2 \\[Phi]'[s]^2) + B8[r[s]] k8/r[s]^2 t'[s],\n   \\[Theta]''[s] == -2/r[s] r'[s] \\[Theta]'[s] + Sin[\\[Theta][s]] Cos[\\[Theta][s]] \\[Phi]'[s]^2 + mu8 Sin[\\[Theta][s]] \\[Phi]'[s]/r[s]^2,\n   \\[Phi]''[s] == -2/r[s] r'[s] \\[Phi]'[s] - 2 Cot[\\[Theta][s]] \\[Theta]'[s] \\[Phi]'[s] - mu8/(Sin[\\[Theta][s]] r[s]^2) \\[Theta]'[s],\n   t[0] == 0, r[0] == r0, \\[Theta][0] == th0, \\[Phi][0] == 0, t'[0] == X0/B8[r0], r'[0] == rd0, \\[Theta]'[0] == thd0, \\[Phi]'[0] == phd0};\nsol = First@NDSolve[eqs, {t, r, \\[Theta], \\[Phi]}, {s, 0, 400}, PrecisionGoal -> 11, AccuracyGoal -> 12, MaxSteps -> Infinity];", "Input"],
+
+Cell["a2num[s_] := ((q/m)^2 /. p8) ((Qe^2 /. p8)/r[s]^4 (B8[r[s]] t'[s]^2 - r'[s]^2/B8[r[s]]) + (Qm^2 /. p8)/r[s]^2 (\\[Theta]'[s]^2 + Sin[\\[Theta][s]]^2 \\[Phi]'[s]^2)) /. sol;\na2cer[s_] := ((q/m)^2 /. p8) ((Qe^2 /. p8)/r[s]^4 + (Q^2 /. p8) K0^2/r[s]^6) /. sol;\nerr = Max[Table[Abs[a2num[s]/a2cer[s] - 1], {s, 0, 400, 8}]];\nchequeo[\"AP3.9  f\\[OAcute]rmula cerrada vs \\[OAcute]rbita 3D (error < 10^-7)\", err < 10^-7]", "Input"],
+
+Cell["Plot[{2/3 a2cer[s] 10^5}, {s, 0, 400}, Sequence @@ estilo, PlotStyle -> cRojo,\n FrameLabel -> {\"\\[Tau]/M\", \"P\\[CircumflexAccent] \\[Times] 10^5\"}, PlotLabel -> \"Potencia de Larmor a lo largo de una \\[OAcute]rbita con nutaci\\[OAcute]n\"]", "Input"],
+
+Cell["4. \:00d3rbitas circulares (cuadr\:00e1tica en w)", "Section"],
+
+Cell["circ[rr_, pp_] := Module[{b = Bf[r] /. pp /. r -> rr, db = D[Bf[r], r] /. pp /. r -> rr, k = q Qe /. pp, w, K, Em},\n   w = Max[w /. NSolve[(db - 2 b/rr) w^2 - 2 k Sqrt[b]/rr^2 w + 2 b/rr == 0, w, Reals]];\n   K = rr Sqrt[w^2 - 1]; Em = k/rr + Sqrt[b] w;\n   {Em, K, w, K/(rr w), ((q^2 /. pp) ((Qe^2 /. pp)/rr^4 + (Q^2 /. pp) K^2/rr^6))}];\nTableForm[Table[N[circ[rr, parCap8], 6], {rr, {6, 10, 20}}], TableHeadings -> {{6, 10, 20}, {\"E\", \"K\", \"w = \\[Gamma]\", \"v\", \"a^2 M^2\"}}]", "Input"],
+
+Cell["Python: r = 6 \:2192 E = 0.941134, K = 3.24985, a\:00b2M\:00b2 = 1.13433\:00b710\:207b\:2075;  r = 10 \:2192 0.951381, 3.50534, 1.08647\:00b710\:207b\:2076.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["LogLogPlot[{circ[rr, parCap8][[5]]}, {rr, 3.0, 40}, Sequence @@ estilo, PlotStyle -> {Black, AbsoluteThickness[2]},\n FrameLabel -> {\"r/M\", \"a^2 M^2\"}, PlotLabel -> \"Aceleraci\\[OAcute]n propia en las \\[OAcute]rbitas circulares (juego Cap. 8)\"]", "Input"],
+
+Cell["dE_rad/dt = B(r) P,    P_rec(r_s) = P B(r)/B(r_s)", "DisplayFormula"]
+},
+WindowSize->{1100, 900},
+StyleDefinitions->"Default.nb"
+]

@@ -1,0 +1,42 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["AP2 \:2014 Invariantes, dualidad y transformaciones", "Title"],
+
+Cell["Astrophysical Processes aplicado a la tesina \:00b7 Respaldo del Documento 2 (chequeos AP2.x)", "Subtitle"],
+
+Cell["0. Preparaci\:00f3n", "Section"],
+
+Cell["ClearAll[\"Global`*\"]\nchequeo[etiqueta_, expr_] := Module[{s = FullSimplify[expr]},\n  If[s === 0 || s === True || (ListQ[s] && Union[Flatten[{s}]] === {0}) || (ListQ[s] && Union[Flatten[{s}]] === {True}),\n   Row[{Style[\"\\[Checkmark] \", Darker@Green, Bold], etiqueta}],\n   Row[{Style[\"\\[WarningSign] \", Red, Bold], etiqueta, \"   residuo: \", s}]]]\nestilo = {BaseStyle -> {FontFamily -> \"EB Garamond\", FontSize -> 14}, ImageSize -> 600, Frame -> True, GridLines -> None};\ncRojo = RGBColor[0.75, 0.22, 0.17]; cAzul = RGBColor[0.12, 0.35, 0.65]; cVerde = RGBColor[0.18, 0.55, 0.34];", "Input"],
+
+Cell["Bf[r_] := 1 - 2 M/r + Q^2/r^2 - \\[Gamma] r;\ncoords = {t, r, \\[Theta], \\[Phi]};\ngdn = DiagonalMatrix[{-Bf[r], 1/Bf[r], r^2, r^2 Sin[\\[Theta]]^2}];\ngup = Inverse[gdn];\nsqrtg = r^2 Sin[\\[Theta]];\nparDef = {M -> 1, Q -> 4/5, Qe -> 12/25, Qm -> 16/25, \\[Gamma] -> 1/20, q -> 1/2, m -> 1};\nparCap8 = {M -> 1, Q -> 3/10, Qe -> 18/100, Qm -> 24/100, \\[Gamma] -> 1/1000, q -> 1/2, m -> 1};", "Input"],
+
+Cell["1. Tensor de Faraday del di\:00f3n e invariantes (AP2.3, AP2.4)", "Section"],
+
+Cell["Ad = {-Qe/r, 0, 0, -Qm Cos[\\[Theta]]};\nFd = Table[D[Ad[[b]], coords[[a]]] - D[Ad[[a]], coords[[b]]], {a, 4}, {b, 4}];\nFdu = gup . Fd . gup;\nI1 = Simplify[Total[Fd Fdu, 2]];\ndual = Table[1/2 Sum[-LeviCivitaTensor[4][[a, b, c, d]]/sqrtg Fd[[c, d]], {c, 4}, {d, 4}], {a, 4}, {b, 4}];\nI2 = Simplify[Total[Fd dual, 2]];\nColumn[{chequeo[\"AP2.3  F_\\[Mu]\\[Nu]F^\\[Mu]\\[Nu] = 2(Qm^2-Qe^2)/r^4\", I1 - 2 (Qm^2 - Qe^2)/r^4],\n  chequeo[\"AP2.4  F_\\[Mu]\\[Nu] *F^\\[Mu]\\[Nu] = 4 Qe Qm/r^4\", I2 - 4 Qe Qm/r^4],\n  chequeo[\"AP2.6  E_r = F_rt = Qe/r^2\", Fd[[2, 1]] - Qe/r^2],\n  chequeo[\"AP2.7  B_r = F_\\[Theta]\\[Phi]/(r^2 sin\\[Theta]) = Qm/r^2\", Fd[[3, 4]]/(r^2 Sin[\\[Theta]]) - Qm/r^2]}]", "Input"],
+
+Cell["T00 = (Sum[Fdu[[1, a]] Fd[[1, a]], {a, 4}] - I1/4)/(4 Pi);\nchequeo[\"AP2.9  T^t_t = -Q^2/(8\\[Pi] r^4): solo depende de Qe^2+Qm^2\", T00 + (Qe^2 + Qm^2)/(8 Pi r^4)]", "Input"],
+
+Cell["Plot[{-Cos[2 b], Sin[2 b]}, {b, 0, Pi/2}, Sequence @@ estilo, PlotStyle -> {cAzul, cRojo},\n FrameLabel -> {\"\\[Beta]_d\", \"invariante normalizado\"}, PlotLegends -> {\"(Qm^2-Qe^2)/Q^2\", \"2QeQm/Q^2\"},\n Epilog -> {Gray, Dashed, Line[{{ArcTan[12/25, 16/25], -1}, {ArcTan[12/25, 16/25], 1}}]}]", "Input"],
+
+Cell["2. Dualidad: los invariantes k y \:03bc (AP2.16, AP2.17)", "Section"],
+
+Cell["rot = {{Cos[\\[Alpha]], -Sin[\\[Alpha]]}, {Sin[\\[Alpha]], Cos[\\[Alpha]]}};\n{qe2, qm2} = rot . {q, 0}; {Qe2, Qm2} = rot . {Qe, Qm};\nColumn[{chequeo[\"k = qe Qe + qm Qm invariante\", qe2 Qe2 + qm2 Qm2 - q Qe],\n  chequeo[\"\\[Mu] = qe Qm - qm Qe invariante\", qe2 Qm2 - qm2 Qe2 - q Qm]}]", "Input"],
+
+Cell["3. Campos en el sistema de la part\:00edcula (AP2.12\:2013AP2.14)", "Section"],
+
+Cell["gm = 1/Sqrt[1 - v^2];\nU = {gm/Sqrt[Bf[r]], 0, 0, gm v/(r Sin[\\[Theta]])};\nEp = Fd . U;\nchequeo[\"AP2.14  |E'|^2 = \\[Gamma]^2 (Qe^2 + v^2 Qm^2)/r^4\", Simplify[Ep . gup . Ep - gm^2 (Qe^2 + v^2 Qm^2)/r^4, 0 < v < 1 && r > 0]]", "Input"],
+
+Cell["{EE, BB} = {Qe/r^2, Qm/r^2};\nEprime = {gm EE, gm v BB}; Bprime = {gm BB, -gm v EE};\nColumn[{chequeo[\"AP2.12  E'^2 - B'^2 = E^2 - B^2\", Eprime . Eprime - Bprime . Bprime - (EE^2 - BB^2)],\n  chequeo[\"AP2.13  E'\\[CenterDot]B' = E\\[CenterDot]B\", Eprime . Bprime - EE BB]}]", "Input"],
+
+Cell["4. Corrimiento y radio est\:00e1tico", "Section"],
+
+Cell["rs = r /. FindRoot[(D[Bf[r], r] /. parDef) == 0, {r, 6}, WorkingPrecision -> 20]\n{rs, Bf[rs] /. parDef}", "Input"],
+
+Cell["Python: r_s = 5.976322, B(r_s) = 0.384449 (por defecto); r_s = 44.676, B = 0.91060 (Cap. 8).", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["g = \:221a(B(r)/B(r_obs)) / [\:03b3 (1 \:2212 v cos \:03c8)];   I_\:03bd/\:03bd\:00b3 invariante  \:21d2  I_obs = g\:2074 I_em", "DisplayFormula"]
+},
+WindowSize->{1100, 900},
+StyleDefinitions->"Default.nb"
+]
