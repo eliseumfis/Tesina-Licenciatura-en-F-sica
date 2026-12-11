@@ -3,15 +3,22 @@ Precesión del periastro de una órbita ligada sobre el cono invariante (caso di
 Marco alineado con J: theta = theta_c,  dphi/dlambda = Jcal,  (dr/dlambda)^2 = P5(r)  (Ec. 7.6-7.7).
 Generalización epicíclica (verificada numéricamente, converge como O(dE)):
    Delta phi = 2 pi ( Jcal / sqrt(-P5''(r0)/2) - 1 )    [con Qm=0, Jcal=J=K recupera la Ec. 8.7]
+
+Uso:  python fig_precesion_cono.py            -> precesion_cono.{pdf,png}  (con Delta phi num/epic, para el Cap. 8)
+      python fig_precesion_cono.py --cap4     -> fig4_2_cono_precesion.{pdf,png} en Póster/figs_nuevo,
+                                                 sin la línea de Delta phi (P5 aún no aparece en el Cap. 4)
 """
+import os, sys
 import numpy as np, matplotlib as mpl, matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 from mpl_toolkits.mplot3d.art3d import Line3DCollection
 from matplotlib.collections import LineCollection
 from scipy.integrate import solve_ivp
 from scipy.optimize import minimize_scalar
-for f in ["/home/claude/.fonts/EBGaramond-Variable.ttf","/home/claude/.fonts/EBGaramond-Italic-Variable.ttf"]:
-    fm.fontManager.addfont(f)
+CAP4 = "--cap4" in sys.argv
+AQUI = os.path.dirname(os.path.abspath(__file__))
+for f in ("EBGaramond-Regular.ttf", "EBGaramond-Italic.ttf"):
+    fm.fontManager.addfont(os.path.join(AQUI, "fonts", f))
 mpl.rcParams.update({"font.family":"EB Garamond","font.size":14,"axes.labelsize":16,"axes.titlesize":15})
 AZ,RO="#1f4e9c","#d62728"
 M,Q,Qe,Qm,m=1,0.8,0.48,0.64,1
@@ -72,10 +79,16 @@ for i in range(N+1):
 a0,a1=ph_p[0]%(2*np.pi),ph_p[1]%(2*np.pi); aa=np.linspace(a0,a1 if a1>a0 else a1+2*np.pi,80)
 b.plot(0.35*rp*np.cos(aa),0.35*rp*np.sin(aa),c=RO,lw=1.8)
 am=0.5*(aa[0]+aa[-1]); b.text(0.47*rp*np.cos(am),0.47*rp*np.sin(am),r"$\Delta\varphi$",color=RO,fontsize=17,ha="center",va="center")
-b.text(0,-ra*1.16,r"$\Delta\varphi_{\rm num}=%.3f$ rad,   $\Delta\varphi_{\rm epic}=%.3f$ rad"%(dphi_num,dphi_epi),ha="center",fontsize=14)
+if not CAP4:
+    b.text(0,-ra*1.16,r"$\Delta\varphi_{\rm num}=%.3f$ rad,   $\Delta\varphi_{\rm epic}=%.3f$ rad"%(dphi_num,dphi_epi),ha="center",fontsize=14)
 b.set_aspect("equal"); lb=ra*1.15; b.set_xlim(-lb,lb); b.set_ylim(-lb*1.12,lb); b.axis("off")
 fig.text(0.70,0.03,r"(b) vista a lo largo de $\vec{\mathcal{J}}$: periastros sucesivos",ha="center",fontsize=15)
 sm=mpl.cm.ScalarMappable(cmap=mpl.colors.ListedColormap(cmap(np.linspace(0.05,0.9,256))),norm=mpl.colors.Normalize(0,lam[-1]))
 cb=fig.colorbar(sm,ax=b,fraction=0.035,pad=0.01,shrink=0.8); cb.set_label(r"$\lambda$ (tiempo de Mino)")
 fig.subplots_adjust(left=0,right=0.93,top=0.98,bottom=0.08,wspace=0.0)
-fig.savefig("precesion_cono.pdf"); fig.savefig("precesion_cono.png",dpi=120)
+if CAP4:
+    out = os.path.join(AQUI, "..", "Póster", "figs_nuevo", "fig4_2_cono_precesion")
+else:
+    out = "precesion_cono"
+fig.savefig(out + ".pdf"); fig.savefig(out + ".png", dpi=120)
+print("guardado:", os.path.normpath(out) + ".{pdf,png}")
