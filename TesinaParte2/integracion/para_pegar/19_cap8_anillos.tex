@@ -1,0 +1,136 @@
+% N19 | §8.7 nueva | Rayos directos, de lente y de anillo
+% Ver la marca N19 en Tesina_integrada_guia.pdf
+
+\section{Rayos directos, de lente y de anillo}\label{sec:anillos}
+
+La deflexión de la sección~\ref{sec:deflexion_ultrarelativista} y el umbral de captura de la sección~\ref{sec:orbita_critica} determinan cómo se ve el entorno del agujero negro. \citet{Gralla2019} clasificaron los rayos de luz que llegan a un observador según cuántas veces cruzan el plano de un disco visto de frente, y \citet{Kumaran22} usaron esa clasificación para el agujero negro de Reissner-Nordström con corrección magnética. Aquí se aplica al agujero negro diónico con quintaesencia, con una diferencia que la quintaesencia impone: no hay infinito estático, así que el observador está en reposo en un radio finito $r_O<r_{++}$ y los rayos se lanzan desde ahí.
+
+\subsection{Ángulo total barrido desde el observador}
+Para un fotón ($\sigma=0$) la ecuación de órbita~\eqref{eq:up4} es
+\begin{equation}
+    \left(\frac{du}{d\varphi}\right)^2=f(u)\equiv\frac{1}{b^2}-w(u),\qquad w(u)=u^2B(1/u)=u^2-2Mu^3+Q^2u^4-\gamma u ,
+    \label{eq:f_fotones}
+\end{equation}
+y derivando respecto de $\varphi$ se obtiene la forma de segundo orden que se integra numéricamente:
+\begin{equation}
+    \frac{d^2u}{d\varphi^2}=\frac{f'(u)}{2}=-u+3Mu^2-2Q^2u^3+\frac{\gamma}{2}.
+    \label{eq:binet_fotones}
+\end{equation}
+Un observador estático en $r_O$ mide para el fotón la energía $E/\sqrt{B(r_O)}$ y el momento tangencial $L/r_O$, así que el ángulo $\alpha$ entre el rayo y la dirección radial cumple
+\begin{equation}
+    \sin\alpha=\frac{b\sqrt{B(r_O)}}{r_O},
+    \label{eq:angulo_observador}
+\end{equation}
+y solo llegan al observador los rayos con $b\le r_O/\sqrt{B(r_O)}$, que es la función $\mathfrak b(r_O)$ de la ecuación~\eqref{eq:bfrak} con $\sigma=0$. Siguiendo el rayo hacia atrás desde $r_O$ (de $u_O=1/r_O$ hacia $u$ creciente), hay dos casos:
+\begin{itemize}
+    \item $b>b_c$: $f$ tiene un cero $u_D=1/r_D$ entre $u_O$ y $u_+=1/r_+$, el rayo rebota en $r_D$ y vuelve a $r_O$;
+    \item $b<b_c$: no hay punto de retorno y el rayo termina en el horizonte.
+\end{itemize}
+El ángulo total barrido es
+\begin{equation}
+    \boxed{\varphi_{\rm tot}(b)=\begin{cases}
+    \displaystyle 2\int_{u_O}^{u_D}\frac{du}{\sqrt{f(u)}}, & b>b_c,\\[3mm]
+    \displaystyle \int_{u_O}^{u_+}\frac{du}{\sqrt{f(u)}}, & b<b_c,
+    \end{cases}}
+    \label{eq:phi_tot}
+\end{equation}
+y el número total de órbitas es $n=\varphi_{\rm tot}/2\pi$. En la primera integral la raíz inversa en $u_D$ se elimina con $u=u_D-t^2$: como $f(u)=(u_D-u)\,p(u)$, con $p$ el cúbico cociente, el integrando pasa a ser $2/\sqrt{p(u_D-t^2)}$, que es regular.
+
+\paragraph{Relación con la deflexión.}
+Con $u_O\to0$ la primera línea de~\eqref{eq:phi_tot} es exactamente $\pi+\delta\varphi$, con $\delta\varphi$ la deflexión exacta~\eqref{eq:deflexion_exacta}: % AJUSTAR (ec. 8.61 de la versión oficial)
+basta cambiar $u=1/r$ y usar $b^2r^4f(1/r)=\mathcal P_4(r)$. Numéricamente, la forma cerrada con la integral elíptica $F(\psi,k)$ y las raíces de Cardano de la sección~\ref{sec:deflexion_ultrarelativista} coincide con la cuadratura a $10^{-15}$, para $\gamma=0$ y $0.001$, $b=5.6$ a $100$ y también para $\sigma=\pm0.06$. Para $r_O$ finito, $\varphi_{\rm tot}=\pi+\delta\varphi-2\int_0^{u_O}du/\sqrt{f}$. El último término es el ángulo que el rayo barrería entre $r_O$ y el ``infinito'' formal, y vale $\simeq2bu_O$ si $u_O\ll1/b$.
+
+\subsection{Clasificación y número de órbitas}
+Si el disco está en el plano perpendicular a la línea de visión que pasa por el centro y $\varphi$ se mide desde la dirección del observador, el rayo cruza el plano del disco cada vez que $\varphi$ pasa por $\pi/2+k\pi$. Por eso~\citep{Gralla2019}:
+\begin{equation}
+\begin{aligned}
+    &\text{directo:} && n<\tfrac34 && (\text{a lo más un cruce}),\\
+    &\text{lente:} && \tfrac34<n<\tfrac54 && (\text{dos cruces}),\\
+    &\text{anillo:} && n>\tfrac54 && (\text{tres o más}).
+\end{aligned}
+\end{equation}
+Cerca de $b_c$, $w(u)$ tiene un máximo en $u_c=1/r_{\rm ph}$ con $w(u_c)=1/b_c^2$, de modo que $f(u)\simeq(b^{-2}-b_c^{-2})+\lambda^2(u-u_c)^2$, con
+\begin{equation}
+    \lambda^2=-\frac{w''(u_c)}{2}=6Mu_c-6Q^2u_c^2-1 .
+    \label{eq:lambda_anillo}
+\end{equation}
+Al pasar cerca de la esfera de fotones, el rayo acumula $\int du/\sqrt{\epsilon+\lambda^2x^2}\simeq-\ln|\epsilon|/(2\lambda)$ por rama, con $\epsilon\propto b-b_c$, y hay dos ramas tanto en el rebote (ida y vuelta) como en la caída (cruce completo). Por lo tanto
+\begin{equation}
+    n(b)\simeq-\frac{1}{2\pi\lambda}\ln|b-b_c|+\text{cte},
+    \label{eq:n_log}
+\end{equation}
+con el mismo coeficiente a ambos lados de $b_c$. En Schwarzschild $u_c=1/3M$, $\lambda=1$ y $\varphi_{\rm tot}\simeq-\ln|b-b_c|$. Con $Q=0.3$ y $\gamma=0.01$, \eqref{eq:lambda_anillo} da $\lambda=0.97465$, y la pendiente numérica de $n$ contra $-\ln|b-b_c|$ es $0.163294=1/(2\pi\lambda)$ a ambos lados.
+
+\paragraph{Elección de $\gamma$.}
+Con $\gamma=0.001$ el parámetro crítico pasa de $b_c=5.1168$ ($\gamma=0$) a $5.1397$, un cambio de $0.45$\,\% que en una figura de $\pm10M$ queda por debajo del grosor de una línea. Por eso las figuras usan $\gamma=0.01$: el cambio de $b_c$ es de $4.7$\,\% (a $5.3592$), el horizonte cosmológico ($r_{++}=97.96M$) sigue muy lejos de la esfera de fotones y el observador puede ponerse en $r_O=50M$, en plena región estática, igual para $\gamma=0$ y para $\gamma=0.01$. Los valores con $\gamma=0.001$ están en la tabla~\ref{tab:anillos} para comparar.
+
+\paragraph{Comprobaciones.}
+Para Schwarzschild con el observador lejano, las fronteras son $b=5.0151$, $5.1878$, $5.2279$ y $6.1676$, que coinciden con las de \citet{Gralla2019}: rayos de anillo en $5.19\lesssim b\lesssim5.23$ y de lente en $5.02\lesssim b\lesssim5.19$ y $5.23\lesssim b\lesssim6.17$. La cuadratura~\eqref{eq:phi_tot} y la integración directa de~\eqref{eq:binet_fotones} desde $r_O=50M$ coinciden a $10^{-9}$ o mejor, y la cantidad conservada $u'^2-f(u)$ se mantiene en cero a $10^{-13}$.
+
+\begin{table}[h]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ccccccc}
+\toprule
+$\gamma$ & $r_O$ & $b_c$ & \multicolumn{2}{c}{lente} & anillo & ancho del anillo\\
+\midrule
+$0$ & $\infty$ & $5.1168$ & $[4.9314,\,5.1080]$ & $[5.1499,\,6.0996]$ & $[5.1080,\,5.1499]$ & $0.0419$\\
+$0$ & $50$ & $5.1168$ & $[4.9478,\,5.1088]$ & $[5.1437,\,5.8493]$ & $[5.1088,\,5.1437]$ & $0.0349$\\
+$0.001$ & $50$ & $5.1397$ & $[4.9685,\,5.1316]$ & $[5.1672,\,5.8862]$ & $[5.1316,\,5.1672]$ & $0.0356$\\
+$0.01$ & $\infty^{*}$ & $5.3592$ & $[5.1467,\,5.3485]$ & $[5.4005,\,6.5941]$ & $[5.3485,\,5.4005]$ & $0.0520$\\
+$0.01$ & $50$ & $5.3592$ & $[5.1658,\,5.3496]$ & $[5.3925,\,6.2524]$ & $[5.3496,\,5.3925]$ & $0.0430$\\
+\bottomrule
+\end{tabular}}
+\caption{Intervalos de $b/M$ de los rayos de lente ($3/4<n<5/4$) y de anillo ($n>5/4$) para $M=1$ y $Q=0.3$; el resto son directos. $^{*}$Con $\gamma>0$, ``$r_O=\infty$'' es la integral formal desde $u_O=0$, como en la deflexión~\eqref{eq:deflexion_exacta}. % AJUSTAR
+Con $r_O=50M$, las fronteras corresponden a ángulos en el cielo del observador (ecuación~\ref{eq:angulo_observador}) de $5.56^\circ$, $5.75^\circ$, $5.79^\circ$ y $6.58^\circ$ para $\gamma=0$, y de $4.02^\circ$, $4.16^\circ$, $4.20^\circ$ y $4.87^\circ$ para $\gamma=0.01$.}
+\label{tab:anillos}
+\end{table}
+
+La figura~\ref{fig:anillos} muestra los rayos en el formato de la figura~9 de \citet{Kumaran22}, y la figura~\ref{fig:n_de_b} la función $n(b)$. La quintaesencia desplaza toda la estructura hacia $b$ mayores, porque $b_c^2=r_{\rm ph}^2/B(r_{\rm ph})$ y $B$ disminuye en $\gamma r$, y ensancha el anillo de fotones de $0.035M$ a $0.043M$. Al mismo tiempo, como el observador está en un radio finito, $n(b)$ cae más rápido a $b$ grande que para un observador lejano. Medidas en ángulo en el cielo del observador, las fronteras se cierran: el factor $\sqrt{B(r_O)}=0.678$ de~\eqref{eq:angulo_observador} pesa más que el aumento de $b_c$.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{cap8_anillos.pdf}
+    \caption{Rayos de luz lanzados desde un observador estático en $r_O=50M$, para $M=1$, $Q=0.3$ y (a) $\gamma=0$, (b) $\gamma=0.01$, en el formato de la figura~9 de \citet{Kumaran22}. Negro: rayos directos ($n<3/4$); naranjo: de lente ($3/4<n<5/4$); rojo: de anillo ($n>5/4$). La circunferencia discontinua verde es la esfera de fotones y la punteada gris tiene radio $b_c$. Cada rayo entra por la izquierda a una altura $\simeq b$ y la trayectoria se obtuvo integrando la ecuación~\ref{eq:binet_fotones}. El disco negro es el horizonte de eventos.}
+    \label{fig:anillos}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{cap8_n_de_b.pdf}
+    \caption{Número total de órbitas $n=\varphi_{\rm tot}/2\pi$ (ecuación~\ref{eq:phi_tot}) en función del parámetro de impacto, para $M=1$, $Q=0.3$ y un observador estático en $r_O=50M$, con $\gamma=0$ (negro) y $\gamma=0.01$ (azul). La curva gris discontinua es $\gamma=0$ con el observador lejano. Las franjas marcan los rayos de lente ($3/4<n<5/4$) y de anillo ($n>5/4$), y las líneas punteadas verticales están en $b_c$, donde $n$ diverge logarítmicamente (ecuación~\ref{eq:n_log}). Derecha: detalle cerca de $b_c$.}
+    \label{fig:n_de_b}
+\end{figure}
+
+\subsection{Anillos de una partícula ultrarrelativista cargada}
+La misma construcción vale para la partícula ultrarrelativista cargada de la sección~\ref{sec:deflexion_ultrarelativista}, con $\sigma=qQ/E$ y $Q_m=0$. Por la factorización~\eqref{eq:factor_critica},
+\begin{equation}
+    \left(\frac{du}{d\varphi}\right)^2=f_\sigma(u)=\frac{(1-\sigma u)^2}{b^2}-w(u),\qquad
+    \frac{d^2u}{d\varphi^2}=-\frac{\sigma(1-\sigma u)}{b^2}-\frac{w'(u)}{2},
+\end{equation}
+y~\eqref{eq:phi_tot} sigue valiendo con $f\to f_\sigma$ y $b_c\to b_C(\sigma)$, la raíz de la ecuación crítica~\eqref{eq:cuartica_critica}. Para un observador estático la energía local de la partícula es $(E-qQ/r_O)/\sqrt{B(r_O)}$, de modo que $\sin\alpha=b\sqrt{B(r_O)}/(r_O-\sigma)$ y el rayo tangente tiene $b=\mathfrak b(r_O)$, la función de la ecuación~\eqref{eq:bfrak}. El coeficiente logarítmico pasa a ser $\lambda^2=\sigma^2/b_C^2+6Mu_c-6Q^2u_c^2-1$.
+
+Una interacción atractiva ($\sigma<0$) desplaza los anillos hacia afuera y los ensancha; una repulsiva ($\sigma>0$) los desplaza hacia adentro y los angosta (tabla~\ref{tab:anillos_cargados} y figura~\ref{fig:anillos_cargados}). Con $\sigma=0$ se recupera la fila $\gamma=0.001$ de la tabla~\ref{tab:anillos}, y con $\sigma=\pm0.06$ los umbrales coinciden con la tabla~\ref{tab:critica} ($b_C=5.244150$ y $5.034580$).
+
+\begin{table}[h]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{cccccc}
+\toprule
+$\sigma$ & $b_C$ & \multicolumn{2}{c}{lente} & anillo & ancho del anillo\\
+\midrule
+$-0.3$ & $5.6553$ & $[5.4455,\,5.6443]$ & $[5.6903,\,6.5221]$ & $[5.6443,\,5.6903]$ & $0.0460$\\
+$\phantom{-}0$ & $5.1397$ & $[4.9685,\,5.1316]$ & $[5.1672,\,5.8862]$ & $[5.1316,\,5.1672]$ & $0.0356$\\
+$+0.3$ & $4.6061$ & $[4.4718,\,4.6004]$ & $[4.6266,\,5.2303]$ & $[4.6004,\,4.6266]$ & $0.0262$\\
+\bottomrule
+\end{tabular}}
+\caption{Clasificación de las trayectorias de una partícula ultrarrelativista cargada ($\sigma=qQ/E$) que llega a un observador estático en $r_O=50M$, para $M=1$, $Q=0.3$ y $\gamma=0.001$.}
+\label{tab:anillos_cargados}
+\end{table}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{cap8_anillos_cargados.pdf}
+    \caption{Trayectorias de una partícula ultrarrelativista cargada lanzadas desde $r_O=50M$, con $M=1$, $Q=0.3$ y $\gamma=0.001$, para (a) $\sigma=-0.3$ (atracción coulombiana) y (b) $\sigma=+0.3$ (repulsión). Los colores son los de la figura~\ref{fig:anillos}. La circunferencia verde es la órbita circular crítica $r_c(\sigma)$ de la ecuación~\ref{eq:cuartica_critica}, y la punteada tiene radio $b_C$. (c) Número de órbitas $n(b)$ para $\sigma=-0.3$, $0$ y $+0.3$.}
+    \label{fig:anillos_cargados}
+\end{figure}

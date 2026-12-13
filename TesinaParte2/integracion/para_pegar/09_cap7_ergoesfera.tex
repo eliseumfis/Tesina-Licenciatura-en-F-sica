@@ -1,0 +1,23 @@
+% N09 | §7.2.3 | Ergoesfera generalizada
+% Ver la marca N09 en Tesina_integrada_guia.pdf
+
+\paragraph{Ergoesfera generalizada.}
+Cuando la interacción coulombiana es atractiva, $qQ_e<0$, el potencial~\eqref{eq:Vmas_K0} % AJUSTAR: label de la ec. (7.35)
+toma valores negativos cerca del horizonte, porque $B(r_+)=0$ implica
+\begin{equation}
+    V_+(r_+)=\frac{qQ_e}{r_+}<0 .
+\end{equation}
+Entonces existen estados de energía negativa, $E<0$, que siguen siendo dirigidos al futuro, ya que $E-qQ_e/r\ge\sqrt{B(m^2+K^2/r^2)}\ge0$. Por la ec.~\eqref{eq:Vmas_general}, % AJUSTAR: label de la ec. (7.37)
+la región donde son posibles es $V_+(r)<0$, es decir,
+\begin{equation}
+    B(r)\left(m^2r^2+K^2\right)<q^2Q_e^2 ,\qquad r_+<r<r_e .
+    \label{eq:ergoesfera}
+\end{equation}
+Es la ergoesfera generalizada de \citet{DenardoRuffini1973}: una región fuera del horizonte desde la cual se puede extraer energía de un agujero negro estático por un proceso de Penrose eléctrico. Si una partícula entra a la región y se divide en dos fragmentos de cargas $q_1+q_2=q$ y energías $E_1+E_2=E$, y el fragmento con $E_1<0$ cae al agujero negro, el otro sale con $E_2>E$. La masa y la carga del agujero negro bajan en $|E_1|$ y en $|q_1|$. \citet{DysonPereniguez2023} estudian el mismo proceso en agujeros negros rotantes con carga magnética. Como el lado izquierdo de~\eqref{eq:ergoesfera} crece con $K$, la región es máxima para la caída radial ($K=0$). Con los parámetros por defecto, $V_+(r_+)=-0.265$ y $r_e=1.993$ para $q=-1$, y $r_e=3.481$ para $q=-4$. Con $K=4$ y $q=-1$ el borde baja a $r_e=1.845$. La quintaesencia acota la región por fuera: como $r^2B(r)$ tiene un máximo $34.29$ en $r\simeq12.24$ y se anula en $r_{++}$, para $|q|Q_e>\sqrt{34.29}$, es decir $|q|>12.2$ con $K=0$, toda la región estática $r_+<r<r_{++}$ admite energías negativas. Para cualquier $|q|$, además, aparece una segunda franja junto a $r_{++}$, donde $B\to0$ (figura~\ref{fig:ergoesfera}).
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{cap7_ergoesfera.pdf}
+    \caption{Ergoesfera generalizada para $M=1$, $Q=0.8$ ($Q_e=0.48$), $\gamma=0.05$ y $m=1$. (a) $V_+(r)$ con $K=0$ para $q=0,-1,-2,-4$. Con $qQ_e<0$, el potencial baja de cero junto a $r_+$ (y junto a $r_{++}$), en las regiones sombreadas: allí hay estados de energía negativa. (b) $V_+(r)$ en el plano $(r,q)$. La curva continua es el borde $V_+=0$ de la región~\eqref{eq:ergoesfera} con $K=0$, y la discontinua el mismo borde con $K=4$. La línea punteada marca $|q|Q_e=\max r\sqrt{B}$ ($q\simeq-12.2$): para cargas mayores, toda la región estática está dentro de la ergoesfera.}
+    \label{fig:ergoesfera}
+\end{figure}

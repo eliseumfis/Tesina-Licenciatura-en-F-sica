@@ -1,0 +1,97 @@
+% N13 | §7.4 nueva | ¿Se puede destruir el horizonte?
+% Ver la marca N13 en Tesina_integrada_guia.pdf
+
+\section{¿Se puede destruir el horizonte con una partícula cargada?}\label{sec:destruir_horizonte}
+
+La pregunta de \citet{Wald1974} es si, al arrojar una partícula cargada a un agujero negro
+(casi) extremo, el horizonte puede desaparecer y dejar desnuda la singularidad. \citet{Tang23} la
+plantearon para RN con quintaesencia usando horizontes aproximados al primer orden en
+$\gamma$. Aquí se resuelve en forma exacta para el dión.
+
+\paragraph{Extremalidad exacta.} El horizonte de eventos desaparece cuando $r_-$ y $r_+$ se juntan en
+un radio $r_d$, la rama $(-)$ de la sección~\ref{sec:horizontes}. % AJUSTAR: label de la sección 2.3.1
+Despejando $M$ de~\eqref{eq:extremo_rd} % AJUSTAR: label de la ec. (2.50)
+y reemplazando en~\eqref{eq:extremo_Q}, % AJUSTAR: label de la ec. (2.51)
+la masa y la carga extremas quedan en función de $r_d$:
+\begin{equation}
+  M_{\rm ext}=r_d-\tfrac32\gamma r_d^2,\qquad Q^2=r_d^2(1-2\gamma r_d) .
+  \label{eq:extremal}
+\end{equation}
+Con $\gamma\to0$ se recupera $M_{\rm ext}=Q$, y al primer orden $M_{\rm ext}\simeq Q-\gamma Q^2/2$.
+Esto implica que, con quintaesencia, la familia $Q=M-\delta$ \emph{no} está a una distancia $\delta$
+de la extremalidad, sino a $\delta+\gamma Q^2/2$.
+
+\paragraph{Ventana de energía.} Una partícula de carga $q$ (solo eléctrica) que cruza $r_+$ hacia el
+futuro cumple $E-qQ_e/r_+\ge0$, así que $E\ge E_{\min}=qQ_e/r_+$. Tras absorberla,
+$M\to M+E$ y $Q_e\to Q_e+q$, con $Q_m$ fijo. El horizonte se destruye si
+$M+E<M_{\rm ext}(Q_{\rm nuevo})$:
+\begin{equation}
+  E<E_{\max}=M_{\rm ext}\!\left(\sqrt{(Q_e+q)^2+Q_m^2}\right)-M ,\qquad
+  \Delta E\equiv E_{\max}-E_{\min} .
+  \label{eq:ventana}
+\end{equation}
+Existe una partícula capaz de destruir el horizonte si y solo si $\Delta E>0$.
+
+\paragraph{Primer orden: no se puede.} De~\eqref{eq:extremal},
+\begin{equation}
+  \frac{\partial M_{\rm ext}}{\partial Q_e}
+  =\frac{dM_{\rm ext}/dr_d}{dQ^2/dr_d}\,2Q_e
+  =\frac{1-3\gamma r_d}{2r_d(1-3\gamma r_d)}\,2Q_e=\frac{Q_e}{r_d} .
+\end{equation}
+En el caso extremo $r_+=r_d$, así que $E_{\max}=qQ_e/r_d+O(q^2)=E_{\min}+O(q^2)$. A primer orden en
+$q$ la partícula no destruye el horizonte, igual que en el resultado de Wald, y esto vale también con
+$Q_m$ y con quintaesencia.
+
+\paragraph{Segundo orden: sí, como en Hubeny.} Para un agujero negro casi extremo,
+$\delta=M-M_{\rm ext}(Q)>0$. Cerca de $r_d$, $\Delta(r)\equiv r^2B(r)\simeq\tfrac12\Delta''(r_d)(r-r_d)^2-2\delta r$,
+de donde $r_+-r_d\simeq\sqrt{2\delta r_d/(1-3\gamma r_d)}$. Expandiendo~\eqref{eq:ventana},
+\begin{equation}
+  \Delta E\simeq\frac{qQ_e}{r_d^2}\sqrt{\frac{2\delta\,r_d}{1-3\gamma r_d}}
+  +\frac{q^2}{2}\left[\frac1{r_d}-\frac{Q_e^2}{r_d^3(1-3\gamma r_d)}\right]-\delta ,
+  \label{eq:deltaE_2orden}
+\end{equation}
+que concuerda con el cálculo exacto hasta el orden siguiente, $qQ_e\delta/r_d^2$. Para
+$Q_m=\gamma=0$ el corchete se anula y queda $\Delta E\simeq q\sqrt{2\delta/Q}-\delta$, el resultado
+de \citet{Hubeny1999}: existe una ventana para $q\gtrsim\sqrt{Q\delta/2}$.
+
+\paragraph{Resultados.} La Fig.~\ref{fig:deltaE_superficie} muestra $\Delta E(M,q)$ exacto con
+$\gamma=5\times10^{-4}$ y $\delta=10^{-4}$, los valores de Tang y Zhang. Hay dos observaciones:
+\begin{itemize}
+  \item Con su parametrización $Q=M-\delta$ y $q\le0.01$, $\Delta E$ se vuelve negativo para
+  $M\gtrsim0.78$ (frente a $M\gtrsim1.27$ para el dión con la extremalidad exacta), y el umbral
+  $q_{\min}$ crece mucho más rápido con $M$ (Fig.~\ref{fig:deltaE_umbral}a). Pero eso se debe a que
+  el agujero negro queda a $\delta+\gamma Q^2/2$ de la extremalidad, no a una protección de la
+  quintaesencia. La fórmula aproximada de Tang y Zhang (su ec.~15) omite la
+  corrección $-\gamma Q^2/2$ a la condición de extremalidad, que es mayor que $\delta$, y por eso da
+  $\Delta E>0$ donde el cálculo exacto da $\Delta E<0$.
+  \item Con la condición de extremalidad exacta, $M-M_{\rm ext}(Q)=\delta$, la ventana existe para
+  todo $M$ por encima de un umbral $q_{\min}$ (Fig.~\ref{fig:deltaE_umbral}a). El dión con
+  $Q_e:Q_m=3:4$ necesita una carga algo mayor que el caso RN, porque la partícula solo cambia $Q_e$.
+\end{itemize}
+Además, la partícula sí alcanza el horizonte: soltada en reposo en el primer punto $r_0>r_+$ donde
+$V_+(r_0)=E$, cumple $V_+<E$ en todo $(r_+,r_0)$ y cae
+(Fig.~\ref{fig:deltaE_umbral}b; la integración de la caída lo confirma). Tras la absorción solo
+queda la raíz cosmológica $r_{++}$. Como en el caso de Hubeny, esta conclusión es de partícula de
+prueba. Los efectos de segundo orden de autofuerza y autoenergía, que en el trabajo de
+\citet{SorceWald2017} restauran la censura cósmica para Kerr--Newman, no están incluidos aquí.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=\textwidth]{cap7_deltaE_superficie.pdf}
+  \caption{$\Delta E=E_{\max}-E_{\min}$ exacto en función de $M$ y $q$, con $\gamma=5\times10^{-4}$ y
+  $\delta=10^{-4}$; el plano azul es $\Delta E=0$. (a)~RN con quintaesencia y $Q=M-\delta$, la
+  parametrización de \citet{Tang23}. (b)~Dión casi extremo con la condición exacta
+  $M-M_{\rm ext}(Q)=\delta$ y $Q_e:Q_m=3:4$.}
+  \label{fig:deltaE_superficie}
+\end{figure}
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=\textwidth]{cap7_deltaE_umbral.pdf}
+  \caption{(a)~Carga mínima $q_{\min}$ por encima de la cual $\Delta E>0$, en tres casos: RN con
+  quintaesencia y $Q=M-\delta$ (cálculo exacto y ec.~16 de \citealt{Tang23}), y los casos casi extremos
+  exactos RN y diónico. (b)~Alcanzabilidad para el dión casi extremo con $M=1$, $q=0.01$ y
+  $m=0.006$: el potencial $V_+$ con $K=0$ queda por debajo de $E=(E_{\min}+E_{\max})/2$ entre $r_+$
+  y el punto de reposo $r_0$, así que la partícula cae al horizonte.}
+  \label{fig:deltaE_umbral}
+\end{figure}

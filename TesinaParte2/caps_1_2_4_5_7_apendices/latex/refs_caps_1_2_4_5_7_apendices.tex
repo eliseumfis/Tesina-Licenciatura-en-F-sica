@@ -1,0 +1,267 @@
+% =====================================================================
+%  Bloques para pegar en los caps. 1, 2, 4, 5, 7 y en los apéndices A, B y C.
+%  Salen de la revisión de referencias de dic-2026
+%  (TesinaParte2/revision_referencias/revision_referencias_dic2026.md).
+%
+%  Verificación numérica: ../python/refs_caps_verificacion.py (0 fallas)
+%  Figuras:               ../python/refs_caps_figuras.py -> ../graficos/
+%  Respaldo Mathematica:  ../wolfram/RefsCaps_1_2_4_5_7_Apendices.nb
+%                         (generado por gen_refs_caps.py y validado en el evaluador de la nube)
+%  Citas nuevas:          ../../bib/referencias_extension_dic2026.bib
+%
+%  Las secciones y los números de ecuación son los del PDF oficial.
+%  Labels ya confirmados: eq:up4, eq:epi, eq:movimiento_temporal, eq:lauricella,
+%  sec:solucion_t_r, sec:deflexion_ultrarelativista, fig:deflexionb, cap:6,
+%  y eq:cuartica_critica (definido en el bloque nuevo del cap. 8).
+%  Toda otra referencia cruzada va marcada con "% AJUSTAR": hay que
+%  reemplazar el label por el que corresponda en tu .tex.
+%  Las rutas de \includegraphics también van marcadas con "% AJUSTAR".
+% =====================================================================
+
+
+% #####################################################################
+% CAPÍTULO 1. INTRODUCCIÓN
+% #####################################################################
+
+% ---------------------------------------------------------------------
+% (1a) Va en la sección 1.2, al final del párrafo, después de
+%      "...constituyen el punto de partida natural para las generalizaciones
+%      que motivan esta tesina."
+% ---------------------------------------------------------------------
+En la misma línea, \citet{PangJia2019} obtuvieron en forma exacta, con funciones elípticas, el ángulo de deflexión de partículas masivas neutras en Reissner-Nordström. \citet{ZhouChenJia2022} extendieron ese análisis a señales cargadas en el límite de campo fuerte: la repulsión eléctrica reduce el parámetro de impacto crítico y, si es lo bastante intensa, la esfera de partículas desaparece.
+
+% ---------------------------------------------------------------------
+% (1b) Va en la sección 1.3, después del párrafo que termina en
+%      "...para el término Q_m en la métrica."
+% ---------------------------------------------------------------------
+El interés por los agujeros negros con carga magnética se renovó cuando \citet{Maldacena2020} argumentó que, para cierto rango de cargas, la simetría electrodébil se restaura cerca del horizonte. \citet{Ghosh2021} reunieron las posibles señales astrofísicas de estos objetos, como cotas sobre la carga, órbitas estables y emisión en binarias. En cuanto a la dinámica de partículas de prueba, \citet{DysonPereniguez2023} identificaron el término $-qQ_m\hat{r}$ con el momento angular del campo (el dipolo de Thomson) y estudiaron el proceso de Penrose asociado. \citet{Nakao2025} mostraron que, en un agujero negro estático inmerso en un campo monopolar, la ecuación radial de una carga no depende de la carga magnética y la órbita queda sobre un cono. \citet{LiDelGrossoKaplan2026} caracterizaron las órbitas circulares estables fuera del plano ecuatorial alrededor de un agujero negro magnéticamente cargado.
+
+% ---------------------------------------------------------------------
+% (1c) Va en la sección 1.5, después de la frase que termina en
+%      "...así como de las tablas de integrales de Gradshteyn & Ryzhik (2007)."
+% ---------------------------------------------------------------------
+Para las integrales radiales se usan funciones hipergeométricas de Lauricella $F_D^{(n)}$, que ya fueron empleadas por \citet{Kraniotis2005} para resolver las geodésicas de Kerr-(anti) de Sitter. La alternativa es el método hiperelíptico, basado en la función $\sigma$ de Klein, desarrollado por \citet{HackmannLammerzahl2008} para Schwarzschild-(anti) de Sitter y aplicado por \citet{Chatterjee2019} a las geodésicas neutras de Reissner-Nordström rodeado de un fluido de Kiselev.
+
+
+% #####################################################################
+% CAPÍTULO 2. GEOMETRÍA DE FONDO
+% #####################################################################
+
+% ---------------------------------------------------------------------
+% (2a) Va en la sección 2.2.5 (caso w_q = -2/3), después de la ec. (2.36)
+%      y del párrafo "que es exactamente la función lapso usada ...",
+%      antes de la densidad de quintaesencia (2.37).
+% ---------------------------------------------------------------------
+El término lineal $-\gamma r$ tiene la misma forma que el término de Rindler del modelo de gravedad a grandes distancias de \citet{Grumiller2010}, cuya función lapso es $1-2M/r+2ar$, con $a$ una aceleración de Rindler. Comparando con~\eqref{eq:lapso_wq23} % AJUSTAR: label de la ec. (2.36)
+se obtiene
+\begin{equation}
+    a=-\frac{\gamma}{2}\qquad\left(a=-\frac{\gamma c^2}{2}\ \text{en unidades físicas}\right),
+    \label{eq:rindler_gamma}
+\end{equation}
+de modo que $\gamma>0$ corresponde a una aceleración de Rindler dirigida hacia afuera. \citet{CarloniGrumillerPreis2011} calcularon la deflexión de la luz en ese modelo y obtuvieron $\Delta\varphi=4M/r_0\,(1-ar_0^2/2M)$, con $r_0$ el radio de máximo acercamiento. Con~\eqref{eq:rindler_gamma} esa expresión se reduce a $4M/r_0+\gamma r_0$, que coincide a primer orden ($r_0\simeq b$) con el límite de campo débil $4M/b+\gamma b$ de la sección~\ref{sec:deflexion_ultrarelativista} para $q=0$. Su cota más limpia, obtenida del retardo de radar, es $|a|<3\ \mathrm{nm/s^2}$, es decir, $|\gamma|\lesssim7\times10^{-26}\ \mathrm{m^{-1}}$. La gravedad conforme de Weyl también produce un término lineal en la función lapso, $B=1-(2-3\gamma_W)/r-3\gamma_W+\gamma_W r-kr^2$ \citep{VillanuevaOlivares2013}, pero con el signo opuesto ($+\gamma_W r$): allí el término lineal es atractivo, mientras que el de la quintaesencia es repulsivo.
+
+
+% #####################################################################
+% CAPÍTULO 4. VECTOR CONSERVADO DE POINCARÉ
+% #####################################################################
+
+% ---------------------------------------------------------------------
+% (4a) Párrafo AP1. Va al final de la sección 4.2, inmediatamente después
+%      de la ec. (4.19), que define el vector de Poincaré. (Se pidió en §4.1,
+%      pero el vector \vec{\mathcal{J}} aparece recién en (4.19).)
+%      Respaldo: "Procesos físicos en astrofísica (En progreso)/AP1_momento_angular_campo.pdf",
+%      verificado en su python/verificacion.py (chequeos AP1.3-AP1.20).
+% ---------------------------------------------------------------------
+\paragraph{Interpretación física de $-qQ_m\hat{r}$.}
+El término $-qQ_m\hat{r}$ no es una propiedad de la partícula: es el momento angular del campo electromagnético cruzado de la carga y el monopolo, $\vec{L}_{\rm campo}=\frac{1}{4\pi}\int\vec{r}\times(\vec{E}\times\vec{B})\,d^3x$. En espacio plano, con $\vec{B}=Q_m\hat{r}/r^2$, el integrando es $Q_m(\vec{E}\cdot\nabla)\hat{r}$. Integrando por partes y usando la ley de Gauss se obtiene exactamente $\vec{L}_{\rm campo}=-qQ_m\hat{r}_q$, sin importar la distancia ni el movimiento de la carga. Es el dipolo de Thomson \citep{LyndenBell1996,DysonPereniguez2023}. Por lo tanto
+\begin{equation}
+    \vec{\mathcal{J}}=\vec{L}+\vec{L}_{\rm campo},
+\end{equation}
+y la conservación de $\vec{\mathcal{J}}$ es la conservación del momento angular total del sistema carga más campo. En el gauge simétrico de la tesina, la componente $z$ de $\vec{L}_{\rm campo}$ es $-qQ_m\cos\theta=qA_\varphi$, de modo que $J=\Pi_\varphi=L_z+(L_{\rm campo})_z$. En el agujero negro, el campo entre los horizontes contiene solo una fracción $1-\kappa_+-\kappa_{++}$ de ese momento angular; el resto lo llevan los horizontes. Las fracciones se obtienen del modo dipolar de la ecuación de Maxwell estática. Con los parámetros por defecto y la carga en $r_0=3$, $6$ y $10$, el campo conserva el 87, 91 y 80\,\%, y nunca más del 92\,\%. Con $Q=0.3$ y $\gamma=0.001$ llega al 99\,\%. Esto no cambia la dinámica de la partícula, que solo depende de la conservación de $\vec{\mathcal{J}}$.
+
+% ---------------------------------------------------------------------
+% (4b) Va en la sección 4.3.2 (régimen |K| << |qQ_m|), al final, después de
+%      "...los dos casos estudiados en A.1 (q -> 0) y 7.2 (K -> 0) son
+%      exactamente los casos extremos de estas dos formas cerradas."
+% ---------------------------------------------------------------------
+Este régimen es el relevante en la astrofísica. \citet{Nakao2025} estiman que, si el campo monopolar es de unos $10\ \mathrm{G}$ cerca del horizonte, como el que se infiere en Sgr~A* y en M87, el cociente $qQ_m/(mc^2r_g)$ es del orden de $10^6$ para un protón. Por eso, salvo que el momento angular específico sea mucho mayor que $r_gc$, la trayectoria queda confinada a un cono muy delgado, con $1-|\cos\theta_c|\simeq\frac{1}{2}(K/qQ_m)^2\ll1$ por~\eqref{eq:cono_regimen2}. % AJUSTAR: label de la ec. (4.33)
+
+
+% #####################################################################
+% CAPÍTULO 5. MOVIMIENTO ANGULAR
+% #####################################################################
+
+% ---------------------------------------------------------------------
+% (5a) Va en la sección 5.3 (interpretación geométrica), después de la
+%      lista de "tres consecuencias inmediatas", es decir, después de
+%      "...proviene únicamente de la diferencia entre el período radial en
+%      λ y 2π/𝒥." y antes de la sección 5.4.
+% ---------------------------------------------------------------------
+\paragraph{El cono desarrollado.}
+Esta geometría admite una lectura todavía más simple, que \citet{LyndenBell1996} usan para el problema clásico del monopolo: si se corta el cono a lo largo de una generatriz y se aplana, la órbita queda plana. En el marco con $\hat{z}\parallel\vec{\mathcal{J}}$, el elemento de línea espacial sobre el cono $\theta=\theta_c$ es $dr^2+r^2\sin^2\theta_c\,d\psi^2$. Al definir
+\begin{equation}
+    \tilde{\psi}\equiv\psi\sin\theta_c ,
+    \label{eq:psi_desarrollado}
+\end{equation}
+ese elemento se escribe $dr^2+r^2d\tilde{\psi}^2$, que es la métrica de un plano en coordenadas polares $(r,\tilde{\psi})$. Como $d\psi/d\lambda=\mathcal{J}$~\eqref{eq:rhat_gira} % AJUSTAR: label de la ec. (5.20)
+y $\sin\theta_c=K/\mathcal{J}$,
+\begin{equation}
+    \frac{d\tilde{\psi}}{d\lambda}=\mathcal{J}\sin\theta_c=K ,
+    \label{eq:psitilde_lambda}
+\end{equation}
+mientras que $r(\lambda)$ obedece la misma ecuación radial, que solo depende de $K$. La órbita desarrollada es entonces la órbita plana de una carga con momento angular $K=|\vec{L}|$: la carga magnética desaparece de la dinámica, salvo por su contribución gravitacional a $B(r)$.
+
+El cono, sin embargo, no cubre todo el plano. Una vuelta completa alrededor de $\vec{\mathcal{J}}$ ($\Delta\psi=2\pi$) corresponde a $\Delta\tilde{\psi}=2\pi\sin\theta_c$, de modo que al desarrollar el cono queda una brecha de ángulo
+\begin{equation}
+    2\pi\left(1-\sin\theta_c\right).
+\end{equation}
+Si en el plano la órbita avanza $\Delta\tilde{\psi}_{\rm pl}$ por período radial (además de $2\pi$), sobre el cono el periastro avanza
+\begin{equation}
+    \Delta\psi=\frac{\Delta\tilde{\psi}_{\rm pl}+2\pi}{\sin\theta_c}-2\pi=\frac{\Delta\tilde{\psi}_{\rm pl}}{\sin\theta_c}+2\pi\left(\frac{1}{\sin\theta_c}-1\right).
+    \label{eq:precesion_cono}
+\end{equation}
+El segundo término es puramente geométrico: aunque la órbita desarrollada fuera una elipse cerrada ($\Delta\tilde{\psi}_{\rm pl}=0$), el periastro avanzaría sobre el cono. La figura~\ref{fig:cono_desarrollado} muestra la órbita ligada de la figura~\ref{fig:orbita_cono} % AJUSTAR: label de la Fig. 4.2
+sobre el cono y desarrollada en el plano. Para esos parámetros, $\sin\theta_c=0.93354$ y la brecha es $0.4176$~rad ($23.9^\circ$). Por período radial, el periastro avanza $\Delta\tilde{\psi}_{\rm pl}=2.2831$~rad en el plano y $\Delta\psi=2.8930$~rad sobre el cono, y~\eqref{eq:precesion_cono} se cumple a precisión de máquina.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{graficos/cap5_cono_desarrollado.pdf} % AJUSTAR: ruta
+    \caption{El cono desarrollado, para los parámetros de la figura~\ref{fig:orbita_cono} % AJUSTAR: label de la Fig. 4.2
+    ($M=1$, $Q_e=0.48$, $Q_m=0.64$, $\gamma=0.001$, $m=1$, $q=-6$, $K=10$, $E\simeq0.90556$, con $r_p\simeq20.21$ y $r_a\simeq28.60$). (a) Cuatro períodos radiales de la órbita sobre el cono de semiángulo $\theta_c=69.0^\circ$, en el marco con $\hat{z}\parallel\vec{\mathcal{J}}$. La línea discontinua es la generatriz por la que se corta el cono. (b) La misma órbita en el plano $(r,\tilde{\psi})$, con $\tilde{\psi}=\psi\sin\theta_c$ y $d\tilde{\psi}/d\lambda=K$. Las rectas discontinuas son los dos bordes del corte, y el sector gris es la brecha $2\pi(1-\sin\theta_c)=23.9^\circ$ que no pertenece al cono. Los puntos rojos son los periastros sucesivos (0--3), que avanzan $2\pi+\Delta\tilde{\psi}_{\rm pl}$ en el plano. Las circunferencias punteadas marcan $r_p$ y $r_a$.}
+    \label{fig:cono_desarrollado}
+\end{figure}
+
+% ---------------------------------------------------------------------
+% (5a') Dos figuras más para la sección 5.3, después de la figura del cono desarrollado.
+%       Órbitas integradas con las ecuaciones de Hamilton completas, sin usar la separación:
+%       ../python/cap5_proyeccion_vistas.py (32 chequeos, 0 fallas) y la sección 5 del cuaderno.
+% ---------------------------------------------------------------------
+La figura~\ref{fig:proyeccion_cono} muestra la misma órbita, integrada a partir de las ecuaciones de Hamilton completas en un marco donde $J_z=5\neq\mathcal{J}$, sin usar la separación de variables. En el marco $\hat{z}\parallel\vec{\mathcal{J}}$, su proyección sobre el plano $(\rho,z)$ es un segmento de la recta $z=\rho\cot\theta_c$, que va de $r_p$ a $r_a$: los puntos integrados cumplen $z/r=\cos\theta_c$ hasta $5\times10^{-12}$. Es la versión diónica de la figura de \citet{HackmannXu2013}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{graficos/cap5_proyeccion_cono.pdf} % AJUSTAR: ruta
+    \caption{Órbita ligada de la figura~\ref{fig:orbita_cono} % AJUSTAR: label de la Fig. 4.2
+    ($q=-6$, $K=10$, $E\simeq0.90556$, $\gamma=0.001$), integrada durante cuatro períodos radiales. (a) La órbita en 3D en el marco $\hat{z}\parallel\vec{\mathcal{J}}$. (b) Su proyección en el plano $(\rho,z)$: toda la órbita cae sobre la recta del cono (punteada), con $\theta_c=69.0^\circ$, entre $r_p=20.21$ y $r_a=28.60$. Con rotación, esta recta se abre en una banda (ver cap.~10).}
+    \label{fig:proyeccion_cono}
+\end{figure}
+
+En el marco original, donde $\vec{\mathcal{J}}$ no apunta según $\hat{z}$, la misma órbita se ve como en \citet{Shaymatov21}: la figura~\ref{fig:cuatro_vistas} muestra tres órbitas ligadas, con $q=-6$, $0$ y $+1$. Con estos parámetros, $q=+2$ no tiene órbitas ligadas para ningún $K$; con $Q_e=0.48$, el pozo de $V_+$ desaparece entre $q=1.6$ y $q=2$. La tercera vista muestra las curvas de velocidad cero $V_{\rm eff}(r,\theta)=E$, con
+\begin{equation}
+    V_{\rm eff}(r,\theta)=\frac{qQ_e}{r}+\sqrt{B(r)\left[m^2+\frac{(J+qQ_m\cos\theta)^2}{r^2\sin^2\theta}\right]} .
+\end{equation}
+El término angular es el que dibuja el cono: se anula sobre $\cos\theta=-J/qQ_m$ (si $|J|<|qQ_m|$) y diverge en el eje. La condición $E\ge V_{\rm eff}$ es necesaria, pero no basta, porque solo usa $E$ y $J$. La órbita queda confinada por la constante $K$ a la región, más chica, $r_p\le r\le r_a$, $\theta_1\le\theta\le\theta_2$, con $\theta_{1,2}=|\theta_c\mp\arccos(J/\mathcal{J})|$. La región $E\ge V_{\rm eff}$ llega siempre hasta $r_+$, donde $B\to0$. Para $q=+1$ llega también hasta $r_{++}$, aunque la órbita está ligada.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{graficos/cap5_cuatro_vistas.pdf} % AJUSTAR: ruta
+    \caption{Tres órbitas ligadas en el marco original ($M=1$, $Q_e=0.48$, $Q_m=0.64$, $\gamma=0.001$, $m=1$, $J=0.55\,\mathcal{J}$), integradas con las ecuaciones de Hamilton completas a partir del periastro $r_0=r_p$ y de $\theta_0=\theta_c$. Filas: $q=-6$, $K=10$, $E=0.905558$; $q=0$, $K=3.7$, $E=0.9535$; $q=+1$, $K=2.6$, $E=0.97$. Columnas: proyecciones $(x,y)$ y $(x,z)$; curvas de velocidad cero $V_{\rm eff}(r,\theta)=E$ en el plano meridional (línea continua, con la región $E\ge V_{\rm eff}$ sombreada) y la región que permite $K$ (punteada); órbita en 3D, con $\vec{\mathcal{J}}$ como segmento negro. En todos los casos, la órbita nunca sale de la región permitida.}
+    \label{fig:cuatro_vistas}
+\end{figure}
+
+% ---------------------------------------------------------------------
+% (5b) Para que la sección 8.2.1 sea consistente: agregar al final del párrafo
+%      que contiene la ec. (8.8), después de "...que da 2.84140 rad."
+% ---------------------------------------------------------------------
+Este resultado se entiende con el cono desarrollado de la sección~\ref{sec:interpretacion_geometrica}. % AJUSTAR: label de la sección 5.3
+Con $\tilde{\psi}=\psi\sin\theta_c$ y $d\tilde{\psi}/d\lambda=K$, el avance en el plano es $\Delta\tilde{\psi}_{\rm pl}=2\pi\left(K/r_0^2\sqrt{-R''(r_0)/2}-1\right)=2.23493$~rad, y~\eqref{eq:precesion_cono} da $(2.23493+2\pi)/0.93354-2\pi=2.84137$~rad. El factor $\mathcal{J}/K=1/\sin\theta_c$ de~\eqref{eq:precesion_dionica} % AJUSTAR: label de la ec. (8.8)
+es, por lo tanto, la brecha del cono: de los $2.84137$~rad, $2\pi(1/\sin\theta_c-1)=0.44732$~rad se deben solo a la geometría del cono.
+
+
+% #####################################################################
+% CAPÍTULO 7. MOVIMIENTO RADIAL
+% #####################################################################
+
+% ---------------------------------------------------------------------
+% (7a) Va en la sección 7.2.3 (potencial efectivo), al final, después de
+%      "...Con los parámetros de referencia, la única es r_U ≈ 5.4169."
+%      Convención: A_t = -Q_e/r, de modo que V_+ = qQ_e/r + sqrt(B(m^2+K^2/r^2))
+%      (ecs. 3.22, 7.35 y 7.37) y qQ_e < 0 es una atracción coulombiana.
+% ---------------------------------------------------------------------
+\paragraph{Ergoesfera generalizada.}
+Cuando la interacción coulombiana es atractiva, $qQ_e<0$, el potencial~\eqref{eq:Vmas_K0} % AJUSTAR: label de la ec. (7.35)
+toma valores negativos cerca del horizonte, porque $B(r_+)=0$ implica
+\begin{equation}
+    V_+(r_+)=\frac{qQ_e}{r_+}<0 .
+\end{equation}
+Entonces existen estados de energía negativa, $E<0$, que siguen siendo dirigidos al futuro, ya que $E-qQ_e/r\ge\sqrt{B(m^2+K^2/r^2)}\ge0$. Por la ec.~\eqref{eq:Vmas_general}, % AJUSTAR: label de la ec. (7.37)
+la región donde son posibles es $V_+(r)<0$, es decir,
+\begin{equation}
+    B(r)\left(m^2r^2+K^2\right)<q^2Q_e^2 ,\qquad r_+<r<r_e .
+    \label{eq:ergoesfera}
+\end{equation}
+Es la ergoesfera generalizada de \citet{DenardoRuffini1973}: una región fuera del horizonte desde la cual se puede extraer energía de un agujero negro estático por un proceso de Penrose eléctrico. Si una partícula entra a la región y se divide en dos fragmentos de cargas $q_1+q_2=q$ y energías $E_1+E_2=E$, y el fragmento con $E_1<0$ cae al agujero negro, el otro sale con $E_2>E$. La masa y la carga del agujero negro bajan en $|E_1|$ y en $|q_1|$. \citet{DysonPereniguez2023} estudian el mismo proceso en agujeros negros rotantes con carga magnética. Como el lado izquierdo de~\eqref{eq:ergoesfera} crece con $K$, la región es máxima para la caída radial ($K=0$). Con los parámetros por defecto, $V_+(r_+)=-0.265$ y $r_e=1.993$ para $q=-1$, y $r_e=3.481$ para $q=-4$. Con $K=4$ y $q=-1$ el borde baja a $r_e=1.845$. La quintaesencia acota la región por fuera: como $r^2B(r)$ tiene un máximo $34.29$ en $r\simeq12.24$ y se anula en $r_{++}$, para $|q|Q_e>\sqrt{34.29}$, es decir $|q|>12.2$ con $K=0$, toda la región estática $r_+<r<r_{++}$ admite energías negativas. Para cualquier $|q|$, además, aparece una segunda franja junto a $r_{++}$, donde $B\to0$ (figura~\ref{fig:ergoesfera}).
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{graficos/cap7_ergoesfera.pdf} % AJUSTAR: ruta
+    \caption{Ergoesfera generalizada para $M=1$, $Q=0.8$ ($Q_e=0.48$), $\gamma=0.05$ y $m=1$. (a) $V_+(r)$ con $K=0$ para $q=0,-1,-2,-4$. Con $qQ_e<0$, el potencial baja de cero junto a $r_+$ (y junto a $r_{++}$), en las regiones sombreadas: allí hay estados de energía negativa. (b) $V_+(r)$ en el plano $(r,q)$. La curva continua es el borde $V_+=0$ de la región~\eqref{eq:ergoesfera} con $K=0$, y la discontinua el mismo borde con $K=4$. La línea punteada marca $|q|Q_e=\max r\sqrt{B}$ ($q\simeq-12.2$): para cargas mayores, toda la región estática está dentro de la ergoesfera.}
+    \label{fig:ergoesfera}
+\end{figure}
+
+% ---------------------------------------------------------------------
+% (7b) SUBSECCIÓN NUEVA 7.2.4. Va después de la 7.2.3 (y de la figura 7.2),
+%      antes de la sección 7.3.
+% ---------------------------------------------------------------------
+\subsection{Fuerzas de marea en la caída radial}\label{sec:mareas}
+Dos partículas vecinas que caen radialmente se separan o se acercan por efecto de la marea. Para una partícula neutra, en el marco ortonormal que cae con ella, la ecuación de desviación geodésica da \citep{Uniyal2014}
+\begin{equation}
+    \frac{d^2\eta^{\hat{r}}}{d\tau^2}=-\frac{B''}{2}\,\eta^{\hat{r}},\qquad
+    \frac{d^2\eta^{\hat{\theta}}}{d\tau^2}=-\frac{B'}{2r}\,\eta^{\hat{\theta}},
+    \label{eq:mareas}
+\end{equation}
+y lo mismo para $\eta^{\hat{\varphi}}$. Estos coeficientes son las componentes $R^{\hat{r}}{}_{\hat{t}\hat{r}\hat{t}}$ y $R^{\hat{\theta}}{}_{\hat{t}\hat{\theta}\hat{t}}$ del tensor de Riemann, que no cambian bajo un boost radial. Con~\eqref{eq:derivadas_B} % AJUSTAR: label de la ec. (2.40)
+se obtiene
+\begin{equation}
+    A_r\equiv-\frac{B''}{2}=\frac{2M}{r^3}-\frac{3Q^2}{r^4},\qquad
+    A_\perp\equiv-\frac{B'}{2r}=-\frac{M}{r^3}+\frac{Q^2}{r^4}+\frac{\gamma}{2r}.
+    \label{eq:Ar_Aperp}
+\end{equation}
+Un valor positivo indica estiramiento y uno negativo, compresión. Con $Q=0$ se recuperan las ecuaciones de \citet{Uniyal2014} para $w_q=-2/3$.
+
+\begin{itemize}
+    \item \textbf{Radial.} El término lineal $-\gamma r$ tiene segunda derivada nula, así que la quintaesencia con $w_q=-2/3$ no modifica la marea radial. La carga la invierte en $r=3Q^2/2M$, de modo que hay estiramiento afuera y compresión adentro. Con los parámetros por defecto, $r=0.96$ queda entre $r_-=0.397$ y $r_+=1.810$, dentro del horizonte.
+    \item \textbf{Transversal.} En Schwarzschild es siempre compresión. Aquí cambia de signo donde $\gamma r^3-2Mr+2Q^2=0$. La carga produce estiramiento a radios pequeños, y la quintaesencia a radios grandes, que es la divergencia transversal señalada por \citet{Uniyal2014}. Con los parámetros por defecto, los ceros están en $r=0.647$ y en $r=5.976$, este último fuera del horizonte: para $r>5.976$ la marea estira en todas las direcciones. Con $Q=0$ el cambio de signo ocurre en $r=\sqrt{2M/\gamma}=6.32$.
+\end{itemize}
+
+Para una partícula cargada, la desviación incluye además el gradiente de la fuerza de Lorentz. En la caída radial ($K=0$), con $m=1$, se puede obtener sin calcular ese gradiente, usando las familias de soluciones generadas por los vectores de Killing. Las traslaciones en $t$ dan dos partículas con la misma energía, cuya separación en el marco de Fermi-Walker de la partícula es radial y vale $\eta=|\dot{r}|\,\delta t$. Como $\ddot{r}=\frac{1}{2}\frac{d}{dr}\left[(E-qQ_e/r)^2-B\right]$, se cumple $d^2\eta/d\tau^2=(d\ddot{r}/dr)\,\eta$. Las rotaciones dan $\eta=r\,\delta\theta$ y $d^2\eta/d\tau^2=(\ddot{r}/r)\,\eta$. El monopolo no contribuye, porque cada partícula se mueve paralela a su propio campo radial. Por lo tanto
+\begin{equation}
+    A_r^{(q)}=A_r-\frac{2EqQ_e}{r^3}+\frac{3q^2Q_e^2}{r^4},\qquad
+    A_\perp^{(q)}=A_\perp+\left(E-\frac{qQ_e}{r}\right)\frac{qQ_e}{r^3},
+    \label{eq:mareas_carga}
+\end{equation}
+que se reducen a~\eqref{eq:Ar_Aperp} para $q=0$. A diferencia del caso neutro, la marea depende de la energía. Para $E\simeq1$, la atracción coulombiana ($qQ_e<0$) suma un estiramiento radial $2|qQ_e|/r^3$, igual en forma al gravitacional $2M/r^3$. La figura~\ref{fig:mareas} muestra~\eqref{eq:Ar_Aperp} multiplicado por $r^3$.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{graficos/cap7_mareas.pdf} % AJUSTAR: ruta
+    \caption{Fuerzas de marea sobre una partícula neutra en caída radial, multiplicadas por $r^3$ ($M=1$). (a) Radial, $r^3A_r=2M-3Q^2/r$, que no depende de $\gamma$. Los puntos marcan el cambio de signo en $r=3Q^2/2M$. (b) Transversal, $r^3A_\perp=-M+Q^2/r+\gamma r^2/2$, para distintos $(Q,\gamma)$. En Schwarzschild (negro discontinuo) es siempre compresión. La carga la vuelve estiramiento a radios pequeños y la quintaesencia a radios grandes. Los puntos son las raíces de $\gamma r^3-2Mr+2Q^2=0$, y las líneas punteadas, $r_+$ y $r_{++}$ para $Q=0.8$, $\gamma=0.05$.}
+    \label{fig:mareas}
+\end{figure}
+
+
+% #####################################################################
+% APÉNDICES
+% #####################################################################
+
+% ---------------------------------------------------------------------
+% (A) Va en la sección A.5.1 (órbitas circulares inestables), justo después
+%     de las ecs. (A.53)-(A.54).
+% ---------------------------------------------------------------------
+Esta órbita es el caso $\sigma=0$ de la cuártica crítica~\eqref{eq:cuartica_critica} de la partícula ultrarrelativista cargada: con $\sigma=0$, esa ecuación se reduce a $\gamma r_U^3-2r_U^2+6Mr_U-4Q^2=0$, que es la condición $rB'(r)=2B(r)$ de la esfera de fotones, y su raíz en $(r_+,r_{++})$ es~\eqref{eq:rU_foton}. % AJUSTAR: label de la ec. (A.53)
+
+% ---------------------------------------------------------------------
+% (B) Va en la sección B.1, al final, después de
+%     "...y para n = 2, F_D^{(2)} es la primera función de Appell F_1."
+% ---------------------------------------------------------------------
+Las funciones $F_D^{(n)}$ ya se han usado para resolver geodésicas en forma cerrada: \citet{Kraniotis2005} las emplea en las órbitas de Kerr-(anti) de Sitter, y \citet{KraniotisWhitehouse2003} tratan la precesión del perihelio con constante cosmológica como un problema de inversión de Jacobi de género 2. Para evaluarlas numéricamente con alta precisión existe el paquete de Mathematica \texttt{PrecisionLauricella} \citep{Bezuglov2025}, que sirve para validar las evaluaciones de los cuadernos. El camino alternativo es el hiperelíptico: invertir la integral radial con la función $\sigma$ de Klein \citep{HackmannLammerzahl2008,Enolski2011,GrunauKunz2022}. \citet{Chatterjee2019} lo aplicaron a las geodésicas neutras de Reissner-Nordström-(anti) de Sitter rodeado de campos de materia de Kiselev, incluido $w_q=-2/3$, que es el límite $q\to0$ de la geometría de esta tesina. En sus conclusiones dejan como trabajo futuro las partículas con carga eléctrica y magnética.
+
+% ---------------------------------------------------------------------
+% (C) Va al comienzo de la sección C.2.1, antes de
+%     "La generalización de C.9 a dos partículas que portan carga eléctrica
+%     y magnética (diones) es la condición de Schwinger (1969) y Zwanziger (1968)".
+%     Opcional: en el párrafo anterior (C.2), en "Es el factor 2 que aparece en el
+%     tratamiento de Schwinger con cuerda simétrica", cambiar la cita por
+%     \citep{Schwinger1966}.
+% ---------------------------------------------------------------------
+La formulación con cuerda simétrica es la de \citet{Schwinger1966}, quien construyó una teoría cuántica de campos con cargas eléctrica y magnética. La invariancia relativista de esa teoría exige $eg/\hbar c=n$ entero, una condición más restrictiva que la de Dirac, que admite también valores semienteros. Es el factor 2 discutido arriba.

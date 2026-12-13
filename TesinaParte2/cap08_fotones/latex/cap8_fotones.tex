@@ -1,0 +1,348 @@
+% =====================================================================
+%  Inmersión (cap. 2), geodésicas nulas directas / de lente / de anillo
+%  y sombra con acreción esférica (cap. 8).
+%  Formato de las Figs. 1, 9, 13 y 14 de Kumaran y Övgün (2022), adaptado
+%  al agujero negro diónico con quintaesencia.
+%
+%  Verificación numérica:  TesinaParte2/cap08_fotones/python/
+%      cap2_inmersion.py, cap8_geodesicas_nulas.py, cap8_sombra_acrecion.py
+%  Respaldo Mathematica:   TesinaParte2/cap08_fotones/wolfram/Capitulo8_Fotones.nb
+%  Figuras:                TesinaParte2/cap08_fotones/graficos/
+%      cap2_inmersion.pdf, cap8_anillos.pdf, cap8_n_de_b.pdf,
+%      cap8_anillos_cargados.pdf, cap8_sombra_acrecion.pdf
+%  Citas nuevas:           bib_fotones.bib (Gralla2019, Bambi2013, Shaikh2019).
+%  Citas ya existentes:    Kumaran22, Kiselev03, Chandrasekhar1983, Misner:1973.
+%
+%  Las referencias marcadas con "% AJUSTAR" apuntan a etiquetas que no
+%  están confirmadas en los .tex de la tesina: hay que cambiarlas por las
+%  que correspondan (o escribir el número a mano).
+% =====================================================================
+
+
+% #####################################################################
+% (A) CAPÍTULO 2 — subsección nueva al final de §2.3 (después de 2.3.1
+%     Horizontes y de la figura 2.3).
+% #####################################################################
+
+\subsection{Diagrama de inmersión}\label{sec:inmersion}
+
+La geometría de la región estática $r_+<r<r_{++}$ se puede visualizar con un diagrama de inmersión~\citep{Misner:1973}, como hacen \citet{Kumaran22} para el agujero negro de Reissner-Nordström con corrección magnética. Se toma la hipersuperficie $t=\text{cte}$ y, por la simetría esférica, el plano $\theta=\pi/2$. Su métrica inducida es, de la ecuación~\eqref{eq:metrica} % AJUSTAR (métrica del cap. 2)
+\begin{equation}
+    dl^2=\frac{dr^2}{B(r)}+r^2d\varphi^2 .
+    \label{eq:corte_ecuatorial}
+\end{equation}
+Se busca una superficie de revolución $z=z(r)$ en el espacio euclídeo con coordenadas cilíndricas $(\rho,\varphi,z)$ cuya métrica sea la misma. Sobre la superficie $\rho=r$, $z=z(r)$:
+\begin{equation}
+    dl^2=dz^2+d\rho^2+\rho^2d\varphi^2=\left[1+z'(r)^2\right]dr^2+r^2d\varphi^2 .
+\end{equation}
+Comparando con~\eqref{eq:corte_ecuatorial}, $1+z'^2=1/B$, es decir
+\begin{equation}
+    \boxed{\frac{dz}{dr}=\sqrt{\frac{1}{B(r)}-1}=\sqrt{\frac{1-B(r)}{B(r)}}}
+    \label{eq:inmersion}
+\end{equation}
+que solo tiene sentido si $0<B<1$.
+
+\paragraph{La inmersión existe en toda la región estática.}
+En $r_+<r<r_{++}$ se tiene $B>0$ por definición de los horizontes. Para la otra desigualdad,
+\begin{equation}
+    1-B(r)=\frac{N(r)}{r^2},\qquad N(r)\equiv\gamma r^3+2Mr-Q^2 .
+\end{equation}
+$N$ es estrictamente creciente, porque $N'(r)=3\gamma r^2+2M>0$, y en el horizonte de eventos $B(r_+)=0$ da $N(r_+)=r_+^2>0$. Por lo tanto $N(r)>0$, y $B(r)<1$, para todo $r>r_+$. Con los parámetros del capítulo~\ref{cap:observables} % AJUSTAR (etiqueta del cap. 8)
+($M=1$, $Q=0.3$, $\gamma=0.001$) el mínimo de $1/B-1$ en $(r_+,r_{++})$ vale $0.0982$ y está en $r=44.67$, que es el radio $r_s$ donde $B$ es máximo ($B'=0$).
+
+\paragraph{Garganta doble.}
+Sin quintaesencia, $B\to1$ cuando $r\to\infty$, así que $z'\to0$ y la superficie se aplana; con $Q=\gamma=0$ la ecuación~\eqref{eq:inmersion} da $z'=\sqrt{2M/(r-2M)}$, que se integra al paraboloide de Flamm $z=\sqrt{8M(r-2M)}$. Con $\gamma>0$ la situación cambia. Cerca de cualquiera de los dos horizontes, $r_h=r_+$ o $r_h=r_{++}$, la raíz es simple y $B(r)\simeq B'(r_h)(r-r_h)$, con $1-B\simeq1$:
+\begin{equation}
+    \frac{dz}{dr}\simeq\frac{1}{\sqrt{|B'(r_h)|\,|r-r_h|}}\quad\Rightarrow\quad
+    z(r)-z(r_h)\simeq\pm2\sqrt{\frac{|r-r_h|}{|B'(r_h)|}} .
+    \label{eq:inmersion_horizonte}
+\end{equation}
+La pendiente diverge, pero la altura queda finita: en \emph{ambos} horizontes la superficie llega con tangente vertical. En $r_+$ es un cuello (la circunferencia $2\pi r$ tiene su mínimo) y en $r_{++}$ una panza (la circunferencia es máxima). Además, como $B\le B(r_s)<1$, la pendiente nunca baja de $\sqrt{1/B(r_s)-1}$ y la superficie no se aplana en ninguna parte. Por eso conviene escribir
+\begin{gather}
+    B(r)=-\frac{\gamma}{r^2}(r-r_-)(r-r_+)(r-r_{++}),\nonumber\\
+    z(r)=\int_{r_+}^{r}\frac{x\sqrt{1-B(x)}}{\sqrt{\gamma(x-r_-)(x-r_+)(r_{++}-x)}}\,dx ,
+    \label{eq:z_integral}
+\end{gather}
+donde los factores $(x-r_+)^{-1/2}$ y $(r_{++}-x)^{-1/2}$ son singularidades integrables. Con los parámetros del capítulo~8 la altura total es $z(r_{++})=1593.37\,M$, para $r_{++}=997.996\,M$ y $r_+=1.958\,M$. La hipersuperficie $t=\text{cte}$ de la extensión máxima pasa por las esferas de bifurcación de los dos horizontes, así que la superficie continúa reflejada: $z\to-z$ en $r_+$ (el puente de Einstein-Rosen) y $z\to2z(r_{++})-z$ en $r_{++}$. Entre dos cuellos sucesivos queda la superficie cerrada de la figura~\ref{fig:inmersion}(c), una \emph{garganta doble} que no existe en Reissner-Nordström.
+
+\paragraph{Órbitas sobre la superficie.}
+En la figura~\ref{fig:inmersion}(a)-(b) se marcan las órbitas circulares estables extremas de una partícula cargada ($m=1$) del capítulo~\ref{cap:observables} % AJUSTAR
+para $Q_e=0.18$ y $Q_m=0.24$ (con lo que $Q=0.3$). Son las raíces de $dV_+/dr=d^2V_+/dr^2=0$ de la sección~\ref{sec:fuera_ecuador} % AJUSTAR (sección de órbitas fuera del plano ecuatorial)
+y se muestran en la tabla~\ref{tab:isco_osco_inmersion}. Como $Q_m\ne0$, la órbita no está en el plano ecuatorial sino en un cono con desviación $\delta$ respecto del plano perpendicular a $\vec{\mathcal J}$. La circunferencia de la figura marca la esfera $r=r_{\rm ISCO}$ (o $r_{\rm OSCO}$) en la que está la órbita.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ccccc}
+\toprule
+$q$ & $r_{\rm ISCO}/M$ & $\delta_{\rm ISCO}$ & $r_{\rm OSCO}/M$ & $\delta_{\rm OSCO}$\\
+\midrule
+$-5$ & $6.1718$ & $-14.13^\circ$ & $34.157$ & $-9.71^\circ$\\
+$-2$ & $6.0079$ & $-6.89^\circ$ & $28.865$ & $-4.98^\circ$\\
+$\phantom{-}0$ & $5.9732$ & $0$ & $24.674$ & $0$\\
+$+2$ & $6.1265$ & $+9.82^\circ$ & $19.533$ & $+8.31^\circ$\\
+\bottomrule
+\end{tabular}
+\caption{Órbitas circulares estables extremas de una partícula cargada con $m=1$ en el agujero negro diónico con $M=1$, $Q_e=0.18$, $Q_m=0.24$ y $\gamma=0.001$. $\delta$ es la desviación respecto del plano perpendicular a $\vec J$. Los radios se obtuvieron de dos formas independientes, con la familia de órbitas circulares y resolviendo $V_+'=V_+''=0$, y coinciden a $10^{-6}$.}
+\label{tab:isco_osco_inmersion}
+\end{table}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{cap2_inmersion.pdf}
+    \caption{Diagrama de inmersión del corte $t=\text{cte}$, $\theta=\pi/2$ (ecuación~\ref{eq:inmersion}) para $M=1$, $Q=0.3$ y $\gamma=0.001$. (a) Vista superior hasta $r=40M$, con la altura $z$ en escala de color. (b) Vista oblicua de la misma región, en escala real. Las circunferencias continuas son las ISCO y las discontinuas las OSCO de la tabla~\ref{tab:isco_osco_inmersion}, para $q=-5$ (azul), $-2$ (celeste), $0$ (negro) y $+2$ (rojo); el recuadro amplía las ISCO, que están entre $5.97M$ y $6.17M$. (c) Región estática completa, $r_+<r<r_{++}$, con su reflexión en $r_{++}$. La superficie llega con tangente vertical a los dos horizontes (garganta doble). (d) Perfil $z(r)$ en escala logarítmica de $r$. La línea continua es la rama $r_+\to r_{++}$, la discontinua su reflexión y la punteada Reissner-Nordström ($\gamma=0$), que no tiene segunda garganta.}
+    \label{fig:inmersion}
+\end{figure}
+
+
+% #####################################################################
+% (B) CAPÍTULO 8 — sección nueva: geodésicas nulas directas, de lente y
+%     de anillo. Va después de la sección de órbita crítica (y de Shapiro).
+% #####################################################################
+
+\section{Rayos directos, de lente y de anillo}\label{sec:anillos}
+
+La deflexión de la sección~\ref{sec:deflexion_ultrarelativista} y el umbral de captura de la sección~\ref{sec:orbita_critica} determinan cómo se ve el entorno del agujero negro. \citet{Gralla2019} clasificaron los rayos de luz que llegan a un observador según cuántas veces cruzan el plano de un disco visto de frente, y \citet{Kumaran22} usaron esa clasificación para el agujero negro de Reissner-Nordström con corrección magnética. Aquí se aplica al agujero negro diónico con quintaesencia, con una diferencia que la quintaesencia impone: no hay infinito estático, así que el observador está en reposo en un radio finito $r_O<r_{++}$ y los rayos se lanzan desde ahí.
+
+\subsection{Ángulo total barrido desde el observador}
+Para un fotón ($\sigma=0$) la ecuación de órbita~\eqref{eq:up4} es
+\begin{equation}
+    \left(\frac{du}{d\varphi}\right)^2=f(u)\equiv\frac{1}{b^2}-w(u),\qquad w(u)=u^2B(1/u)=u^2-2Mu^3+Q^2u^4-\gamma u ,
+    \label{eq:f_fotones}
+\end{equation}
+y derivando respecto de $\varphi$ se obtiene la forma de segundo orden que se integra numéricamente:
+\begin{equation}
+    \frac{d^2u}{d\varphi^2}=\frac{f'(u)}{2}=-u+3Mu^2-2Q^2u^3+\frac{\gamma}{2}.
+    \label{eq:binet_fotones}
+\end{equation}
+Un observador estático en $r_O$ mide para el fotón la energía $E/\sqrt{B(r_O)}$ y el momento tangencial $L/r_O$, así que el ángulo $\alpha$ entre el rayo y la dirección radial cumple
+\begin{equation}
+    \sin\alpha=\frac{b\sqrt{B(r_O)}}{r_O},
+    \label{eq:angulo_observador}
+\end{equation}
+y solo llegan al observador los rayos con $b\le r_O/\sqrt{B(r_O)}$, que es la función $\mathfrak b(r_O)$ de la ecuación~\eqref{eq:bfrak} con $\sigma=0$. Siguiendo el rayo hacia atrás desde $r_O$ (de $u_O=1/r_O$ hacia $u$ creciente), hay dos casos:
+\begin{itemize}
+    \item $b>b_c$: $f$ tiene un cero $u_D=1/r_D$ entre $u_O$ y $u_+=1/r_+$, el rayo rebota en $r_D$ y vuelve a $r_O$;
+    \item $b<b_c$: no hay punto de retorno y el rayo termina en el horizonte.
+\end{itemize}
+El ángulo total barrido es
+\begin{equation}
+    \boxed{\varphi_{\rm tot}(b)=\begin{cases}
+    \displaystyle 2\int_{u_O}^{u_D}\frac{du}{\sqrt{f(u)}}, & b>b_c,\\[3mm]
+    \displaystyle \int_{u_O}^{u_+}\frac{du}{\sqrt{f(u)}}, & b<b_c,
+    \end{cases}}
+    \label{eq:phi_tot}
+\end{equation}
+y el número total de órbitas es $n=\varphi_{\rm tot}/2\pi$. En la primera integral la raíz inversa en $u_D$ se elimina con $u=u_D-t^2$: como $f(u)=(u_D-u)\,p(u)$, con $p$ el cúbico cociente, el integrando pasa a ser $2/\sqrt{p(u_D-t^2)}$, que es regular.
+
+\paragraph{Relación con la deflexión.}
+Con $u_O\to0$ la primera línea de~\eqref{eq:phi_tot} es exactamente $\pi+\delta\varphi$, con $\delta\varphi$ la deflexión exacta~\eqref{eq:deflexion_exacta}: % AJUSTAR (ec. 8.61 de la versión oficial)
+basta cambiar $u=1/r$ y usar $b^2r^4f(1/r)=\mathcal P_4(r)$. Numéricamente, la forma cerrada con la integral elíptica $F(\psi,k)$ y las raíces de Cardano de la sección~\ref{sec:deflexion_ultrarelativista} coincide con la cuadratura a $10^{-15}$, para $\gamma=0$ y $0.001$, $b=5.6$ a $100$ y también para $\sigma=\pm0.06$. Para $r_O$ finito, $\varphi_{\rm tot}=\pi+\delta\varphi-2\int_0^{u_O}du/\sqrt{f}$. El último término es el ángulo que el rayo barrería entre $r_O$ y el ``infinito'' formal, y vale $\simeq2bu_O$ si $u_O\ll1/b$.
+
+\subsection{Clasificación y número de órbitas}
+Si el disco está en el plano perpendicular a la línea de visión que pasa por el centro y $\varphi$ se mide desde la dirección del observador, el rayo cruza el plano del disco cada vez que $\varphi$ pasa por $\pi/2+k\pi$. Por eso~\citep{Gralla2019}:
+\begin{equation}
+\begin{aligned}
+    &\text{directo:} && n<\tfrac34 && (\text{a lo más un cruce}),\\
+    &\text{lente:} && \tfrac34<n<\tfrac54 && (\text{dos cruces}),\\
+    &\text{anillo:} && n>\tfrac54 && (\text{tres o más}).
+\end{aligned}
+\end{equation}
+Cerca de $b_c$, $w(u)$ tiene un máximo en $u_c=1/r_{\rm ph}$ con $w(u_c)=1/b_c^2$, de modo que $f(u)\simeq(b^{-2}-b_c^{-2})+\lambda^2(u-u_c)^2$, con
+\begin{equation}
+    \lambda^2=-\frac{w''(u_c)}{2}=6Mu_c-6Q^2u_c^2-1 .
+    \label{eq:lambda_anillo}
+\end{equation}
+Al pasar cerca de la esfera de fotones, el rayo acumula $\int du/\sqrt{\epsilon+\lambda^2x^2}\simeq-\ln|\epsilon|/(2\lambda)$ por rama, con $\epsilon\propto b-b_c$, y hay dos ramas tanto en el rebote (ida y vuelta) como en la caída (cruce completo). Por lo tanto
+\begin{equation}
+    n(b)\simeq-\frac{1}{2\pi\lambda}\ln|b-b_c|+\text{cte},
+    \label{eq:n_log}
+\end{equation}
+con el mismo coeficiente a ambos lados de $b_c$. En Schwarzschild $u_c=1/3M$, $\lambda=1$ y $\varphi_{\rm tot}\simeq-\ln|b-b_c|$. Con $Q=0.3$ y $\gamma=0.01$, \eqref{eq:lambda_anillo} da $\lambda=0.97465$, y la pendiente numérica de $n$ contra $-\ln|b-b_c|$ es $0.163294=1/(2\pi\lambda)$ a ambos lados.
+
+\paragraph{Elección de $\gamma$.}
+Con $\gamma=0.001$ el parámetro crítico pasa de $b_c=5.1168$ ($\gamma=0$) a $5.1397$, un cambio de $0.45$\,\% que en una figura de $\pm10M$ queda por debajo del grosor de una línea. Por eso las figuras usan $\gamma=0.01$: el cambio de $b_c$ es de $4.7$\,\% (a $5.3592$), el horizonte cosmológico ($r_{++}=97.96M$) sigue muy lejos de la esfera de fotones y el observador puede ponerse en $r_O=50M$, en plena región estática, igual para $\gamma=0$ y para $\gamma=0.01$. Los valores con $\gamma=0.001$ están en la tabla~\ref{tab:anillos} para comparar.
+
+\paragraph{Comprobaciones.}
+Para Schwarzschild con el observador lejano, las fronteras son $b=5.0151$, $5.1878$, $5.2279$ y $6.1676$, que coinciden con las de \citet{Gralla2019}: rayos de anillo en $5.19\lesssim b\lesssim5.23$ y de lente en $5.02\lesssim b\lesssim5.19$ y $5.23\lesssim b\lesssim6.17$. La cuadratura~\eqref{eq:phi_tot} y la integración directa de~\eqref{eq:binet_fotones} desde $r_O=50M$ coinciden a $10^{-9}$ o mejor, y la cantidad conservada $u'^2-f(u)$ se mantiene en cero a $10^{-13}$.
+
+\begin{table}[h]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ccccccc}
+\toprule
+$\gamma$ & $r_O$ & $b_c$ & \multicolumn{2}{c}{lente} & anillo & ancho del anillo\\
+\midrule
+$0$ & $\infty$ & $5.1168$ & $[4.9314,\,5.1080]$ & $[5.1499,\,6.0996]$ & $[5.1080,\,5.1499]$ & $0.0419$\\
+$0$ & $50$ & $5.1168$ & $[4.9478,\,5.1088]$ & $[5.1437,\,5.8493]$ & $[5.1088,\,5.1437]$ & $0.0349$\\
+$0.001$ & $50$ & $5.1397$ & $[4.9685,\,5.1316]$ & $[5.1672,\,5.8862]$ & $[5.1316,\,5.1672]$ & $0.0356$\\
+$0.01$ & $\infty^{*}$ & $5.3592$ & $[5.1467,\,5.3485]$ & $[5.4005,\,6.5941]$ & $[5.3485,\,5.4005]$ & $0.0520$\\
+$0.01$ & $50$ & $5.3592$ & $[5.1658,\,5.3496]$ & $[5.3925,\,6.2524]$ & $[5.3496,\,5.3925]$ & $0.0430$\\
+\bottomrule
+\end{tabular}}
+\caption{Intervalos de $b/M$ de los rayos de lente ($3/4<n<5/4$) y de anillo ($n>5/4$) para $M=1$ y $Q=0.3$; el resto son directos. $^{*}$Con $\gamma>0$, ``$r_O=\infty$'' es la integral formal desde $u_O=0$, como en la deflexión~\eqref{eq:deflexion_exacta}. % AJUSTAR
+Con $r_O=50M$, las fronteras corresponden a ángulos en el cielo del observador (ecuación~\ref{eq:angulo_observador}) de $5.56^\circ$, $5.75^\circ$, $5.79^\circ$ y $6.58^\circ$ para $\gamma=0$, y de $4.02^\circ$, $4.16^\circ$, $4.20^\circ$ y $4.87^\circ$ para $\gamma=0.01$.}
+\label{tab:anillos}
+\end{table}
+
+La figura~\ref{fig:anillos} muestra los rayos en el formato de la figura~9 de \citet{Kumaran22}, y la figura~\ref{fig:n_de_b} la función $n(b)$. La quintaesencia desplaza toda la estructura hacia $b$ mayores, porque $b_c^2=r_{\rm ph}^2/B(r_{\rm ph})$ y $B$ disminuye en $\gamma r$, y ensancha el anillo de fotones de $0.035M$ a $0.043M$. Al mismo tiempo, como el observador está en un radio finito, $n(b)$ cae más rápido a $b$ grande que para un observador lejano. Medidas en ángulo en el cielo del observador, las fronteras se cierran: el factor $\sqrt{B(r_O)}=0.678$ de~\eqref{eq:angulo_observador} pesa más que el aumento de $b_c$.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{cap8_anillos.pdf}
+    \caption{Rayos de luz lanzados desde un observador estático en $r_O=50M$, para $M=1$, $Q=0.3$ y (a) $\gamma=0$, (b) $\gamma=0.01$, en el formato de la figura~9 de \citet{Kumaran22}. Negro: rayos directos ($n<3/4$); naranjo: de lente ($3/4<n<5/4$); rojo: de anillo ($n>5/4$). La circunferencia discontinua verde es la esfera de fotones y la punteada gris tiene radio $b_c$. Cada rayo entra por la izquierda a una altura $\simeq b$ y la trayectoria se obtuvo integrando la ecuación~\ref{eq:binet_fotones}. El disco negro es el horizonte de eventos.}
+    \label{fig:anillos}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{cap8_n_de_b.pdf}
+    \caption{Número total de órbitas $n=\varphi_{\rm tot}/2\pi$ (ecuación~\ref{eq:phi_tot}) en función del parámetro de impacto, para $M=1$, $Q=0.3$ y un observador estático en $r_O=50M$, con $\gamma=0$ (negro) y $\gamma=0.01$ (azul). La curva gris discontinua es $\gamma=0$ con el observador lejano. Las franjas marcan los rayos de lente ($3/4<n<5/4$) y de anillo ($n>5/4$), y las líneas punteadas verticales están en $b_c$, donde $n$ diverge logarítmicamente (ecuación~\ref{eq:n_log}). Derecha: detalle cerca de $b_c$.}
+    \label{fig:n_de_b}
+\end{figure}
+
+\subsection{Anillos de una partícula ultrarrelativista cargada}
+La misma construcción vale para la partícula ultrarrelativista cargada de la sección~\ref{sec:deflexion_ultrarelativista}, con $\sigma=qQ/E$ y $Q_m=0$. Por la factorización~\eqref{eq:factor_critica},
+\begin{equation}
+    \left(\frac{du}{d\varphi}\right)^2=f_\sigma(u)=\frac{(1-\sigma u)^2}{b^2}-w(u),\qquad
+    \frac{d^2u}{d\varphi^2}=-\frac{\sigma(1-\sigma u)}{b^2}-\frac{w'(u)}{2},
+\end{equation}
+y~\eqref{eq:phi_tot} sigue valiendo con $f\to f_\sigma$ y $b_c\to b_C(\sigma)$, la raíz de la ecuación crítica~\eqref{eq:cuartica_critica}. Para un observador estático la energía local de la partícula es $(E-qQ/r_O)/\sqrt{B(r_O)}$, de modo que $\sin\alpha=b\sqrt{B(r_O)}/(r_O-\sigma)$ y el rayo tangente tiene $b=\mathfrak b(r_O)$, la función de la ecuación~\eqref{eq:bfrak}. El coeficiente logarítmico pasa a ser $\lambda^2=\sigma^2/b_C^2+6Mu_c-6Q^2u_c^2-1$.
+
+Una interacción atractiva ($\sigma<0$) desplaza los anillos hacia afuera y los ensancha; una repulsiva ($\sigma>0$) los desplaza hacia adentro y los angosta (tabla~\ref{tab:anillos_cargados} y figura~\ref{fig:anillos_cargados}). Con $\sigma=0$ se recupera la fila $\gamma=0.001$ de la tabla~\ref{tab:anillos}, y con $\sigma=\pm0.06$ los umbrales coinciden con la tabla~\ref{tab:critica} ($b_C=5.244150$ y $5.034580$).
+
+\begin{table}[h]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{cccccc}
+\toprule
+$\sigma$ & $b_C$ & \multicolumn{2}{c}{lente} & anillo & ancho del anillo\\
+\midrule
+$-0.3$ & $5.6553$ & $[5.4455,\,5.6443]$ & $[5.6903,\,6.5221]$ & $[5.6443,\,5.6903]$ & $0.0460$\\
+$\phantom{-}0$ & $5.1397$ & $[4.9685,\,5.1316]$ & $[5.1672,\,5.8862]$ & $[5.1316,\,5.1672]$ & $0.0356$\\
+$+0.3$ & $4.6061$ & $[4.4718,\,4.6004]$ & $[4.6266,\,5.2303]$ & $[4.6004,\,4.6266]$ & $0.0262$\\
+\bottomrule
+\end{tabular}}
+\caption{Clasificación de las trayectorias de una partícula ultrarrelativista cargada ($\sigma=qQ/E$) que llega a un observador estático en $r_O=50M$, para $M=1$, $Q=0.3$ y $\gamma=0.001$.}
+\label{tab:anillos_cargados}
+\end{table}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{cap8_anillos_cargados.pdf}
+    \caption{Trayectorias de una partícula ultrarrelativista cargada lanzadas desde $r_O=50M$, con $M=1$, $Q=0.3$ y $\gamma=0.001$, para (a) $\sigma=-0.3$ (atracción coulombiana) y (b) $\sigma=+0.3$ (repulsión). Los colores son los de la figura~\ref{fig:anillos}. La circunferencia verde es la órbita circular crítica $r_c(\sigma)$ de la ecuación~\ref{eq:cuartica_critica}, y la punteada tiene radio $b_C$. (c) Número de órbitas $n(b)$ para $\sigma=-0.3$, $0$ y $+0.3$.}
+    \label{fig:anillos_cargados}
+\end{figure}
+
+
+% #####################################################################
+% (C) CAPÍTULO 8 — sección nueva: sombra con acreción esférica en caída
+%     libre. Va a continuación de la sección anterior.
+% #####################################################################
+
+\section{Sombra con acreción esférica en caída libre}\label{sec:sombra_acrecion}
+
+Un agujero negro aislado no se ve: lo que se observa es la luz del gas que lo rodea. El modelo más simple que muestra la sombra es el de \citet{Bambi2013}, usado también por \citet{Shaikh2019} y por \citet{Kumaran22} (sus figuras~13 y 14): gas ópticamente delgado que cae radialmente en caída libre y emite de forma monocromática en su sistema de reposo. Aquí se adapta al agujero negro diónico con quintaesencia, con dos cambios que impone $\gamma$: el observador está en reposo en $r_O<r_{++}$ y el gas no puede partir del reposo en el infinito.
+
+\subsection{Intensidad observada}
+Como $I_\nu/\nu^3$ se conserva a lo largo del rayo y el medio es ópticamente delgado, la intensidad específica observada es
+\begin{equation}
+    I_{\nu_o}=\int_\gamma g^3\,j(\nu_e)\,dl_{\rm prop},\qquad g=\frac{\nu_o}{\nu_e}=\frac{k_\mu u_O^\mu}{k_\mu u_e^\mu},
+    \label{eq:Inu}
+\end{equation}
+con $k^\mu$ el vector de onda, $u_O^\mu$ la cuadrivelocidad del observador, $u_e^\mu$ la del gas y $dl_{\rm prop}=-k_\mu u_e^\mu d\lambda$ la longitud propia recorrida en el sistema del gas. Con emisión monocromática y perfil radial $1/r^2$, $j(\nu_e)=j_0\,\delta(\nu_e-\nu_*)/r^2$, y como $\nu_e=\nu_o/g$, integrar en la frecuencia observada da un factor $g$ adicional:
+\begin{equation}
+    \int d\nu_o\,\delta\!\left(\frac{\nu_o}{g}-\nu_*\right)=g
+    \quad\Rightarrow\quad
+    F(b)\equiv\int I_{\nu_o}d\nu_o=j_0\int_\gamma\frac{g^4}{r^2}\,dl_{\rm prop}.
+    \label{eq:F_g4}
+\end{equation}
+
+\subsection{Cuadrivelocidades y corrimiento}
+Se normaliza el fotón con $E=1$, de modo que $k_t=-1$, $k_\varphi=b$, y la condición $k^\mu k_\mu=0$ da
+\begin{equation}
+    k^t=\frac{1}{B},\qquad k^r=s\sqrt{1-\frac{B\,b^2}{r^2}},\qquad k^\varphi=\frac{b}{r^2},
+\end{equation}
+con $s=+1$ si el fotón se aleja del agujero y $s=-1$ si se acerca.
+
+\paragraph{Observador.} Está en reposo en $r_O$: $u_O^\mu=(1/\sqrt{B_O},0,0,0)$, con $B_O\equiv B(r_O)$, y entonces $k_\mu u_O^\mu=-1/\sqrt{B_O}$.
+
+\paragraph{Gas.} En Schwarzschild y Reissner-Nordström el gas cae desde el reposo en el infinito, con energía por unidad de masa $\epsilon=1$ y $u_e^\mu=(1/B,-\sqrt{1-B},0,0)$~\citep{Bambi2013,Kumaran22}. Con quintaesencia no existe ese estado: $B\to-\infty$ a grandes $r$ y no hay infinito estático. La partícula radial tiene $\dot r^2=\epsilon^2-B(r)$, así que solo puede estar en reposo, en equilibrio, donde $B'=0$, en el radio estático
+\begin{equation}
+    \gamma r_s^3-2Mr_s+2Q^2=0
+    \label{eq:r_estatico}
+\end{equation}
+(ecuación $r^3B'(r)=0$), donde la atracción del agujero negro y la repulsión de la quintaesencia se compensan. Con $Q=0$, $r_s=\sqrt{2M/\gamma}$. Se elige que el gas parta del reposo en $r_s$:
+\begin{equation}
+    \boxed{\epsilon=\sqrt{B(r_s)},\qquad u_e^\mu=\left(\frac{\epsilon}{B},\,-\sqrt{\epsilon^2-B},\,0,\,0\right)}
+    \label{eq:u_gas}
+\end{equation}
+La elección se justifica así:
+\begin{itemize}
+    \item $B\le B(r_s)$ en toda la región estática, de modo que $\epsilon^2-B\ge0$ y la caída es posible desde $r_s$ hasta $r_+$;
+    \item cuando $\gamma\to0$, $r_s\to\infty$ y $B(r_s)\to1$ (con $Q=0$, $\epsilon^2=1-2\sqrt{2M\gamma}$), así que se recupera exactamente el modelo de Bambi;
+    \item para $r>r_s$ la quintaesencia empuja el gas hacia afuera, así que no hay acreción. La emisión se restringe a $r_+<r<r_{\rm em}\equiv\min(r_s,r_O)$.
+\end{itemize}
+Usar la cuadrivelocidad estática local para el gas no sirve como modelo de acreción, porque el gas no caería. Con $u_e^\mu$ de~\eqref{eq:u_gas},
+\begin{equation}
+    k_\mu u_e^\mu=-\frac{1}{B}\left[\epsilon+s\sqrt{1-\frac{Bb^2}{r^2}}\sqrt{\epsilon^2-B}\right],
+\end{equation}
+y el corrimiento es
+\begin{equation}
+    \boxed{g=\frac{B(r)}{\sqrt{B_O}\left[\epsilon+s\sqrt{1-B b^2/r^2}\,\sqrt{\epsilon^2-B(r)}\right]}}
+    \label{eq:g_acrecion}
+\end{equation}
+El fotón saliente ($s=+1$) emitido por gas que cae sale más corrido al rojo que el entrante ($s=-1$), y cerca de $r_+$, $g\to0$. El factor $1/\sqrt{B_O}$ es el corrimiento al azul que mide un observador en reposo dentro del pozo de potencial. Para la longitud propia, $d\lambda=dr/|k^r|$ y $-k_\mu u_e^\mu=1/(g\sqrt{B_O})$, así que
+\begin{equation}
+    dl_{\rm prop}=\frac{dr}{g\sqrt{B_O}\,|k^r|}
+    \quad\Rightarrow\quad
+    \boxed{F(b)=\frac{j_0}{\sqrt{B_O}}\int_\gamma\frac{g^3}{r^2}\frac{dr}{\sqrt{1-B b^2/r^2}}}
+    \label{eq:F_final}
+\end{equation}
+que con $B_O=\epsilon=1$ es la ecuación~(93) de \citet{Kumaran22}.
+
+\paragraph{El camino de integración.}
+Se sigue el rayo hacia atrás desde el observador:
+\begin{itemize}
+    \item si $b>b_c$, el rayo rebota en $r_D$ (la mayor raíz de $\mathcal P_4$), y se suman el tramo entrante ($s=-1$) y el saliente ($s=+1$), cada uno entre $r_D$ y $r_{\rm em}$ (si $r_D>r_{\rm em}$ el rayo no atraviesa gas y $F=0$);
+    \item si $b<b_c$, el fotón observado salió desde cerca del horizonte, y solo hay tramo saliente, de $r_+$ a $r_{\rm em}$.
+\end{itemize}
+En el primer caso, $r=r_D+t^2$ y $\mathcal P_4(r)=(r-r_D)\mathcal P_3(r)$ eliminan la raíz inversa: $2t\,dt/\sqrt{1-Bb^2/r^2}=2r^2dt/\sqrt{\mathcal P_3(r)}$. Como $\mathfrak b(r)=r/\sqrt{B}$ crece en $(r_{\rm ph},r_{++})$, los rayos con $b>r_s/\sqrt{B(r_s)}$ no entran en la región con gas: la imagen tiene un borde exterior en $b_{\text{lím}}=r_s/\sqrt{B(r_s)}$.
+
+\subsection{Resultados}
+La figura~\ref{fig:sombra_acrecion} compara los cuatro casos $Q\in\{0,0.8\}$ y $\gamma\in\{0,0.01\}$, con $M=1$ y $r_O=50M$; $\gamma=0.01$ por la misma razón que en la sección~\ref{sec:anillos}. Los parámetros derivados están en la tabla~\ref{tab:acrecion}.
+\begin{itemize}
+    \item \textbf{El pico está en $b_c$.} En el borde de la sombra el camino del rayo junto a la esfera de fotones se alarga sin cota, y $F$ diverge logarítmicamente en $b\to b_c$, como $n(b)$ en~\eqref{eq:n_log}. Para $Q=\gamma=0$, el máximo de $F$ en una malla de paso $10^{-4}$ queda a $10^{-4}$ de $3\sqrt3\,M=5.196152$, tanto con $r_O=50M$ como con $r_O=10^4M$~\citep{Chandrasekhar1983}. En los cuatro casos el máximo cae en $b_c$ con la misma precisión.
+    \item \textbf{La carga achica la sombra} ($b_c$ baja de $5.196$ a $4.546$ con $Q=0.8$) y sube el pico, porque la esfera de fotones queda más adentro. Fuera de la sombra, para $b\gtrsim6M$, la intensidad casi no depende de $Q$.
+    \item \textbf{La quintaesencia agranda la sombra} ($b_c$ pasa de $5.196$ a $5.445$ con $Q=0$) y corta la imagen en $b_{\text{lím}}\approx16.3$--$16.7M$. Además, todo se ve más brillante por el factor $1/B_O^2$ de~\eqref{eq:F_final} y~\eqref{eq:g_acrecion} (un $1/\sqrt{B_O}$ de $dl_{\rm prop}$ y $g^3\propto B_O^{-3/2}$), con $B_O=0.46$. Sin ese factor, la intensidad dentro de la sombra es casi la misma con y sin $\gamma$: $F(0)B_O^2=0.0369$ y $0.0379$ para $Q=0$. En cambio, la del exterior baja, $F(10M)B_O^2=0.272\to0.136$, porque el gas se acaba en $r_s$.
+    \item \textbf{Dentro de la sombra $F\neq0$}: los rayos capturados atraviesan gas entre el horizonte y el observador.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{cccccccc}
+\toprule
+$Q$ & $\gamma$ & $r_+$ & $r_{\rm ph}$ & $b_c$ & $r_s$ & $\epsilon$ & $B_O$\\
+\midrule
+$0$ & $0$ & $2.0000$ & $3.0000$ & $5.1962$ & $\infty$ & $1$ & $0.9600$\\
+$0.8$ & $0$ & $1.6000$ & $2.4849$ & $4.5460$ & $\infty$ & $1$ & $0.9603$\\
+$0$ & $0.01$ & $2.0417$ & $3.0464$ & $5.4450$ & $14.142$ & $0.846851$ & $0.4600$\\
+$0.8$ & $0.01$ & $1.6354$ & $2.5249$ & $4.7460$ & $13.811$ & $0.848783$ & $0.4603$\\
+\bottomrule
+\end{tabular}
+\caption{Parámetros del modelo de acreción con $M=1$ y $r_O=50M$: horizonte, esfera de fotones, parámetro crítico, radio estático~\eqref{eq:r_estatico}, energía del gas~\eqref{eq:u_gas} y $B(r_O)$.}
+\label{tab:acrecion}
+\end{table}
+
+\paragraph{Comprobaciones.} $F(b)$ se calculó de dos formas independientes:
+\begin{itemize}
+    \item con la cuadratura~\eqref{eq:F_final};
+    \item integrando la geodésica en el parámetro afín ($\dot r=k^r$, $\dot k^r=-\tfrac{b^2}{2}\,d(B/r^2)/dr$) desde el observador hacia atrás y acumulando $g^4j\,|k_\mu u_e^\mu|\,d\lambda$.
+\end{itemize}
+Las dos coinciden a $10^{-10}$ en los cuatro casos. La contracción $k_\mu u_e^\mu$, las normalizaciones $u_e^\mu u_{e\mu}=-1$ y $k^\mu k_\mu=0$ y la ecuación~\eqref{eq:r_estatico} se verificaron simbólicamente.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{cap8_sombra_acrecion.pdf}
+    \caption{Imagen de la acreción esférica en caída libre (ecuación~\ref{eq:F_final}) vista por un observador estático en $r_O=50M$, con $M=1$, en el formato de las figuras~13 y 14 de \citet{Kumaran22}. Arriba: intensidad en el cielo del observador, con la misma escala de color en los cuatro paneles; la circunferencia punteada tiene radio $b_c$. Abajo: perfil $F(b)$ en escala lineal (izquierda) y logarítmica (derecha); negro, $\gamma=0$; azul, $\gamma=0.01$; continuo, $Q=0$; discontinuo, $Q=0.8$. Con $\gamma>0$ el gas parte del reposo en el radio estático $r_s$, y la imagen se corta en $b=r_s/\sqrt{B(r_s)}$ (líneas punteadas verticales a la derecha). Las líneas grises verticales a la izquierda marcan $b=\pm3\sqrt3\,M$.}
+    \label{fig:sombra_acrecion}
+\end{figure}

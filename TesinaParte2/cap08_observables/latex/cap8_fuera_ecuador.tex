@@ -1,0 +1,100 @@
+% =====================================================================
+%  CAPÍTULO 8 — sección nueva: órbitas circulares fuera del plano ecuatorial
+%  Cálculo y figura: ../python/cap8_fuera_ecuador.py
+%  Respaldo: ../wolfram/Capitulo8_Fuera_Ecuador.nb
+%  Figura: ../graficos/cap8_fuera_ecuador.pdf
+%  Va después de "Retardo de Shapiro" (§8.5).
+% =====================================================================
+
+\section{Órbitas circulares fuera del plano ecuatorial}\label{sec:fuera_ecuador}
+
+Casi todo este capítulo usa $Q_m=0$, donde el movimiento ocurre en un plano. Con $Q_m\neq0$ la partícula se mueve sobre el cono de Poincaré del capítulo~\ref{cap:Poincare}, % AJUSTAR: label del capítulo 4
+y las órbitas circulares dejan de estar en un plano que pase por el centro. \citet{LiDelGrossoKaplan2026} las estudiaron alrededor de un agujero negro con carga magnética. Aquí se obtienen para el dión con quintaesencia, en forma cerrada.
+
+\subsection{Desviación respecto del plano ecuatorial}
+
+Se elige el eje $z$ paralelo a $\vec{\mathcal J}$. Entonces $\theta=\theta_c$ es constante, con $\cos\theta_c=-qQ_m/\mathcal J$, $\sin\theta_c=K/\mathcal J$ y $\mathcal J=\sqrt{K^2+q^2Q_m^2}$. Una órbita circular es un punto de equilibrio del movimiento radial, $r=r_0$, y recorre el paralelo $\theta=\theta_c$ de la esfera de radio $r_0$. Su desviación respecto del plano $\theta=\pi/2$ es $\delta\equiv\theta_c-\pi/2$. Como $\sin\delta=-\cos\theta_c=qQ_m/\mathcal J$ y $\cos\delta=\sin\theta_c=K/\mathcal J$,
+\begin{equation}
+    \boxed{\tan\delta=\frac{qQ_m}{K}}
+    \label{eq:desviacion_delta}
+\end{equation}
+El signo de $\delta$ es el de $qQ_m$: cargas opuestas se desvían hacia lados opuestos. Falta determinar $K$ en función de $r_0$.
+
+\subsection{Familia de órbitas circulares}
+
+El movimiento radial depende de $K$ a través del potencial efectivo~\eqref{eq:Vmas_general}. % AJUSTAR: V+(r) general, ec. 7.37
+Con la variable auxiliar $y\equiv\sqrt{m^2+K^2/r^2}>0$, el potencial es $V_+=qQ_e/r+\sqrt{B}\,y$, y a $K$ fijo $dy/dr=-K^2/(r^3y)=-(y^2-m^2)/(ry)$. La condición de órbita circular es
+\begin{equation}
+    \frac{dV_+}{dr}=-\frac{qQ_e}{r^2}+\frac{B'}{2\sqrt B}\,y-\frac{\sqrt B\,(y^2-m^2)}{r\,y}=0 .
+\end{equation}
+Al multiplicar por $-2r\sqrt B\,y$ queda una ecuación cuadrática en $y$:
+\begin{equation}
+    \mathcal N y^2+\frac{2qQ_e\sqrt B}{r}\,y-2m^2B=0,\qquad
+    \mathcal N\equiv 2B-rB'=2-\frac{6M}{r}+\frac{4Q^2}{r^2}-\gamma r .
+    \label{eq:cuadratica_y}
+\end{equation}
+$\mathcal N$ se anula en la esfera de fotones, $r_{\rm ph}$, y es positivo entre ella y $r_{++}$. Ahí el producto de las raíces, $-2m^2B/\mathcal N$, es negativo, así que hay una sola raíz positiva:
+\begin{equation}
+    \boxed{y(r)=\frac{\sqrt B}{\mathcal N}\left[\sqrt{\frac{q^2Q_e^2}{r^2}+2m^2\mathcal N}-\frac{qQ_e}{r}\right]}
+    \label{eq:y_circular}
+\end{equation}
+Con ella, la energía y el momento angular de la órbita circular de radio $r$ son
+\begin{equation}
+    E=\frac{qQ_e}{r}+\sqrt{B}\,y,\qquad K^2=r^2\left(y^2-m^2\right).
+    \label{eq:EK_circular}
+\end{equation}
+Las ecuaciones~\eqref{eq:desviacion_delta}--\eqref{eq:EK_circular} dan la familia completa sin resolver ningún polinomio. La carga magnética entra en $E$ y $K$ solo por $Q^2=Q_e^2+Q_m^2$, y en $\delta$ por el producto $qQ_m$.
+
+\paragraph{Límite sin carga eléctrica.} Con $qQ_e=0$ se tiene $y^2=2m^2B/\mathcal N$, y $y^2-m^2=m^2rB'/\mathcal N$. Entonces
+\begin{equation}
+    K^2=\frac{m^2r^3B'}{\mathcal N}=m^2r^2\,\frac{2Mr-2Q^2-\gamma r^3}{2r^2-6Mr+4Q^2-\gamma r^3} ,
+\end{equation}
+que con $\gamma=0$ y $Q=Q_m$ es $K^2=m^2r^2(Mr-Q_m^2)/(r^2-3Mr+2Q_m^2)$, el resultado de \citet{LiDelGrossoKaplan2026}.
+
+\subsection{Estabilidad}
+
+Sobre la familia, $\partial_rV_+(r,K(r))=0$ para todo $r$. Derivando,
+\begin{equation}
+    \frac{\partial^2V_+}{\partial r^2}=-\frac{\partial^2V_+}{\partial K\,\partial r}\,\frac{dK}{dr} .
+\end{equation}
+De~\eqref{eq:cuadratica_y}, $\partial_rV_+=-\left[\mathcal N y^2+2qQ_e\sqrt B\,y/r-2m^2B\right]/(2r\sqrt B\,y)$. El corchete crece con $y$ en su raíz positiva, e $y$ crece con $K$, así que $\partial_K\partial_rV_+<0$. Por lo tanto la órbita es estable si y solo si $dK/dr>0$, y los bordes de la región estable son los ceros de $dK/dr$: el mínimo de $K$ es la ISCO y el máximo es la OSCO, que existe por la quintaesencia. Como $|\tan\delta|=|qQ_m|/K$, la mayor desviación de una órbita estable ocurre siempre en la ISCO, y la menor en la OSCO.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{cccccccc}
+\toprule
+$q$ & $r_{\rm ISCO}$ & $K_{\rm ISCO}$ & $\delta_{\rm ISCO}$ & $r_{\rm OSCO}$ & $K_{\rm OSCO}$ & $\delta_{\rm OSCO}$ & $r_e$\\
+\midrule
+$-5$ & $6.1718$ & $4.7676$ & $-14.13^\circ$ & $34.157$ & $7.0134$ & $-9.71^\circ$ & $60.92$\\
+$-2$ & $6.0079$ & $3.9698$ & $-6.89^\circ$ & $28.866$ & $5.5125$ & $-4.98^\circ$ & $51.80$\\
+$\phantom{-}0$ & $5.9732$ & $3.3996$ & $0$ & $24.674$ & $4.4392$ & $0$ & $44.68$\\
+$+2$ & $6.1265$ & $2.7739$ & $+9.82^\circ$ & $19.533$ & $3.2851$ & $+8.31^\circ$ & $36.18$\\
+\bottomrule
+\end{tabular}
+\caption{Bordes de la región de órbitas circulares estables para $M=1$, $Q_e=0.18$, $Q_m=0.24$ ($Q=0.3$), $\gamma=0.001$ y $m=1$. $r_e$ es el radio donde $K=0$.}
+\label{tab:fuera_ecuador}
+\end{table}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{cap8_fuera_ecuador.pdf}
+    \caption{Órbitas circulares con los parámetros de la tabla~\ref{tab:fuera_ecuador}. Izquierda: posición de las órbitas estables en el semiplano $(\rho,z)$, con $z\parallel\vec{\mathcal J}$. Cada punto de una curva es una órbita circular completa alrededor del eje $z$. Los círculos marcan la ISCO, y los arcos grises, la ISCO (discontinuo) y la OSCO (punteado) de la partícula neutra. Derecha: desviación $\delta$ en función del radio. Línea continua, órbitas estables; discontinua, inestables.}
+    \label{fig:fuera_ecuador}
+\end{figure}
+
+\subsection{Resultados}
+
+La tabla~\ref{tab:fuera_ecuador} y la figura~\ref{fig:fuera_ecuador} muestran cuatro cosas.
+\begin{itemize}
+    \item Con $\vec{\mathcal J}$ en una misma dirección, las órbitas estables de una carga dada forman una superficie casi cónica, no un plano. Cargas de signo opuesto quedan a lados opuestos del plano $\theta=\pi/2$.
+    \item La atracción eléctrica ($qQ_e<0$) aleja la OSCO, de $24.67M$ a $34.16M$ para $q=-5$, y la repulsión la acerca, hasta $19.53M$ para $q=+2$. La ISCO cambia menos de $0.2M$.
+    \item A igual $|q|$, la desviación es mayor con repulsión ($9.82^\circ$ contra $6.89^\circ$ para $|q|=2$), porque se necesita menos momento angular para equilibrar la órbita.
+    \item Más allá de la OSCO, $K$ disminuye hasta anularse en $r_e$, y ahí, si $qQ_m\neq0$, $|\delta|\to90^\circ$: la circunferencia se contrae a un punto sobre el eje. Ese punto es el equilibrio en reposo de la caída radial, el máximo de $V_+$ con $K=0$. Es inestable.
+\end{itemize}
+
+Para cargas pequeñas, la ISCO tiende a la de Schwarzschild, $r=6M$ y $K=2\sqrt3\,Mm$, y~\eqref{eq:desviacion_delta} da
+\begin{equation}
+    \tan\delta_{\rm ISCO}\simeq\frac{qQ_m}{2\sqrt3\,Mm} .
+\end{equation}
+
+Como comprobación independiente, se integraron las ecuaciones de Hamilton completas en $(r,\theta,p_r,p_\theta)$ partiendo de $\theta=\theta_c$. Con $q=-5$ y $r_0=20.16M$, al aumentar la energía en $10^{-5}$ el radio oscila entre $19.76M$ y $20.58M$ durante $\tau=2000M$, y $\theta$ permanece en $\theta_c$. En la rama inestable, con $r_0=5.57M$ y una perturbación de $10^{-6}$, la partícula cae al agujero negro.

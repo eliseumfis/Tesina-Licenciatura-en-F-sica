@@ -1,0 +1,126 @@
+% N17 | §8.5 nueva | Retardo de Shapiro
+% Ver la marca N17 en Tesina_integrada_guia.pdf
+
+\section{Retardo de Shapiro}\label{sec:shapiro}
+
+La cuarta prueba clásica es el retardo temporal de una señal que pasa cerca de una masa~\citep{Shapiro1964}: el tiempo coordenado que tarda en ir de un punto a otro es mayor que el de una recta en espacio plano. Aquí se calcula para la partícula ultrarrelativista cargada de la sección~\ref{sec:deflexion_ultrarelativista}, primero en forma exacta con la misma maquinaria de Lauricella del capítulo~\ref{cap:6} y después en el límite de campo débil.
+
+\subsection{Ecuación diferencial para $t(r)$}
+Con $\dot t=(E-qQ/r)/B(r)$ y, en el límite ultrarrelativista, $r^4\dot r^2=E^2\mathcal{P}_4(r)$ (ecuación~\eqref{eq:up4} escrita en $r$, ya que $\dot\varphi=J/r^2$ y $b=J/E$), se obtiene
+\begin{equation}
+    \frac{dt}{dr}=\frac{\dot t}{\dot r}=\frac{r^2(E-qQ/r)}{E\,B(r)\sqrt{\mathcal{P}_4(r)}}=\frac{r^3(r-\sigma)}{\Delta(r)\sqrt{\mathcal{P}_4(r)}},
+    \label{eq:dtdr_ur}
+\end{equation}
+con $\Delta(r)\equiv r^2B(r)=-\gamma r^3+r^2-2Mr+Q^2$,
+en la rama saliente. La energía solo entra a través de $\sigma$ y de $b$. Además, $E^2\mathcal{P}_4(r)$ es exactamente el polinomio $P_5(r)$ de la sección~\ref{sec:solucion_t_r} con $m=0$ y $Q_m=0$, cuyo grado baja a cuatro con coeficiente principal $E^2$, y $\Delta(r)=\gamma D(r)$, con $D(r)$ el denominador de la sección~\ref{sec:solucion_t_r}. Es decir, \eqref{eq:dtdr_ur} es la ecuación temporal del capítulo~\ref{cap:6} en el caso $m=0$, $Q_m=0$, que allí quedó indicado como el caso en que la construcción debía adaptarse.
+
+\subsection{Solución exacta}
+La adaptación consiste en tres cambios: el coeficiente principal de $P_5$, $m^2\gamma$, pasa a ser $E^2$; las raíces de $\mathcal{P}_4$ son cuatro, $r_D>r_F>r_f>r_4$, y no cinco; y el punto de partida $e_1$ es el punto de máximo acercamiento $r_0=r_D$. Con la sustitución afín $r'=r_D+(r-r_D)s$ cada factor queda $r'-r_j=(r_D-r_j)(1-x_js)$, y como ahora hay tres factores (un número impar), la constante pasa a ser
+\begin{equation}
+    C(r)=\sqrt{\frac{r-r_D}{E^2(r_D-r_F)(r_D-r_f)(r_D-r_4)}},\qquad x_j=\frac{r-r_D}{r_j-r_D}\quad(j=F,f,4).
+\end{equation}
+Las funciones $F_D^{(4)}$ y $F_D^{(5)}$ de~\eqref{eq:movimiento_temporal} pierden una variable cada una, y el tiempo coordenado para ir de $r_D$ a $R$ es
+\begin{equation}
+\begin{aligned}
+    t(R)-t(r_D)=2C(R)\Big\{&-3r_\gamma\big[E(r_D+S_1)-qQ\big]\,F_D^{(3)}\!\left(\tfrac12;\tfrac12,\tfrac12,\tfrac12;\tfrac32;\vec x\right)\\
+    &-E\,r_\gamma(R-r_D)\,F_D^{(3)}\!\left(\tfrac32;\tfrac12,\tfrac12,\tfrac12;\tfrac52;\vec x\right)\\
+    &+\sum_{i\in\{-,+,++\}}\frac{\mathrm{Res}_i}{r_D-r_i}\,F_D^{(4)}\!\left(\tfrac12;1,\tfrac12,\tfrac12,\tfrac12;\tfrac32;y_i,\vec x\right)\Big\}
+\end{aligned}
+    \label{eq:shapiro_exacto}
+\end{equation}
+con $\vec x\equiv(x_F,x_f,x_4)$ evaluados en $r=R$, $y_i=(R-r_D)/(r_i-r_D)$, $r_\gamma=1/(3\gamma)$, $S_1=r_-+r_++r_{++}$ y $\mathrm{Res}_i=r_i^3(Er_i-qQ)/(\gamma D'(r_i))$, como en el capítulo~\ref{cap:6}. La expresión vale mientras no haya un horizonte entre $r_D$ y $R$, es decir, para $r_D>r_+$ y $R<r_{++}$. Entonces $x_F,x_f,x_4,y_-,y_+<0$ y $0<y_{++}<1$. Como $|x_j|$ puede ser mayor que uno, las funciones de Lauricella se evalúan con su representación integral~\eqref{eq:lauricella}, que es su continuación analítica, igual que en el apéndice~B.
+
+\paragraph{Definición del retardo.}
+El retardo de un tramo es el exceso respecto de la recta en espacio plano, cuya longitud entre $r_D$ y $R$ es $\sqrt{R^2-r_D^2}$:
+\begin{equation}
+    \Delta t_S(r_0;R)\equiv t(R)-t(r_0)-\sqrt{R^2-r_0^2},\qquad r_0=r_D.
+    \label{eq:shapiro_def}
+\end{equation}
+Para una señal emitida en $r_E$ y recibida en $r_R$, el retardo total es $\Delta t_S(r_0;r_E)+\Delta t_S(r_0;r_R)$. Ambos son intervalos de tiempo coordenado; el observador en $r_R$ mide $\sqrt{B(r_R)}$ veces ese valor. Se verificó numéricamente que~\eqref{eq:shapiro_exacto} coincide con la cuadratura directa de~\eqref{eq:dtdr_ur} con un error de $10^{-13}$ en todos los casos probados, incluidos $\sigma\neq0$ y $R$ hasta $600M$.
+
+\subsection{Límite de campo débil}
+Para obtener una expresión elemental se desarrolla~\eqref{eq:dtdr_ur} a primer orden en $M/r$, $Q^2/r^2$, $\sigma/r$ y $\gamma r$. Escribiendo $\dot r^2$ como $E^2B\,[f(r)-b^2/r^2]$, con
+\begin{equation}
+    f(r)\equiv\frac{(1-\sigma/r)^2}{B(r)}\simeq1+h(r),\qquad h(r)=\frac{2(M-\sigma)}{r}-\frac{Q^2}{r^2}+\gamma r,
+\end{equation}
+y usando la condición de retorno $b^2=r_0^2f(r_0)$, se tiene
+\begin{equation}
+    \frac{dt}{dr}=\frac{1-\sigma/r}{B^{3/2}\sqrt{f(r)-r_0^2f(r_0)/r^2}}.
+\end{equation}
+El radicando se factoriza como
+\begin{equation}
+    f(r)-\frac{r_0^2f(r_0)}{r^2}=\left(1-\frac{r_0^2}{r^2}\right)\left[1+g(r)\right],
+\end{equation}
+con
+\begin{equation}
+    g(r)=\frac{r^2h(r)-r_0^2h(r_0)}{r^2-r_0^2}=\frac{2(M-\sigma)}{r+r_0}+\gamma\,\frac{r^2+rr_0+r_0^2}{r+r_0},
+\end{equation}
+donde el término $Q^2$ se cancela en $r^2h(r)-r_0^2h(r_0)$. Con
+\begin{equation*}
+    B^{-3/2}\simeq1+\frac{3M}{r}-\frac{3Q^2}{2r^2}+\frac{3\gamma r}{2},\qquad (1+g)^{-1/2}\simeq1-\frac{g}{2},
+\end{equation*}
+se obtiene
+\begin{equation}
+    \frac{dt}{dr}\simeq\frac{r}{\sqrt{r^2-r_0^2}}\left[1+\frac{3M-\sigma}{r}-\frac{3Q^2}{2r^2}+\frac{3\gamma r}{2}-\frac{M-\sigma}{r+r_0}-\frac{\gamma}{2}\left(r+\frac{r_0^2}{r+r_0}\right)\right],
+\end{equation}
+donde se usó $r^2+rr_0+r_0^2=r(r+r_0)+r_0^2$. El primer término integra a $\sqrt{R^2-r_0^2}$, que se resta en~\eqref{eq:shapiro_def}, y el resto se integra con las primitivas elementales
+\begin{eqnarray}
+    \int_{r_0}^R\frac{dr}{\sqrt{r^2-r_0^2}}&=&\operatorname{arccosh}\frac{R}{r_0},\qquad
+    \int_{r_0}^R\frac{dr}{r\sqrt{r^2-r_0^2}}=\frac{1}{r_0}\arccos\frac{r_0}{R},\nonumber\\
+    \int_{r_0}^R\frac{r\,dr}{(r+r_0)\sqrt{r^2-r_0^2}}&=&\operatorname{arccosh}\frac{R}{r_0}-\sqrt{\frac{R-r_0}{R+r_0}},\nonumber\\
+    \int_{r_0}^R\frac{r^2\,dr}{\sqrt{r^2-r_0^2}}&=&\frac{R}{2}\sqrt{R^2-r_0^2}+\frac{r_0^2}{2}\operatorname{arccosh}\frac{R}{r_0}.
+\end{eqnarray}
+La tercera se obtiene escribiendo $r/(r+r_0)=1-r_0/(r+r_0)$ y usando
+\begin{equation*}
+    \frac{d}{dr}\sqrt{\frac{r-r_0}{r+r_0}}=\frac{r_0}{(r+r_0)\sqrt{r^2-r_0^2}}.
+\end{equation*} Sumando, el coeficiente de $\operatorname{arccosh}(R/r_0)$ es $(3M-\sigma)-(M-\sigma)+\gamma r_0^2(\tfrac34-\tfrac14-\tfrac12)=2M$, y queda
+\begin{equation}
+    \begin{aligned}
+    \Delta t_S\simeq{}&2M\operatorname{arccosh}\frac{R}{r_0}+(M-\sigma)\sqrt{\frac{R-r_0}{R+r_0}}-\frac{3Q^2}{2r_0}\arccos\frac{r_0}{R}\\
+    &+\frac{\gamma}{2}\left[R\sqrt{R^2-r_0^2}+r_0^2\sqrt{\frac{R-r_0}{R+r_0}}\right]
+    \end{aligned}
+    \label{eq:shapiro_debil}
+\end{equation}
+Se verificó que la diferencia entre~\eqref{eq:shapiro_exacto} y~\eqref{eq:shapiro_debil} disminuye por un factor 4.0 cada vez que $M$, $Q^2$, $\sigma$ y $\gamma$ se dividen por dos, como corresponde a un error de segundo orden. Para $R\gg r_0$:
+\begin{equation}
+    \Delta t_S\simeq2M\ln\frac{2R}{r_0}+M-\sigma-\frac{3\pi Q^2}{4r_0}+\frac{\gamma R^2}{2}+\frac{\gamma r_0^2}{4}.
+    \label{eq:shapiro_asint}
+\end{equation}
+
+\paragraph{Interpretación.}
+\begin{itemize}
+    \item Con $\sigma=Q=\gamma=0$, \eqref{eq:shapiro_debil} es el retardo de Schwarzschild,
+    \begin{equation*}
+        \Delta t_S=2M\operatorname{arccosh}\frac{R}{r_0}+M\sqrt{\frac{R-r_0}{R+r_0}},
+    \end{equation*}
+    que para $R\gg r_0$ da el término logarítmico clásico $2M\ln(2R/r_0)+M$~\citep{Misner:1973}.
+    \item La carga de la partícula no entra en el término logarítmico. En~\eqref{eq:dtdr_ur} aparece dos veces: en el factor $(1-\sigma/r)$ de $\dot t$ y en el punto de retorno, a través de $h(r)$. A primer orden ambas contribuciones al logaritmo, $-\sigma$ y $+\sigma$, se cancelan, y solo queda el término finito $-\sigma$: una interacción repulsiva ($qQ>0$) acorta el retardo y una atractiva lo alarga.
+    \item La carga del agujero negro lo reduce en $3\pi Q^2/(4r_0)$, con el mismo signo que su efecto sobre la deflexión.
+    \item La quintaesencia agrega $\gamma R^2/2$, que crece con la distancia y casi no depende de $r_0$: es un retardo acumulado a lo largo de todo el camino, no una propiedad de la región cercana al agujero negro. Su dependencia en $r_0$, $\gamma r_0^2/4$, es pequeña frente a la gravitacional mientras $r_0\ll\sqrt{8M\ln(2R/r_0)/\gamma}$. Por eso, en la variación del retardo con $r_0$, que es lo que se mide al ver pasar la señal cerca del agujero negro, domina el término de masa. El desarrollo exige además $\gamma R\ll1$; como $R<r_{++}\simeq1/\gamma$, no se puede llevar $R\to\infty$ como en Schwarzschild.
+\end{itemize}
+
+La tabla~\ref{tab:shapiro} compara el retardo exacto y el de campo débil para $R=100M$. Cerca del agujero negro el desarrollo de primer orden subestima el retardo, porque los términos de segundo orden en $M/r_0$ no son despreciables. Para $r_0\leq40$ la quintaesencia aporta casi la misma cantidad para todo $r_0$ ($5.86$–$5.88\,M$, compárese con la columna $\gamma=0$), como predice~\eqref{eq:shapiro_asint}. El valor de primer orden es $\gamma R^2/2+\gamma r_0^2/4\simeq5.0\,M$, y la diferencia son términos cruzados de orden $\gamma M$. El efecto de la carga es pequeño: $\pm0.105\,M$ en $r_0=6$ para $q=\mp0.2$, un $0.65\%$ del total. En la figura~\ref{fig:shapiro} se ve que el término $-\sigma\sqrt{(R-r_0)/(R+r_0)}$ lo describe bien desde $r_0\gtrsim30$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{cccccc}
+\toprule
+$r_0/M$ & $q=-0.2$ & $q=0$ & $q=+0.2$ & $q=0$, $\gamma=0$ & $q=0$, ec.~\ref{eq:shapiro_debil}\\
+\midrule
+$6$  & $16.2289$ & $16.1235$ & $16.0182$ & $10.2589$ & $12.9270$\\
+$10$ & $13.9414$ & $13.8657$ & $13.7900$ & $8.0085$  & $11.8913$\\
+$20$ & $11.8006$ & $11.7429$ & $11.6852$ & $5.8670$  & $10.4544$\\
+$40$ & $9.8996$  & $9.8565$  & $9.8133$  & $3.9766$  & $8.8906$\\
+$80$ & $6.4388$  & $6.4175$  & $6.3961$  & $1.7712$  & $5.7852$\\
+\bottomrule
+\end{tabular}
+\caption{Retardo de Shapiro de un tramo, $\Delta t_S/M$ (ecuación~\ref{eq:shapiro_def}), entre el punto de máximo acercamiento $r_0$ y $R=100M$, para $M=1$, $Q=0.3$, $\gamma=0.001$ y $E=1$. Las tres primeras columnas son exactas (ecuación~\ref{eq:shapiro_exacto}). La cuarta es el caso sin quintaesencia y la quinta, la aproximación de campo débil.}
+\label{tab:shapiro}
+\end{table}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{cap8_shapiro.pdf}
+    \caption{Retardo de Shapiro de un tramo entre el punto de máximo acercamiento $r_0$ y $R=100M$, para $M=1$, $Q=0.3$, $\gamma=0.001$ y $E=1$. Izquierda: $\Delta t_S(r_0)$ exacto (ecuación~\ref{eq:shapiro_exacto}) para $q=-0.2$ (azul), $0$ (negro) y $+0.2$ (rojo), que a esta escala casi se superponen. La línea discontinua es la aproximación de campo débil~\ref{eq:shapiro_debil} para $q=0$, y la punteada, el caso sin quintaesencia. La diferencia entre ambas, de unas $6M$, es la contribución de la quintaesencia. A primer orden vale $\gamma R^2/2+\gamma r_0^2/4\simeq5M$ (ecuación~\ref{eq:shapiro_asint}) y es casi independiente de $r_0$. Derecha: efecto de la carga, $\Delta t_S(q)-\Delta t_S(0)$, exacto (línea continua) y a primer orden, $-\sigma\sqrt{(R-r_0)/(R+r_0)}$ (línea discontinua). Una interacción coulombiana atractiva ($q<0$) alarga el retardo y una repulsiva lo acorta.}
+    \label{fig:shapiro}
+\end{figure}

@@ -1,0 +1,190 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["Cap\:00edtulo 8 \:2014 \:00d3rbita circular cr\:00edtica y retardo de Shapiro", "Title"],
+
+Cell["Cuaderno comentado \:00b7 Tesina \:00abMovimiento de part\:00edculas cargadas en un agujero negro di\:00f3nico rodeado por quintaesencia\:00bb \:00b7 Respaldo de las secciones nuevas del Cap\:00edtulo 8 (\:00f3rbita cr\:00edtica y radio de captura; retardo de Shapiro), Tablas y Figuras cap8_orbita_critica y cap8_shapiro", "Subtitle"],
+
+Cell[TextData[{"Idea: la part\:00edcula ", StyleBox["ultrarrelativista", FontWeight->"Bold"], " cargada de la secci\:00f3n de deflexi\:00f3n (E \:226b m, con \:03c3 = qQ/E fijo y b = J/E) se usa para dos observables m\:00e1s:"}], "Text"],
+
+Cell[TextData[{"\:2022 el ", StyleBox["umbral de captura", FontWeight->"Bold"], " b_C y el radio r_c de la \:00f3rbita circular inestable, que generaliza la esfera de fotones;"}], "Text"],
+
+Cell[TextData[{"\:2022 el ", StyleBox["retardo de Shapiro", FontWeight->"Bold"], ", exacto con funciones de Lauricella (la ecuaci\:00f3n temporal del Cap\:00edtulo 6 con m = 0) y en el l\:00edmite de campo d\:00e9bil."}], "Text"],
+
+Cell[TextData[{"Restricci\:00f3n del cap\:00edtulo: Q_m = 0, Q \:2261 Q_e. Par\:00e1metros: M = 1, Q = 0.3, \:03b3 = 0.001, E = 1. Cada identidad se comprueba con ", StyleBox["chequeo[...]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], ", que responde \:2714 si la diferencia simplifica a cero. Las mismas comprobaciones est\:00e1n en python/cap8_critica_shapiro.py."}], "Text"],
+
+Cell["0. Preparaci\:00f3n", "Section"],
+
+Cell["ClearAll[\"Global`*\"]", "Input"],
+
+Cell["chequeo[etiqueta_, expr_] := Module[{s = FullSimplify[expr]},\n  If[s === 0 || s === True || (ListQ[s] && Union[Flatten[{s}]] === {0}),\n   Row[{Style[\"\\[Checkmark] \", Darker@Green, Bold], etiqueta}],\n   Row[{Style[\"\\[WarningSign] \", Red, Bold], etiqueta, \"   residuo: \", s}]]]", "Input"],
+
+Cell["estilo = {BaseStyle -> {FontFamily -> \"EB Garamond\", FontSize -> 14}, ImageSize -> 620};\nSetOptions[#, Sequence @@ estilo, GridLines -> None] & /@ {Plot, ListPlot, ListLinePlot};\ncNeg = RGBColor[0.12, 0.31, 0.75]; cPos = RGBColor[0.78, 0.13, 0.17];\npar = {M -> 1, Q -> 3/10, \\[Gamma] -> 1/1000};\nBfun[y_] := 1 - 2 M/y + Q^2/y^2 - \\[Gamma] y;", "Input"],
+
+Cell[TextData[{"La energ\:00eda se llama ", StyleBox["En", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " porque ", StyleBox["E", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " es el n\:00famero de Euler. Como E = 1 en todo el cuaderno, \:03c3 = qQ/E = qQ: para q = \:00b10.2 y Q = 0.3, \:03c3 = \:00b10.06."}], "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["1. Factorizaci\:00f3n de la ecuaci\:00f3n de \:00f3rbita", "Section"],
+
+Cell["La ecuaci\:00f3n de \:00f3rbita ultrarrelativista del cap\:00edtulo (ec. de (du/d\:03c6)\:00b2 con u = 1/r) es:", "Text"],
+
+Cell["up4 = -Q^2 u^4 + 2 M u^3 + (q^2 Q^2/J^2 - 1) u^2 + (\\[Gamma] - 2 En q Q/J^2) u + 1/b^2;", "Input"],
+
+Cell[TextData[{"Al multiplicarla por b\:00b2 y usar J = bE y q = \:03c3E/Q, los t\:00e9rminos de carga se combinan con el 1 en un ", StyleBox["cuadrado perfecto", FontWeight->"Bold"], ", y lo que queda es u\:00b2B(u):"}], "Text"],
+
+Cell["chequeo[\"b\:00b2(du/d\:03c6)\:00b2 = (1 \:2212 \:03c3u)\:00b2 \:2212 b\:00b2u\:00b2B(u)\",\n (b^2 up4 /. J -> b En /. q -> \\[Sigma] En/Q) - ((1 - \\[Sigma] u)^2 - b^2 u^2 Bfun[1/u])]", "Input"],
+
+Cell["b\:00b2(du/d\:03c6)\:00b2 = (1 \:2212 \:03c3u)\:00b2 \:2212 b\:00b2u\:00b2B(u)", "DisplayFormula"],
+
+Cell["En la regi\:00f3n exterior (B > 0) y con 1 \:2212 \:03c3u > 0 (E \:2212 qQ/r > 0, movimiento al futuro), el lado derecho es \:2265 0 s\:00f3lo si b \:2264 \:1d51f(r), con", "Text"],
+
+Cell["\:1d51f(r) = (r \:2212 \:03c3)/\:221aB(r)", "DisplayFormula"],
+
+Cell[TextData[{"\:1d51f hace de ", StyleBox["potencial efectivo para el par\:00e1metro de impacto", FontWeight->"Bold"], ": el punto de retorno est\:00e1 donde \:1d51f(r_D) = b. Si b es menor que el m\:00ednimo de \:1d51f fuera de r\:208a, no hay retorno y la part\:00edcula cae. Ese m\:00ednimo es el umbral b_C, y el radio donde se alcanza es la \:00f3rbita circular inestable r_c."}], "Text"],
+
+Cell["2. La ecuaci\:00f3n cr\:00edtica", "Section"],
+
+Cell["Se minimiza \:1d51f\:00b2 = (1 \:2212 \:03c3u)\:00b2/w(u), con w(u) = u\:00b2B(u). La derivada tiene un factor (1 \:2212 \:03c3u) > 0 por fuera; el extremo pide que se anule el corchete:", "Text"],
+
+Cell["w = u^2 Bfun[1/u];\ncrit = Expand[2 \\[Sigma] w + (1 - \\[Sigma] u) D[w, u]]", "Input"],
+
+Cell["chequeo[\"d\:1d51f\:00b2/du = \:2212(1 \:2212 \:03c3u)[2\:03c3w + (1 \:2212 \:03c3u)w']/w\:00b2\",\n D[(1 - \\[Sigma] u)^2/w, u] + (1 - \\[Sigma] u) crit/w^2]", "Input"],
+
+Cell[TextData[{"Al expandir, los t\:00e9rminos \:00b12\:03c3u\:00b2 se cancelan y queda una ", StyleBox["cu\:00e1rtica en u que no contiene b", FontWeight->"Bold"], ":"}], "Text"],
+
+Cell["chequeo[\"ecuaci\:00f3n cr\:00edtica en u\",\n crit - (-2 \\[Sigma] Q^2 u^4 + (4 Q^2 + 2 \\[Sigma] M) u^3 - 6 M u^2 + (2 - \\[Sigma] \\[Gamma]) u - \\[Gamma])]", "Input"],
+
+Cell["\:22122\:03c3Q\:00b2u_c\:2074 + (4Q\:00b2 + 2\:03c3M)u_c\:00b3 \:2212 6Mu_c\:00b2 + (2 \:2212 \:03c3\:03b3)u_c \:2212 \:03b3 = 0", "DisplayFormula"],
+
+Cell["critR = -\\[Gamma] r^4 + (2 - \\[Sigma] \\[Gamma]) r^3 - 6 M r^2 + (4 Q^2 + 2 \\[Sigma] M) r - 2 \\[Sigma] Q^2;\nchequeo[\"la misma ecuaci\:00f3n en r (\:00d7 r\:2074)\", Expand[r^4 (crit /. u -> 1/r) - critR]]", "Input"],
+
+Cell["\:2212\:03b3r_c\:2074 + (2 \:2212 \:03c3\:03b3)r_c\:00b3 \:2212 6Mr_c\:00b2 + (4Q\:00b2 + 2\:03c3M)r_c \:2212 2\:03c3Q\:00b2 = 0", "DisplayFormula"],
+
+Cell["L\:00edmites", "Subsection"],
+
+Cell["Con \:03c3 = 0 queda la ecuaci\:00f3n de la esfera de fotones de RN con quintaesencia. Con adem\:00e1s \:03b3 = 0, la ra\:00edz f\:00edsica es la esfera de fotones de Reissner-Nordstr\:00f6m, y con Q = 0 la de Schwarzschild:", "Text"],
+
+Cell["crit /. \\[Sigma] -> 0", "Input"],
+
+Cell["Simplify[1/u /. Solve[Cancel[(crit /. {\\[Sigma] -> 0, \\[Gamma] -> 0})/u] == 0, u]]", "Input"],
+
+Cell["chequeo[\"RN: 4Q\:00b2/(3M \:2212 \:221a(9M\:00b2 \:2212 8Q\:00b2)) = (3M + \:221a(9M\:00b2 \:2212 8Q\:00b2))/2\",\n 4 Q^2/(3 M - Sqrt[9 M^2 - 8 Q^2]) - (3 M + Sqrt[9 M^2 - 8 Q^2])/2]\n1/u /. Solve[Cancel[(crit /. {\\[Sigma] -> 0, \\[Gamma] -> 0, Q -> 0})/u] == 0, u]", "Input"],
+
+Cell["La segunda soluci\:00f3n de RN, (3M \:2212 \:221a(9M\:00b2 \:2212 8Q\:00b2))/2, queda dentro de r\:208a: es una \:00f3rbita del interior, sin inter\:00e9s para la captura.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["3. Valores num\:00e9ricos: la tabla de la \:00f3rbita cr\:00edtica", "Section"],
+
+Cell[TextData[{"Horizontes y la funci\:00f3n ", StyleBox["orbc[\:03c3]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], ", que devuelve {r_c, b_C}: de las ra\:00edces reales de la cu\:00e1rtica se toma la menor con r > r\:208a y r > \:03c3."}], "Text"],
+
+Cell["Bn[y_] := Bfun[y] /. par;\nhor = Sort[N[r /. NSolve[(r^2 Bfun[r] /. par) == 0, r, Reals, WorkingPrecision -> 40], 40]];\nrp = hor[[2]];\nN[hor, 8]", "Input"],
+
+Cell["orbc[s_] := Module[{sol, rc},\n  sol = r /. NSolve[(critR /. \\[Sigma] -> s /. par) == 0, r, Reals, WorkingPrecision -> 30];\n  rc = Min[Select[sol, # > rp && # > s &]];\n  {rc, (rc - s)/Sqrt[Bn[rc]]}];", "Input"],
+
+Cell["tabC = Table[With[{oc = orbc[qq 3/10]}, {qq, qq 3/10, N[oc[[1]], 7], N[oc[[2]], 7],\n     N[orbc[0][[2]] - qq (3/10)/Sqrt[Bn[orbc[0][[1]]]], 5]}], {qq, {-2/10, -1/10, 0, 1/10, 2/10}}];\nGrid[Prepend[N[tabC, 7], {\"q\", \"\\[Sigma]\", \"r_c\", \"b_C\", \"b_C(0) \\[Minus] \\[Sigma]/\\[Sqrt]B(r_c)\"}], Frame -> All]", "Input"],
+
+Cell["Los b_C coinciden con los umbrales de la Fig. 8.4 (5.244, 5.140, 5.035), que all\:00ed se obtuvieron como la ra\:00edz doble de \:1d4ab\:2084(r).", "Text"],
+
+Cell["Teorema de la envolvente", "Subsection"],
+
+Cell["Como \:1d51f'(r_c) = 0, el corrimiento de r_c no contribuye a db_C/d\:03c3, y s\:00f3lo queda la derivada parcial de (r \:2212 \:03c3)/\:221aB a r fijo, que es \:22121/\:221aB(r_c). Comparaci\:00f3n con la derivada num\:00e9rica:", "Text"],
+
+Cell["h = 10^-8;\n{N[(orbc[h][[2]] - orbc[-h][[2]])/(2 h), 8], N[-1/Sqrt[Bn[orbc[0][[1]]]], 8]}", "Input"],
+
+Cell["db_C/d\:03c3 = \:22121/\:221aB(r_c)    \:21d2    b_C(\:03c3) \:2243 b_C(0) \:2212 \:03c3/\:221aB(r_c)", "DisplayFormula"],
+
+Cell["Figura cap8_orbita_critica", "Subsection"],
+
+Cell["bfrak[s_][y_] := (y - s)/Sqrt[Bn[y]];\ncols = {cNeg, Black, cPos}; sgs = {-6/100, 0, 6/100};\ng1 = Show[Plot[Evaluate[Table[bfrak[s][y], {s, sgs}]], {y, 2.2, 8}, PlotStyle -> cols, PlotRange -> {4.8, 8}, AspectRatio -> 0.8,\n    AxesLabel -> {\"r/M\", \"\\[GothicB](r)\"}, PlotLegends -> Placed[{\"q = \\[Minus]0.2\", \"q = 0\", \"q = +0.2\"}, {0.75, 0.8}]],\n  ListPlot[Table[{orbc[s]}, {s, sgs}], PlotStyle -> Table[Directive[c, PointSize[0.015]], {c, cols}]]];\ng2 = Show[Plot[{orbc[s][[2]], orbc[0][[2]] - s/Sqrt[Bn[orbc[0][[1]]]]}, {s, -0.12, 0.12},\n    PlotStyle -> {Black, Directive[Gray, Dashed]}, AxesLabel -> {\"\\[Sigma] = qQ/E\", \"b_C/M\"}, PlotPoints -> 15, AspectRatio -> 0.8],\n  ListPlot[Table[{{s, orbc[s][[2]]}}, {s, sgs}], PlotStyle -> Table[Directive[c, PointSize[0.015]], {c, cols}]]];\nGraphicsRow[{g1, g2}, ImageSize -> 900]", "Input"],
+
+Cell["4. Retardo de Shapiro: ecuaci\:00f3n para t(r)", "Section"],
+
+Cell["Con \:1e6b = (E \:2212 qQ/r)/B y r\:2074\:1e59\:00b2 = E\:00b2\:1d4ab\:2084(r), la ecuaci\:00f3n temporal es dt/dr = \:1e6b/\:1e59. Al escribir \:0394 = r\:00b2B y P\:0303\:2084 = (Er\:00b2 \:2212 qQr)\:00b2 \:2212 \:0394J\:00b2 = E\:00b2\:1d4ab\:2084, la energ\:00eda s\:00f3lo queda dentro de \:03c3 y b:", "Text"],
+
+Cell["Dl[y_] := y^2 Bfun[y];\nP4t[y_] := (En y^2 - q Q y)^2 - Dl[y] J^2;\ndtdr1 = y^2 (En - q Q/y)/(Bfun[y] Sqrt[P4t[y]]);\ndtdr2 = y^3 (En y - q Q)/(Dl[y] Sqrt[P4t[y]]);\nchequeo[\"dt/dr = r\:00b3(Er \:2212 qQ)/(\:0394\:221aP\:0303\:2084)\", dtdr1 - dtdr2]", "Input"],
+
+Cell["chequeo[\"P\:0303\:2084(r) = E\:00b2b\:00b2r\:2074 (du/d\:03c6)\:00b2: es la misma ecuaci\:00f3n de \:00f3rbita\",\n Expand[P4t[y] - En^2 b^2 y^4 (up4 /. u -> 1/y) /. J -> b En]]", "Input"],
+
+Cell["dt/dr = r\:00b3(r \:2212 \:03c3) / (\:0394(r)\:221a\:1d4ab\:2084(r)),     \:0394(r) = r\:00b2B(r) = \:2212\:03b3r\:00b3 + r\:00b2 \:2212 2Mr + Q\:00b2", "DisplayFormula"],
+
+Cell["P\:0303\:2084 es el P\:2085 del Cap\:00edtulo 6 con m = 0 y Q_m = 0: el grado baja a cuatro y el coeficiente principal pasa de m\:00b2\:03b3 a E\:00b2.", "Text"],
+
+Cell["5. Soluci\:00f3n exacta con funciones de Lauricella", "Section"],
+
+Cell["F_D por su representaci\:00f3n integral de Euler (ec. B.3 del ap\:00e9ndice), que es su continuaci\:00f3n anal\:00edtica para |x| > 1:", "Text"],
+
+Cell["fD[a_, b_List, c_, x_List] := Gamma[c]/(Gamma[a] Gamma[c - a]) NIntegrate[s^(a - 1) (1 - s)^(c - a - 1) Times @@ ((1 - x s)^-b), {s, 0, 1},\n   WorkingPrecision -> 30, PrecisionGoal -> 18, MaxRecursion -> 30];", "Input"],
+
+Cell["La adaptaci\:00f3n de 6.48 al caso m = 0: e\:2081 = r_D (el punto de m\:00e1ximo acercamiento), tres ra\:00edces restantes en vez de cuatro (F_D\:207d\:2074\:207e \:2192 F_D\:207d\:00b3\:207e y F_D\:207d\:2075\:207e \:2192 F_D\:207d\:2074\:207e), C(R) con E\:00b2 en lugar de m\:00b2\:03b3 y con (r_D \:2212 r_j), y los residuos Res\:1d62 = r\:1d62\:00b3(Er\:1d62 \:2212 qQ)/\:0394'(r\:1d62) = r\:1d62\:00b2(E \:2212 qQ/r\:1d62)/B'(r\:1d62). El par\:00e1metro J se fija con la condici\:00f3n de retorno J = E(r\:2080 \:2212 \:03c3)/\:221aB(r\:2080):", "Text"],
+
+Cell["DlN[y_] := Dl[y] /. par;\nshapLaur[sg_, r0_, R_] := Module[{EE = 1, qQ, JJ, P, rts, e1, ot, C0, xs, ys, S1, tt},\n  qQ = sg EE; JJ = (EE r0 - qQ)/Sqrt[Bn[r0]];\n  P = Expand[(EE r^2 - qQ r)^2 - DlN[r] JJ^2];\n  rts = Sort[r /. NSolve[P == 0, r, Reals, WorkingPrecision -> 40], Greater];\n  e1 = rts[[1]]; ot = Rest[rts];\n  C0 = Sqrt[(R - e1)/(EE^2 Times @@ (e1 - ot))];\n  xs = (R - e1)/(ot - e1); ys = (R - e1)/(hor - e1); S1 = Total[hor];\n  tt = 2 C0 (-(1/\\[Gamma] /. par) (EE (e1 + S1) - qQ) fD[1/2, {1/2, 1/2, 1/2}, 3/2, xs]\n      - EE/(3 \\[Gamma] /. par) (R - e1) fD[3/2, {1/2, 1/2, 1/2}, 5/2, xs]\n      + Sum[hor[[i]]^3 (EE hor[[i]] - qQ)/DlN'[hor[[i]]]/(e1 - hor[[i]]) fD[1/2, {1, 1/2, 1/2, 1/2}, 3/2, Prepend[xs, ys[[i]]]], {i, 3}]);\n  tt - Sqrt[R^2 - r0^2]];", "Input"],
+
+Cell["\:0394t_S(r\:2080; R) = t(R) \:2212 t(r\:2080) \:2212 \:221a(R\:00b2 \:2212 r\:2080\:00b2)", "DisplayFormula"],
+
+Cell[TextData[{StyleBox["Comprobaci\:00f3n", FontWeight->"Bold"], " contra la cuadratura directa de dt/dr. Con r = r\:2080 + t\:00b2 se elimina la singularidad 1/\:221a del punto de retorno, y se resta r/\:221a(r\:00b2 \:2212 r\:2080\:00b2), cuya integral es la recta plana:"}], "Text"],
+
+Cell["shapCuad[sg_, r0_, R_] := Module[{JJ = (r0 - sg)/Sqrt[Bn[r0]], P},\n  P[y_] := (y^2 - sg y)^2 - DlN[y] JJ^2;\n  NIntegrate[2 t (r0 + t^2)^3 (r0 + t^2 - sg)/(DlN[r0 + t^2] Sqrt[P[r0 + t^2]]) - 2 t (r0 + t^2)/Sqrt[(r0 + t^2)^2 - r0^2],\n   {t, 0, Sqrt[R - r0]}, WorkingPrecision -> 30, PrecisionGoal -> 15, MaxRecursion -> 30]];", "Input"],
+
+Cell["casos = {{0, 6, 100}, {6/100, 6, 100}, {-6/100, 10, 100}, {3/100, 20, 300}};\ncompL = Table[{c[[1]], c[[2]], c[[3]], N[shapLaur @@ c, 14], N[shapCuad @@ c, 14]}, {c, casos}];\nGrid[Prepend[compL, {\"\\[Sigma]\", \"r0\", \"R\", \"Lauricella\", \"cuadratura\"}], Frame -> All]", "Input"],
+
+Cell["chequeo[\"Lauricella = cuadratura (diferencia < 10^-12)\", Max[Abs[compL[[All, 4]] - compL[[All, 5]]]] < 10^-12]", "Input"],
+
+Cell["La f\:00f3rmula vale mientras no haya un horizonte entre r\:2080 y R (r\:2080 > r\:208a y R < r\:208a\:208a \:2248 998). Las variables x_j y y\:208b, y\:208a son negativas, y 0 < y\:208a\:208a < 1, as\:00ed que el integrando de Euler no tiene polos en [0, 1].", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["6. L\:00edmite de campo d\:00e9bil", "Section"],
+
+Cell["Se introduce un par\:00e1metro de orden \:03b5 delante de M, Q\:00b2, \:03c3 y \:03b3, y se desarrolla dt/dr a primer orden. Primero se escribe dt/dr con f(r) = (1 \:2212 \:03c3/r)\:00b2/B y la condici\:00f3n de retorno b\:00b2 = r\:2080\:00b2f(r\:2080):", "Text"],
+
+Cell["Bs[y_] := 1 - 2 \\[Epsilon] M/y + \\[Epsilon] Q^2/y^2 - \\[Epsilon] \\[Gamma] y;\nf[y_] := (1 - \\[Epsilon] \\[Sigma]/y)^2/Bs[y];\ndtdrS = (1 - \\[Epsilon] \\[Sigma]/r)/(Bs[r]^(3/2) Sqrt[f[r] - r0^2 f[r0]/r^2]);\nserie = Normal[Series[dtdrS, {\\[Epsilon], 0, 1}]] /. \\[Epsilon] -> 1;", "Input"],
+
+Cell["propuesta = r/Sqrt[r^2 - r0^2] (1 + (3 M - \\[Sigma])/r - 3 Q^2/(2 r^2) + 3 \\[Gamma] r/2 - (M - \\[Sigma])/(r + r0) - \\[Gamma]/2 (r + r0^2/(r + r0)));\nchequeo[\"dt/dr a primer orden\", Simplify[serie - propuesta, r > r0 > 0]]", "Input"],
+
+Cell["dt/dr \:2243 r/\:221a(r\:00b2 \:2212 r\:2080\:00b2) [1 + (3M \:2212 \:03c3)/r \:2212 3Q\:00b2/(2r\:00b2) + 3\:03b3r/2 \:2212 (M \:2212 \:03c3)/(r + r\:2080) \:2212 (\:03b3/2)(r + r\:2080\:00b2/(r + r\:2080))]", "DisplayFormula"],
+
+Cell["La funci\:00f3n g(r) del factorizado del radicando (el t\:00e9rmino Q\:00b2 se cancela):", "Text"],
+
+Cell["h1[y_] := 2 (M - \\[Sigma])/y - Q^2/y^2 + \\[Gamma] y;\nchequeo[\"g = [r\:00b2h(r) \:2212 r\:2080\:00b2h(r\:2080)]/(r\:00b2 \:2212 r\:2080\:00b2)\",\n (r^2 h1[r] - r0^2 h1[r0])/(r^2 - r0^2) - (2 (M - \\[Sigma])/(r + r0) + \\[Gamma] (r^2 + r r0 + r0^2)/(r + r0))]", "Input"],
+
+Cell["Las primitivas", "Subsection"],
+
+Cell["Assuming[R > r0 > 0, {\n  chequeo[\"\:222b dr/\:221a(r\:00b2 \:2212 r\:2080\:00b2) = arccosh(R/r\:2080)\", Integrate[1/Sqrt[r^2 - r0^2], {r, r0, R}] - ArcCosh[R/r0]],\n  chequeo[\"\:222b dr/(r\:221a(r\:00b2 \:2212 r\:2080\:00b2)) = arccos(r\:2080/R)/r\:2080\", Integrate[1/(r Sqrt[r^2 - r0^2]), {r, r0, R}] - ArcCos[r0/R]/r0],\n  chequeo[\"d/dr \:221a((r \:2212 r\:2080)/(r + r\:2080)) = r\:2080/((r + r\:2080)\:221a(r\:00b2 \:2212 r\:2080\:00b2))\",\n   D[Sqrt[(r - r0)/(r + r0)], r] - r0/((r + r0) Sqrt[r^2 - r0^2])]}]", "Input"],
+
+Cell["Resultado", "Subsection"],
+
+Cell["debil = 2 M ArcCosh[R/r0] + (M - \\[Sigma]) Sqrt[(R - r0)/(R + r0)] - 3 Q^2/(2 r0) ArcCos[r0/R] +\n   \\[Gamma]/2 (R Sqrt[R^2 - r0^2] + r0^2 Sqrt[(R - r0)/(R + r0)]);\nvalores = {M -> 13/10, \\[Sigma] -> 1/5, Q -> 2/5, \\[Gamma] -> 1/100, r0 -> 7, R -> 55};\n{N[NIntegrate[propuesta - r/Sqrt[r^2 - r0^2] /. valores, {r, 7, 55}, WorkingPrecision -> 30], 15], N[debil /. valores, 15]}", "Input"],
+
+Cell["\:0394t_S \:2243 2M arccosh(R/r\:2080) + (M \:2212 \:03c3)\:221a((R \:2212 r\:2080)/(R + r\:2080)) \:2212 (3Q\:00b2/2r\:2080) arccos(r\:2080/R) + (\:03b3/2)[R\:221a(R\:00b2 \:2212 r\:2080\:00b2) + r\:2080\:00b2\:221a((R \:2212 r\:2080)/(R + r\:2080))]", "DisplayFormula"],
+
+Cell["Para R \:226b r\:2080, desarrollando en 1/R:", "Text"],
+
+Cell["asin = Normal[Series[debil /. R -> 1/x, {x, 0, 0}, Assumptions -> x > 0 && r0 > 0]] /. x -> 1/R;\nchequeo[\"asint\:00f3tica\", Simplify[asin - (2 M Log[2 R/r0] + M - \\[Sigma] - 3 Pi Q^2/(4 r0) + \\[Gamma] R^2/2 + \\[Gamma] r0^2/4), R > 0 && r0 > 0]]", "Input"],
+
+Cell["\:0394t_S \:2243 2M ln(2R/r\:2080) + M \:2212 \:03c3 \:2212 3\:03c0Q\:00b2/(4r\:2080) + \:03b3R\:00b2/2 + \:03b3r\:2080\:00b2/4", "DisplayFormula"],
+
+Cell["La carga de la part\:00edcula no aparece en el t\:00e9rmino logar\:00edtmico: entra en \:1e6b con (1 \:2212 \:03c3/r) y en el punto de retorno a trav\:00e9s de h(r), y a primer orden esas dos contribuciones al logaritmo, \:2212\:03c3 y +\:03c3, se cancelan. Solo queda el t\:00e9rmino finito \:2212\:03c3.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["Convergencia: el error es de segundo orden", "Subsection"],
+
+Cell["Partiendo de M = 0.05, Q = 0.08, \:03b3 = 2\:00d710\:207b\:2075 y \:03c3 = 0.03 (los mismos valores base del script de Python), se multiplican M, Q\:00b2, \:03c3 y \:03b3 por \:03bb = 1, 1/2, 1/4, 1/8, con r\:2080 = 10 y R = 200. La diferencia entre el retardo exacto y el de campo d\:00e9bil debe bajar un factor \:2248 4 en cada paso. Con los par\:00e1metros del cap\:00edtulo tambi\:00e9n pasa, pero el cociente se acerca a 4 m\:00e1s despacio (4.42, 4.19, 4.09), porque \:03b3R = 0.2 no es tan chico:", "Text"],
+
+Cell["difLam[lam_] := Module[{pl = {M -> lam/20, Q -> Sqrt[lam] 8/100, \\[Gamma] -> lam 2/10^5}, sg = lam 3/100, r0v = 10, Rv = 200, JJ, Bl, Dll},\n  Bl[y_] := Bfun[y] /. pl; Dll[y_] := y^2 Bl[y]; JJ = (r0v - sg)/Sqrt[Bl[r0v]];\n  NIntegrate[2 t (r0v + t^2)^3 (r0v + t^2 - sg)/(Dll[r0v + t^2] Sqrt[((r0v + t^2)^2 - sg (r0v + t^2))^2 - Dll[r0v + t^2] JJ^2]) -\n     2 t (r0v + t^2)/Sqrt[(r0v + t^2)^2 - r0v^2], {t, 0, Sqrt[Rv - r0v]}, WorkingPrecision -> 25, PrecisionGoal -> 14] -\n   (debil /. pl /. {\\[Sigma] -> sg, r0 -> r0v, R -> Rv})];\ndl = N[Table[difLam[2^-k], {k, 0, 3}], 6];\n{dl, Ratios[dl]^-1}", "Input"],
+
+Cell["7. Tabla y figura del retardo (R = 100M)", "Section"],
+
+Cell["tabS = Table[{r0v, N[shapCuad[-6/100, r0v, 100], 6], N[shapCuad[0, r0v, 100], 6], N[shapCuad[6/100, r0v, 100], 6],\n    N[debil /. par /. {\\[Sigma] -> 0, r0 -> r0v, R -> 100}, 6]}, {r0v, {6, 10, 20, 40, 80}}];\nGrid[Prepend[tabS, {\"r0\", \"q = \\[Minus]0.2\", \"q = 0\", \"q = +0.2\", \"campo d\\[EAcute]bil (q = 0)\"}], Frame -> All]", "Input"],
+
+Cell["Sin quintaesencia (\:03b3 = 0, q = 0), para comparar. La diferencia con la columna q = 0 es casi constante, unas 5.9M: es el retardo que la quintaesencia acumula a lo largo de todo el camino, \:03b3R\:00b2/2 + \:03b3r\:2080\:00b2/4 \:2248 5M a primer orden m\:00e1s t\:00e9rminos cruzados de orden \:03b3M:", "Text"],
+
+Cell["shapCuadG0[r0_, R_] := Module[{B0, D0, JJ},\n  B0[y_] := 1 - 2/y + 9/100/y^2; D0[y_] := y^2 B0[y]; JJ = r0/Sqrt[B0[r0]];\n  NIntegrate[2 t (r0 + t^2)^4/(D0[r0 + t^2] Sqrt[(r0 + t^2)^4 - D0[r0 + t^2] JJ^2]) - 2 t (r0 + t^2)/Sqrt[(r0 + t^2)^2 - r0^2],\n   {t, 0, Sqrt[R - r0]}, WorkingPrecision -> 25, PrecisionGoal -> 12]];\nGrid[Prepend[Table[{tabS[[k, 1]], N[shapCuadG0[tabS[[k, 1]], 100], 6], N[tabS[[k, 3]] - shapCuadG0[tabS[[k, 1]], 100], 4]}, {k, 5}],\n  {\"r0\", \"\\[Gamma] = 0\", \"aporte de \\[Gamma]\"}], Frame -> All]", "Input"],
+
+Cell["Figura cap8_shapiro", "Subsection"],
+
+Cell["r0s = {6, 8, 10, 14, 20, 28, 40, 55, 70, 85, 95};\ndatS = Table[Table[{r0v, shapCuad[s, r0v, 100]}, {r0v, r0s}], {s, {-6/100, 0, 6/100}}];\ngS1 = Show[ListLinePlot[datS, PlotStyle -> {cNeg, Black, cPos}, AxesLabel -> {\"r\\:2080/M\", \"\\[CapitalDelta]t_S/M\"}, AspectRatio -> 0.8,\n    PlotLegends -> Placed[{\"q = \\[Minus]0.2\", \"q = 0\", \"q = +0.2\"}, {0.75, 0.8}]],\n  Plot[debil /. par /. {\\[Sigma] -> 0, r0 -> x, R -> 100}, {x, 6, 99}, PlotStyle -> Directive[Gray, Dashed]],\n  ListLinePlot[Table[{r0v, shapCuadG0[r0v, 100]}, {r0v, r0s}], PlotStyle -> Directive[Black, Dotted]], PlotRange -> All];\ndifQ = Table[Transpose[{r0s, datS[[k, All, 2]] - datS[[2, All, 2]]}], {k, {1, 3}}];\ngS2 = Show[ListLinePlot[difQ, PlotStyle -> {cNeg, cPos}, AxesLabel -> {\"r\\:2080/M\", \"\\[CapitalDelta]t_S(q) \\[Minus] \\[CapitalDelta]t_S(0)\"}, AspectRatio -> 0.8],\n  Plot[{0.06 Sqrt[(100 - x)/(100 + x)], -0.06 Sqrt[(100 - x)/(100 + x)]}, {x, 6, 99}, PlotStyle -> {Directive[cNeg, Dashed], Directive[cPos, Dashed]}],\n  PlotRange -> All];\nGraphicsRow[{gS1, gS2}, ImageSize -> 900]", "Input"],
+
+Cell["Las curvas continuas son el retardo exacto (la cuadratura, que coincide con la forma de Lauricella a 10\:207b\:00b9\:00b2). La discontinua gris es el campo d\:00e9bil con q = 0, y la punteada el caso sin quintaesencia. A la derecha, el efecto de la carga y su aproximaci\:00f3n \:2212\:03c3\:221a((R \:2212 r\:2080)/(R + r\:2080)).", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["8. Conclusi\:00f3n", "Section"],
+
+Cell["La factorizaci\:00f3n, la cu\:00e1rtica cr\:00edtica y sus l\:00edmites, la tabla de r_c y b_C, el teorema de la envolvente, la forma de Lauricella del retardo, el desarrollo de campo d\:00e9bil con sus primitivas y la asint\:00f3tica est\:00e1n verificados. Todos coinciden con python/cap8_critica_shapiro.py y con las tablas de las secciones nuevas del Cap\:00edtulo 8.", "Text"]
+},
+WindowSize->{1100, 900},
+StyleDefinitions->"Default.nb"
+]

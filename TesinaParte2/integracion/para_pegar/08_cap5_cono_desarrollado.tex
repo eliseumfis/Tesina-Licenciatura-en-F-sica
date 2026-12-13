@@ -1,0 +1,59 @@
+% N08 | §5.3 | Cono desarrollado y vistas (3 figuras)
+% Ver la marca N08 en Tesina_integrada_guia.pdf
+
+\paragraph{El cono desarrollado.}
+Esta geometría admite una lectura todavía más simple, que \citet{LyndenBell1996} usan para el problema clásico del monopolo: si se corta el cono a lo largo de una generatriz y se aplana, la órbita queda plana. En el marco con $\hat{z}\parallel\vec{\mathcal{J}}$, el elemento de línea espacial sobre el cono $\theta=\theta_c$ es $dr^2+r^2\sin^2\theta_c\,d\psi^2$. Al definir
+\begin{equation}
+    \tilde{\psi}\equiv\psi\sin\theta_c ,
+    \label{eq:psi_desarrollado}
+\end{equation}
+ese elemento se escribe $dr^2+r^2d\tilde{\psi}^2$, que es la métrica de un plano en coordenadas polares $(r,\tilde{\psi})$. Como $d\psi/d\lambda=\mathcal{J}$~\eqref{eq:rhat_gira} % AJUSTAR: label de la ec. (5.20)
+y $\sin\theta_c=K/\mathcal{J}$,
+\begin{equation}
+    \frac{d\tilde{\psi}}{d\lambda}=\mathcal{J}\sin\theta_c=K ,
+    \label{eq:psitilde_lambda}
+\end{equation}
+mientras que $r(\lambda)$ obedece la misma ecuación radial, que solo depende de $K$. La órbita desarrollada es entonces la órbita plana de una carga con momento angular $K=|\vec{L}|$: la carga magnética desaparece de la dinámica, salvo por su contribución gravitacional a $B(r)$.
+
+El cono, sin embargo, no cubre todo el plano. Una vuelta completa alrededor de $\vec{\mathcal{J}}$ ($\Delta\psi=2\pi$) corresponde a $\Delta\tilde{\psi}=2\pi\sin\theta_c$, de modo que al desarrollar el cono queda una brecha de ángulo
+\begin{equation}
+    2\pi\left(1-\sin\theta_c\right).
+\end{equation}
+Si en el plano la órbita avanza $\Delta\tilde{\psi}_{\rm pl}$ por período radial (además de $2\pi$), sobre el cono el periastro avanza
+\begin{equation}
+    \Delta\psi=\frac{\Delta\tilde{\psi}_{\rm pl}+2\pi}{\sin\theta_c}-2\pi=\frac{\Delta\tilde{\psi}_{\rm pl}}{\sin\theta_c}+2\pi\left(\frac{1}{\sin\theta_c}-1\right).
+    \label{eq:precesion_cono}
+\end{equation}
+El segundo término es puramente geométrico: aunque la órbita desarrollada fuera una elipse cerrada ($\Delta\tilde{\psi}_{\rm pl}=0$), el periastro avanzaría sobre el cono. La figura~\ref{fig:cono_desarrollado} muestra la órbita ligada de la figura~\ref{fig:orbita_cono} % AJUSTAR: label de la Fig. 4.2
+sobre el cono y desarrollada en el plano. Para esos parámetros, $\sin\theta_c=0.93354$ y la brecha es $0.4176$~rad ($23.9^\circ$). Por período radial, el periastro avanza $\Delta\tilde{\psi}_{\rm pl}=2.2831$~rad en el plano y $\Delta\psi=2.8930$~rad sobre el cono, y~\eqref{eq:precesion_cono} se cumple a precisión de máquina.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{cap5_cono_desarrollado.pdf}
+    \caption{El cono desarrollado, para los parámetros de la figura~\ref{fig:orbita_cono} % AJUSTAR: label de la Fig. 4.2
+    ($M=1$, $Q_e=0.48$, $Q_m=0.64$, $\gamma=0.001$, $m=1$, $q=-6$, $K=10$, $E\simeq0.90556$, con $r_p\simeq20.21$ y $r_a\simeq28.60$). (a) Cuatro períodos radiales de la órbita sobre el cono de semiángulo $\theta_c=69.0^\circ$, en el marco con $\hat{z}\parallel\vec{\mathcal{J}}$. La línea discontinua es la generatriz por la que se corta el cono. (b) La misma órbita en el plano $(r,\tilde{\psi})$, con $\tilde{\psi}=\psi\sin\theta_c$ y $d\tilde{\psi}/d\lambda=K$. Las rectas discontinuas son los dos bordes del corte, y el sector gris es la brecha $2\pi(1-\sin\theta_c)=23.9^\circ$ que no pertenece al cono. Los puntos rojos son los periastros sucesivos (0--3), que avanzan $2\pi+\Delta\tilde{\psi}_{\rm pl}$ en el plano. Las circunferencias punteadas marcan $r_p$ y $r_a$.}
+    \label{fig:cono_desarrollado}
+\end{figure}
+
+La figura~\ref{fig:proyeccion_cono} muestra la misma órbita, integrada a partir de las ecuaciones de Hamilton completas en un marco donde $J_z=5\neq\mathcal{J}$, sin usar la separación de variables. En el marco $\hat{z}\parallel\vec{\mathcal{J}}$, su proyección sobre el plano $(\rho,z)$ es un segmento de la recta $z=\rho\cot\theta_c$, que va de $r_p$ a $r_a$: los puntos integrados cumplen $z/r=\cos\theta_c$ hasta $5\times10^{-12}$. Es la versión diónica de la figura de \citet{HackmannXu2013}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{cap5_proyeccion_cono.pdf}
+    \caption{Órbita ligada de la figura~\ref{fig:orbita_cono} % AJUSTAR: label de la Fig. 4.2
+    ($q=-6$, $K=10$, $E\simeq0.90556$, $\gamma=0.001$), integrada durante cuatro períodos radiales. (a) La órbita en 3D en el marco $\hat{z}\parallel\vec{\mathcal{J}}$. (b) Su proyección en el plano $(\rho,z)$: toda la órbita cae sobre la recta del cono (punteada), con $\theta_c=69.0^\circ$, entre $r_p=20.21$ y $r_a=28.60$. Con rotación, esta recta se abre en una banda (ver cap.~10).}
+    \label{fig:proyeccion_cono}
+\end{figure}
+
+En el marco original, donde $\vec{\mathcal{J}}$ no apunta según $\hat{z}$, la misma órbita se ve como en \citet{Shaymatov21}: la figura~\ref{fig:cuatro_vistas} muestra tres órbitas ligadas, con $q=-6$, $0$ y $+1$. Con estos parámetros, $q=+2$ no tiene órbitas ligadas para ningún $K$; con $Q_e=0.48$, el pozo de $V_+$ desaparece entre $q=1.6$ y $q=2$. La tercera vista muestra las curvas de velocidad cero $V_{\rm eff}(r,\theta)=E$, con
+\begin{equation}
+    V_{\rm eff}(r,\theta)=\frac{qQ_e}{r}+\sqrt{B(r)\left[m^2+\frac{(J+qQ_m\cos\theta)^2}{r^2\sin^2\theta}\right]} .
+\end{equation}
+El término angular es el que dibuja el cono: se anula sobre $\cos\theta=-J/qQ_m$ (si $|J|<|qQ_m|$) y diverge en el eje. La condición $E\ge V_{\rm eff}$ es necesaria, pero no basta, porque solo usa $E$ y $J$. La órbita queda confinada por la constante $K$ a la región, más chica, $r_p\le r\le r_a$, $\theta_1\le\theta\le\theta_2$, con $\theta_{1,2}=|\theta_c\mp\arccos(J/\mathcal{J})|$. La región $E\ge V_{\rm eff}$ llega siempre hasta $r_+$, donde $B\to0$. Para $q=+1$ llega también hasta $r_{++}$, aunque la órbita está ligada.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{cap5_cuatro_vistas.pdf}
+    \caption{Tres órbitas ligadas en el marco original ($M=1$, $Q_e=0.48$, $Q_m=0.64$, $\gamma=0.001$, $m=1$, $J=0.55\,\mathcal{J}$), integradas con las ecuaciones de Hamilton completas a partir del periastro $r_0=r_p$ y de $\theta_0=\theta_c$. Filas: $q=-6$, $K=10$, $E=0.905558$; $q=0$, $K=3.7$, $E=0.9535$; $q=+1$, $K=2.6$, $E=0.97$. Columnas: proyecciones $(x,y)$ y $(x,z)$; curvas de velocidad cero $V_{\rm eff}(r,\theta)=E$ en el plano meridional (línea continua, con la región $E\ge V_{\rm eff}$ sombreada) y la región que permite $K$ (punteada); órbita en 3D, con $\vec{\mathcal{J}}$ como segmento negro. En todos los casos, la órbita nunca sale de la región permitida.}
+    \label{fig:cuatro_vistas}
+\end{figure}

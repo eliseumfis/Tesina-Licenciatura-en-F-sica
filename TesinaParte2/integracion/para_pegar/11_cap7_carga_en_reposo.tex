@@ -1,0 +1,72 @@
+% N11 | §7.2.5 nueva | Carga en reposo y líneas de fuerza
+% Ver la marca N11 en Tesina_integrada_guia.pdf
+
+\subsection{Carga en reposo: equilibrio y líneas de fuerza}\label{sec:carga_reposo}
+
+El máximo $r_U$ de $V_+(r)$ con $K=0$ (Fig.~7.2) % AJUSTAR \ref
+tiene una lectura estática directa. Una partícula colocada en reposo en $r_U$ permanece allí, porque la
+repulsión coulombiana compensa exactamente la atracción gravitatoria. Imponiendo
+$V_+'(r)=0$ con $V_+=qQ_e/r+m\sqrt{B(r)}$,
+\begin{equation}
+  -\frac{qQ_e}{r^2}+\frac{m\,B'(r)}{2\sqrt{B(r)}}=0
+  \quad\Longrightarrow\quad
+  \frac{q}{m}=\frac{r^2B'(r)}{2Q_e\sqrt{B(r)}}
+  =\frac{Mr-Q^2-\tfrac12\gamma r^3}{Q_e\sqrt{r^2-2Mr+Q^2-\gamma r^3}} .
+  \label{eq:equilibrio_reposo}
+\end{equation}
+Con los parámetros por defecto y $q/m=0.5$, la ecuación~\eqref{eq:equilibrio_reposo} da $r=5.4169$:
+el mismo $r_U$ de la Fig.~7.2. % AJUSTAR \ref
+Para $Q_m=\gamma=0$, \eqref{eq:equilibrio_reposo} se reduce a $m=qQb\sqrt{f(b)}/(Mb-Q^2)$. Es la
+condición de equilibrio de Bonnor que Bini, Geralico y Ruffini obtienen a primer orden en la
+perturbación completa de Einstein--Maxwell~\citep{Bini08}. En el dión extremo ($M=Q$) la raíz se
+simplifica, porque $Mr-Q^2=Q(r-Q)$ y $r\sqrt{B}=r-Q$:
+\begin{equation}
+  \frac{q}{m}\bigg|_{M=Q,\ \gamma=0}=\frac{Q}{Q_e}\qquad\text{para todo } r ,
+  \label{eq:equilibrio_extremo}
+\end{equation}
+que generaliza al dión la ausencia de fuerza neta del caso Majumdar--Papapetrou ($q/m=1$ para $Q_m=0$).
+El campo magnético radial no ejerce fuerza sobre una carga en reposo, así que $Q_m$ entra solo a
+través de la métrica.
+
+\paragraph{Líneas de fuerza.} Para $\gamma=0$ el potencial de una carga de prueba $q$ en reposo en
+$r=b$, $\theta=0$, se conoce en forma cerrada~\citep{LeauteLinet1976}:
+\begin{equation}
+  \phi_p=\frac{q}{br}\,\frac{(r-M)(b-M)-p^2\cos\theta}{\sqrt{\mathcal{D}}}+\frac{qM}{br},
+  \label{eq:leaute_linet}
+\end{equation}
+con $p^2=M^2-Q^2$ y
+\begin{equation*}
+  \mathcal{D}=(r-M)^2+(b-M)^2-p^2-2(r-M)(b-M)\cos\theta+p^2\cos^2\theta .
+\end{equation*}
+Satisface la ecuación de Maxwell estática en el fondo,
+\begin{equation*}
+  \partial_r(r^2\partial_r\phi)+\frac{1}{B\sin\theta}\,\partial_\theta(\sin\theta\,\partial_\theta\phi)=0 .
+\end{equation*}
+Como esa ecuación solo ve la métrica, vale también para el dión con $Q^2=Q_e^2+Q_m^2$. El último
+término asegura que la carga total vista desde lejos sea $q$ y que el flujo neto de la partícula a
+través de $r_+$ sea nulo. Las líneas de fuerza son las curvas $\Psi=\text{cte}$ de la función de
+flujo
+\begin{equation}
+  \partial_\theta\Psi=-r^2\sin\theta\,\partial_r\phi ,\qquad
+  \partial_r\Psi=\frac{\sin\theta}{B}\,\partial_\theta\phi ,
+  \label{eq:funcion_flujo}
+\end{equation}
+cuya compatibilidad es justamente la ecuación de Maxwell. La Fig.~\ref{fig:bini_lineas} muestra el
+campo total $\phi=Q_e/r+\phi_p$ y el de la partícula sola. En el caso extremo,
+$\partial_r\phi_p|_{r=M}=0$ para todo $\theta$: ninguna línea de la partícula atraviesa el horizonte.
+Es el \emph{efecto Meissner eléctrico}~\citep{Bini08,BicakDvorak1980}, que aquí aparece para el dión
+extremo. Con $\gamma\neq0$ no hay forma cerrada, aunque la condición de
+equilibrio~\eqref{eq:equilibrio_reposo} sigue siendo exacta.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.9\textwidth]{cap7_bini_lineas.pdf}
+  \caption{Líneas de fuerza del campo eléctrico de una carga de prueba en reposo en $b=3M$ sobre el
+  eje, con $q=0.1\,Q_e$ y $\gamma=0$. (a) Campo total, dión no extremo ($Q_e=0.48$, $Q_m=0.64$,
+  $r_+=1.6M$). (b) Campo total, dión extremo ($Q_e=0.6$, $Q_m=0.8$, $Q=M$). (c)~Campo de la
+  partícula sola: sus líneas entran y salen de $r_+$ con flujo neto nulo. (d)~Caso extremo: las
+  líneas de la partícula son expulsadas del horizonte (efecto Meissner eléctrico). Las curvas son de
+  nivel de la función de flujo~\eqref{eq:funcion_flujo}, igualmente espaciadas; formato de
+  \citet{Bini08}.}
+  \label{fig:bini_lineas}
+\end{figure}

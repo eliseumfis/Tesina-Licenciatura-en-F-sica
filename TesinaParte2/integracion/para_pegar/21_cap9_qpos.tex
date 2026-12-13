@@ -1,0 +1,393 @@
+% N21 | Cap. 9 nuevo | QPOs de microcuásares
+% Ver la marca N21 en Tesina_integrada_guia.pdf
+
+\chapter{Confrontación con observaciones: QPOs de microcuásares}\label{cap:qpos}
+
+El capítulo~\ref{cap:observables} obtuvo las frecuencias epicíclicas $\Omega_\phi$ y $\Omega_r$ de una partícula cargada en órbita ecuatorial casi circular (ecuación~\ref{eq:epi}) y observó que son las mismas que se usan en la fenomenología de discos de acreción y de oscilaciones cuasi-periódicas (QPOs). % AJUSTAR: cap:observables = cap. 8
+Este capítulo da el paso siguiente: confronta esas frecuencias con los QPOs de alta frecuencia de tres microcuásares cuya masa se conoce de forma independiente. El resultado es doble. Por un lado, la quintaesencia por sí sola no reproduce los datos y estos dan una cota superior para $\gamma M$. Por otro, una carga del agujero negro sí resuelve la tensión, y la pregunta pasa a ser qué carga es astrofísicamente posible. Para responderla se calcula el campo magnético de un monopolo en el horizonte y en la ISCO, siguiendo a \citet{Ghosh2021}.
+
+Como en el capítulo~\ref{cap:observables}, se usan $Q_m=0$ (de modo que $Q\equiv Q_e$ y el movimiento es plano para todo $q$), $A_t=-Q/r$ y $m=1$, de modo que $q$, $E$ y $J$ son por unidad de masa. La sección~\ref{sec:q9_frecuencias} muestra qué cambia con $Q_m\neq0$. % AJUSTAR: cap:observables
+
+%=====================================================================
+\section{Motivación: el modelo de precesión relativista}\label{sec:q9_motivacion}
+
+El flujo de rayos~X de las binarias con agujero negro presenta oscilaciones cuasi-periódicas. Las de alta frecuencia (HF QPOs, de cientos de hertz) aparecen a veces en pares con una razón de frecuencias cercana a $3\!:\!2$. Su origen es todavía discutido, pero todos los modelos las asocian a frecuencias orbitales cerca del borde interior del disco. El más simple es el \emph{modelo de precesión relativista} (RP) de \citet{StellaVietri1998,StellaVietri1999}: un ``punto caliente'' del disco, en órbita casi circular de radio $r_0$, modula el flujo con su frecuencia orbital y con la de precesión de su periastro,
+\begin{equation}
+    \nu_U=\nu_\phi=\frac{\Omega_\phi}{2\pi},\qquad
+    \nu_L=\nu_{\rm per}=\frac{\Omega_\phi-\Omega_r}{2\pi}.
+    \label{eq:q9_rp}
+\end{equation}
+La frecuencia baja $\nu_L$ es exactamente la del corrimiento del periastro del capítulo~\ref{cap:observables}: como $\Delta\phi=2\pi(\Omega_\phi/\Omega_r-1)$ (ecuación~8.6), % AJUSTAR: \ref de la ec. 8.6
+\begin{equation}
+    \frac{\nu_L}{\nu_U}=1-\frac{\Omega_r}{\Omega_\phi}=\frac{\Delta\phi}{2\pi+\Delta\phi}.
+\end{equation}
+La razón $3\!:\!2$ equivale a $\Omega_r/\Omega_\phi=1/3$, es decir, a $\Delta\phi=4\pi$: el periastro avanza dos vueltas completas por cada período radial.
+
+En tres microcuásares se observa un par de HF QPOs con esa razón, y en los tres la masa del agujero negro está medida por la dinámica de la estrella compañera (sección~\ref{sec:q9_datos}). Eso permite un test concreto del espacio-tiempo de esta tesina: con la masa fijada por la dinámica, ¿qué valores de $Q$, $qQ$ y $\gamma$ son compatibles con las frecuencias observadas?
+
+%=====================================================================
+\section{Órbitas circulares en forma cerrada}\label{sec:q9_circulares}
+
+La ecuación radial (ecuación~8.2 con $m=1$) es $\dot r^2=R(r)$, con % AJUSTAR: \ref de la ec. 8.2
+\begin{equation}
+    R(r)=\left(E-\frac{qQ}{r}\right)^2-B(r)\left(1+\frac{J^2}{r^2}\right),\qquad
+    B(r)=1-\frac{2M}{r}+\frac{Q^2}{r^2}-\gamma r .
+    \label{eq:q9_R}
+\end{equation}
+En el capítulo~\ref{cap:observables} las órbitas circulares se obtuvieron numéricamente, resolviendo $R=R'=0$ para cada $J$. Para ajustar datos conviene usar $r_0$ como variable independiente, y entonces el sistema se resuelve en forma cerrada. % AJUSTAR: cap:observables
+
+\paragraph{La variable $w$.} Se define
+\begin{equation}
+    w\equiv\sqrt{1+\frac{J^2}{r^2}}\geq1 .
+\end{equation}
+En la rama dirigida al futuro, $E-qQ/r>0$, la condición $R(r_0)=0$ es
+\begin{equation}
+    E-\frac{qQ}{r_0}=\sqrt{B(r_0)}\,w .
+    \label{eq:q9_E}
+\end{equation}
+\paragraph{La condición $R'=0$.} Derivando~\eqref{eq:q9_R} con $E$ y $J$ constantes,
+\begin{equation}
+    R'(r)=\frac{2qQ}{r^2}\left(E-\frac{qQ}{r}\right)-B'(r)\left(1+\frac{J^2}{r^2}\right)+\frac{2B(r)J^2}{r^3}.
+\end{equation}
+Sustituyendo~\eqref{eq:q9_E}, $1+J^2/r^2=w^2$ y $J^2/r^2=w^2-1$:
+\begin{equation}
+    R'=\frac{2qQ\sqrt B}{r^2}\,w-B'w^2+\frac{2B}{r}\left(w^2-1\right)
+    =-\left(a\,w^2+\beta\,w+c\right),
+\end{equation}
+con
+\begin{equation}
+    a=B'-\frac{2B}{r}=-\frac{2r^2-6Mr+4Q^2-\gamma r^3}{r^3},\qquad
+    \beta=-\frac{2qQ\sqrt B}{r^2},\qquad
+    c=\frac{2B}{r}.
+    \label{eq:q9_abc}
+\end{equation}
+La condición $R'(r_0)=0$ es entonces una \emph{cuadrática} en $w$. El coeficiente $a$ se anula en la esfera de fotones, $2r^2-6Mr+4Q^2=\gamma r^3$, y es negativo fuera de ella. Como $c>0$ fuera del horizonte, el producto de las raíces, $c/a$, es negativo, y hay una única raíz positiva:
+\begin{equation}
+    \boxed{w_0=\frac{-\beta-\sqrt{\beta^2-4ac}}{2a},\qquad
+    E_0=\sqrt{B}\,w_0+\frac{qQ}{r_0},\qquad
+    J_0^2=r_0^2\left(w_0^2-1\right)}
+    \label{eq:q9_circ}
+\end{equation}
+con $a$, $\beta$, $c$ y $B$ evaluados en $r_0$. La órbita existe si $w_0>1$, y es estable si $R''(r_0)<0$, con $R''$ de la ecuación~8.5. % AJUSTAR: \ref de la ec. 8.5
+Para $q=Q=\gamma=0$ se tiene $\beta=0$ y $w_0^2=-c/a=r/(r-3M)$, de donde
+\begin{equation}
+    J_0^2=\frac{Mr_0^2}{r_0-3M},\qquad E_0^2=\frac{(r_0-2M)^2}{r_0(r_0-3M)},
+\end{equation}
+los valores de Schwarzschild.
+
+\paragraph{Un resultado útil para $q=0$.} En ese caso $w_0^2=-c/a$, de modo que $(w_0^2-1)/w_0^2=1+a/c=r_0B'/(2B)$, y la frecuencia orbital de~\eqref{eq:epi} queda
+\begin{equation}
+    \Omega_\phi^2=\frac{J_0^2B^2}{r_0^4(E_0-qQ/r_0)^2}=\frac{B}{r_0^2}\,\frac{w_0^2-1}{w_0^2}=\frac{B'(r_0)}{2r_0}\qquad(q=0),
+    \label{eq:q9_kepler}
+\end{equation}
+que generaliza la tercera ley de Kepler, $\Omega_\phi^2=M/r^3$.
+
+%=====================================================================
+\section{Las tres frecuencias}\label{sec:q9_frecuencias}
+
+Con $E_0$ y $J_0$ de~\eqref{eq:q9_circ}, las frecuencias respecto del tiempo coordenado son las de la ecuación~\eqref{eq:epi}:
+\begin{equation}
+    \Omega_\phi=\frac{J_0\,B(r_0)}{r_0^2\,(E_0-qQ/r_0)}=\frac{J_0\sqrt{B(r_0)}}{r_0^2\,w_0},\qquad
+    \Omega_r=\frac{B(r_0)}{E_0-qQ/r_0}\sqrt{-\tfrac12R''(r_0)} .
+    \label{eq:q9_frec}
+\end{equation}
+
+\paragraph{Frecuencia vertical.} En el Hamiltoniano $\mathcal H=\tfrac12g^{\mu\nu}(p_\mu-qA_\mu)(p_\nu-qA_\nu)$, con $Q_m=0$, la única dependencia en $\theta$ es $V(\theta)=J^2/(2r^2\sin^2\theta)$, porque $A_\mu$ solo tiene componente $t$. La frecuencia de las oscilaciones en torno a $\theta=\pi/2$, en tiempo propio, es
+\begin{equation}
+    \omega_\theta^2=g^{\theta\theta}\,V''(\pi/2)=\frac{1}{r^2}\,\frac{J^2}{r^2}
+    \quad\Rightarrow\quad\omega_\theta=\frac{J}{r^2}=\frac{d\phi}{d\tau},
+\end{equation}
+y por lo tanto
+\begin{equation}
+    \Omega_\theta=\Omega_\phi,\qquad \nu_{\rm nod}=\nu_\phi-\nu_\theta=0 .
+\end{equation}
+Es la simetría esférica: una órbita levemente inclinada es otra órbita circular en torno a un eje un poco distinto, y no hay precesión nodal. En el modelo RP el QPO de baja frecuencia (tipo~C) es la precesión de Lense--Thirring, $\nu_{\rm nod}$, así que aquí no puede explicarse y solo se ajusta el par de alta frecuencia. Hace falta rotación (capítulo~10). % AJUSTAR: \ref del cap. 10 si se incluye
+
+\paragraph{Caso diónico.} Con $Q_m\neq0$ y $q\neq0$ la órbita está sobre el cono invariante del capítulo~\ref{cap:Poincare}. % AJUSTAR: cap:Poincare = cap. 4
+Con el eje $z$ paralelo al vector de Poincaré, $p_\phi=\mathcal J=\sqrt{K^2+q^2Q_m^2}$, el potencial polar $(\mathcal J+qQ_m\cos\theta)^2/(2\sin^2\theta)$ tiene su mínimo en $\cos\theta_c=-qQ_m/\mathcal J$, y ahí
+\begin{equation}
+    \frac{d\psi}{d\lambda}=\frac{\mathcal J+qQ_m\cos\theta_c}{\sin^2\theta_c}=\frac{\mathcal J-q^2Q_m^2/\mathcal J}{K^2/\mathcal J^2}=\mathcal J ,
+\end{equation}
+que es la ecuación~5.20. % AJUSTAR: \ref de la ec. 5.20
+Como $dt/d\lambda=r^2(E-qQ_e/r)/B$, la frecuencia orbital en torno a $\vec{\mathcal J}$ es
+\begin{equation}
+    \Omega_\psi=\frac{\mathcal J\,B(r_0)}{r_0^2\,(E_0-qQ_e/r_0)}=\frac{\mathcal J}{K}\,\Omega_\phi\Big|_{J\to K},
+    \label{eq:q9_psi}
+\end{equation}
+donde $\Omega_\phi|_{J\to K}$ y $\Omega_r$ se calculan con~\eqref{eq:q9_circ} y~\eqref{eq:q9_frec} usando $K$ en lugar de $J$, $qQ_e$ en el término coulombiano y $Q^2=Q_e^2+Q_m^2$ en $B$, igual que en la sección~8.2.1. % AJUSTAR: \ref de la sec. 8.2.1
+La carga magnética aumenta $\nu_U$ en el factor $\mathcal J/K>1$, y tampoco hay precesión nodal, porque $\vec{\mathcal J}$ se conserva. Se verificó~\eqref{eq:q9_psi} integrando las ecuaciones de Hamilton completas, con $A_\phi=-Q_m\cos\theta$, para una órbita perturbada en $r$ y en $\theta$. Para $Q_e=0.18$, $Q_m=0.24$, $q=2$, $\gamma=10^{-3}$ y $r_0=9$, $\Omega_\psi$ y $\Omega_r$ medidas coinciden con las fórmulas a $8\times10^{-6}$ y $2\times10^{-5}$.
+
+Para una partícula neutra, $q=0$, solo entra $Q^2=Q_e^2+Q_m^2$, a través de $B(r)$. Los QPOs de materia neutra miden, por lo tanto, la carga total y no pueden distinguir si es eléctrica o magnética. Es la misma degeneración que discute el apéndice~\ref{apx:dirac}; \citet{Juraeva21} proponen romperla con partículas magnetizadas. % AJUSTAR: apx:dirac = Ap. C
+
+\paragraph{Conversión a hertz.} En unidades $M=1$ ($x=r_0/M$, $\hat Q=Q/M$, $\kappa=qQ/M$, $\hat\gamma=\gamma M$), el tiempo se mide en unidades de $GM/c^3$, y
+\begin{equation}
+    \nu=\frac{c^3}{2\pi GM_\odot}\,\frac{\Omega M}{M/M_\odot}=32\,312.5\ {\rm Hz}\;\frac{\Omega M}{M/M_\odot}.
+    \label{eq:q9_hz}
+\end{equation}
+Con $\gamma\neq0$ el espacio-tiempo no es asintóticamente plano, y $t$ no es el tiempo de un observador en el infinito. Se adopta $t$ como el tiempo de un observador lejano con $B(r_{\rm obs})\simeq1$, lo que exige $\gamma r_{\rm obs}\ll1$. Un factor $B(r_{\rm obs})^{-1/2}$ distinto de uno reescalaría todas las frecuencias por igual y sería degenerado con $M$.
+
+\paragraph{Verificación.} Se comprobó numéricamente que~\eqref{eq:q9_circ} cumple $R=R'=0$ a $10^{-16}$, que se recuperan los límites de Schwarzschild ($\Omega_r=\Omega_\phi\sqrt{1-6M/r_0}$, ISCO en $6M$) y de Reissner-Nordström ($\Omega_\phi^2=(Mr_0-Q^2)/r_0^4$), y que la integración de las ecuaciones de Hamilton completas de una órbita perturbada en $r$ y $\theta$ reproduce~\eqref{eq:q9_frec} y $\Omega_\theta=\Omega_\phi$ a $\sim10^{-5}$.
+
+%=====================================================================
+\section{La ventana ISCO--OSCO y los dos radios 3:2}\label{sec:q9_ventana}
+
+En el capítulo~\ref{cap:observables} se vio que, con $M=1$, $Q=0.3$, $\gamma=0.001$ y $q=0$, las órbitas circulares estables existen solo entre la ISCO, $r_0=5.973$ ($J=3.400$), y la OSCO, $r_0=24.67$ ($J=4.439$). Con~\eqref{eq:q9_circ} ambos bordes son simplemente los ceros de $R''(r_0)$ a lo largo de la secuencia circular, y se reproducen sin escanear en $J$. % AJUSTAR: cap:observables
+
+En los dos bordes $\Omega_r=0$, de modo que $\nu_L=\nu_U$. Entre ellos, el cociente $\Omega_r/\Omega_\phi$ sube desde cero, alcanza un máximo de $0.640$ en $r_0=13.98$ y vuelve a cero en la OSCO (figura~\ref{fig:q9_ventana}). Por eso la condición $3\!:\!2$, $\Omega_r/\Omega_\phi=1/3$, se cumple \emph{dos veces}:
+\begin{equation}
+    r_{3:2}^{\rm int}=6.808\,M,\qquad r_{3:2}^{\rm ext}=23.194\,M .
+\end{equation}
+En Schwarzschild solo existe la raíz interior, $r_{3:2}=27M/4=6.75M$, porque $\Omega_r/\Omega_\phi=\sqrt{1-6M/r}$ crece de forma monótona hacia uno. La raíz exterior es un efecto de la quintaesencia, que vuelve a llevar $\Omega_r$ a cero en la OSCO. Para $M=5.4\,M_\odot$ (GRO J1655$-$40), la raíz interior da $\nu_U=330.7$~Hz y $\nu_L=220.4$~Hz, y la exterior, $\nu_U=45.7$~Hz y $\nu_L=30.5$~Hz. Los QPOs observados, de cientos de hertz, corresponden a la rama interior. Es la que se usa en el resto del capítulo.
+
+\paragraph{Campo débil.} Lejos del agujero negro, con $M/r\ll1$ y $\gamma r\ll1$, la ecuación~\eqref{eq:q9_kepler} da $\Omega_\phi^2\simeq M/r^3-\gamma/(2r)$, y la frecuencia epicíclica newtoniana es
+\begin{equation}
+    \kappa^2=\frac{1}{r^3}\frac{d}{dr}\left(r^4\Omega_\phi^2\right)=\frac{M}{r^3}-\frac{3\gamma}{2r}.
+\end{equation}
+La OSCO está donde $\kappa^2=0$, y el radio $3\!:\!2$ exterior donde $9\kappa^2=\Omega_\phi^2$:
+\begin{equation}
+    \boxed{r_{\rm OSCO}\simeq\sqrt{\frac{2M}{3\gamma}},\qquad r_{3:2}^{\rm ext}\simeq\sqrt{\frac{8M}{13\gamma}}}
+    \label{eq:q9_osco}
+\end{equation}
+Es el análogo, con quintaesencia, de la OSCO de Schwarzschild--de Sitter, $r_{\rm OSCO}\simeq(3M/4\Lambda)^{1/3}$, que \citet{Ghosh2021} obtienen del mismo modo a partir de $\Omega^2=M/r^3-\Lambda/3$. La tabla~\ref{tab:q9_osco} compara~\eqref{eq:q9_osco} con los valores exactos. El cociente tiende a uno cuando $\gamma\to0$, con correcciones de orden $\sqrt{\gamma M}$.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{ccccccc}
+\toprule
+$\gamma M$ & $r_{\rm OSCO}/M$ & $\sqrt{2M/3\gamma}$ & cociente & $r_{3:2}^{\rm ext}/M$ & $\sqrt{8M/13\gamma}$ & cociente\\
+\midrule
+$10^{-3}$ & $24.674$  & $25.820$  & $0.9556$ & $23.194$  & $24.807$  & $0.9350$\\
+$10^{-4}$ & $80.696$  & $81.650$  & $0.9883$ & $77.158$  & $78.446$  & $0.9836$\\
+$10^{-5}$ & $257.29$  & $258.20$  & $0.9965$ & $246.85$  & $248.07$  & $0.9951$\\
+$10^{-6}$ & $815.60$  & $816.50$  & $0.9989$ & $783.27$  & $784.46$  & $0.9985$\\
+\bottomrule
+\end{tabular}
+\caption{OSCO y radio $3\!:\!2$ exterior, exactos (ceros de $R''$ y de $\Omega_r/\Omega_\phi-1/3$ con~\eqref{eq:q9_circ}) y en campo débil (ecuación~\ref{eq:q9_osco}), para $M=1$, $Q=0.3$ y $q=0$.}
+\label{tab:q9_osco}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{cap9_ventana.pdf}
+    \caption{Izquierda: frecuencias del modelo RP en la ventana de estabilidad del capítulo~8 ($M=1$, $Q=0.3$, $\gamma=0.001$, $q=0$), en hertz para $M=5.4\,M_\odot$ (ecuación~\ref{eq:q9_hz}). En la ISCO ($r_0=5.973$) y en la OSCO ($r_0=24.67$) $\nu_r=0$ y $\nu_L=\nu_U$. Las líneas punteadas marcan los dos radios donde $\nu_U/\nu_L=3/2$. Derecha: $\Omega_r/\Omega_\phi$ para la misma geometría con $q=-0.2$, $0$ y $+0.2$, para $Q=0.3$ sin quintaesencia y para Schwarzschild. La recta horizontal es la condición $3\!:\!2$.}
+    \label{fig:q9_ventana}
+\end{figure}
+
+%=====================================================================
+\section{Datos}\label{sec:q9_datos}
+
+La tabla~\ref{tab:q9_datos} reúne los tres microcuásares con QPOs gemelos de alta frecuencia y masa dinámica, según la compilación de \citet{StefanovTasheva2022}.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lccc}
+\toprule
+Fuente & $M_{\rm din}/M_\odot$ & $\nu_U$ [Hz] & $\nu_L$ [Hz]\\
+\midrule
+GRO J1655$-$40  & $5.4\pm0.3$             & $441\pm2$ & $298\pm4$\\
+XTE J1550$-$564 & $9.1\pm0.6$             & $276\pm3$ & $184\pm5$\\
+GRS 1915$+$105  & $12.4^{+2.0}_{-1.8}$    & $168\pm3$ & $113\pm5$\\
+\bottomrule
+\end{tabular}
+\caption{Masas dinámicas y QPOs gemelos de alta frecuencia, según la compilación de \citet{StefanovTasheva2022}. Frecuencias: \citet{Remillard2002,RemillardMcClintock2006,Motta2014}; masas: \citet{BeerPodsiadlowski2002,Orosz2011,Reid2014}.}
+\label{tab:q9_datos}
+\end{table}
+
+%=====================================================================
+\section{El problema de la masa}\label{sec:q9_masa}
+
+La razón $\nu_U/\nu_L=3/2$ fija el radio de la órbita independientemente de $M$, porque $\Omega_r/\Omega_\phi$ depende solo de $r_0/M$. En Schwarzschild, $\Omega_r/\Omega_\phi=\sqrt{1-6M/r_0}=1/3$ da $r_0=27M/4$, y ahí $\Omega_\phi M=(4/27)^{3/2}$, de modo que, por~\eqref{eq:q9_hz},
+\begin{equation}
+    \nu_U\,M=32\,312.5\left(\frac{4}{27}\right)^{3/2}{\rm Hz}\,M_\odot=1842.5\ {\rm Hz}\,M_\odot .
+\end{equation}
+Las masas que predice el modelo RP en Schwarzschild son entonces $4.18$, $6.68$ y $10.97\,M_\odot$, todas \emph{menores} que las dinámicas. La figura~\ref{fig:q9_masa} muestra cómo cambia $\nu_UM$ en la condición $3\!:\!2$ con cada parámetro de la tesina, variando uno a la vez:
+\begin{itemize}
+    \item la carga del agujero negro $Q$ \emph{aumenta} $\nu_UM$, y con $Q/M\simeq0.8$--$0.9$ alcanza las masas dinámicas;
+    \item un acoplamiento coulombiano atractivo, $qQ<0$, también la aumenta, pero cada vez más lento: $\nu_UM=2236$, $2312$ y $2351\ {\rm Hz}\,M_\odot$ para $qQ/M=-1$, $-1.5$ y $-2$. El repulsivo, $qQ>0$, la reduce;
+    \item la quintaesencia la \emph{disminuye} y empeora la tensión. Para $\gamma M>3.61\times10^{-3}$ (con $Q=q=0$) la ventana estable ya no contiene una órbita con razón $3\!:\!2$.
+\end{itemize}
+El último punto se entiende con la sección~\ref{sec:q9_ventana}: al crecer $\gamma$ la OSCO se acerca a la ISCO, el máximo de $\Omega_r/\Omega_\phi$ baja y, cuando cae por debajo de $1/3$, los dos radios $3\!:\!2$ se juntan y desaparecen.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{cap9_problema_masa.pdf}
+    \caption{$\nu_UM$ en el radio interior donde $\nu_U/\nu_L=3/2$, variando un parámetro a la vez: $Q/M$ (con $q=\gamma=0$), $qQ/M$ (con $Q^2/M^2\to0$ en la métrica y $\gamma=0$) y $\gamma M$ (con $Q=q=0$). Bandas: $\nu_U^{\rm obs}M_{\rm din}$ de cada fuente con el error $1\sigma$ de la masa. Línea punteada: Schwarzschild.}
+    \label{fig:q9_masa}
+\end{figure}
+
+%=====================================================================
+\section{Ajuste bayesiano}\label{sec:q9_ajuste}
+
+\paragraph{Verosimilitud y priors.} Para cada fuente,
+\begin{equation}
+    -2\ln\mathcal P=\left(\frac{\nu_U-\nu_U^{\rm obs}}{\sigma_U}\right)^2
+    +\left(\frac{\nu_L-\nu_L^{\rm obs}}{\sigma_L}\right)^2
+    +\left(\frac{M-M_{\rm din}}{\sigma_M}\right)^2 ,
+\end{equation}
+donde $\nu_U$ y $\nu_L$ salen de~\eqref{eq:q9_rp}, \eqref{eq:q9_circ}, \eqref{eq:q9_frec} y~\eqref{eq:q9_hz}, y el último término es el prior dinámico (una gaussiana partida para GRS 1915$+$105). Los priors del resto de los parámetros son uniformes: $r_0/M\in[2,30]$, $Q/M\in[0,1]$, $qQ/M\in[-2,2]$ y $\gamma M\in[0,0.02]$. Además se exige que la órbita esté entre el horizonte de eventos $r_+$ y el cosmológico $r_{++}$, y que sea estable ($R''<0$). Se comparan cinco modelos: S (Schwarzschild: $M$, $r_0$), RN ($+Q$, con $q=0$), $qQ$ ($+qQ$, con $Q^2/M^2\to0$ en la métrica), K ($+\gamma$) y el completo ($M$, $r_0$, $Q$, $qQ$, $\gamma$). El muestreo usa \texttt{emcee} \citep{ForemanMackey2013} con 40 caminantes. Las cadenas duran $30\,000$ pasos ($100\,000$ en el modelo completo) y superan en todos los casos los $50$ tiempos de autocorrelación integrados.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{llcl}
+\toprule
+Fuente & Modelo & $\chi^2_{\rm min}$ & Parámetros (mediana y $1\sigma$; cotas al $95\%$)\\
+\midrule
+GRO J1655$-$40 & S  & $15.00$ & $M=4.26\pm0.05$, $r_0/M=6.68^{+0.05}_{-0.04}$\\
+               & RN & $0.00$  & $M=5.32\pm0.30$, $Q/M=0.80^{+0.07}_{-0.09}$ ($>0.63$)\\
+               & $qQ$ & $0.00$ & $qQ/M=-1.46^{+0.48}_{-0.37}$ ($<-0.70$)\\
+               & K  & $15.00$ & $\gamma M<8.5\times10^{-4}$\\
+\midrule
+XTE J1550$-$564 & S  & $14.91$ & $M=6.88^{+0.17}_{-0.18}$, $r_0/M=6.65^{+0.09}_{-0.08}$\\
+                & RN & $0.00$  & $M=8.92^{+0.58}_{-0.61}$, $Q/M=0.87^{+0.07}_{-0.10}$ ($>0.69$)\\
+                & $qQ$ & $0.82$ & $qQ/M=-1.53^{+0.48}_{-0.33}$ ($<-0.75$)\\
+                & K  & $14.91$ & $\gamma M<1.1\times10^{-3}$\\
+\midrule
+GRS 1915$+$105 & S  & $0.53$ & $M=11.10^{+0.47}_{-0.48}$, $r_0/M=6.71^{+0.16}_{-0.14}$\\
+               & RN & $0.00$ & $Q/M=0.49^{+0.28}_{-0.32}$\\
+               & $qQ$ & $0.00$ & $qQ/M=-0.93^{+0.71}_{-0.73}$\\
+               & K  & $0.53$ & $\gamma M<3.1\times10^{-3}$\\
+\bottomrule
+\end{tabular}
+\caption{Resultados del MCMC; $M$ en masas solares. Con tres datos ($\nu_U$, $\nu_L$, $M_{\rm din}$) y dos parámetros, el modelo S tiene un grado de libertad, y $\chi^2=15$ corresponde a $p\simeq10^{-4}$ ($3.9\sigma$).}
+\label{tab:q9_resultados}
+\end{table}
+
+\paragraph{Lectura de la tabla~\ref{tab:q9_resultados}.}
+\begin{enumerate}
+    \item \textbf{Schwarzschild está en tensión} con GRO J1655$-$40 y XTE J1550$-$564, a $\sim3.9\sigma$ dentro del modelo RP. En GRS 1915$+$105 la masa es más incierta y no hay tensión. Es el ``problema de la masa'' de los modelos de QPOs \citep{StefanovTasheva2022}, que en Kerr se resuelve con el espín \citep{Motta2014}.
+    \item \textbf{La quintaesencia sola no ayuda.} El modelo K tiene el mismo $\chi^2_{\rm min}$ que S, porque el óptimo está en $\gamma=0$, y los datos dan cotas superiores $\gamma M\lesssim10^{-3}$ al $95\%$. Por~\eqref{eq:q9_osco}, la cota de GRO J1655$-$40 equivale a $r_{\rm OSCO}\gtrsim27M$. El valor del capítulo~\ref{cap:observables}, $\gamma M=10^{-3}$, queda justo fuera de la cota de GRO J1655$-$40 y dentro de las otras dos. % AJUSTAR: cap:observables
+    En unidades físicas, las tres cotas son $\gamma\lesssim(1$--$2)\times10^{-7}\ {\rm m}^{-1}$. Son cotas locales, válidas en la vecindad de cada agujero negro.
+    \item \textbf{La carga sí resuelve la tensión}, por dos caminos distintos: una carga grande en la métrica, $Q/M\simeq0.8$--$0.9$ (modelo RN), o un acoplamiento coulombiano atractivo, $qQ/M\simeq-1.5$, con una métrica prácticamente de Schwarzschild. La sección~\ref{sec:q9_carga} discute cuál de los dos es astrofísicamente posible.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{cap9_trazas.pdf}
+    \caption{Relación $\nu_L(\nu_U)$ del modelo RP al variar el radio de la órbita. Gris: Schwarzschild con la masa dinámica ($\pm1\sigma$), que no pasa por los datos. Curvas: máximo de la posterior de los modelos RN y $qQ$; la masa del máximo, indicada en la leyenda, puede diferir de la mediana de la tabla~\ref{tab:q9_resultados}.}
+    \label{fig:q9_trazas}
+\end{figure}
+
+\paragraph{Modelo completo.} Con los cinco parámetros libres las tres fuentes se ajustan ($\chi^2_{\rm min}\simeq0$), pero las posteriores muestran sobre todo la degeneración entre $Q$ y $qQ$ (figura~\ref{fig:q9_Qk}): ambos suben $\nu_UM$, así que los datos piden ``algo de carga'' sin poder decir cuál. Lo que sí es robusto:
+\begin{itemize}
+    \item la probabilidad posterior de un acoplamiento atractivo es $P(qQ<0)=0.96$, $0.98$ y $0.95$ para GRO J1655$-$40, XTE J1550$-$564 y GRS 1915$+$105;
+    \item el punto de Schwarzschild ($Q=qQ=0$) queda fuera de la región de $2\sigma$ en el plano de $Q/M$ y $qQ/M$. En las dos primeras fuentes eso refleja la tensión de la tabla~\ref{tab:q9_resultados}. En GRS 1915$+$105, donde Schwarzschild ajusta bien ($\chi^2=0.53$), es un efecto de volumen del prior y no debe leerse como evidencia de carga;
+    \item $\gamma$ sigue sin ser necesaria: su posterior se concentra cerca de $\gamma=0$, y su cota superior al $95\%$ se relaja a $\gamma M\lesssim(6$--$9)\times10^{-3}$ solo porque $Q$ compensa su efecto.
+\end{itemize}
+Las posteriores de $Q/M$ y $qQ/M$ tocan los bordes del prior ($Q=M$, $qQ=-2M$), así que esos intervalos dependen del prior (figura~\ref{fig:q9_corner}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{cap9_Q_k.pdf}
+    \caption{Contornos de $1\sigma$ (continuo) y $2\sigma$ (segmentado), es decir, $39\%$ y $86\%$ en dos dimensiones, del modelo completo en el plano $(Q/M,qQ/M)$, marginalizados sobre $M$, $r_0$ y $\gamma$. Estrella: Schwarzschild.}
+    \label{fig:q9_Qk}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{cap9_corner_gro.pdf}
+    \caption{Posterior completa del modelo de cinco parámetros para GRO J1655$-$40, con los cuantiles $16$, $50$ y $84\%$ de cada parámetro.}
+    \label{fig:q9_corner}
+\end{figure}
+
+%=====================================================================
+\section{¿Qué carga?}\label{sec:q9_carga}
+
+\subsection{Acoplamiento coulombiano: una carga pequeña}
+
+En unidades geométricas la carga específica de un protón es $\tilde q_p=e/(m_p\sqrt G)\simeq1.11\times10^{18}$, y la de un electrón, $\tilde q_e\simeq2.04\times10^{21}$. Como la carga extrema de un agujero negro es $Q_{\rm ext}=\sqrt{4\pi\varepsilon_0G}\,M\simeq1.71\times10^{20}\,{\rm C}\,(M/M_\odot)$, el valor $|qQ/M|\simeq1.5$ corresponde, para $M=5.32\,M_\odot$, a
+\begin{equation}
+    Q\simeq\frac{1.5}{\tilde q}\,Q_{\rm ext}\approx
+    \begin{cases}
+        1.2\times10^{3}\ {\rm C} & \text{(protones)},\\
+        0.7\ {\rm C} & \text{(electrones)},
+    \end{cases}
+\end{equation}
+es decir, $Q/M\sim10^{-18}$--$10^{-21}$: totalmente despreciable en la métrica, pero no en la fuerza de Coulomb sobre la partícula. Una carga de ese orden no es descabellada: para Sgr~A$^*$ se discuten cargas de hasta $\sim3\times10^{8}$~C (cota observacional) y $\sim10^{15}$~C (carga inducida por rotación en un campo magnético) \citep{Zajacek2018}. El signo exige un agujero negro con carga opuesta a la de las partículas emisoras.
+
+\subsection{Una carga grande en la métrica: el caso magnético}
+
+El modelo RN pide $Q/M\simeq0.8$. Si esa carga fuera eléctrica, no sobreviviría: un agujero negro con carga $+Q_e$ deja de atraer protones cuando $Q_e/M\gtrsim m_p\sqrt G/e\simeq9\times10^{-19}$, y la acreción de plasma a la tasa de Eddington neutraliza una carga extrema en $\sim10^{-3}$~s \citep{Ghosh2021}. Una carga \emph{magnética}, en cambio, solo puede neutralizarse con monopolos, que no se han observado. Por eso los agujeros negros magnéticos son astrofísicamente viables y podrían haber sobrevivido desde el universo temprano \citep{Ghosh2021}. Como se vio en la sección~\ref{sec:q9_frecuencias}, para materia neutra la métrica solo ve $Q^2=Q_e^2+Q_m^2$: el ajuste RN se lee entonces como $Q_m/M\simeq0.80$, con $Q_e\simeq0$.
+
+\paragraph{El campo en el horizonte.} El campo radial que mide un observador estático es $B_{\hat r}=Q_m/r^2$ (ecuación~C.2), en unidades gaussianas geometrizadas. % AJUSTAR: \ref de la ec. C.2
+Con $\gamma=0$, el horizonte de eventos está en $r_+=M+\sqrt{M^2-Q_m^2}$, y
+\begin{equation}
+    B(r_+)=\frac{Q_m}{r_+^2}=\frac{1}{M}\,\frac{Q_m/M}{\left(1+\sqrt{1-Q_m^2/M^2}\right)^2},
+    \label{eq:q9_Bh}
+\end{equation}
+que es la ecuación~(49) de \citet{Ghosh2021}. Para pasar a gauss se usa $B[{\rm G}]=(c^2/\sqrt G)\,Q_m/r^2$, con $Q_m$ y $r$ en centímetros. Escribiendo $Q_m=(Q_m/M)\,GM/c^2$ y $r=x\,GM/c^2$,
+\begin{equation}
+    B=B_0\,\frac{M_\odot}{M}\,\frac{Q_m/M}{x^2},\qquad B_0=\frac{c^4}{G^{3/2}M_\odot}=2.356\times10^{19}\ {\rm G}.
+    \label{eq:q9_B0}
+\end{equation}
+(\citet{Ghosh2021} dan $2.34\times10^{15}$~T; la diferencia de $0.7\%$ viene del redondeo de las constantes.)
+
+\paragraph{La ISCO de Reissner-Nordström.} Con $q=\gamma=0$, al sustituir $J^2=r^2(w_0^2-1)$ y $w_0^2=-c/a$ en $R''$ (ecuación~8.5) se obtiene % AJUSTAR: \ref de la ec. 8.5
+\begin{equation}
+    R''\big|_{\rm circ}=-\frac{2\left(Mr^3-6M^2r^2+9MQ^2r-4Q^4\right)}{r^4\left(r^2-3Mr+2Q^2\right)} .
+\end{equation}
+El denominador es positivo fuera de la esfera de fotones, de modo que la ISCO es la raíz mayor de
+\begin{equation}
+    r^3-6Mr^2+9Q^2r-\frac{4Q^4}{M}=0 .
+    \label{eq:q9_iscoRN}
+\end{equation}
+Para $Q=0$ da $r=6M$, y para el agujero negro extremo, $Q=M$, la cúbica es $(r-M)^2(r-4M)=0$ y la ISCO está en $r=4M$ \citep[ecuación~37]{Ghosh2021}.
+
+\paragraph{Valores para GRO J1655$-$40.} La tabla~\ref{tab:q9_campo} da el campo en el horizonte y en la ISCO para la masa del ajuste RN, $M=5.32\,M_\odot$, y varios valores de $Q_m/M$. Con el valor ajustado, $Q_m/M=0.80$:
+\begin{equation}
+    B(r_+)=1.4\times10^{18}\ {\rm G},\qquad B(r_{\rm ISCO})=1.5\times10^{17}\ {\rm G},\qquad B(r_{3:2})=1.2\times10^{17}\ {\rm G},
+\end{equation}
+este último en el radio del ajuste, $r_{3:2}=5.51\,M$. Son entre cien y diez mil veces el campo de un magnetar, $10^{14}$--$10^{15}$~G \citep{Mereghetti2008}. La figura~\ref{fig:q9_campo} es la versión de la figura~2 de \citet{Ghosh2021} en gauss. Un agujero negro magnético extremo alcanza la banda de los magnetares en su horizonte recién para $M\sim2\times10^{4}$--$2\times10^{5}\,M_\odot$. Con la cota $Q_m/M\lesssim10^{-4}$, que \citet{Ghosh2021} obtienen para la carga adquirida acretando monopolos, un agujero negro estelar todavía tiene $B(r_+)\simeq5.9\times10^{14}\,(M_\odot/M)$~G, del orden del de un magnetar.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{cccccc}
+\toprule
+$Q_m/M$ & $r_+/M$ & $r_{\rm ISCO}/M$ & $B(r_+)$ [G] & $B(r_{\rm ISCO})$ [G] & $n=Q_m/g_D$\\
+\midrule
+$10^{-4}$ & $2.0000$ & $6.0000$ & $1.1\times10^{14}$ & $1.2\times10^{13}$ & $8.3\times10^{33}$\\
+$0.1$     & $1.9950$ & $5.9850$ & $1.1\times10^{17}$ & $1.2\times10^{16}$ & $8.3\times10^{36}$\\
+$0.5$     & $1.8660$ & $5.6066$ & $6.4\times10^{17}$ & $7.0\times10^{16}$ & $4.2\times10^{37}$\\
+$0.80$    & $1.5949$ & $4.8782$ & $1.4\times10^{18}$ & $1.5\times10^{17}$ & $6.7\times10^{37}$\\
+$0.9$     & $1.4359$ & $4.5137$ & $1.9\times10^{18}$ & $2.0\times10^{17}$ & $7.5\times10^{37}$\\
+$1$       & $1$      & $4$      & $4.4\times10^{18}$ & $2.8\times10^{17}$ & $8.3\times10^{37}$\\
+\bottomrule
+\end{tabular}
+\caption{Campo del monopolo en el horizonte y en la ISCO (ecuaciones~\ref{eq:q9_Bh}--\ref{eq:q9_iscoRN}) para $M=5.32\,M_\odot$, la masa del ajuste RN de GRO J1655$-$40, con $\gamma=0$. La fila $Q_m/M=0.80$ es la del ajuste. La última columna es la carga en unidades de la carga magnética de Dirac, $g_D=\hbar c/(2e)$ (ecuación~C.9 con $n=1$).}
+\label{tab:q9_campo}
+\end{table}
+% AJUSTAR: en el caption, \ref de la ec. C.9
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{cap9_campo_monopolo.pdf}
+    \caption{Izquierda: campo del monopolo en el horizonte (líneas continuas) y en la ISCO (segmentadas) en función de la masa, para $Q_m/M=1$, $0.80$ (ajuste RN de GRO J1655$-$40), $0.1$ y $10^{-4}$, con $\gamma=0$ (ecuación~\ref{eq:q9_B0}). La banda gris son los campos típicos de los magnetares, $10^{14}$--$10^{15}$~G. Las líneas verticales marcan GRO J1655$-$40, Sgr~A$^*$ y M87$^*$. Es el equivalente de la figura~2 de \citet{Ghosh2021}, en gauss. Derecha: perfil $B=Q_m/r^2$ para $M=5.32\,M_\odot$. Los cuadrados marcan el horizonte, los círculos la ISCO, y la línea punteada el radio de la órbita $3\!:\!2$ del ajuste RN.}
+    \label{fig:q9_campo}
+\end{figure}
+
+\paragraph{El número de Dirac.} En unidades gaussianas $Q_m=(Q_m/M)\sqrt G\,M$, de modo que la carga del ajuste equivale a $n=Q_m/g_D\simeq6.7\times10^{37}$ cargas de Dirac. Es el número enorme que anticipa el apéndice~\ref{apx:dirac}: la cuantización no restringe la dinámica clásica. % AJUSTAR: apx:dirac
+
+\paragraph{¿Puede orbitar el plasma?} El caso magnético tiene un problema que el ajuste no ve. Un protón en este campo no se mueve en el plano ecuatorial, sino sobre el cono del capítulo~\ref{cap:Poincare}, con $\cos\theta_c=-qQ_m/\mathcal J$. % AJUSTAR: cap:Poincare
+Si $|qQ_m|\gg K$, el cono se cierra sobre el eje y no hay órbita de disco. Con $K\simeq K_{\rm ISCO}=2\sqrt3\,M$, una órbita de protón en el disco exige
+\begin{equation}
+    \frac{Q_m}{M}\lesssim\frac{2\sqrt3}{\tilde q_p}\simeq3\times10^{-18},
+\end{equation}
+es decir, $B(r_+)\lesssim3$~G para GRO J1655$-$40. Con $Q_m/M=0.80$, en cambio, $\tilde q_pQ_m/K\sim3\times10^{17}$. El ajuste RN supone un punto caliente neutro, pero el disco de una binaria de rayos~X es un plasma completamente ionizado. Con campos de $10^{17}$~G su dinámica la dominaría el campo, y la descripción como partícula de prueba en órbita circular dejaría de valer. La lectura magnética del ajuste RN es entonces, como mucho, un límite formal. Entre las dos vías de la tabla~\ref{tab:q9_resultados}, la coulombiana, con una carga eléctrica de $\sim10^3$~C, es la astrofísicamente más interesante.
+
+\paragraph{Eficiencia radiativa.} La carga también cambia la energía que libera la materia al caer hasta la ISCO, $\eta=1-E_{\rm ISCO}$.
+Con $q=\gamma=0$, $E_0^2=Bw_0^2=-Bc/a$, que da
+\begin{equation}
+    E_0=\frac{r^2-2Mr+Q^2}{r\sqrt{r^2-3Mr+2Q^2}},
+\end{equation}
+evaluada en la raíz de~\eqref{eq:q9_iscoRN}. La eficiencia crece de $\eta=1-\sqrt{8/9}=5.72\%$ (Schwarzschild) a $\eta=1-\sqrt{27/32}=8.14\%$ (extremo). Con el valor del ajuste, $Q/M=0.80$, se tiene $r_{\rm ISCO}=4.878\,M$ y $\eta=6.89\%$; con el de XTE J1550$-$564, $Q/M=0.87$, $\eta=7.22\%$. Con $\gamma\neq0$ la energía no está normalizada en el infinito, y $\eta$ deja de tener ese significado.
+
+%=====================================================================
+\section{Limitaciones}\label{sec:q9_limitaciones}
+
+\begin{itemize}
+    \item \textbf{Sin rotación.} En simetría esférica $\nu_{\rm nod}=0$, incluso con $Q_m\neq0$, y el QPO de baja frecuencia (tipo~C) no se modela. Un tratamiento completo requiere una versión rotante del espacio-tiempo, como Kerr--Newman con quintaesencia (capítulo~10). % AJUSTAR
+    \item \textbf{Elección del modelo de QPO.} El modelo RP es uno entre varios (resonancia epicíclica $3\!:\!2$, $\nu_U=\nu_\theta$ y $\nu_L=\nu_r$, entre otros; ver la tabla~2 de \citealt{StefanovTasheva2022}). El código admite cambiarlo en una línea.
+    \item \textbf{Punto caliente cargado.} Un plasma es casi neutro, así que la carga específica efectiva de una ``mancha'' del disco puede ser mucho menor que la de un protón libre. El resultado $qQ/M\simeq-1.5$ se lee mejor como una cota sobre el producto $qQ$.
+    \item \textbf{Carga magnética y plasma.} Como se vio en la sección~\ref{sec:q9_carga}, una carga magnética comparable a $M$ impide que los protones orbiten en el plano ecuatorial. La lectura magnética del ajuste RN solo vale para materia neutra.
+    \item \textbf{Pocos datos por fuente.} Con tres datos y hasta cinco parámetros, las posteriores del modelo completo están dominadas por las degeneraciones y los priors. Lo robusto son las comparaciones de $\chi^2_{\rm min}$ entre modelos anidados y las cotas sobre $\gamma$.
+    \item \textbf{Frecuencias observadas.} Con $\gamma\neq0$ se supuso un observador con $B(r_{\rm obs})\simeq1$ (sección~\ref{sec:q9_frecuencias}).
+\end{itemize}

@@ -1,0 +1,507 @@
+% N22 | Cap. 10 nuevo | Rotación
+% Ver la marca N22 en Tesina_integrada_guia.pdf
+
+\chapter{Rotación: agujero negro de Kerr--Newman diónico rodeado por quintaesencia}\label{cap:rotacion}
+
+Los capítulos anteriores trataron un agujero negro estático. Los agujeros negros astrofísicos rotan, y el capítulo~9 % AJUSTAR: \ref del capítulo de QPOs
+mostró que el modelo estático no puede explicar el QPO de baja frecuencia de las binarias de rayos~X, porque en él la precesión nodal es idénticamente nula. En este capítulo se construye la versión rotante del agujero negro diónico con quintaesencia y se estudia qué cambia en el movimiento de una partícula cargada. Los resultados nuevos son cuatro:
+\begin{enumerate}
+    \item con $a\neq0$ y $qQ_m\neq0$ el sector angular deja de ser armónico y se vuelve elíptico: el vector de Poincaré del capítulo~4 % AJUSTAR
+    deja de conservarse y el cono se rompe; el movimiento en $\theta$ se resuelve en forma exacta con la función $\wp$ de Weierstrass y se reduce al resultado del capítulo~\ref{cap:Movimiento_angular} cuando $a\to0$;
+    \item el sector radial sigue siendo un polinomio de grado cinco, y $t(r)$ y $\varphi(r)$ se escriben con las mismas funciones de Lauricella del capítulo~\ref{cap:6}, a las que se reducen cuando $a\to0$;
+    \item la precesión nodal es, a primer orden en $a$, el arrastre de sistemas de referencia, $\Omega_{\rm nod}=a(1-B)/r^2$, que generaliza la de Lense--Thirring;
+    \item la partícula cargada tiene estados de energía negativa en regiones que contienen el eje de rotación o que flotan separadas del horizonte, y la quintaesencia agrega otra región junto al horizonte cosmológico.
+\end{enumerate}
+Al final se aplica todo a los tres QPOs simultáneos de GRO~J1655-40.
+
+% ---------------------------------------------------------------------
+\section{La métrica rotante}\label{sec:c10_metrica}
+
+\subsection{\texorpdfstring{Newman--Janis sin complejificar $B(r)$}{Newman-Janis sin complejificar B(r)}}
+El algoritmo de Newman--Janis genera una métrica rotante a partir de una estática mediante la transformación compleja $r\to r+ia\cos\theta$, $u\to u-ia\cos\theta$ sobre una tétrada nula en coordenadas de Eddington--Finkelstein avanzadas. En el algoritmo original cada potencia de $r$ en $B(r)$ se complejifica, pero para el término $-\gamma r$ no hay una prescripción única. \citet{AzregAinou2014} y \citet{Toshmatov2017} exigen en cambio que exista el paso a coordenadas de Boyer--Lindquist con funciones sólo de $r$, lo que fija la función de la tétrada rotada:
+\begin{equation}
+    F(r,\theta)=\frac{r^2B(r)+a^2\cos^2\theta}{\Sigma},\qquad \Sigma=r^2+a^2\cos^2\theta,
+\end{equation}
+y define
+\begin{equation}
+    \Delta(r)\equiv r^2B(r)+a^2=-\gamma r^3+r^2-2Mr+Q^2+a^2,\qquad Q^2=Q_e^2+Q_m^2 .
+    \label{eq:c10_Delta}
+\end{equation}
+El elemento de línea resultante es
+\begin{multline}
+    ds^2=-\frac{\Delta-a^2\sin^2\theta}{\Sigma}\,dt^2+\frac{\Sigma}{\Delta}\,dr^2+\Sigma\,d\theta^2
+    -\frac{2a\sin^2\theta\,(r^2+a^2-\Delta)}{\Sigma}\,dt\,d\varphi\\
+    +\frac{\sin^2\theta\left[(r^2+a^2)^2-a^2\Delta\sin^2\theta\right]}{\Sigma}\,d\varphi^2 ,
+    \label{eq:c10_metrica}
+\end{multline}
+que con $a=0$ es la métrica de la tesina, con $\gamma=0$ es Kerr--Newman y con $Q=\gamma=0$ es Kerr. Su determinante, $\det g=-\Sigma^2\sin^2\theta$, no depende de $\Delta$. Tiene la misma forma que las métricas rotantes de \citet{BenavidesGallego20} y de \citet{Sun22}, pero ellos usan un monopolo magnético de electrodinámica no lineal, con $\Delta_r=r^2+a^2-2Mr^4/(r^3+Q^3)-\gamma r^3$; aquí la carga es de Maxwell y $Q_e$ y $Q_m$ entran sólo a través de $Q^2$. Equivalentemente, es Kerr con una masa que depende del radio, $\Delta=r^2-2m(r)r+a^2$ con $m(r)=M-Q^2/(2r)+\gamma r^2/2$.
+
+El potencial electromagnético se obtiene con la misma transformación y la dualidad para la parte magnética. Con la convención $A_t=-Q_e/r$ de la tesina es el potencial diónico de Kerr--Newman~\citep{Carter1968}:
+\begin{equation}
+    A=-\frac{Q_er}{\Sigma}\left(dt-a\sin^2\theta\,d\varphi\right)+\frac{Q_m\cos\theta}{\Sigma}\left(a\,dt-(r^2+a^2)\,d\varphi\right),
+    \label{eq:c10_A}
+\end{equation}
+que con $a=0$ vuelve a $A_t=-Q_e/r$, $A_\varphi=-Q_m\cos\theta$. Las ecuaciones de Maxwell sin fuentes, $\partial_\mu(\sqrt{-g}F^{\mu\nu})=0$ con $\sqrt{-g}=\Sigma\sin\theta$, se cumplen para cualquier $\Delta(r)$, porque $\Delta$ se cancela en $\sqrt{-g}F^{\mu\nu}$: la quintaesencia no obliga a modificar el potencial. Dos identidades serán la clave de la separabilidad:
+\begin{equation}
+    (r^2+a^2)A_t+aA_\varphi=-Q_er,\qquad A_\varphi+a\sin^2\theta\,A_t=-Q_m\cos\theta .
+    \label{eq:c10_identidades}
+\end{equation}
+
+\paragraph{Comparación con de Oliveira y Schmidt.} Recientemente, \citet{deOliveiraSchmidt2026rot} construyeron con Newman--Janis un agujero negro rotante diónico con constante cosmológica y quintaesencia de parámetro $\omega$ arbitrario. Su regla de complejificación da $\Delta_r=r^2+a^2-2Mr+Q_e^2+Q_m^2-\alpha r^{1-3\omega}-\Lambda r^4/3$, que con $\Lambda=0$, $\omega=-2/3$ y $\alpha=\gamma$ es exactamente~\eqref{eq:c10_Delta}; la métrica~\eqref{eq:c10_metrica} es su ecuación~(25) con la signatura cambiada. Su tensor de Faraday (ecuación~43),
+\begin{multline}
+    F=\frac{Q_e(r^2-a^2\cos^2\theta)-2Q_mar\cos\theta}{\Sigma^2}\,dr\wedge\left(dt-a\sin^2\theta\,d\varphi\right)\\
+    -\frac{\sin\theta\left[2Q_ear\cos\theta+Q_m(r^2-a^2\cos^2\theta)\right]}{\Sigma^2}\,d\theta\wedge\left(a\,dt-(r^2+a^2)d\varphi\right),
+\end{multline}
+coincide componente a componente con $F=dA$ calculado desde~\eqref{eq:c10_A} (verificado simbólicamente). Hay, sin embargo, una afirmación suya que conviene precisar: escriben que al aumentar $\alpha$ todos los horizontes disminuyen. Derivando implícitamente $\Delta(r_i)=0$,
+\begin{equation}
+    \frac{dr_i}{d\gamma}=\frac{r_i^3}{\Delta'(r_i)},
+    \label{eq:c10_drdgamma}
+\end{equation}
+y como $\Delta'(r_-)<0$, $\Delta'(r_+)>0$ y $\Delta'(r_c)<0$, la quintaesencia achica $r_-$ y $r_c$ pero \emph{agranda} el horizonte de eventos $r_+$. Con $M=1$, $Q=0.8$, $a=0.4$ y $\gamma=0.05$ la ecuación~\eqref{eq:c10_drdgamma} da $dr_+/d\gamma=5.040$, igual a la derivada numérica. Lo mismo ocurre en el caso estático del capítulo~2. % AJUSTAR: \ref del capítulo 2
+
+\subsection{Horizontes y espín máximo}
+Los horizontes son los ceros de $g^{rr}=\Delta/\Sigma$:
+\begin{equation}
+    -\gamma r^3+r^2-2Mr+(Q^2+a^2)=0,
+\end{equation}
+que es la cúbica estática del capítulo~2 % AJUSTAR
+con $Q^2\to Q^2+a^2$. Sus tres raíces positivas, $r_-<r_+<r_c$ (Cauchy, eventos y cosmológico), salen de la misma fórmula trigonométrica de Cardano. Por eso $\Delta=\gamma D(r)$ con $D(r)=(r-r_-)(r-r_+)(r_c-r)$, igual que en el capítulo~\ref{cap:6} pero con los horizontes rotantes. El espín acerca $r_-$ y $r_+$ y aleja un poco $r_c$ (tabla~\ref{tab:c10_horizontes}). El caso extremo es $\Delta=\Delta'=0$; la raíz interior de $\Delta'=0$ es $r_e=(1-\sqrt{1-6\gamma M})/(3\gamma)$, y
+\begin{equation}
+    (Q^2+a^2)_{\max}=2Mr_e-r_e^2+\gamma r_e^3=M^2+\gamma M^3+\tfrac94\gamma^2M^4+O(\gamma^3),
+\end{equation}
+mayor que en Kerr--Newman: la quintaesencia permite más espín. Con los valores por defecto, $r_e=1.088933$ y $a_{\max}=0.645486$; con los del capítulo~8 ($Q=0.3$, $\gamma=0.001$), $a_{\max}=0.954464$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ccccc}
+\toprule
+$a$ & $r_-$ & $r_+$ & $r_c$ & $\Omega_H=a/(r_+^2+a^2)$\\
+\midrule
+$0$   & $0.397391$ & $1.810343$ & $17.792266$ & $0$\\
+$0.2$ & $0.430792$ & $1.774065$ & $17.795143$ & $0.062749$\\
+$0.4$ & $0.543881$ & $1.652358$ & $17.803761$ & $0.138395$\\
+$0.6$ & $0.830702$ & $1.351213$ & $17.818085$ & $0.274502$\\
+\bottomrule
+\end{tabular}
+\caption{Horizontes del agujero negro rotante con $M=1$, $Q=0.8$ y $\gamma=0.05$. $\Omega_H$ es la velocidad angular del horizonte de eventos.}
+\label{tab:c10_horizontes}
+\end{table}
+
+\subsection{Ergorregiones}
+El vector de Killing $\partial_t$ deja de ser temporal donde $g_{tt}=0$, es decir $\Delta=a^2\sin^2\theta$:
+\begin{equation}
+    -\gamma r^3+r^2-2Mr+Q^2+a^2\cos^2\theta=0,
+\end{equation}
+otra vez la cúbica estática, ahora con $Q^2\to Q^2+a^2\cos^2\theta$. En los polos la ergosuperficie toca $r_+$, y en el ecuador coincide con el horizonte estático de carga $Q$, $r_E(\pi/2)=1.810343$, \emph{para todo $a$}. Estas son las ``circunferencias estáticas independientes de $a$'' que de Oliveira y Schmidt encuentran en el plano ecuatorial~\citep{deOliveiraSchmidt2026rot}. La raíz mayor queda por debajo de $r_c$, de modo que existe una segunda ergorregión, cosmológica, entre ella y $r_c$, como en Kerr--de Sitter. Es delgada: $0.0065M$ con $a=0.3$ y $0.03M$ con $a=0.64$ en el ecuador.
+
+% ---------------------------------------------------------------------
+\section{Ecuaciones de movimiento}\label{sec:c10_hj}
+
+Con el lagrangiano del capítulo~\ref{cap:Dinamica}, el hamiltoniano es $H=\frac12g^{\mu\nu}P_\mu P_\nu$ con $P_\mu=\Pi_\mu-qA_\mu$, $\Pi_t=-E$, $\Pi_\varphi=J$ y $H=-m^2/2$. La forma de la inversa permite escribir la parte $(t,\varphi)$ como
+$\Sigma^{-1}\left[-\left((r^2+a^2)P_t+aP_\varphi\right)^2/\Delta+\left(P_\varphi+a\sin^2\theta P_t\right)^2/\sin^2\theta\right]$, y por las identidades~\eqref{eq:c10_identidades}
+\begin{equation}
+    (r^2+a^2)P_t+aP_\varphi=-\mathcal{P}(r),\qquad P_\varphi+a\sin^2\theta\,P_t=T(\theta),
+\end{equation}
+con
+\begin{equation}
+    \mathcal{P}(r)=(r^2+a^2)E-aJ-qQ_er,\qquad T(\theta)=J-aE\sin^2\theta+qQ_m\cos\theta .
+    \label{eq:c10_PT}
+\end{equation}
+La ecuación de Hamilton--Jacobi se separa con la constante de Carter $K^2$, para cualquier $Q_e$, $Q_m$ y $\gamma$. Con el tiempo de Mino $d\lambda=d\tau/\Sigma$, que con $a=0$ es el $d\lambda=d\tau/r^2$ del capítulo~\ref{cap:Movimiento_angular}, las cuatro ecuaciones de primer orden son~\citep{Carter1968,Mino2003,HackmannXu2013}
+\begin{align}
+    \left(\frac{dr}{d\lambda}\right)^2&=R(r)\equiv\mathcal{P}(r)^2-\Delta(r)\left(m^2r^2+K^2\right), \label{eq:c10_R}\\
+    \left(\frac{d\theta}{d\lambda}\right)^2&=\Theta(\theta)\equiv K^2-\frac{T(\theta)^2}{\sin^2\theta}-m^2a^2\cos^2\theta, \label{eq:c10_Theta}\\
+    \frac{d\varphi}{d\lambda}&=\frac{a\,\mathcal{P}(r)}{\Delta(r)}+\frac{T(\theta)}{\sin^2\theta}, \label{eq:c10_dphi}\\
+    \frac{dt}{d\lambda}&=\frac{(r^2+a^2)\,\mathcal{P}(r)}{\Delta(r)}+aT(\theta). \label{eq:c10_dt}
+\end{align}
+Con $a=0$ se recuperan las ecuaciones del capítulo~\ref{cap:Dinamica}: $\mathcal{P}=r^2(E-qQ_e/r)$, $T=J+qQ_m\cos\theta$ y $\Theta=K^2-(J+qQ_m\cos\theta)^2/\sin^2\theta$. Cada ecuación depende de una sola variable, salvo $\varphi$ y $t$, que son sumas de una parte radial y una angular. Esto organiza el resto del capítulo.
+
+Hackmann y Xu~\citep{HackmannXu2013} estudiaron este sistema en Kerr--Newman ($\gamma=0$) con carga magnética. Hay tres rasgos que se mantienen aquí. La carga eléctrica del agujero sólo entra en el movimiento en $R(r)$, a través de $qQ_e$, y en la métrica a través de $Q^2$. La carga magnética sólo entra en $\Theta(\theta)$, a través de $qQ_m$, y también en la métrica a través de $Q^2$. Y una partícula con carga magnética propia se reduce a una puramente eléctrica con una rotación de dualidad de las cargas. La diferencia está en $\Delta$: el término $-\gamma r^3$ sube el grado de $R(r)$ de cuatro a cinco, y el sector radial deja de ser elíptico (sección~\ref{sec:c10_radial}).
+
+% ---------------------------------------------------------------------
+\section{Sector angular: el cono de Poincaré se rompe}\label{sec:c10_angular}
+
+\subsection{La cuártica angular}
+Con $\xi=\cos\theta$ y $p\equiv qQ_m$, multiplicando~\eqref{eq:c10_Theta} por $1-\xi^2$ (y con $m=1$) se obtiene
+\begin{equation}
+    \left(\frac{d\xi}{d\lambda}\right)^2=\Xi_a(\xi)\equiv(1-\xi^2)\,\Theta=b_4\xi^4+b_3\xi^3+b_2\xi^2+b_1\xi+b_0,
+    \label{eq:c10_Xia}
+\end{equation}
+con coeficientes
+\begin{equation}
+\begin{aligned}
+    b_4&=a^2(1-E^2), & b_3&=-2aEp, & b_2&=-\left[K^2+p^2+a^2+2aE(J-aE)\right],\\
+    b_1&=-2p\,(J-aE), & b_0&=K^2-(J-aE)^2 .
+\end{aligned}
+\label{eq:c10_bk}
+\end{equation}
+Con $a=0$ desaparecen $b_4$ y $b_3$, y queda $\Xi(\xi)=-\mathcal{J}^2\xi^2-2pJ\xi+K^2-J^2$, la parábola~(5.5) % AJUSTAR: \eqref de la ec. 5.5
+del capítulo~\ref{cap:Movimiento_angular}, con $\mathcal{J}^2=K^2+p^2$. La rotación hace dos cosas: agrega el término cuártico $a^2(1-E^2)\xi^4$, que existe aunque la partícula sea neutra (es el sector angular de Kerr), y el término cúbico $-2aEp\,\xi^3$, que acopla el espín con la carga magnética y rompe la simetría $\xi\to-\xi$. Estos coeficientes son los de Hackmann y Xu, con su $eP$ igual a nuestro $-qQ_m$.
+
+Las raíces de $\Xi_a$ dentro de $[-1,1]$ son los ángulos de retorno. Como $\Xi_a(\pm1)=-(J\pm qQ_m)^2\leq0$ igual que en el caso estático, los polos sólo se alcanzan si $J=\mp qQ_m$. La condición no depende de $a$, y reaparecerá en la sección~\ref{sec:c10_penrose}.
+
+\subsection{Ruptura del cono}
+En el capítulo~4 % AJUSTAR
+el vector de Poincaré $\vec{\mathcal{J}}=\vec L-qQ_m\hat r$ era constante, y como $\hat r\cdot\vec{\mathcal{J}}=-qQ_m$, la partícula se movía sobre un cono fijo. En el tiempo de Mino, el capítulo~\ref{cap:Movimiento_angular} mostró que $\hat r$ gira rígidamente alrededor de $\vec{\mathcal{J}}$ (ecuación~5.20). % AJUSTAR
+Con rotación se define el mismo vector con la parte angular del movimiento, $\vec L=\hat r\times d\hat r/d\lambda$, usando $d\theta/d\lambda$ y $d\varphi_\theta/d\lambda=T/\sin^2\theta$. Como $\vec L\perp\hat r$,
+\begin{equation}
+    |\vec L|^2=\Theta+\frac{T^2}{\sin^2\theta}=K^2-a^2\cos^2\theta,
+\end{equation}
+y por lo tanto
+\begin{equation}
+    \boxed{|\vec{\mathcal{J}}|^2=K^2+q^2Q_m^2-a^2\cos^2\theta,\qquad \mathcal{J}_z=J-aE\sin^2\theta,\qquad \hat r\cdot\vec{\mathcal{J}}=-qQ_m .}
+    \label{eq:c10_Jvec}
+\end{equation}
+La tercera relación es cinemática y se mantiene. Las otras dos muestran que el módulo y la componente $z$ de $\vec{\mathcal{J}}$ varían a lo largo de la órbita, con términos proporcionales a $a^2$ y a $aE$. El semiángulo del ``cono'', $\cos\theta_c=-qQ_m/|\vec{\mathcal{J}}|$, oscila, y la dirección de $\vec{\mathcal{J}}$ deriva (figura~\ref{fig:c10_angular}, derecha). La razón física es que la rotación rompe la simetría esférica: sólo sobrevive la componente axial de la simetría, y con ella sólo la conservación de $\Pi_\varphi=J$. Con $a=0$ se recuperan $|\vec{\mathcal{J}}|=\mathcal{J}$ y $\mathcal{J}_z=J$, las ecuaciones~(4.21) y~(4.23). % AJUSTAR
+
+\subsection{Solución exacta con la función de Weierstrass}
+La ecuación~\eqref{eq:c10_Xia} tiene un polinomio de grado cuatro, así que su solución es elíptica. Sea $\xi_+$ la raíz de $\Xi_a$ que corresponde al ángulo de retorno superior ($\theta_2$ del capítulo~\ref{cap:Movimiento_angular}), y elijamos $\lambda=\lambda_0$ en ese punto. La sustitución estándar $\xi=\xi_++\Xi_a'(\xi_+)/\left(4y-\Xi_a''(\xi_+)/6\right)$ transforma~\eqref{eq:c10_Xia} en $(dy/d\lambda)^2=4y^3-g_2y-g_3$, y la solución es~\citep{HackmannLammerzahl2008,HackmannXu2013}
+\begin{equation}
+    \boxed{\cos\theta(\lambda)=\xi_++\frac{\Xi_a'(\xi_+)}{4\wp(\lambda-\lambda_0;g_2,g_3)-\Xi_a''(\xi_+)/6}}
+    \label{eq:c10_theta_wp}
+\end{equation}
+donde $\wp$ es la función elíptica de Weierstrass y sus invariantes son los de la cuártica. Escribiendo $\Xi_a=A_0\xi^4+4A_1\xi^3+6A_2\xi^2+4A_3\xi+A_4$ (es decir, $A_0=b_4$, $A_1=b_3/4$, $A_2=b_2/6$, $A_3=b_1/4$, $A_4=b_0$):
+\begin{equation}
+    g_2=A_0A_4-4A_1A_3+3A_2^2,\qquad g_3=A_0A_2A_4+2A_1A_2A_3-A_2^3-A_0A_3^2-A_1^2A_4 .
+    \label{eq:c10_g2g3}
+\end{equation}
+Como $\wp$ tiene un polo doble en $\lambda=\lambda_0$, $\cos\theta(\lambda_0)=\xi_+$, y la solución oscila entre $\xi_+$ y $\xi_-$ con período igual al período real de $\wp$:
+\begin{equation}
+    \Lambda_\theta=2\omega_1=\frac{2\,\mathrm{K}(k)}{\sqrt{e_1-e_3}},\qquad k^2=\frac{e_2-e_3}{e_1-e_3},
+\end{equation}
+donde $e_1>e_2>e_3$ son las raíces de $4y^3-g_2y-g_3$ y $\mathrm{K}$ es la integral elíptica completa de primera especie. A diferencia del caso estático, $\Lambda_\theta$ depende de la amplitud: la isocronía de la sección~5.4 % AJUSTAR
+se pierde.
+
+\paragraph{Límite $a\to0$.} Con $a=0$, $\Xi$ es la parábola $-\mathcal{J}^2[(\xi-\xi_0)^2-A^2]$ y los invariantes~\eqref{eq:c10_g2g3} se reducen a $g_2=\mathcal{J}^4/12$ y $g_3=\mathcal{J}^6/216$. El discriminante $g_2^3-27g_3^2$ se anula: el polinomio $4y^3-g_2y-g_3$ tiene una raíz doble $e_2=e_3=-\mathcal{J}^2/12$ y una simple $e_1=\mathcal{J}^2/6$, y la función de Weierstrass degenera en una trigonométrica,
+\begin{equation}
+    \wp(z)=-\frac{\mathcal{J}^2}{12}+\frac{\mathcal{J}^2}{4\sin^2(\mathcal{J}z/2)} .
+\end{equation}
+Con $\Xi'(\xi_+)=-2\mathcal{J}^2A$ y $\Xi''/6=-\mathcal{J}^2/3$, el denominador de~\eqref{eq:c10_theta_wp} queda igual a $\mathcal{J}^2/\sin^2(\mathcal{J}z/2)$. Por lo tanto,
+\begin{equation}
+    \cos\theta=\xi_+-2A\sin^2\!\left(\frac{\mathcal{J}(\lambda-\lambda_0)}{2}\right)=\xi_0+A\cos\left[\mathcal{J}(\lambda-\lambda_0)\right],
+\end{equation}
+que es exactamente la solución~(5.17) % AJUSTAR
+del capítulo~\ref{cap:Movimiento_angular}, con período $2\pi/\mathcal{J}$.
+
+\paragraph{Ejemplo.} Con los valores del capítulo~\ref{cap:Movimiento_angular} ($q=0.5$, $Q_m=0.64$, $K=4$, $J=3$) y $E=0.95$, $a=0.6$, la cuártica tiene raíces $-18.7148$, $-0.7725$, $0.6813$ y $29.1991$. La banda angular pasa de $52.96^\circ$--$136.19^\circ$ ($a=0$) a $47.05^\circ$--$140.58^\circ$. Los invariantes son $g_2=31.03691$ y $g_3=31.48280$, el período es $\Lambda_\theta=1.435692$ (contra $2\pi/\mathcal{J}=1.565794$ en el caso estático) y $|\vec{\mathcal{J}}|^2$ oscila entre $15.8876$ y $15.9353$ (contra $\mathcal{J}^2=16.1024$). La solución~\eqref{eq:c10_theta_wp} coincide con la integración numérica de $\xi''=\Xi_a'(\xi)/2$ a $10^{-12}$ (figura~\ref{fig:c10_angular}).
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{cap10_angular.pdf}
+    \caption{Sector angular con rotación para $q=0.5$, $Q_m=0.64$, $K=4$, $J=3$ y $E=0.95$. Izquierda: $\theta(\lambda)$ con $a=0$ (solución armónica del capítulo~\ref{cap:Movimiento_angular}), $a=0.3$ y $a=0.6$; las líneas son la solución de Weierstrass~\eqref{eq:c10_theta_wp} y los círculos la integración numérica. La banda angular se ensancha y el período $\Lambda_\theta$ se acorta. Derecha: proyección del vector de Poincaré $\vec{\mathcal{J}}=\vec L-qQ_m\hat r$ en el plano $xy$ durante ocho períodos; el punto marca el instante inicial. Con $a=0$ el vector está fijo (punto negro): es el eje del cono. Con $a\neq0$ deriva alrededor del eje $z$ y el cono se rompe.}
+    \label{fig:c10_angular}
+\end{figure}
+
+\subsection{Movimiento azimutal angular}
+La parte angular de~\eqref{eq:c10_dphi} es
+\begin{equation}
+    \frac{d\varphi_\theta}{d\lambda}=\frac{T(\theta)}{\sin^2\theta}=-aE+\frac{J+qQ_m\xi}{1-\xi^2}
+    =-aE+\frac{J+qQ_m}{2}\frac{1}{1-\xi}+\frac{J-qQ_m}{2}\frac{1}{1+\xi},
+\end{equation}
+la misma descomposición~(6.4) % AJUSTAR
+del capítulo~\ref{cap:6} más el término constante $-aE$. Con~\eqref{eq:c10_theta_wp}, cada fracción es una función racional de $\wp$. Para $s=\pm1$,
+\begin{equation}
+    \frac{1}{1-s\xi}=\frac{1}{1-s\xi_+}+\frac{s\,\Xi_a'(\xi_+)}{4(1-s\xi_+)^2}\,\frac{1}{\wp(\lambda-\lambda_0)-\wp(v_s)},
+\end{equation}
+con
+\begin{equation}
+    \wp(v_s)=\frac14\left[\frac{\Xi_a''(\xi_+)}{6}+\frac{s\,\Xi_a'(\xi_+)}{1-s\xi_+}\right],
+\end{equation}
+y la integral de tercera especie se escribe con las funciones $\zeta$ y $\sigma$ de Weierstrass~\citep{HackmannXu2013}:
+\begin{equation}
+    \int\frac{dz}{\wp(z)-\wp(v)}=\frac{1}{\wp'(v)}\left[2\zeta(v)\,z+\ln\frac{\sigma(z-v)}{\sigma(z+v)}\right].
+\end{equation}
+Así,
+\begin{multline}
+    \varphi_\theta(\lambda)-\varphi_\theta(\lambda_0)=-aE\,\bar\lambda+\sum_{s=\pm1}\frac{J+sqQ_m}{2}\Bigg[\frac{\bar\lambda}{1-s\xi_+}\\
+    +\frac{s\,\Xi_a'(\xi_+)}{4(1-s\xi_+)^2\wp'(v_s)}\left(2\zeta(v_s)\,\bar\lambda+\ln\frac{\sigma(\bar\lambda-v_s)}{\sigma(\bar\lambda+v_s)}\right)\Bigg],\qquad \bar\lambda\equiv\lambda-\lambda_0 .
+    \label{eq:c10_phitheta}
+\end{multline}
+La descomposición en $\wp$ se verificó por cuadratura a doce cifras en el ejemplo anterior. La parte angular de $t$ en~\eqref{eq:c10_dt}, $a\,T=a(J-aE)+aqQ_m\xi+a^2E\xi^2$, se integra igual: el término en $\xi$ es una integral de tercera especie con $\wp(v_0)=\Xi_a''(\xi_+)/24$, y el término en $\xi^2$ se obtiene derivando esa integral respecto de $\wp(v_0)$. Con $a=0$, $t_\theta$ desaparece y~\eqref{eq:c10_phitheta} se reduce a la forma cerrada~(6.11) % AJUSTAR
+del capítulo~\ref{cap:6}.
+
+\paragraph{Órbitas esféricas fuera del ecuador.} Una órbita con $\theta$ constante exige una raíz doble de $\Xi_a$ en $(-1,1)$. Con $a=0$ siempre existe en el marco alineado con $\vec{\mathcal{J}}$: es el cono de Poincaré. Con $a\neq0$ deja de ser genérica. Junto con $r$ constante ($R=R'=0$) son cuatro condiciones sobre $(E,J,K,r)$, y queda una familia de un parámetro de órbitas circulares inclinadas. Hackmann y Xu dan un ejemplo estable en Kerr--Newman: $a=0.5$, $Q_e=0.3$, $Q_m=0.6$, $qQ_m\simeq-2.1$, $r=3$ y $\cos\theta\simeq0.8$~\citep{HackmannXu2013}. Su versión estática con quintaesencia se estudia en el capítulo~8, % AJUSTAR: \ref de la sección de órbitas fuera del ecuador
+siguiendo a \citet{LiDelGrossoKaplan2026}.
+
+\subsection{Una órbita ligada: del cono a la banda}
+La figura~\ref{fig:c10_banda} muestra el efecto en una órbita ligada completa, en el formato de las figuras~12 y~13 de \citet{HackmannXu2013}. Los parámetros son $M=1$, $Q_e=0.2$, $Q_m=0.6$, $\gamma=0.001$, $q=-4$, $E=0.934$ y $K=5$, y se elige $J=\mathcal{J}=\sqrt{K^2+q^2Q_m^2}=5.5462$. Con esta elección, y con $a=0$, el eje $z$ de Boyer--Lindquist apunta según $\vec{\mathcal{J}}$: $\Xi(\xi)=-(\mathcal{J}\xi+qQ_m)^2$ tiene una raíz doble en $\cos\theta_c=-qQ_m/\mathcal{J}$, y la órbita queda sobre el cono $\theta=\theta_c=64.36^\circ$ mientras $r$ oscila entre $5.959$ y $25.949$. Con los mismos $E$, $J$, $K$ y $q$, y $a=0.4$, la raíz doble se separa en dos raíces simples: la órbita llena la banda $48.71^\circ\leq\theta\leq85.44^\circ$, con $r$ entre $11.030$ y $21.452$. Las curvas de la figura se obtuvieron integrando las ecuaciones de Hamilton completas, con $H=\tfrac12g^{\mu\nu}(\Pi_\mu-qA_\mu)(\Pi_\nu-qA_\nu)$, la métrica~\eqref{eq:c10_metrica} y el potencial~\eqref{eq:c10_A}, sin usar la separación de variables. A lo largo de la integración, $H=-\tfrac12$ se conserva a $5\times10^{-13}$ y la constante de Carter a $4\times10^{-11}$. Los extremos de $r$ y de $\theta$ coinciden con las raíces de $R(r)$ y de $\Theta(\theta)$ a $10^{-5}$ y $10^{-3}\,{}^\circ$.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{cap10_banda_theta.pdf}
+    \caption{Órbita ligada de una partícula cargada, con los mismos $E$, $J$, $K$ y $q$ en ambas columnas. Arriba: trayectoria en $(x,y,z)=r(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$; la esfera es el horizonte $r_+$. Abajo: proyección sobre el plano $(\rho,z)=(r\sin\theta,r\cos\theta)$; las rectas punteadas son $\theta_{\min}$ y $\theta_{\max}$ (raíces de $\Theta$), y los arcos discontinuos, los radios de retorno. (a, c) Con $a=0$ la proyección cae sobre una sola recta: el cono de Poincaré del capítulo~4. % AJUSTAR
+    (b, d) Con $a=0.4$ el cono se abre en una banda; la recta azul discontinua es el cono con $a=0$.}
+    \label{fig:c10_banda}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{\texorpdfstring{Sector radial: $P_5$ con rotación y funciones de Lauricella}{Sector radial: P5 con rotación y funciones de Lauricella}}\label{sec:c10_radial}
+
+\subsection{El polinomio radial}
+Expandiendo~\eqref{eq:c10_R}, $R(r)$ es un polinomio de grado cinco con coeficiente principal $m^2\gamma$, que viene de $-\Delta\,m^2r^2$:
+\begin{equation}
+\begin{split}
+    R(r)&=\left[(r^2+a^2)E-aJ-qQ_er\right]^2-\left(-\gamma r^3+r^2-2Mr+Q^2+a^2\right)\left(m^2r^2+K^2\right)\\
+    &=m^2\gamma\prod_{j=1}^{5}(r-e_j).
+\end{split}
+\end{equation}
+Con $a=0$ es exactamente el $P_5(r)$ de la ecuación~(6.40). % AJUSTAR
+En Kerr--Newman ($\gamma=0$) el grado baja a cuatro y la solución es elíptica~\citep{HackmannXu2013}. Aquí, como en el capítulo~\ref{cap:6}, es hiperelíptica de género dos, y el tiempo de Mino en función de $r$ tiene la misma forma de Lauricella:
+\begin{equation}
+    \lambda(r)-\lambda(e_1)=\int_{e_1}^{r}\frac{dr'}{\sqrt{R(r')}}=2C(r)\,F_D^{(4)}\!\left(\tfrac12;\tfrac12,\tfrac12,\tfrac12,\tfrac12;\tfrac32;x_2,x_3,x_4,x_5\right),
+\end{equation}
+con $C(r)=\sqrt{(r-e_1)/\left(m^2\gamma\prod_{j=2}^5(e_j-e_1)\right)}$ y $x_j=(r-e_1)/(e_j-e_1)$, y con $F_D$ definida por su representación integral~\eqref{eq:lauricella}.
+
+\subsection{Tiempo coordenado}
+La parte radial de~\eqref{eq:c10_dt} es
+\begin{equation}
+    \frac{dt_r}{d\lambda}=\frac{(r^2+a^2)\,\mathcal{P}(r)}{\Delta(r)}=\frac{N_a(r)}{D(r)},\qquad N_a(r)=3r_\gamma\,(r^2+a^2)\left[(r^2+a^2)E-aJ-qQ_er\right],
+\end{equation}
+con $r_\gamma=1/(3\gamma)$ y $\Delta=\gamma D$. Como en~(6.17), $N_a$ es de grado cuatro y $D$ de grado tres, así que hay que hacer una división polinómica. Expandiendo,
+\begin{equation}
+    N_a(r)=3r_\gamma\left[Er^4-qQ_er^3+(2a^2E-aJ)r^2-a^2qQ_er+a^2(a^2E-aJ)\right].
+\end{equation}
+Los términos en $r^4$ y $r^3$ son los mismos que con $a=0$, y el cociente lineal $Q_a(r)$ sólo depende de ellos. Por lo tanto el cociente es \emph{el mismo} del capítulo~\ref{cap:6}:
+\begin{equation}
+    Q_a(r)=-3r_\gamma\left[Er+ES_1-qQ_e\right],\qquad S_1=r_-+r_++r_c,
+\end{equation}
+ahora con los horizontes rotantes. La rotación sólo cambia los residuos:
+\begin{equation}
+    \frac{N_a(r)}{D(r)}=Q_a(r)+\sum_{i\in\{-,+,c\}}\frac{\mathrm{Res}^{(t)}_i}{r-r_i},\qquad
+    \mathrm{Res}^{(t)}_i=\frac{(r_i^2+a^2)\left[(r_i^2+a^2)E-aJ-qQ_er_i\right]}{\gamma D'(r_i)},
+    \label{eq:c10_Rest}
+\end{equation}
+que con $a=0$ son los $r_i^3(Er_i-qQ_e)/(\gamma D'(r_i))$ del capítulo~\ref{cap:6}. Por lo tanto, \textbf{la ecuación~\eqref{eq:movimiento_temporal} sigue valiendo para $t_r$} con tres reemplazos: (i) $e_1,\dots,e_5$ son las raíces de $R(r)$; (ii) $r_\pm$, $r_c$ y $S_1$ son los horizontes de $\Delta$ con $Q^2\to Q^2+a^2$; (iii) los residuos son~\eqref{eq:c10_Rest}. Explícitamente,
+\begin{equation}
+\begin{aligned}
+    t_r(r)-t_r(e_1)=\pm2C(r)\Big\{&-3r_\gamma\left[E(e_1+S_1)-qQ_e\right]F_D^{(4)}\!\left(\tfrac12;\tfrac12,\tfrac12,\tfrac12,\tfrac12;\tfrac32;\vec x\right)\\
+    &-Er_\gamma(r-e_1)\,F_D^{(4)}\!\left(\tfrac32;\tfrac12,\tfrac12,\tfrac12,\tfrac12;\tfrac52;\vec x\right)\\
+    &+\sum_{i\in\{-,+,c\}}\frac{\mathrm{Res}^{(t)}_i}{e_1-r_i}\,F_D^{(5)}\!\left(\tfrac12;1,\tfrac12,\tfrac12,\tfrac12,\tfrac12;\tfrac32;y_i,\vec x\right)\Big\},
+\end{aligned}
+\label{eq:c10_tr}
+\end{equation}
+con $\vec x=(x_2,x_3,x_4,x_5)$ e $y_i=(r-e_1)/(r_i-e_1)$. Vale, como allí, mientras no haya un horizonte entre $e_1$ y $r$.
+
+\subsection{Movimiento azimutal radial}
+La rotación agrega una parte radial al azimut, que no existe en el caso estático:
+\begin{equation}
+    \frac{d\varphi_r}{d\lambda}=\frac{a\,\mathcal{P}(r)}{\Delta(r)}=\sum_{i\in\{-,+,c\}}\frac{\mathrm{Res}^{(\varphi)}_i}{r-r_i},\qquad
+    \mathrm{Res}^{(\varphi)}_i=\frac{a\left[(r_i^2+a^2)E-aJ-qQ_er_i\right]}{\gamma D'(r_i)} .
+\end{equation}
+Como el numerador es de grado dos y $D$ de grado tres, no hay cociente, y la identidad de la expansión en $r\to\infty$ da $\sum_i\mathrm{Res}^{(\varphi)}_i=-3r_\gamma aE$. Integrando como en el capítulo~\ref{cap:6}:
+\begin{equation}
+    \varphi_r(r)-\varphi_r(e_1)=\pm2C(r)\sum_{i\in\{-,+,c\}}\frac{\mathrm{Res}^{(\varphi)}_i}{e_1-r_i}\,F_D^{(5)}\!\left(\tfrac12;1,\tfrac12,\tfrac12,\tfrac12,\tfrac12;\tfrac32;y_i,\vec x\right).
+    \label{eq:c10_phir}
+\end{equation}
+La solución completa es $t=t_r(r(\lambda))+t_\theta(\lambda)$ y $\varphi=\varphi_r(r(\lambda))+\varphi_\theta(\lambda)$.
+
+\paragraph{Límite $a\to0$.} Los residuos $\mathrm{Res}^{(\varphi)}_i$ son proporcionales a $a$ y desaparecen; también $t_\theta=a\int T\,d\lambda$; y $\mathrm{Res}^{(t)}_i$ y los horizontes pasan a los del caso estático. Queda $t=t_r$ dado por~\eqref{eq:movimiento_temporal}, y $\varphi=\varphi_\theta$ dado por la forma cerrada~(6.11). % AJUSTAR
+
+\paragraph{Verificación.} Con los parámetros por defecto, $E=0.8$, $J=3$ y $K=4$, no hay órbitas ligadas fuera de $r_+$ (como en el capítulo~8). Se compararon entonces dos tramos con cuadratura directa a precisión extendida (tabla~\ref{tab:c10_lauricella}): el rebote entre las dos raíces menores de $R$, que cruza los horizontes pero tiene $\lambda$ finito, y el tramo exterior desde el punto de retorno $e_1$ hasta $r=e_1+5$. Con $a=0$ se recupera el semiperíodo de rebote $1.0072544$ del capítulo~7. % AJUSTAR
+
+\begin{table}[h]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcc}
+\toprule
+ & $a=0$ & $a=0.3$\\
+\midrule
+raíces reales de $R$ & $0.397343,\ 2.184963,\ 5.677836$ & $0.441720,\ 1.817907,\ 6.200209$\\
+horizontes $(r_-,r_+,r_c)$ & $0.397391,\ 1.810343,\ 17.792266$ & $0.475246,\ 1.726018,\ 17.798736$\\
+semiperíodo de rebote $\Delta\lambda$ & $1.0072544$ & $0.9119565$\\
+$\lambda(e_1+5)-\lambda(e_1)$ & $0.3602645$ & $0.2988010$\\
+$t_r(e_1+5)-t_r(e_1)$ & $37.596077$ & $36.633899$\\
+$\varphi_r(e_1+5)-\varphi_r(e_1)$ & $0$ & $0.1852803$\\
+\bottomrule
+\end{tabular}}
+\caption{Sector radial con $M=1$, $Q_e=0.48$, $Q_m=0.64$, $\gamma=0.05$, $q=0.5$, $E=0.8$, $J=3$ y $K=4$. Las fórmulas de Lauricella~\eqref{eq:c10_tr} y~\eqref{eq:c10_phir} coinciden con la cuadratura directa en las catorce cifras calculadas.}
+\label{tab:c10_lauricella}
+\end{table}
+
+% ---------------------------------------------------------------------
+\section{Órbitas esféricas: regiones de fotones y de partículas cargadas}\label{sec:c10_esfericas}
+
+Las órbitas esféricas, con $r$ constante, cumplen $R(r)=R'(r)=0$ y $\Theta(\theta)\geq0$. Para cada radio llenan una banda de $\theta$, y la unión de esas bandas en el plano $(r\sin\theta,\,r\cos\theta)$ es la \emph{región} de órbitas esféricas~\citep{Sun22}.
+
+\subsection{Fotones}
+Para $m=0$ la carga de la partícula no interviene, y con $\xi=J/E$ y $\eta=K^2/E^2$ las condiciones $R=R'=0$ dan, para cualquier $\Delta(r)$,
+\begin{equation}
+    a\xi=r^2+a^2-\frac{4r\Delta}{\Delta'},\qquad \eta=\frac{16r^2\Delta}{\Delta'^2} .
+\end{equation}
+Reemplazando en $\Theta=\eta-(\xi-a\sin^2\theta)^2/\sin^2\theta\geq0$ y multiplicando por $a^2\sin^2\theta\,\Delta'^2$, la región de fotones es
+\begin{equation}
+    16r^2a^2\Delta\sin^2\theta\geq\left(4r\Delta-\Sigma\Delta'\right)^2,\qquad \Delta>0,
+    \label{eq:c10_region_fotones}
+\end{equation}
+y la órbita es inestable si $R''=8\left(r^2+2r\Delta/\Delta'-2r^2\Delta\Delta''/\Delta'^2\right)>0$ y estable si $R''<0$~\citep{Sun22}. Con $a=0$ la región se reduce a esferas, las raíces de $4\Delta=r\Delta'$; con $\gamma=0$ son $r=\tfrac12\left(3M+\sqrt{9M^2-8Q^2}\right)$, es decir, $3M$ en Schwarzschild y $2M$ en Reissner--Nordström extremo. En la métrica~\eqref{eq:c10_metrica} los fotones sólo ven $Q^2=Q_e^2+Q_m^2$: la región de fotones no distingue la carga eléctrica de la magnética, y hay que estudiar partículas cargadas para ver el carácter diónico.
+
+La figura~\ref{fig:c10_fotones} muestra la región al variar $a$ y $Q$ con $\gamma=0.001$. Con $a\neq0$, las órbitas inestables exteriores forman las dos medialunas típicas de Kerr. Con $a=0.9$ aparece además, dentro del horizonte de Cauchy, una región con órbitas esféricas estables, como en Kerr--Newman. El valor extremo de la carga, $r_-=r_+$, es $Q=0.867$ para $a=0.5$ y $Q=0.437$ para $a=0.9$ con $\gamma=0.001$ (en Kerr--Newman, $\sqrt{1-a^2}$). Con $a=0.9$, al llegar a él la región interior se une a la exterior. La figura~\ref{fig:c10_fotones_gamma} muestra el efecto de la quintaesencia con $a=Q$: al crecer $\gamma$ hacia el valor en que $r_+$ y $r_c$ se juntan ($\gamma=0.128$, $0.134$ y $0.147$ para $a=Q=0.3$, $0.5$ y $0.7$), la región de fotones se comprime en una cáscara delgada entre los dos horizontes y la variación de radios entre el ecuador y los polos se suprime, como observan Sun et al.
+
+\paragraph{Comparación con Sun et al.} Las fórmulas anteriores sólo dependen de $\Delta(r)$, así que valen también para la métrica de Sun et al., con su $\Delta_r$ de electrodinámica no lineal. Usándola se reproducen sus cargas críticas ($Q_c=0.9076$ con $a=0.5$ y $0.4928$ con $a=0.9$, contra $\approx0.908$ y $\approx0.493$ en su texto) y la forma de los paneles de su figura~2. Con $Q=0$ ambas métricas son idénticas. Con $Q\neq0$ difieren: con carga de Maxwell y $a=0.9$, $Q=0.6$ ya no hay horizonte. En su fila $a=0$ hay, además, una diferencia de fondo: dibujan una esfera de fotones entre $r_-$ y $r_+$ (en $r=0.543$ con $Q=0.6$), que no corresponde a ninguna órbita. Allí $\Delta<0$, de modo que $\eta=16r^2\Delta/\Delta'^2<0$, mientras que con $a=0$ la constante de Carter es $K^2=\Theta+L^2/\sin^2\theta\geq0$.
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\textwidth]{cap10_regiones_fotones.pdf}
+    \caption{Regiones de fotones~\eqref{eq:c10_region_fotones} en el plano $(r\sin\theta,\,r\cos\theta)$ con $M=1$ y $\gamma=0.001$. Naranja: órbitas esféricas inestables; azul: estables; gris: $\Delta<0$, entre $r_-$ y $r_+$. Con $a=0$ la región se reduce a las esferas de fotones. La columna marcada ``extremo'' tiene $r_-=r_+$; con $a=0.9$ y $Q=0.6$ no hay horizonte. Cada figura se generó sólo después de comprobar unos 300 puntos al azar dentro y fuera de la región, resolviendo $R=R'=0$ numéricamente sin usar las fórmulas cerradas.}
+    \label{fig:c10_fotones}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\textwidth]{cap10_regiones_fotones_gamma.pdf}
+    \caption{Regiones de fotones al variar $\gamma$ con $a=Q$; mismas convenciones que en la figura~\ref{fig:c10_fotones}. La última columna está a $0.1$\,\% del valor de $\gamma$ en que $r_+=r_c$. El gris en las esquinas es la región $r>r_c$.}
+    \label{fig:c10_fotones_gamma}
+\end{figure}
+
+\subsection{Partículas cargadas con energía fija}
+Para una partícula masiva cargada, $R=R'=0$ en un radio dado son dos condiciones sobre $(E,J,K^2)$. Fijando $E$, y con $u\equiv\mathcal{P}(r)=(r^2+a^2)E-aJ-qQ_er$, la condición $R=0$ da $r^2+K^2=u^2/\Delta$, y $R'=0$ se reduce entonces a una cuadrática en $u$:
+\begin{equation}
+    \frac{\Delta'}{\Delta}\,u^2-2\left(2rE-qQ_e\right)u+2r\Delta=0,\qquad
+    K^2=\frac{u^2}{\Delta}-r^2,\qquad J=\frac{(r^2+a^2)E-qQ_er-u}{a} .
+    \label{eq:c10_esfericas_cargadas}
+\end{equation}
+La carga eléctrica entra en el sector radial y fija $(J,K^2)$ en cada radio. La carga magnética entra después, en $\Theta(\theta)\geq0$, a través de $T(\theta)=J-aE\sin^2\theta+qQ_m\cos\theta$. Como el término $qQ_m\cos\theta$ es impar en $\cos\theta$, la banda de $\theta$ de cada órbita esférica deja de ser simétrica respecto del ecuador, y cambiar el signo de $q$ la lleva al otro hemisferio. La figura~\ref{fig:c10_cargadas} lo muestra con $E=0.95$, $a=0.4$, $Q_e=0.2$, $Q_m=0.6$ y $\gamma=0.001$. Con $q=0$ la región es simétrica, con medialunas inestables por dentro y una cáscara estable por fuera. Con $q=2$ la órbita estable de radio $r=5.302$ tiene $J=1.5146$, $K^2=4.3869$ y ocupa $60.56^\circ\leq\theta\leq171.05^\circ$, casi toda en el hemisferio sur. Con $q=-2$, la de $r=19.459$ tiene $J=2.6828$, $K^2=24.988$ y ocupa $17.56^\circ\leq\theta\leq137.23^\circ$, inclinada hacia el norte. La atracción coulombiana ($qQ_e<0$) aleja la cáscara estable, y la repulsión la acerca. Las dos órbitas se integraron con las ecuaciones de Hamilton: el radio se mantiene constante a $|\Delta r|/r\leq1.4\times10^{-7}$ y $\theta$ recorre exactamente la banda predicha.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{cap10_regiones_cargadas.pdf}
+    \caption{Regiones de órbitas esféricas de una partícula cargada con $E=0.95$, a partir de~\eqref{eq:c10_esfericas_cargadas} y $\Theta(\theta)\geq0$; mismas convenciones de color que en la figura~\ref{fig:c10_fotones}. La línea punteada es el ecuador. Con $qQ_m\neq0$ la región pierde la simetría norte--sur, y cambiar el signo de $q$ la invierte. Las curvas negras son las órbitas esféricas estables integradas con las ecuaciones de Hamilton.}
+    \label{fig:c10_cargadas}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Estados de energía negativa y proceso de Penrose}\label{sec:c10_penrose}
+
+En el proceso de Penrose~\citep{Penrose1969}, una partícula que se divide cerca del agujero negro puede dejar un fragmento con energía de Killing negativa, mientras el otro escapa con más energía que la inicial. \citet{DysonPereniguez2023} mostraron que, para una partícula cargada en un agujero negro rotante con carga magnética, las regiones donde existen esos estados son mucho más grandes que la ergorregión mecánica, pueden contener el eje de rotación y pueden incluso flotar desconectadas del horizonte. Aquí se repite ese análisis en la métrica~\eqref{eq:c10_metrica}, con carga eléctrica, magnética y quintaesencia a la vez.
+
+\subsection{Energía mínima local}
+Para $J$ fijo, la energía mínima de una partícula en $(r,\theta)$ corresponde a $u^r=u^\theta=0$. Imponiendo $g^{\mu\nu}P_\mu P_\nu=-1$ y eligiendo la raíz dirigida al futuro,
+\begin{equation}
+    \boxed{E_{\min}(r,\theta)=-qA_t+\Omega_Z\left(J-qA_\varphi\right)+\mathcal{N}\sqrt{1+\frac{(J-qA_\varphi)^2}{g_{\varphi\varphi}}}}
+    \label{eq:c10_Emin}
+\end{equation}
+donde $\Omega_Z=-g_{t\varphi}/g_{\varphi\varphi}=a(r^2+a^2-\Delta)/W$ es la velocidad angular de los observadores de momento angular nulo, $\mathcal{N}^2=\Sigma\Delta/W$ el lapso y $W=(r^2+a^2)^2-a^2\Delta\sin^2\theta$. Los estados de energía negativa existen donde $E_{\min}<0$. Hay tres casos particulares:
+\begin{itemize}
+    \item Con $a=0$: $E_{\min}=qQ_e/r+\sqrt{B}\sqrt{1+(J+qQ_m\cos\theta)^2/(r^2\sin^2\theta)}$. Es la ergoesfera generalizada de una carga en Reissner--Nordström, que sólo existe si $qQ_e<0$.
+    \item En el ecuador, $A_t=-Q_e/r$ y $A_\varphi=aQ_e/r$: la carga magnética desaparece de~\eqref{eq:c10_Emin}, salvo a través de $Q^2$ en la métrica. El monopolo no cambia el proceso de Penrose en el plano ecuatorial~\citep{DysonPereniguez2023}.
+    \item En el eje, $g_{\varphi\varphi}\to0$ exige $J-qA_\varphi\to0$. Como $A_\varphi(\theta\to0)=-Q_m$, sólo llegan al semieje norte las partículas con $J=-qQ_m$, el momento angular del dipolo de Thomson (es la misma condición de la sección~\ref{sec:c10_angular}). Ahí
+    \begin{equation}
+        E_{\rm eje}(r)=\frac{q\,(Q_er-aQ_m)}{r^2+a^2}+\sqrt{\frac{\Delta(r)}{r^2+a^2}} .
+        \label{eq:c10_Eeje}
+    \end{equation}
+\end{itemize}
+
+\subsection{Burbujas flotantes}
+Según~\eqref{eq:c10_Eeje}, el potencial eléctrico sobre el eje, $(Q_er-aQ_m)/(r^2+a^2)$, tiene un término monopolar y uno dipolar (el campo eléctrico inducido por el monopolo magnético rotante) que se oponen. Si $qQ_e<0$ y $qaQ_m<0$, el numerador $q(Q_er-aQ_m)$ es positivo cerca del horizonte y negativo lejos, y cambia de signo en $r_0=aQ_m/Q_e$. Si además $r_0>r_+$ y $|q|$ es grande, $E_{\rm eje}<0$ en un intervalo $r_1<r<r_2$ con $r_1>r_+$: una \emph{burbuja} de estados de energía negativa centrada en el eje y separada del horizonte. Con los parámetros de la figura~3 de Dyson y Pereñiguez ($a=0.9$, $Q_e=-0.085$, $Q_m=-0.16$, $q=100$, $J=16$) la burbuja ocupa $1.8906<r<7.5613$ sobre el eje con $\gamma=0$, y $1.8889<r<7.6065$ con $\gamma=0.001$: la quintaesencia la agranda un poco (figura~\ref{fig:c10_penrose}, arriba). Con $J\neq-qQ_m$ la región no puede tocar el eje: con $J=0.9(-qQ_m)$ queda un anillo alrededor de él. Para la partícula neutra sólo queda la ergorregión mecánica.
+
+Con los valores por defecto de la tesina no hay burbujas: $r_0=aQ_m/Q_e=1.33a$ es menor que $r_+$ para todo $a\leq a_{\max}$. Lo que sí hay, con $qQ_e<0$, es una región conectada al horizonte que contiene el eje cuando $J=-qQ_m$ (figura~\ref{fig:c10_penrose}, abajo).
+
+\subsection{Región junto al horizonte cosmológico}
+La quintaesencia agrega algo que no está en los trabajos sin $\gamma$: en $r\to r_c$ el lapso $\mathcal{N}$ se anula, y~\eqref{eq:c10_Emin} tiende a
+\begin{equation}
+    E_{\min}\to-qA_t+\Omega_Z(r_c)\left(J-qA_\varphi\right),\qquad \Omega_Z(r_c)=\frac{a}{r_c^2+a^2} .
+\end{equation}
+En el ecuador esto es $qQ_e/r_c+a(J-aqQ_e/r_c)/(r_c^2+a^2)$, que es negativo si $qQ_e<0$, \emph{incluso con $a=0$}. Por lo tanto, junto a $r_c$ siempre hay una capa de estados de energía negativa para una carga atraída por el agujero negro. Es la versión eléctrica de la ergorregión cosmológica de la sección~\ref{sec:c10_metrica}, que para una partícula neutra existe sólo si $a\neq0$ y $J<0$, y es mucho más delgada. Con los valores por defecto, $a=0.6$, $q=-5$ y $J=3.2$, la capa ocupa $17.438<r<r_c=17.818$ en el ecuador y $17.425<r<r_c$ en el eje (figura~\ref{fig:c10_penrose}f). Hay que interpretar esta energía con cuidado: el espacio-tiempo no es asintóticamente plano, $E$ es la energía de Killing con la normalización $g_{tt}\to-B$ de la tesina, y la ``extracción'' se refiere a esa energía, medida entre los dos horizontes.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{cap10_penrose.pdf}
+    \caption{Regiones con estados de energía negativa, $E_{\min}<0$ (ecuación~\ref{eq:c10_Emin}), en el plano $(\sqrt{r^2+a^2}\sin\theta,\,r\cos\theta)$. El color es el valor de $E_{\min}/m$, la línea roja es $E_{\min}=0$, la morada discontinua es la ergosuperficie mecánica y el disco negro es el interior de $r_+$. Arriba: los parámetros de la figura~3 de \citet{DysonPereniguez2023} con quintaesencia $\gamma=0.001$. (a) Con $J=0.9(-qQ_m)$ la región forma un anillo separado del horizonte; (b) con $J=-qQ_m=16$ hay una burbuja flotante centrada en el eje; (c) la partícula neutra sólo tiene la ergorregión mecánica. Abajo: los parámetros por defecto con $a=0.6$, $q=-5$ y $J=-qQ_m=3.2$. (d) Región conectada al horizonte que contiene el eje; (e) el mismo caso hasta $r_c$, donde aparece una capa delgada junto al horizonte cosmológico; (f) $E_{\min}(r)$ cerca de $r_c$ en el ecuador y el eje, para la partícula cargada (rojo) y una neutra con $J=-3$ (negro).}
+    \label{fig:c10_penrose}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Precesión nodal y efecto Lense--Thirring}\label{sec:c10_nodal}
+
+\subsection{Frecuencias epicíclicas}
+Para una órbita circular ecuatorial (con $qQ_m=0$, ya que con $qQ_m\neq0$ el ecuador no es invariante), las tres frecuencias medidas en el infinito son~\citep{Okazaki1987}
+\begin{equation}
+    \Omega_\varphi=\frac{u^\varphi}{u^t},\qquad \Omega_r^2=-\frac{R''(r)}{2r^4(u^t)^2},\qquad \Omega_\theta^2=\frac{J^2-a^2(E^2-1)}{r^4(u^t)^2} .
+    \label{eq:c10_frecuencias}
+\end{equation}
+La última sale de expandir~\eqref{eq:c10_Xia} alrededor de $\xi=0$: $\left(J-aE(1-\xi^2)\right)^2/(1-\xi^2)+a^2\xi^2=(J-aE)^2+\xi^2\left[J^2-a^2(E^2-1)\right]+O(\xi^4)$. Con $Q=\gamma=qQ_e=0$ se recuperan las fórmulas de Kerr, $\Omega_\varphi=(r^{3/2}+a)^{-1}$, $\Omega_\theta^2=\Omega_\varphi^2(1-4a/r^{3/2}+3a^2/r^2)$ y la ISCO de \citet{Bardeen1972}. Con $a=0$, $u^\varphi=J/r^2$ y $\Omega_\theta=\Omega_\varphi$ exactamente: el caso estático no tiene precesión nodal.
+
+\subsection{\texorpdfstring{La precesión nodal a primer orden en $a$}{La precesión nodal a primer orden en a}}
+La precesión nodal es $\Omega_{\rm nod}=\Omega_\varphi-\Omega_\theta$. Para calcularla a primer orden en $a$ se usan tres hechos: (i) el término $a^2(E^2-1)$ de~\eqref{eq:c10_frecuencias} es de segundo orden, así que $\Omega_\theta=J/(r^2u^t)+O(a^2)$; (ii) en el ecuador $g_{t\varphi}=-a(1-B)$ y $g_{\varphi\varphi}=r^2+O(a^2)$; (iii) $J=u_\varphi+qA_\varphi=g_{t\varphi}u^t+g_{\varphi\varphi}u^\varphi+aqQ_e/r$. Entonces
+\begin{equation}
+    \Omega_\theta=\frac{J}{r^2u^t}=\frac{-a(1-B)+r^2\Omega_\varphi}{r^2}+\frac{aqQ_e}{r^3u^t}+O(a^2),
+\end{equation}
+y
+\begin{equation}
+    \boxed{\Omega_{\rm nod}=a\left[\frac{1-B(r)}{r^2}-\frac{qQ_e}{r^3u^t}\right]+O(a^2),\qquad u^t=\frac{E-qQ_e/r}{B(r)}}
+    \label{eq:c10_nodal}
+\end{equation}
+donde $u^t$ y $E$ son los de la órbita circular estática. Para una partícula neutra,
+\begin{equation}
+    \Omega_{\rm nod}=\frac{a\left(1-B\right)}{r^2}=a\left(\frac{2M}{r^3}-\frac{Q^2}{r^4}+\frac{\gamma}{r}\right)=-\frac{g_{t\varphi}}{g_{\varphi\varphi}}+O(a^2),
+    \label{eq:c10_nodal_neutra}
+\end{equation}
+es decir, \emph{la precesión nodal es exactamente la velocidad angular de arrastre $\Omega_Z$ en el radio de la órbita}, para cualquier función $B(r)$. El primer término es la precesión de Lense--Thirring~\citep{LenseThirring1918}, $\Omega_{\rm LT}=2aM/r^3$, que es la que usaron \citet{StellaVietri1998}. La carga del agujero negro la reduce en $aQ^2/r^4$. La quintaesencia agrega $a\gamma/r$, que decae más lento que $\Omega_{\rm LT}$ y la supera para $r>\sqrt{2M/\gamma}$ ($44.7M$ con $\gamma=0.001$ y $6.3M$ con $\gamma=0.05$). Esto refleja que $g_{t\varphi}=-a\sin^2\theta(2Mr-Q^2+\gamma r^3)/\Sigma$ no se anula a gran distancia en la métrica de Newman--Janis, como ocurre también en Kerr--de Sitter. La carga de la partícula entra por el segundo término de~\eqref{eq:c10_nodal}; en campo débil ($u^t\to1$),
+\begin{equation}
+    \Omega_{\rm nod}\simeq\frac{2a}{r^3}\left(M-\frac{qQ_e}{2}\right)-\frac{aQ^2}{r^4}+\frac{a\gamma}{r},
+\end{equation}
+de modo que la repulsión coulombiana actúa como una reducción efectiva de la masa en el término de Lense--Thirring.
+
+La fórmula~\eqref{eq:c10_nodal} se verificó contra la solución exacta con $a=10^{-6}$: coincide con un error relativo menor que $10^{-6}$ para $qQ_e=0,\pm0.15,0.5$ y $r=6,9,15$, con $Q=0.3$ y $\gamma=0.001$ y también con $Q=\gamma=0$. Con $a=0.29$ la diferencia con la solución exacta es de segundo orden en $a$, alrededor del $10$\,\% en $r=6M$ (figura~\ref{fig:c10_nodal}). Para el ajuste de los QPOs hay que usar la expresión exacta: en el mejor ajuste de GRO~J1655-40 ($M=5.30\,M_\odot$, $a=0.286$, $r=5.68\,M$) la frecuencia nodal exacta es $17.29$~Hz, mientras que Lense--Thirring da $19.02$~Hz.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{cap10_nodal.pdf}
+    \caption{Precesión nodal. Izquierda: $r^3\Omega_{\rm nod}/(aM)$ para $Q=0.3$, $\gamma=0.001$ y tres valores de $qQ_e$. Las líneas llenas son el resultado exacto con $a=0.29$, las punteadas con $a=0.05$ y las discontinuas la fórmula de primer orden~\eqref{eq:c10_nodal}; la recta $2$ es Lense--Thirring. El crecimiento con $r$ es el término $a\gamma r^2$. Derecha: frecuencia nodal $\nu_C=\nu_\varphi-\nu_\theta$ en Kerr con el mejor ajuste de GRO~J1655-40, comparada con Lense--Thirring y con el QPO medido por \citet{Motta2014} (banda azul).}
+    \label{fig:c10_nodal}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{QPOs con espín: GRO J1655-40}\label{sec:c10_qpos}
+
+El modelo de precesión relativista~\citep{StellaVietri1998,StellaVietri1999} identifica tres QPOs con las frecuencias de una órbita circular de radio $r$: $\nu_U=\nu_\varphi$, $\nu_L=\nu_\varphi-\nu_r$ y $\nu_C=\nu_\varphi-\nu_\theta$. En el capítulo~9 % AJUSTAR
+sólo se usaron los dos primeros, porque en el caso estático $\nu_C=0$. Con rotación el tercero entra con las frecuencias~\eqref{eq:c10_frecuencias}. \citet{Motta2014} midieron los tres a la vez en GRO~J1655-40: $\nu_C=17.3\pm0.1$~Hz, $\nu_L=298\pm4$~Hz y $\nu_U=441\pm2$~Hz. Se usó la misma verosimilitud gaussiana del capítulo~9, con el prior de masa dinámica $M=5.4\pm0.3\,M_\odot$~\citep{BeerPodsiadlowski2002} y \texttt{emcee}~\citep{ForemanMackey2013} (48 caminantes y 40\,000 pasos; 120\,000 para el modelo completo; en todos los casos más de $240$ tiempos de autocorrelación). Los resultados están en la tabla~\ref{tab:c10_mcmc} y en la figura~\ref{fig:c10_qpos}.
+
+\begin{table}[h]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Modelo & libres & $\chi^2_{\min}$ & resultado (mediana y $1\sigma$, o intervalo del 5 al 95\,\%)\\
+\midrule
+Kerr & $M,r,a$ & $0.11$ & $M=5.30\pm0.06\,M_\odot$, $a=0.2861^{+0.0028}_{-0.0027}$, $r=5.679^{+0.034}_{-0.032}\,M$\\
+Kerr--Newman & $+\,Q$ & $0.00$ & $a=0.279^{+0.007}_{-0.013}$, $Q/M\in(0.03,\,0.52)$\\
+Kerr + Coulomb & $+\,qQ$ & $0.00$ & $a=0.287\pm0.003$, $qQ/M\in(-0.45,\,0.14)$\\
+Kerr + quintaesencia & $+\,\gamma$ & $0.11$ & $a=0.287\pm0.003$, $\gamma M<2.2\times10^{-3}$ (95\,\%)\\
+completo & $+\,Q,qQ,\gamma$ & $0.00$ & $a=0.287^{+0.016}_{-0.026}$ (degenerado)\\
+\midrule
+Kerr, $\nu_C=28.3$~Hz & $M,r,a$ & $4.3$ & $M=6.01\,M_\odot$, $a=0.424$, $r=5.17\,M$\\
+\bottomrule
+\end{tabular}}
+\caption{Ajuste MCMC de los tres QPOs de GRO~J1655-40 con el agujero negro rotante. La última fila es un control con el valor $\nu_C=28.3$~Hz, que no es el medido por Motta et al.}
+\label{tab:c10_mcmc}
+\end{table}
+
+\begin{enumerate}
+    \item \textbf{Kerr reproduce a Motta et al.}: $M=5.30\pm0.06\,M_\odot$, $a=0.286\pm0.003$ y $r=5.68\pm0.03\,M$, a $1\sigma$ de sus valores ($M=5.31\pm0.07$, $a=0.290\pm0.003$, $r=5.68\pm0.04$). La diferencia de $0.004$ en $a$ se debe al prior de masa, que ellos no usaron. El mejor ajuste da $(\nu_U,\nu_L,\nu_C)=(440.9,\,298.2,\,17.30)$~Hz.
+    \item \textbf{El espín resuelve la tensión del modelo estático.} Con sólo los dos QPOs gemelos, como en el capítulo~9, % AJUSTAR
+    Kerr ajusta las tres fuentes con $\chi^2_{\min}=0$: $a=0.30\pm0.06$ (GRO~J1655-40), $0.37\pm0.07$ (XTE~J1550-564) y $0.13^{+0.18}_{-0.23}$ (GRS~1915+105). El QPO de baja frecuencia reduce el error en $a$ en un factor veinte.
+    \item \textbf{$\nu_C$ fija el espín en todos los modelos.} Agregar $Q$, $qQ$ o $\gamma$ casi no cambia $a$ (figura~\ref{fig:c10_qpos}). Según~\eqref{eq:c10_nodal}, la frecuencia nodal es proporcional a $a$, y las correcciones de $Q$, $qQ_e$ y $\gamma$ se compensan con $M$ y $r$.
+    \item \textbf{Cotas.} Con la masa como prior, $Q/M\lesssim0.5$, $-0.45<qQ/M<0.14$ (90\,\%) y $\gamma M<2.2\times10^{-3}$ (95\,\%). La cota de $\gamma$ es del orden de la que da el modelo estático para esta fuente.
+    \item \textbf{El modelo completo está degenerado}: seis parámetros contra tres frecuencias y la masa. Su preferencia por $\gamma>0$ y $qQ<0$ no es una detección, porque Kerr ya ajusta con $\chi^2=0.11$.
+\end{enumerate}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\textwidth]{cap10_qpos.pdf}
+    \caption{Distribución posterior del espín de GRO~J1655-40 con los tres QPOs, en cada modelo de la tabla~\ref{tab:c10_mcmc}. La banda roja es el valor de \citet{Motta2014}, $a=0.290\pm0.003$.}
+    \label{fig:c10_qpos}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Resumen}
+\begin{itemize}
+    \item La versión rotante de Newman--Janis (variante de Azreg-Aïnou) del agujero negro diónico con quintaesencia tiene $\Delta=r^2B+a^2$. Sus horizontes y su ergosuperficie son la cúbica estática con $Q^2\to Q^2+a^2$ y $Q^2\to Q^2+a^2\cos^2\theta$. Coincide con la métrica y el campo de de Oliveira y Schmidt, pero, a diferencia de lo que ellos afirman, $r_+$ crece con $\gamma$.
+    \item La ecuación de Hamilton--Jacobi sigue siendo separable. Con $a\neq0$ el sector angular es una cuártica: el vector de Poincaré deja de conservarse ($|\vec{\mathcal{J}}|^2=K^2+q^2Q_m^2-a^2\cos^2\theta$) y el cono se rompe. La solución exacta con $\wp$ de Weierstrass degenera en la solución armónica del capítulo~\ref{cap:Movimiento_angular} cuando $a\to0$.
+    \item El sector radial sigue siendo $P_5$. El tiempo coordenado conserva la forma de Lauricella de~\eqref{eq:movimiento_temporal} con horizontes y residuos rotantes, y aparece un azimut radial nuevo, proporcional a $a$.
+    \item A primer orden en $a$, la precesión nodal es el arrastre de sistemas, $a(1-B)/r^2$, más una corrección coulombiana. Generaliza a Lense--Thirring con $-aQ^2/r^4$ y $+a\gamma/r$.
+    \item Una partícula cargada tiene estados de energía negativa en regiones que contienen el eje o que flotan separadas del horizonte, como encontraron Dyson y Pereñiguez. La quintaesencia agrega una capa junto al horizonte cosmológico para $qQ_e<0$.
+    \item Las regiones de órbitas esféricas de fotones sólo dependen de $Q^2$. Las de partículas cargadas pierden la simetría norte--sur cuando $qQ_m\neq0$, y cambiar el signo de $q$ las invierte. La quintaesencia comprime la región de fotones entre $r_+$ y $r_c$.
+    \item Con espín, el modelo de precesión relativista ajusta los tres QPOs de GRO~J1655-40 con $a=0.286\pm0.003$.
+\end{itemize}

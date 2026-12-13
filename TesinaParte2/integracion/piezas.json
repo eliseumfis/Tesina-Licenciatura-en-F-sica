@@ -1,0 +1,184 @@
+[
+ {
+  "n": 1,
+  "f": "01_cap1_deflexion_previa.tex",
+  "t": "E",
+  "d": "§1.2",
+  "q": "Trabajos previos de deflexión"
+ },
+ {
+  "n": 2,
+  "f": "02_cap1_carga_magnetica.tex",
+  "t": "E",
+  "d": "§1.3",
+  "q": "Agujeros negros con carga magnética"
+ },
+ {
+  "n": 3,
+  "f": "03_cap1_metodo_lauricella.tex",
+  "t": "E",
+  "d": "§1.5",
+  "q": "Lauricella y método hiperelíptico"
+ },
+ {
+  "n": 4,
+  "f": "04_cap2_rindler.tex",
+  "t": "E",
+  "d": "§2.2.5",
+  "q": "Término de Rindler"
+ },
+ {
+  "n": 5,
+  "f": "05_cap2_diagrama_encaje.tex",
+  "t": "O",
+  "d": "§2.3.2 nueva",
+  "q": "Diagrama de encaje"
+ },
+ {
+  "n": 6,
+  "f": "06_cap4_momento_del_campo.tex",
+  "t": "E",
+  "d": "§4.2",
+  "q": "Interpretación física de -qQm r"
+ },
+ {
+  "n": 7,
+  "f": "07_cap4_regimen_astrofisico.tex",
+  "t": "E",
+  "d": "§4.3.2",
+  "q": "Régimen astrofísico del cono"
+ },
+ {
+  "n": 8,
+  "f": "08_cap5_cono_desarrollado.tex",
+  "t": "E",
+  "d": "§5.3",
+  "q": "Cono desarrollado y vistas (3 figuras)"
+ },
+ {
+  "n": 9,
+  "f": "09_cap7_ergoesfera.tex",
+  "t": "E",
+  "d": "§7.2.3",
+  "q": "Ergoesfera generalizada"
+ },
+ {
+  "n": 10,
+  "f": "10_cap7_mareas.tex",
+  "t": "E",
+  "d": "§7.2.4 nueva",
+  "q": "Fuerzas de marea"
+ },
+ {
+  "n": 11,
+  "f": "11_cap7_carga_en_reposo.tex",
+  "t": "E",
+  "d": "§7.2.5 nueva",
+  "q": "Carga en reposo y líneas de fuerza"
+ },
+ {
+  "n": 12,
+  "f": "12_cap7_galeria_3D.tex",
+  "t": "E",
+  "d": "§7.3.3",
+  "q": "Galería de órbitas en 3D"
+ },
+ {
+  "n": 13,
+  "f": "13_cap7_destruir_horizonte.tex",
+  "t": "E",
+  "d": "§7.4 nueva",
+  "q": "¿Se puede destruir el horizonte?"
+ },
+ {
+  "n": 14,
+  "f": "14_cap8_cambios_en_la_intro.tex",
+  "t": "C",
+  "d": "Cap. 8, intro",
+  "q": "Dos cambios de frase"
+ },
+ {
+  "n": 15,
+  "f": "15_cap8_precesion_y_cono.tex",
+  "t": "E",
+  "d": "§8.2.1",
+  "q": "Precesión vista con el cono"
+ },
+ {
+  "n": 16,
+  "f": "16_cap8_orbita_critica.tex",
+  "t": "E",
+  "d": "§8.4 nueva",
+  "q": "Órbita circular crítica"
+ },
+ {
+  "n": 17,
+  "f": "17_cap8_shapiro.tex",
+  "t": "E",
+  "d": "§8.5 nueva",
+  "q": "Retardo de Shapiro"
+ },
+ {
+  "n": 18,
+  "f": "18_cap8_fuera_ecuador.tex",
+  "t": "E",
+  "d": "§8.6 nueva",
+  "q": "Órbitas circulares fuera del ecuador"
+ },
+ {
+  "n": 19,
+  "f": "19_cap8_anillos.tex",
+  "t": "O",
+  "d": "§8.7 nueva",
+  "q": "Rayos directos, de lente y de anillo"
+ },
+ {
+  "n": 20,
+  "f": "20_cap8_sombra.tex",
+  "t": "O",
+  "d": "§8.8 nueva",
+  "q": "Sombra con acreción"
+ },
+ {
+  "n": 21,
+  "f": "21_cap9_qpos.tex",
+  "t": "E",
+  "d": "Cap. 9 nuevo",
+  "q": "QPOs de microcuásares"
+ },
+ {
+  "n": 22,
+  "f": "22_cap10_rotacion.tex",
+  "t": "O",
+  "d": "Cap. 10 nuevo",
+  "q": "Rotación"
+ },
+ {
+  "n": 23,
+  "f": "23_conclusiones.tex",
+  "t": "P",
+  "d": "Cap. 11",
+  "q": "Conclusiones (falta escribir)"
+ },
+ {
+  "n": 24,
+  "f": "24_apA_orbita_critica.tex",
+  "t": "E",
+  "d": "§A.5.1",
+  "q": "Vínculo con la cuártica crítica"
+ },
+ {
+  "n": 25,
+  "f": "25_apB_usos_lauricella.tex",
+  "t": "E",
+  "d": "§B.1",
+  "q": "Usos previos de Lauricella"
+ },
+ {
+  "n": 26,
+  "f": "26_apC_schwinger.tex",
+  "t": "E",
+  "d": "§C.2.1",
+  "q": "Cuerda simétrica de Schwinger"
+ }
+]

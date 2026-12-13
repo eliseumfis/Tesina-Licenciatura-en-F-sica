@@ -1,0 +1,57 @@
+% N05 | §2.3.2 nueva | Diagrama de encaje
+% Ver la marca N05 en Tesina_integrada_guia.pdf
+
+\subsection{Diagrama de encaje}\label{sec:inmersion}
+
+La figura~2.4 muestra el diagrama de encaje para los parámetros por defecto. Aquí se deduce su ecuación, se demuestra que existe en toda la región estática y se aplica a los parámetros del capítulo~\ref{cap:observables}. % AJUSTAR: 2.4 -> \ref de tu figura, y label del cap. 8
+La construcción es la habitual~\citep{Misner:1973}; \citet{Kumaran22} la usan para Reissner-Nordström con corrección magnética. Se toma la hipersuperficie $t=\text{cte}$ y, por la simetría esférica, el plano $\theta=\pi/2$. Su métrica inducida es, de la ecuación~\eqref{eq:metrica} % AJUSTAR (métrica del cap. 2)
+\begin{equation}
+    dl^2=\frac{dr^2}{B(r)}+r^2d\varphi^2 .
+    \label{eq:corte_ecuatorial}
+\end{equation}
+Se busca una superficie de revolución $z=z(r)$ en el espacio euclídeo con coordenadas cilíndricas $(\rho,\varphi,z)$ cuya métrica sea la misma. Sobre la superficie $\rho=r$, $z=z(r)$:
+\begin{equation}
+    dl^2=dz^2+d\rho^2+\rho^2d\varphi^2=\left[1+z'(r)^2\right]dr^2+r^2d\varphi^2 .
+\end{equation}
+Comparando con~\eqref{eq:corte_ecuatorial}, $1+z'^2=1/B$, es decir
+\begin{equation}
+    \boxed{\frac{dz}{dr}=\sqrt{\frac{1}{B(r)}-1}=\sqrt{\frac{1-B(r)}{B(r)}}}
+    \label{eq:inmersion}
+\end{equation}
+que solo tiene sentido si $0<B<1$.
+
+\paragraph{El encaje existe en toda la región estática.}
+En $r_+<r<r_{++}$ se tiene $B>0$ por definición de los horizontes. Para la otra desigualdad,
+\begin{equation}
+    1-B(r)=\frac{N(r)}{r^2},\qquad N(r)\equiv\gamma r^3+2Mr-Q^2 .
+\end{equation}
+$N$ es estrictamente creciente, porque $N'(r)=3\gamma r^2+2M>0$, y en el horizonte de eventos $B(r_+)=0$ da $N(r_+)=r_+^2>0$. Por lo tanto $N(r)>0$, y $B(r)<1$, para todo $r>r_+$. Con los parámetros del capítulo~\ref{cap:observables} % AJUSTAR (etiqueta del cap. 8)
+($M=1$, $Q=0.3$, $\gamma=0.001$) el mínimo de $1/B-1$ en $(r_+,r_{++})$ vale $0.0982$ y está en $r=44.67$, que es el radio $r_s$ donde $B$ es máximo ($B'=0$).
+
+\paragraph{Garganta doble.}
+Sin quintaesencia, $B\to1$ cuando $r\to\infty$, así que $z'\to0$ y la superficie se aplana; con $Q=\gamma=0$ la ecuación~\eqref{eq:inmersion} da $z'=\sqrt{2M/(r-2M)}$, que se integra al paraboloide de Flamm $z=\sqrt{8M(r-2M)}$. Con $\gamma>0$ la situación cambia. Cerca de cualquiera de los dos horizontes, $r_h=r_+$ o $r_h=r_{++}$, la raíz es simple y $B(r)\simeq B'(r_h)(r-r_h)$, con $1-B\simeq1$:
+\begin{equation}
+    \frac{dz}{dr}\simeq\frac{1}{\sqrt{|B'(r_h)|\,|r-r_h|}}\quad\Rightarrow\quad
+    z(r)-z(r_h)\simeq\pm2\sqrt{\frac{|r-r_h|}{|B'(r_h)|}} .
+    \label{eq:inmersion_horizonte}
+\end{equation}
+La pendiente diverge, pero la altura queda finita: en \emph{ambos} horizontes la superficie llega con tangente vertical. En $r_+$ es un cuello (la circunferencia $2\pi r$ tiene su mínimo) y en $r_{++}$ una panza (la circunferencia es máxima). Además, como $B\le B(r_s)<1$, la pendiente nunca baja de $\sqrt{1/B(r_s)-1}$ y la superficie no se aplana en ninguna parte. Por eso conviene escribir
+\begin{gather}
+    B(r)=-\frac{\gamma}{r^2}(r-r_-)(r-r_+)(r-r_{++}),\nonumber\\
+    z(r)=\int_{r_+}^{r}\frac{x\sqrt{1-B(x)}}{\sqrt{\gamma(x-r_-)(x-r_+)(r_{++}-x)}}\,dx ,
+    \label{eq:z_integral}
+\end{gather}
+donde los factores $(x-r_+)^{-1/2}$ y $(r_{++}-x)^{-1/2}$ son singularidades integrables. Con los parámetros del capítulo~8 la altura total es $z(r_{++})=1593.37\,M$, para $r_{++}=997.996\,M$ y $r_+=1.958\,M$. La hipersuperficie $t=\text{cte}$ de la extensión máxima pasa por las esferas de bifurcación de los dos horizontes, así que la superficie continúa reflejada: $z\to-z$ en $r_+$ (el puente de Einstein-Rosen) y $z\to2z(r_{++})-z$ en $r_{++}$. Entre dos cuellos sucesivos queda la superficie cerrada de la figura~\ref{fig:inmersion}(c), una \emph{garganta doble} que no existe en Reissner-Nordström.
+
+\paragraph{Órbitas sobre la superficie.}
+En la figura~\ref{fig:inmersion}(a)-(b) se marcan las órbitas circulares estables extremas de una partícula cargada ($m=1$) del capítulo~\ref{cap:observables} % AJUSTAR
+para $Q_e=0.18$ y $Q_m=0.24$ (con lo que $Q=0.3$). Son las raíces de $dV_+/dr=d^2V_+/dr^2=0$ de la sección~\ref{sec:fuera_ecuador}
+y se muestran en la tabla~\ref{tab:fuera_ecuador}. Como $Q_m\ne0$, la órbita no está en el plano ecuatorial sino en un cono con desviación $\delta$ respecto del plano perpendicular a $\vec{\mathcal J}$. La circunferencia de la figura marca la esfera $r=r_{\rm ISCO}$ (o $r_{\rm OSCO}$) en la que está la órbita.
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{cap2_inmersion.pdf}
+    \caption{Diagrama de encaje del corte $t=\text{cte}$, $\theta=\pi/2$ (ecuación~\ref{eq:inmersion}) para $M=1$, $Q=0.3$ y $\gamma=0.001$. (a) Vista superior hasta $r=40M$, con la altura $z$ en escala de color. (b) Vista oblicua de la misma región, en escala real. Las circunferencias continuas son las ISCO y las discontinuas las OSCO de la tabla~\ref{tab:fuera_ecuador}, para $q=-5$ (azul), $-2$ (celeste), $0$ (negro) y $+2$ (rojo); el recuadro amplía las ISCO, que están entre $5.97M$ y $6.17M$. (c) Región estática completa, $r_+<r<r_{++}$, con su reflexión en $r_{++}$. La superficie llega con tangente vertical a los dos horizontes (garganta doble). (d) Perfil $z(r)$ en escala logarítmica de $r$. La línea continua es la rama $r_+\to r_{++}$, la discontinua su reflexión y la punteada Reissner-Nordström ($\gamma=0$), que no tiene segunda garganta.}
+    \label{fig:inmersion}
+\end{figure}

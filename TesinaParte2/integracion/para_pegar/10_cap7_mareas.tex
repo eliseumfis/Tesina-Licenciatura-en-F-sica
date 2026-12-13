@@ -1,0 +1,38 @@
+% N10 | §7.2.4 nueva | Fuerzas de marea
+% Ver la marca N10 en Tesina_integrada_guia.pdf
+
+\subsection{Fuerzas de marea en la caída radial}\label{sec:mareas}
+Dos partículas vecinas que caen radialmente se separan o se acercan por efecto de la marea. Para una partícula neutra, en el marco ortonormal que cae con ella, la ecuación de desviación geodésica da \citep{Uniyal2014}
+\begin{equation}
+    \frac{d^2\eta^{\hat{r}}}{d\tau^2}=-\frac{B''}{2}\,\eta^{\hat{r}},\qquad
+    \frac{d^2\eta^{\hat{\theta}}}{d\tau^2}=-\frac{B'}{2r}\,\eta^{\hat{\theta}},
+    \label{eq:mareas}
+\end{equation}
+y lo mismo para $\eta^{\hat{\varphi}}$. Estos coeficientes son las componentes $R^{\hat{r}}{}_{\hat{t}\hat{r}\hat{t}}$ y $R^{\hat{\theta}}{}_{\hat{t}\hat{\theta}\hat{t}}$ del tensor de Riemann, que no cambian bajo un boost radial. Con~\eqref{eq:derivadas_B} % AJUSTAR: label de la ec. (2.40)
+se obtiene
+\begin{equation}
+    A_r\equiv-\frac{B''}{2}=\frac{2M}{r^3}-\frac{3Q^2}{r^4},\qquad
+    A_\perp\equiv-\frac{B'}{2r}=-\frac{M}{r^3}+\frac{Q^2}{r^4}+\frac{\gamma}{2r}.
+    \label{eq:Ar_Aperp}
+\end{equation}
+Un valor positivo indica estiramiento y uno negativo, compresión. Con $Q=0$ se recuperan las ecuaciones de \citet{Uniyal2014} para $w_q=-2/3$.
+
+\begin{itemize}
+    \item \textbf{Radial.} El término lineal $-\gamma r$ tiene segunda derivada nula, así que la quintaesencia con $w_q=-2/3$ no modifica la marea radial. La carga la invierte en $r=3Q^2/2M$, de modo que hay estiramiento afuera y compresión adentro. Con los parámetros por defecto, $r=0.96$ queda entre $r_-=0.397$ y $r_+=1.810$, dentro del horizonte.
+    \item \textbf{Transversal.} En Schwarzschild es siempre compresión. Aquí cambia de signo donde $\gamma r^3-2Mr+2Q^2=0$. La carga produce estiramiento a radios pequeños, y la quintaesencia a radios grandes, que es la divergencia transversal señalada por \citet{Uniyal2014}. Con los parámetros por defecto, los ceros están en $r=0.647$ y en $r=5.976$, este último fuera del horizonte: para $r>5.976$ la marea estira en todas las direcciones. Con $Q=0$ el cambio de signo ocurre en $r=\sqrt{2M/\gamma}=6.32$.
+\end{itemize}
+
+Para una partícula cargada, la desviación incluye además el gradiente de la fuerza de Lorentz. En la caída radial ($K=0$), con $m=1$, se puede obtener sin calcular ese gradiente, usando las familias de soluciones generadas por los vectores de Killing. Las traslaciones en $t$ dan dos partículas con la misma energía, cuya separación en el marco de Fermi-Walker de la partícula es radial y vale $\eta=|\dot{r}|\,\delta t$. Como $\ddot{r}=\frac{1}{2}\frac{d}{dr}\left[(E-qQ_e/r)^2-B\right]$, se cumple $d^2\eta/d\tau^2=(d\ddot{r}/dr)\,\eta$. Las rotaciones dan $\eta=r\,\delta\theta$ y $d^2\eta/d\tau^2=(\ddot{r}/r)\,\eta$. El monopolo no contribuye, porque cada partícula se mueve paralela a su propio campo radial. Por lo tanto
+\begin{equation}
+    A_r^{(q)}=A_r-\frac{2EqQ_e}{r^3}+\frac{3q^2Q_e^2}{r^4},\qquad
+    A_\perp^{(q)}=A_\perp+\left(E-\frac{qQ_e}{r}\right)\frac{qQ_e}{r^3},
+    \label{eq:mareas_carga}
+\end{equation}
+que se reducen a~\eqref{eq:Ar_Aperp} para $q=0$. A diferencia del caso neutro, la marea depende de la energía. Para $E\simeq1$, la atracción coulombiana ($qQ_e<0$) suma un estiramiento radial $2|qQ_e|/r^3$, igual en forma al gravitacional $2M/r^3$. La figura~\ref{fig:mareas} muestra~\eqref{eq:Ar_Aperp} multiplicado por $r^3$.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{cap7_mareas.pdf}
+    \caption{Fuerzas de marea sobre una partícula neutra en caída radial, multiplicadas por $r^3$ ($M=1$). (a) Radial, $r^3A_r=2M-3Q^2/r$, que no depende de $\gamma$. Los puntos marcan el cambio de signo en $r=3Q^2/2M$. (b) Transversal, $r^3A_\perp=-M+Q^2/r+\gamma r^2/2$, para distintos $(Q,\gamma)$. En Schwarzschild (negro discontinuo) es siempre compresión. La carga la vuelve estiramiento a radios pequeños y la quintaesencia a radios grandes. Los puntos son las raíces de $\gamma r^3-2Mr+2Q^2=0$, y las líneas punteadas, $r_+$ y $r_{++}$ para $Q=0.8$, $\gamma=0.05$.}
+    \label{fig:mareas}
+\end{figure}

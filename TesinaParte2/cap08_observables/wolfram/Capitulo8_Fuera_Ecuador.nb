@@ -1,0 +1,60 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["Cap\:00edtulo 8 \:2014 \:00d3rbitas circulares fuera del plano ecuatorial", "Title"],
+
+Cell["Cuaderno comentado \:00b7 Tesina \:00abMovimiento de part\:00edculas cargadas en un agujero negro di\:00f3nico rodeado por quintaesencia\:00bb", "Subtitle"],
+
+Cell["Con Q_m \:2260 0 la part\:00edcula se mueve sobre el cono de Poincar\:00e9. En el marco con z \:2225 \:1d4a5, una \:00f3rbita circular es r = r\:2080, \:03b8 = \:03b8_c. Par\:00e1metros: M = 1, Q_e = 0.18, Q_m = 0.24 (Q = 0.3), \:03b3 = 0.001, m = 1.", "Text"],
+
+Cell["0. Preparaci\:00f3n", "Section"],
+
+Cell["ClearAll[\"Global`*\"]", "Input"],
+
+Cell["Bf[r_] := 1 - 2 M/r + (Qe^2 + Qm^2)/r^2 - \\[Gamma] r;\nNf[r_] := 2 Bf[r] - r Bf'[r];\nVmas[r_, K_] := q Qe/r + Sqrt[Bf[r] (m^2 + K^2/r^2)];\npar = {M -> 1, Qe -> 18/100, Qm -> 24/100, \\[Gamma] -> 1/1000, m -> 1};", "Input"],
+
+Cell["1. Desviaci\:00f3n respecto del plano ecuatorial", "Section"],
+
+Cell["cos \:03b8_c = \:2212qQ_m/\:1d4a5,  sin \:03b8_c = K/\:1d4a5,  \:03b4 = \:03b8_c \:2212 \:03c0/2   \:21d2   tan \:03b4 = qQ_m/K", "DisplayFormula"],
+
+Cell["2. Condici\:00f3n de \:00f3rbita circular", "Section"],
+
+Cell["Con y = \:221a(m\:00b2 + K\:00b2/r\:00b2), la condici\:00f3n V\:208a\:2032 = 0 es una cuadr\:00e1tica en y. El residuo debe ser 0:", "Text"],
+
+Cell["cuad = Nf[r] y^2 + 2 q Qe Sqrt[Bf[r]]/r y - 2 m^2 Bf[r];\nFullSimplify[(D[Vmas[r, K], r] /. K -> r Sqrt[y^2 - m^2]) + cuad/(2 r Sqrt[Bf[r]] y),\n {r > 0, m > 0, M > 0, K > 0, y > m, Bf[r] > 0}]", "Input"],
+
+Cell["Simplify[Nf[r] - (2 - 6 M/r + 4 (Qe^2 + Qm^2)/r^2 - \\[Gamma] r)]", "Input"],
+
+Cell["Su \:00fanica ra\:00edz positiva:", "Text"],
+
+Cell["ysol[r_] := Sqrt[Bf[r]] (Sqrt[q^2 Qe^2/r^2 + 2 m^2 Nf[r]] - q Qe/r)/Nf[r];\nSimplify[cuad /. y -> ysol[r]]", "Input"],
+
+Cell["E = qQ_e/r + \:221aB y,   K\:00b2 = r\:00b2(y\:00b2 \:2212 m\:00b2)", "DisplayFormula"],
+
+Cell["L\:00edmite Q_e = \:03b3 = 0", "Subsection"],
+
+Cell["Se recupera el resultado de Li, Del Grosso y Kaplan (2026), K\:00b2 = m\:00b2r\:00b2(Mr \:2212 Q_m\:00b2)/(r\:00b2 \:2212 3Mr + 2Q_m\:00b2):", "Text"],
+
+Cell["Simplify[(r^2 (ysol[r]^2 - m^2) /. {Qe -> 0, \\[Gamma] -> 0}) -\n  m^2 r^2 (M r - Qm^2)/(r^2 - 3 M r + 2 Qm^2)]", "Input"],
+
+Cell["3. Tabla: ISCO, OSCO y radio de equilibrio", "Section"],
+
+Cell["La \:00f3rbita es estable donde dK/dr > 0. Columnas: q, r_ISCO, K, \:03b4 (grados), r_OSCO, K, \:03b4 (grados), r_e.", "Text"],
+
+Cell["K2[r_, qq_] := r^2 (ysol[r]^2 - m^2) /. par /. q -> qq;\nraiz[qq_, r0_] := r /. FindRoot[Evaluate[D[K2[r, qq], r] == 0], {r, r0}, WorkingPrecision -> 25];\ndesv[rr_, qq_] := ArcTan[qq 24/100/Sqrt[K2[rr, qq]]]/Degree;\ntabla = Table[Module[{ri = raiz[p[[1]], 6], ro = raiz[p[[1]], p[[2]]], re},\n    re = r /. FindRoot[K2[r, p[[1]]] == 0, {r, p[[3]]}, WorkingPrecision -> 25];\n    N[{p[[1]], ri, Sqrt[K2[ri, p[[1]]]], desv[ri, p[[1]]], ro, Sqrt[K2[ro, p[[1]]]], desv[ro, p[[1]]], re}, 7]],\n   {p, {{-5, 34, 60}, {-2, 29, 51}, {0, 25, 44}, {2, 19, 36}}}];\nGrid[tabla, Frame -> All]", "Input"],
+
+Cell["4. Figura", "Section"],
+
+Cell["cols = {RGBColor[0.12, 0.31, 0.75], RGBColor[0.42, 0.61, 0.88], Black, RGBColor[0.78, 0.13, 0.17]};\nizq = Show[Table[With[{f = tabla[[i]], c = cols[[i]]},\n     ParametricPlot[{s Cos[desv[s, f[[1]]] Degree], -s Sin[desv[s, f[[1]]] Degree]}, {s, f[[2]], f[[5]]},\n      PlotStyle -> {c, Thickness[0.008]}]], {i, 4}],\n   Graphics[Disk[{0, 0}, 1.958, {-Pi/2, Pi/2}]], PlotRange -> {{0, 36}, {-9, 9}}, Frame -> True, Axes -> False,\n   GridLines -> None, FrameLabel -> {\"\\[Rho]/M\", \"z/M\"}, ImageSize -> 480];\nder = Show[Table[With[{f = tabla[[i]], c = cols[[i]]},\n     Plot[desv[s, f[[1]]], {s, 3, f[[8]] - 0.05}, PlotStyle -> {c, Dashed}, PlotRange -> {-60, 60}]], {i, 4}],\n   Table[With[{f = tabla[[i]], c = cols[[i]]},\n     Plot[desv[s, f[[1]]], {s, f[[2]], f[[5]]}, PlotStyle -> {c, Thickness[0.008]}]], {i, 4}],\n   PlotRange -> {{2.5, 60}, {-60, 60}}, Frame -> True, Axes -> False, GridLines -> None,\n   FrameLabel -> {\"r/M\", \"\\[Delta] (grados)\"}, ImageSize -> 400];\nGraphicsRow[{izq, der}, ImageSize -> 900]", "Input"],
+
+Cell["5. Comprobaci\:00f3n din\:00e1mica", "Section"],
+
+Cell["Se integran las ecuaciones de Hamilton completas, con una perturbaci\:00f3n peque\:00f1a de la energ\:00eda. Cada resultado es { {r m\:00ednimo, r m\:00e1ximo}, m\:00e1ximo de |\:03b8 \:2212 \:03b8_c| }:", "Text"],
+
+Cell["H = 1/2 (-(-En + q Qe/r)^2/Bf[r] + Bf[r] pr^2 + pth^2/r^2 + (J + q Qm Cos[th])^2/(r^2 Sin[th]^2));\ndin[qq_, r0_, dE_] := Module[{k2 = N[K2[r0, qq], 30], Jv, e, tc, h, ec, p0, s},\n  Jv = Sqrt[k2 + qq^2 (24/100)^2];\n  e = N[(q Qe/r0 + Sqrt[Bf[r0]] ysol[r0]) /. par /. q -> qq, 30] + dE;\n  tc = ArcCos[-qq 24/100/Jv];\n  h = H /. par /. {q -> qq, En -> e, J -> Jv};\n  p0 = Sqrt[Max[0, 2 (-1/2 - (h /. {r -> r0, th -> tc, pr -> 0, pth -> 0}))/(Bf[r0] /. par)]];\n  ec = {D[h, pr], D[h, pth], -D[h, r], -D[h, th]} /. {r -> r[t], th -> th[t], pr -> pr[t], pth -> pth[t]};\n  s = NDSolve[{r'[t] == ec[[1]], th'[t] == ec[[2]], pr'[t] == ec[[3]], pth'[t] == ec[[4]],\n      r[0] == r0, th[0] == tc, pr[0] == p0, pth[0] == 0}, {r, th}, {t, 0, 2000},\n     WorkingPrecision -> 20, MaxSteps -> 10^6][[1]];\n  N[{MinMax[Table[r[t] /. s, {t, 0, 2000, 5}]], Max[Abs[Table[(th[t] /. s) - tc, {t, 0, 2000, 5}]]]}, 8]];\n{din[-5, 2016/100, 1/10^5], din[2, 1283/100, 1/10^5]}", "Input"],
+
+Cell["\:03b8 no se mueve de \:03b8_c y r oscila en torno a r\:2080: las \:00f3rbitas son estables y quedan sobre el cono.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]]
+},
+WindowSize->{1100, 900},
+StyleDefinitions->"Default.nb"
+]

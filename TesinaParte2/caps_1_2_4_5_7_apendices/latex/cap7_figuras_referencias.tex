@@ -1,0 +1,262 @@
+% =====================================================================
+%  Capítulo 7 — tres bloques nuevos inspirados en figuras de las referencias.
+%  Verificación (Python):  TesinaParte2/caps_1_2_4_5_7_apendices/python/cap7_galeria.py,
+%                          cap7_deltaE.py, cap7_bini.py
+%  Respaldo Mathematica:   TesinaParte2/caps_1_2_4_5_7_apendices/wolfram/Capitulo7_Figuras_Referencias.nb
+%  Figuras:                TesinaParte2/caps_1_2_4_5_7_apendices/graficos/
+%                          cap7_galeria_ligadas.pdf, cap7_galeria_criticas.pdf,
+%                          cap7_deltaE_superficie.pdf, cap7_deltaE_umbral.pdf,
+%                          cap7_bini_lineas.pdf
+%  Labels \ref marcados % AJUSTAR: no se confirmaron en el .tex de la tesina.
+%  Citas nuevas (claves sugeridas; entradas al final de este archivo):
+%    Gonzalez18 (ya está en el .bib), Tang23 (ya está), Bini08 (ya está; ver nota),
+%    Wald1974, Hubeny1999, SorceWald2017, LeauteLinet1976, BicakDvorak1980.
+% =====================================================================
+
+
+% ---------------------------------------------------------------------
+%  (A) Va en §7.2.3 (potencial efectivo de la caída radial), DESPUÉS de la
+%      Fig. 7.2. Si la sesión de referencias agrega §7.2.4 (mareas), esto
+%      puede ir como §7.2.5.                                          % AJUSTAR
+% ---------------------------------------------------------------------
+\subsection{Carga en reposo: equilibrio y líneas de fuerza}\label{sec:carga_reposo}
+
+El máximo $r_U$ de $V_+(r)$ con $K=0$ (Fig.~7.2) % AJUSTAR \ref
+tiene una lectura estática directa. Una partícula colocada en reposo en $r_U$ permanece allí, porque la
+repulsión coulombiana compensa exactamente la atracción gravitatoria. Imponiendo
+$V_+'(r)=0$ con $V_+=qQ_e/r+m\sqrt{B(r)}$,
+\begin{equation}
+  -\frac{qQ_e}{r^2}+\frac{m\,B'(r)}{2\sqrt{B(r)}}=0
+  \quad\Longrightarrow\quad
+  \frac{q}{m}=\frac{r^2B'(r)}{2Q_e\sqrt{B(r)}}
+  =\frac{Mr-Q^2-\tfrac12\gamma r^3}{Q_e\sqrt{r^2-2Mr+Q^2-\gamma r^3}} .
+  \label{eq:equilibrio_reposo}
+\end{equation}
+Con los parámetros por defecto y $q/m=0.5$, la ecuación~\eqref{eq:equilibrio_reposo} da $r=5.4169$:
+el mismo $r_U$ de la Fig.~7.2. % AJUSTAR \ref
+Para $Q_m=\gamma=0$, \eqref{eq:equilibrio_reposo} se reduce a $m=qQb\sqrt{f(b)}/(Mb-Q^2)$. Es la
+condición de equilibrio de Bonnor que Bini, Geralico y Ruffini obtienen a primer orden en la
+perturbación completa de Einstein--Maxwell~\citep{Bini08}. En el dión extremo ($M=Q$) la raíz se
+simplifica, porque $Mr-Q^2=Q(r-Q)$ y $r\sqrt{B}=r-Q$:
+\begin{equation}
+  \frac{q}{m}\bigg|_{M=Q,\ \gamma=0}=\frac{Q}{Q_e}\qquad\text{para todo } r ,
+  \label{eq:equilibrio_extremo}
+\end{equation}
+que generaliza al dión la ausencia de fuerza neta del caso Majumdar--Papapetrou ($q/m=1$ para $Q_m=0$).
+El campo magnético radial no ejerce fuerza sobre una carga en reposo, así que $Q_m$ entra solo a
+través de la métrica.
+
+\paragraph{Líneas de fuerza.} Para $\gamma=0$ el potencial de una carga de prueba $q$ en reposo en
+$r=b$, $\theta=0$, se conoce en forma cerrada~\citep{LeauteLinet1976}:
+\begin{equation}
+  \phi_p=\frac{q}{br}\,\frac{(r-M)(b-M)-p^2\cos\theta}{\sqrt{\mathcal{D}}}+\frac{qM}{br},
+  \label{eq:leaute_linet}
+\end{equation}
+con $p^2=M^2-Q^2$ y
+\begin{equation*}
+  \mathcal{D}=(r-M)^2+(b-M)^2-p^2-2(r-M)(b-M)\cos\theta+p^2\cos^2\theta .
+\end{equation*}
+Satisface la ecuación de Maxwell estática en el fondo,
+\begin{equation*}
+  \partial_r(r^2\partial_r\phi)+\frac{1}{B\sin\theta}\,\partial_\theta(\sin\theta\,\partial_\theta\phi)=0 .
+\end{equation*}
+Como esa ecuación solo ve la métrica, vale también para el dión con $Q^2=Q_e^2+Q_m^2$. El último
+término asegura que la carga total vista desde lejos sea $q$ y que el flujo neto de la partícula a
+través de $r_+$ sea nulo. Las líneas de fuerza son las curvas $\Psi=\text{cte}$ de la función de
+flujo
+\begin{equation}
+  \partial_\theta\Psi=-r^2\sin\theta\,\partial_r\phi ,\qquad
+  \partial_r\Psi=\frac{\sin\theta}{B}\,\partial_\theta\phi ,
+  \label{eq:funcion_flujo}
+\end{equation}
+cuya compatibilidad es justamente la ecuación de Maxwell. La Fig.~\ref{fig:bini_lineas} muestra el
+campo total $\phi=Q_e/r+\phi_p$ y el de la partícula sola. En el caso extremo,
+$\partial_r\phi_p|_{r=M}=0$ para todo $\theta$: ninguna línea de la partícula atraviesa el horizonte.
+Es el \emph{efecto Meissner eléctrico}~\citep{Bini08,BicakDvorak1980}, que aquí aparece para el dión
+extremo. Con $\gamma\neq0$ no hay forma cerrada, aunque la condición de
+equilibrio~\eqref{eq:equilibrio_reposo} sigue siendo exacta.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.9\textwidth]{cap7_bini_lineas.pdf}
+  \caption{Líneas de fuerza del campo eléctrico de una carga de prueba en reposo en $b=3M$ sobre el
+  eje, con $q=0.1\,Q_e$ y $\gamma=0$. (a) Campo total, dión no extremo ($Q_e=0.48$, $Q_m=0.64$,
+  $r_+=1.6M$). (b) Campo total, dión extremo ($Q_e=0.6$, $Q_m=0.8$, $Q=M$). (c)~Campo de la
+  partícula sola: sus líneas entran y salen de $r_+$ con flujo neto nulo. (d)~Caso extremo: las
+  líneas de la partícula son expulsadas del horizonte (efecto Meissner eléctrico). Las curvas son de
+  nivel de la función de flujo~\eqref{eq:funcion_flujo}, igualmente espaciadas; formato de
+  \citet{Bini08}.}
+  \label{fig:bini_lineas}
+\end{figure}
+
+
+% ---------------------------------------------------------------------
+%  (B) Va en §7.3.3 (órbitas proyectadas), DESPUÉS de la Fig. 7.6.  % AJUSTAR
+% ---------------------------------------------------------------------
+\paragraph{Galería tridimensional.} Las Figs.~7.5 y 7.6 % AJUSTAR \ref
+son diagramas $(r,\varphi)$. Para ver las órbitas en el espacio conviene el marco con el eje $z$ a lo
+largo del vector de Poincaré. Allí $J=\mathcal{J}=\sqrt{K^2+q^2Q_m^2}$ y
+$\Theta(\theta)=K^2-(J+qQ_m\cos\theta)^2/\sin^2\theta$ tiene una raíz doble en
+$\cos\theta_c=-qQ_m/\mathcal{J}$, porque
+\begin{equation}
+  \Theta(\theta_c)=\Theta'(\theta_c)=0 ,\qquad
+  \frac{d\varphi}{d\lambda}\bigg|_{\theta_c}=\frac{\mathcal{J}+qQ_m\cos\theta_c}{\sin^2\theta_c}
+  =\frac{\mathcal{J}-q^2Q_m^2/\mathcal{J}}{K^2/\mathcal{J}^2}=\mathcal{J} .
+\end{equation}
+La órbita queda entonces sobre el cono y el azimut avanza uniformemente. En la proyección al plano
+$(x,z)$ el cono se ve como la cuña $|x|\le z\tan\theta_c$, entre rectas que salen del origen: es el
+análogo de las rectas $\theta_{\min}$ y $\theta_{\max}$ de Hackmann y Xu, que aquí coinciden. Las
+Figs.~\ref{fig:galeria_ligadas} y~\ref{fig:galeria_criticas} siguen el formato de
+\citet{Gonzalez18}. Se integraron las ecuaciones exactas en tiempo de Mino,
+$r''=P_5'(r)/2$ y $\theta''=\Theta'(\theta)/2$, tanto en este marco como en el original ($J=3$). Los
+vínculos $r'^2=P_5$ y $\theta'^2=\Theta$ se cumplen a $10^{-11}$, y en el marco original el versor
+radial cumple $\hat n\cdot\hat{\jmath}=\cos\theta_c$ a $10^{-11}$, con $\hat\jmath_z=J/\mathcal{J}$.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.9\textwidth]{cap7_galeria_ligadas.pdf}
+  \caption{Órbitas ligadas en el marco $z\parallel\vec{\mathcal{J}}$: vista 3D (izquierda) y
+  proyección $(x,z)$ (derecha), con el cono de Poincaré punteado. (a)~Órbita planetaria con los
+  parámetros del Cap.~8 ($M=1$, $Q_e=0.18$, $Q_m=0.24$, $\gamma=0.001$), $q=-5$, $K=6$ y
+  $E=0.93690$. Precesa entre $r=12.731$ y $r=24.829$, y el cono se abre $\delta\simeq11^\circ$ por
+  encima del plano ecuatorial. (b)~Órbita ligada de segunda especie de la Fig.~7.4(a): % AJUSTAR
+  $q=0.5$, $K=4$, $E=0.8$, que oscila entre $r=0.3973$ (dentro de $r_-$) y $r=2.1850$ (fuera de
+  $r_+$), cruzando ambos horizontes en cada ciclo; las esferas son $r_-$ y $r_+$.}
+  \label{fig:galeria_ligadas}
+\end{figure}
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.9\textwidth]{cap7_galeria_criticas.pdf}
+  \caption{Órbitas críticas con $E=E_U(1-10^{-9})$, $E_U=0.920708$, $r_U=3.001249$ (circunferencia
+  segmentada), con los parámetros de la Fig.~7.6. % AJUSTAR
+  (c)~COFK: llega desde $r=15$, da $\simeq4.4$ vueltas en torno a $r_U$ y vuelve. (d)~COSK: parte del
+  retorno interior, junto a $r_U$, da $\simeq2.2$ vueltas y cruza $r_+$.}
+  \label{fig:galeria_criticas}
+\end{figure}
+
+
+% ---------------------------------------------------------------------
+%  (C) Sección NUEVA al final del Cap. 7, después de §7.3.        % AJUSTAR
+% ---------------------------------------------------------------------
+\section{¿Se puede destruir el horizonte con una partícula cargada?}\label{sec:destruir_horizonte}
+
+La pregunta de \citet{Wald1974} es si, al arrojar una partícula cargada a un agujero negro
+(casi) extremo, el horizonte puede desaparecer y dejar desnuda la singularidad. \citet{Tang23} la
+plantearon para RN con quintaesencia usando horizontes aproximados al primer orden en
+$\gamma$. Aquí se resuelve en forma exacta para el dión.
+
+\paragraph{Extremalidad exacta.} El horizonte de eventos desaparece cuando $r_-$ y $r_+$ se juntan en
+un radio $r_d$, la rama $(-)$ de la sección~\ref{sec:horizontes}. % AJUSTAR: label de la sección 2.3.1
+Despejando $M$ de~\eqref{eq:extremo_rd} % AJUSTAR: label de la ec. (2.50)
+y reemplazando en~\eqref{eq:extremo_Q}, % AJUSTAR: label de la ec. (2.51)
+la masa y la carga extremas quedan en función de $r_d$:
+\begin{equation}
+  M_{\rm ext}=r_d-\tfrac32\gamma r_d^2,\qquad Q^2=r_d^2(1-2\gamma r_d) .
+  \label{eq:extremal}
+\end{equation}
+Con $\gamma\to0$ se recupera $M_{\rm ext}=Q$, y al primer orden $M_{\rm ext}\simeq Q-\gamma Q^2/2$.
+Esto implica que, con quintaesencia, la familia $Q=M-\delta$ \emph{no} está a una distancia $\delta$
+de la extremalidad, sino a $\delta+\gamma Q^2/2$.
+
+\paragraph{Ventana de energía.} Una partícula de carga $q$ (solo eléctrica) que cruza $r_+$ hacia el
+futuro cumple $E-qQ_e/r_+\ge0$, así que $E\ge E_{\min}=qQ_e/r_+$. Tras absorberla,
+$M\to M+E$ y $Q_e\to Q_e+q$, con $Q_m$ fijo. El horizonte se destruye si
+$M+E<M_{\rm ext}(Q_{\rm nuevo})$:
+\begin{equation}
+  E<E_{\max}=M_{\rm ext}\!\left(\sqrt{(Q_e+q)^2+Q_m^2}\right)-M ,\qquad
+  \Delta E\equiv E_{\max}-E_{\min} .
+  \label{eq:ventana}
+\end{equation}
+Existe una partícula capaz de destruir el horizonte si y solo si $\Delta E>0$.
+
+\paragraph{Primer orden: no se puede.} De~\eqref{eq:extremal},
+\begin{equation}
+  \frac{\partial M_{\rm ext}}{\partial Q_e}
+  =\frac{dM_{\rm ext}/dr_d}{dQ^2/dr_d}\,2Q_e
+  =\frac{1-3\gamma r_d}{2r_d(1-3\gamma r_d)}\,2Q_e=\frac{Q_e}{r_d} .
+\end{equation}
+En el caso extremo $r_+=r_d$, así que $E_{\max}=qQ_e/r_d+O(q^2)=E_{\min}+O(q^2)$. A primer orden en
+$q$ la partícula no destruye el horizonte, igual que en el resultado de Wald, y esto vale también con
+$Q_m$ y con quintaesencia.
+
+\paragraph{Segundo orden: sí, como en Hubeny.} Para un agujero negro casi extremo,
+$\delta=M-M_{\rm ext}(Q)>0$. Cerca de $r_d$, $\Delta(r)\equiv r^2B(r)\simeq\tfrac12\Delta''(r_d)(r-r_d)^2-2\delta r$,
+de donde $r_+-r_d\simeq\sqrt{2\delta r_d/(1-3\gamma r_d)}$. Expandiendo~\eqref{eq:ventana},
+\begin{equation}
+  \Delta E\simeq\frac{qQ_e}{r_d^2}\sqrt{\frac{2\delta\,r_d}{1-3\gamma r_d}}
+  +\frac{q^2}{2}\left[\frac1{r_d}-\frac{Q_e^2}{r_d^3(1-3\gamma r_d)}\right]-\delta ,
+  \label{eq:deltaE_2orden}
+\end{equation}
+que concuerda con el cálculo exacto hasta el orden siguiente, $qQ_e\delta/r_d^2$. Para
+$Q_m=\gamma=0$ el corchete se anula y queda $\Delta E\simeq q\sqrt{2\delta/Q}-\delta$, el resultado
+de \citet{Hubeny1999}: existe una ventana para $q\gtrsim\sqrt{Q\delta/2}$.
+
+\paragraph{Resultados.} La Fig.~\ref{fig:deltaE_superficie} muestra $\Delta E(M,q)$ exacto con
+$\gamma=5\times10^{-4}$ y $\delta=10^{-4}$, los valores de Tang y Zhang. Hay dos observaciones:
+\begin{itemize}
+  \item Con su parametrización $Q=M-\delta$ y $q\le0.01$, $\Delta E$ se vuelve negativo para
+  $M\gtrsim0.78$ (frente a $M\gtrsim1.27$ para el dión con la extremalidad exacta), y el umbral
+  $q_{\min}$ crece mucho más rápido con $M$ (Fig.~\ref{fig:deltaE_umbral}a). Pero eso se debe a que
+  el agujero negro queda a $\delta+\gamma Q^2/2$ de la extremalidad, no a una protección de la
+  quintaesencia. La fórmula aproximada de Tang y Zhang (su ec.~15) omite la
+  corrección $-\gamma Q^2/2$ a la condición de extremalidad, que es mayor que $\delta$, y por eso da
+  $\Delta E>0$ donde el cálculo exacto da $\Delta E<0$.
+  \item Con la condición de extremalidad exacta, $M-M_{\rm ext}(Q)=\delta$, la ventana existe para
+  todo $M$ por encima de un umbral $q_{\min}$ (Fig.~\ref{fig:deltaE_umbral}a). El dión con
+  $Q_e:Q_m=3:4$ necesita una carga algo mayor que el caso RN, porque la partícula solo cambia $Q_e$.
+\end{itemize}
+Además, la partícula sí alcanza el horizonte: soltada en reposo en el primer punto $r_0>r_+$ donde
+$V_+(r_0)=E$, cumple $V_+<E$ en todo $(r_+,r_0)$ y cae
+(Fig.~\ref{fig:deltaE_umbral}b; la integración de la caída lo confirma). Tras la absorción solo
+queda la raíz cosmológica $r_{++}$. Como en el caso de Hubeny, esta conclusión es de partícula de
+prueba. Los efectos de segundo orden de autofuerza y autoenergía, que en el trabajo de
+\citet{SorceWald2017} restauran la censura cósmica para Kerr--Newman, no están incluidos aquí.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=\textwidth]{cap7_deltaE_superficie.pdf}
+  \caption{$\Delta E=E_{\max}-E_{\min}$ exacto en función de $M$ y $q$, con $\gamma=5\times10^{-4}$ y
+  $\delta=10^{-4}$; el plano azul es $\Delta E=0$. (a)~RN con quintaesencia y $Q=M-\delta$, la
+  parametrización de \citet{Tang23}. (b)~Dión casi extremo con la condición exacta
+  $M-M_{\rm ext}(Q)=\delta$ y $Q_e:Q_m=3:4$.}
+  \label{fig:deltaE_superficie}
+\end{figure}
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=\textwidth]{cap7_deltaE_umbral.pdf}
+  \caption{(a)~Carga mínima $q_{\min}$ por encima de la cual $\Delta E>0$, en tres casos: RN con
+  quintaesencia y $Q=M-\delta$ (cálculo exacto y ec.~16 de \citealt{Tang23}), y los casos casi extremos
+  exactos RN y diónico. (b)~Alcanzabilidad para el dión casi extremo con $M=1$, $q=0.01$ y
+  $m=0.006$: el potencial $V_+$ con $K=0$ queda por debajo de $E=(E_{\min}+E_{\max})/2$ entre $r_+$
+  y el punto de reposo $r_0$, así que la partícula cae al horizonte.}
+  \label{fig:deltaE_umbral}
+\end{figure}
+
+
+% =====================================================================
+%  Entradas .bib nuevas (también están en bib/AGREGAR_a_07-references.bib).
+%  Bini08 (ya en el .bib) es el artículo II de las líneas de fuerza,
+%  Phys. Rev. D 77, 064020 (2008): correcto.
+% =====================================================================
+% @article{Wald1974,
+%   author  = {Wald, Robert M.},
+%   title   = {Gedanken experiments to destroy a black hole},
+%   journal = {Annals of Physics}, volume = {82}, pages = {548--556}, year = {1974}}
+% @article{Hubeny1999,
+%   author  = {Hubeny, Veronika E.},
+%   title   = {Overcharging a black hole and cosmic censorship},
+%   journal = {Physical Review D}, volume = {59}, pages = {064013}, year = {1999}}
+% @article{SorceWald2017,
+%   author  = {Sorce, Jonathan and Wald, Robert M.},
+%   title   = {Gedanken experiments to destroy a black hole. {II}. {Kerr-Newman} black holes cannot be overcharged or overspun},
+%   journal = {Physical Review D}, volume = {96}, pages = {104014}, year = {2017}}
+% @article{LeauteLinet1976,
+%   author  = {L{\'e}aut{\'e}, B. and Linet, B.},
+%   title   = {Electrostatics in a {Reissner-Nordstr{\"o}m} space-time},
+%   journal = {Physics Letters A}, volume = {58}, pages = {5--6}, year = {1976}}
+% @article{BicakDvorak1980,
+%   author  = {Bi{\v{c}}{\'a}k, J. and Dvo{\v{r}}{\'a}k, L.},
+%   title   = {Stationary electromagnetic fields around black holes. {III}},
+%   journal = {Physical Review D}, volume = {22}, pages = {2933}, year = {1980}}

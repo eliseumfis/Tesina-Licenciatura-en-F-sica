@@ -1,0 +1,126 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["Cap\:00edtulo 7 \:2014 Tres figuras nuevas a partir de las referencias", "Title"],
+
+Cell["Cuaderno comentado \:00b7 Tesina \:00abMovimiento de part\:00edculas cargadas en un agujero negro di\:00f3nico rodeado por quintaesencia\:00bb \:00b7 Respaldo de las figuras cap7_galeria, cap7_deltaE y cap7_bini_lineas", "Subtitle"],
+
+Cell["Este cuaderno respalda tres figuras del Cap\:00edtulo 7 hechas en el formato de tres art\:00edculos de las referencias:", "Text"],
+
+Cell[TextData[{"\:2022 una ", StyleBox["galer\:00eda tridimensional", FontWeight->"Bold"], " de \:00f3rbitas (planetaria, de segunda especie y cr\:00edticas), como en Gonz\:00e1lez et al.;"}], "Text"],
+
+Cell[TextData[{"\:2022 la pregunta de si una part\:00edcula cargada puede ", StyleBox["destruir el horizonte", FontWeight->"Bold"], " (\:0394E, como en Tang y Zhang 2023), resuelta aqu\:00ed en forma exacta;"}], "Text"],
+
+Cell[TextData[{"\:2022 la ", StyleBox["carga en reposo", FontWeight->"Bold"], " frente al agujero negro: su condici\:00f3n de equilibrio y las l\:00edneas de fuerza del campo el\:00e9ctrico, con el efecto Meissner el\:00e9ctrico del caso extremo (Bini, Geralico y Ruffini 2008)."}], "Text"],
+
+Cell[TextData[{"Convenci\:00f3n A_t = \:2212Q_e/r. Cada identidad se comprueba con ", StyleBox["chequeo[...]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], ", que responde \:2714 si la diferencia simplifica a cero. La energ\:00eda se llama ", StyleBox["En", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], ", porque ", StyleBox["E", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " es el n\:00famero de Euler."}], "Text"],
+
+Cell["0. Preparaci\:00f3n", "Section"],
+
+Cell["ClearAll[\"Global`*\"]", "Input"],
+
+Cell["chequeo[etiqueta_, expr_] := Module[{s = FullSimplify[expr]},\n  If[s === 0 || s === True || (ListQ[s] && Union[Flatten[{s}]] === {0}),\n   Row[{Style[\"\\[Checkmark] \", Darker@Green, Bold], etiqueta}],\n   Row[{Style[\"\\[WarningSign] \", Red, Bold], etiqueta, \"   residuo: \", s}]]]", "Input"],
+
+Cell["estilo = {BaseStyle -> {FontFamily -> \"EB Garamond\", FontSize -> 14}, ImageSize -> 520};\ncAzul = RGBColor[0.12, 0.31, 0.75]; cRojo = RGBColor[0.78, 0.13, 0.17];\nBfun[r_] := 1 - 2 M/r + (Qe^2 + Qm^2)/r^2 - \\[Gamma] r;", "Input"],
+
+Cell["1. Galer\:00eda tridimensional de \:00f3rbitas", "Section"],
+
+Cell["En tiempo de Mino (d\:03bb = d\:03c4/r\:00b2) las tres coordenadas se separan (caps. 5\:20137):", "Text"],
+
+Cell["(dr/d\:03bb)\:00b2 = P\:2085(r),   (d\:03b8/d\:03bb)\:00b2 = \:0398(\:03b8) = K\:00b2 \:2212 (J + qQ_m cos \:03b8)\:00b2/sin\:00b2\:03b8,   d\:03c6/d\:03bb = (J + qQ_m cos \:03b8)/sin\:00b2\:03b8", "DisplayFormula"],
+
+Cell["P5[r_] := r^4 (En - q Qe/r)^2 - m^2 r^4 Bfun[r] - K^2 r^2 Bfun[r];\nP5tesis = m^2 \\[Gamma] r^5 + (En^2 - m^2) r^4 + (2 m^2 M + K^2 \\[Gamma] - 2 En q Qe) r^3 -\n   (m^2 (Qe^2 + Qm^2) + K^2 - q^2 Qe^2) r^2 + 2 M K^2 r - K^2 (Qe^2 + Qm^2);\nchequeo[\"P\:2085 coincide con las ecs. 7.6\:20137.7\", Expand[P5[r] - P5tesis]]", "Input"],
+
+Cell["El cono en el marco z \:2225 \:1d4a5", "Subsection"],
+
+Cell[TextData[{"Con \:1d4a5 = \:221a(K\:00b2 + q\:00b2Q_m\:00b2), si se elige el eje z a lo largo del vector de Poincar\:00e9 (J = \:1d4a5), \:0398 tiene una ", StyleBox["ra\:00edz doble", FontWeight->"Bold"], " en cos \:03b8_c = \:2212qQ_m/\:1d4a5: la part\:00edcula se queda en el cono, y el azimut avanza uniformemente, d\:03c6/d\:03bb = \:1d4a5 (cap. 4):"}], "Text"],
+
+Cell["Jc = Sqrt[K^2 + q^2 Qm^2];\nTh[th_] := K^2 - (Jc + q Qm Cos[th])^2/Sin[th]^2;\nthc = ArcCos[-q Qm/Jc];\nsupK = {K > 0, q Qm \\[Element] Reals};\n{chequeo[\"\:0398(\:03b8_c) = 0\", Assuming[supK, Th[thc]]],\n chequeo[\"\:0398'(\:03b8_c) = 0  (ra\:00edz doble)\", Assuming[supK, D[Th[th], th] /. th -> thc]],\n chequeo[\"d\:03c6/d\:03bb = \:1d4a5 sobre el cono\", Assuming[supK, (Jc + q Qm Cos[thc])/Sin[thc]^2 - Jc]]}", "Input"],
+
+Cell["Valores de la tesis", "Subsection"],
+
+Cell["par7 = {M -> 1, Qe -> 12/25, Qm -> 16/25, \\[Gamma] -> 1/20, m -> 1, q -> 1/2, K -> 4};\nhor = Sort[x /. NSolve[(x^2 Bfun[x] /. r -> x /. par7) == 0 && x > 0, x]]\nVmas[r_] := q Qe/r + Sqrt[Bfun[r] (m^2 + K^2/r^2)];\n{EU, rU} = Module[{s = FindMaximum[Vmas[r] /. par7, {r, 3}]}, {s[[1]], r /. s[[2]]}]\nraices = Sort[Select[x /. NSolve[(P5[x] /. par7 /. En -> 4/5) == 0, x, Reals, WorkingPrecision -> 30], # > 0 &]]", "Input"],
+
+Cell["Deben salir r\:208b = 0.397391, r\:208a = 1.810343, r\:208a\:208a = 17.792266; r_U \:2248 3.0012, E_U \:2248 0.9207; y con E = 0.8 las ra\:00edces 0.3973 y 2.1850 (rebote) y 5.6778 (m\:00ednimo de la dispersi\:00f3n), como en el Cap\:00edtulo 7.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["La \:00f3rbita de segunda especie (rebote a trav\:00e9s de r\:208a y r\:208b)", "Subsection"],
+
+Cell["Se integra en segundo orden, r'' = P\:2085'(r)/2, partiendo del retorno exterior con r' = 0. El v\:00ednculo r'\:00b2 = P\:2085 se controla a lo largo de la integraci\:00f3n:", "Text"],
+
+Cell["P5num[x_] = P5[x] /. par7 /. En -> 4/5;\nrout = raices[[2]];\nsolb = First@NDSolve[{rr''[l] == 1/2 P5num'[rr[l]], rr[0] == rout, rr'[0] == 0},\n    rr, {l, 0, 6}, WorkingPrecision -> 25, AccuracyGoal -> 18, PrecisionGoal -> 18];\n{MinMax[Table[rr[l] /. solb, {l, 0, 6, 1/100}]],\n Max[Table[Abs[(rr'[l]^2 - P5num[rr[l]]) /. solb], {l, 0, 6, 1/100}]]}", "Input"],
+
+Cell["r oscila entre 0.3973 y 2.1850 y el v\:00ednculo se cumple a ~3\:00d710\:207b\:00b9\:00b9 (en Python, 5\:00d710\:207b\:00b9\:00b2 relativo).", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["{jc, tc} = {Jc, thc} /. par7 // N;\nShow[ParametricPlot3D[(rr[l] /. solb) {Sin[tc] Cos[jc l], Sin[tc] Sin[jc l], Cos[tc]}, {l, 0, 6},\n   PlotStyle -> cRojo, PlotPoints -> 400],\n Graphics3D[{Opacity[0.15], Sphere[{0, 0, 0}, hor[[2]]], Opacity[0.3], Sphere[{0, 0, 0}, hor[[1]]]}],\n Boxed -> False, Axes -> True, AxesLabel -> {\"x/M\", \"y/M\", \"z/M\"}, PlotRange -> 2.6, Sequence @@ estilo]", "Input"],
+
+Cell["Mismo dibujo que el panel (b) de cap7_galeria_ligadas: la roseta queda en el cono \:03b8 = \:03b8_c (cos \:03b8_c = \:22120.0797) y cruza r\:208a y r\:208b en cada ciclo.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["2. \:00bfSe puede destruir el horizonte? (\:0394E exacto)", "Section"],
+
+Cell[TextData[{"\:0394(r) = r\:00b2B(r) = \:2212\:03b3r\:00b3 + r\:00b2 \:2212 2Mr + Q\:00b2, con Q\:00b2 = Q_e\:00b2 + Q_m\:00b2. El horizonte de eventos desaparece cuando r\:208b y r\:208a se juntan: ", StyleBox["ra\:00edz doble", FontWeight->"Bold"], ", \:0394 = \:0394' = 0:"}], "Text"],
+
+Cell["Delta[r_] := -\\[Gamma] r^3 + r^2 - 2 M r + Q2;\next = First@Solve[{Delta[r] == 0, D[Delta[r], r] == 0}, {M, Q2}]", "Input"],
+
+Cell["M_ext = r_d \:2212 (3/2)\:03b3 r_d\:00b2,   Q\:00b2 = r_d\:00b2(1 \:2212 2\:03b3 r_d)", "DisplayFormula"],
+
+Cell["Una part\:00edcula de carga q (solo el\:00e9ctrica) que cruza r\:208a hacia el futuro tiene E \:2265 E_min = qQ_e/r\:208a. Si la absorbe, M \:2192 M + E y Q_e \:2192 Q_e + q. El horizonte se destruye si M + E < M_ext(Q_nuevo). Por eso \:0394E = E_max \:2212 E_min con E_max = M_ext(Q_nuevo) \:2212 M.", "Text"],
+
+Cell["Primer orden: no se puede (Wald)", "Subsection"],
+
+Cell["En el caso extremo, la derivada de M_ext respecto de Q_e coincide con E_min/q:", "Text"],
+
+Cell["chequeo[\"\:2202M_ext/\:2202Q_e = Q_e/r_d\",\n (D[M /. ext, r]/D[Q2 /. ext, r]) 2 Qe - Qe/r]", "Input"],
+
+Cell["Por lo tanto \:0394E = O(q\:00b2) para un agujero negro extremo: a primer orden la part\:00edcula no destruye el horizonte, tambi\:00e9n con Q_m y con quintaesencia.", "Text"],
+
+Cell["C\:00e1lculo exacto", "Subsection"],
+
+Cell["g0 = 5/10000; d0 = 1/10000;\nMext[Q2v_?NumericQ] := Module[{Q2p = SetPrecision[Q2v, 50], rd},\n   rd = x /. FindRoot[x^2 (1 - 2 g0 x) == Q2p, {x, Sqrt[Q2p]}, WorkingPrecision -> 40];\n   rd - 3/2 g0 rd^2];\ndE[Mv_, Qev_, Qmv_, qv_] := Module[{hs},\n   hs = Sort[x /. NSolve[-g0 x^3 + x^2 - 2 Mv x + Qev^2 + Qmv^2 == 0, x, Reals, WorkingPrecision -> 40]];\n   Mext[(Qev + qv)^2 + Qmv^2] - Mv - qv Qev/hs[[2]]];\nQd = Q /. FindRoot[1 - Mext[Q^2] == d0, {Q, 1}, WorkingPrecision -> 30];\n{\"di\:00f3n casi extremo, M = 1, q = 0.01\", dE[1, 3/5 Qd, 4/5 Qd, 1/100],\n \"RN-Q con Q = M \:2212 \:03b4 (como Tang y Zhang)\", dE[1, 1 - d0, 0, 1/100],\n \"M \:2212 M_ext en esa parametrizaci\:00f3n\", 1 - Mext[(1 - d0)^2], \"\:03b4 + \:03b3Q\:00b2/2\", d0 + g0 (1 - d0)^2/2}", "Input"],
+
+Cell["Valores del script de Python: \:0394E = 1.602754\:00d710\:207b\:2075 (di\:00f3n casi extremo) y \:22128.8961\:00d710\:207b\:2075 (Q = M \:2212 \:03b4). Con Q = M \:2212 \:03b4 el agujero negro est\:00e1 a \:03b4 + \:03b3Q\:00b2/2 de la extremalidad, no a \:03b4: con quintaesencia, M_ext \:2248 Q \:2212 \:03b3Q\:00b2/2.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["Segundo orden", "Subsection"],
+
+Cell["Con \:03b4 = M \:2212 M_ext(Q) y r\:208a \:2212 r_d \:2248 \:221a(2\:03b4 r_d/(1 \:2212 3\:03b3 r_d)):", "Text"],
+
+Cell["\:0394E \:2248 (qQ_e/r_d\:00b2)\:221a(2\:03b4 r_d/(1\:22123\:03b3r_d)) + (q\:00b2/2)[1/r_d \:2212 Q_e\:00b2/(r_d\:00b3(1\:22123\:03b3r_d))] \:2212 \:03b4", "DisplayFormula"],
+
+Cell["dE2[Qev_, Qmv_, qv_, Mv_] := Module[{rd, k, dd},\n   rd = x /. FindRoot[x^2 (1 - 2 g0 x) == SetPrecision[Qev^2 + Qmv^2, 50], {x, 1}, WorkingPrecision -> 40];\n   k = 1 - 3 g0 rd; dd = Mv - Mext[Qev^2 + Qmv^2];\n   qv Qev/rd^2 Sqrt[2 dd rd/k] + qv^2/2 (1/rd - Qev^2/(rd^3 k)) - dd];\n{dE[1, 3/5 Qd, 4/5 Qd, 1/100], dE2[3/5 Qd, 4/5 Qd, 1/100, 1]}", "Input"],
+
+Cell["La diferencia (~8\:00d710\:207b\:2077) es del orden siguiente, qQ_e \:03b4/r_d\:00b2.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["3. Carga en reposo: equilibrio y l\:00edneas de fuerza", "Section"],
+
+Cell["Condici\:00f3n de equilibrio", "Subsection"],
+
+Cell["Con K = 0 la part\:00edcula queda en reposo donde V\:208a'(r) = 0, con V\:208a = qQ_e/r + m\:221aB:", "Text"],
+
+Cell["qm = r^2 D[Bfun[r], r]/(2 Qe Sqrt[Bfun[r]]);\nchequeo[\"\:03b3 = 0: q/m = (Mr \:2212 Q\:00b2)/(Q_e r \:221aB)  (ec. 7 de Bini et al. con Q_m = 0)\",\n (qm /. \\[Gamma] -> 0) - (M r - Qe^2 - Qm^2)/(Qe r Sqrt[Bfun[r] /. \\[Gamma] -> 0])]", "Input"],
+
+Cell["Assuming[r > Qt > Qe > 0,\n chequeo[\"di\:00f3n extremo (M = Q = Q_t): q/m = Q_t/Q_e para todo r\",\n  (qm /. {\\[Gamma] -> 0, M -> Qt, Qm -> Sqrt[Qt^2 - Qe^2]}) - Qt/Qe]]", "Input"],
+
+Cell["r /. FindRoot[(qm /. {M -> 1, Qe -> 12/25, Qm -> 16/25, \\[Gamma] -> 1/20}) == 1/2, {r, 5}]", "Input"],
+
+Cell["Sale 5.4169: es el r_U de la ca\:00edda radial del Cap\:00edtulo 7 (Fig. 7.2). El m\:00e1ximo de la barrera es el punto de equilibrio inestable de una carga en reposo.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["Potencial de L\:00e9aut\:00e9\:2013Linet", "Subsection"],
+
+Cell["El potencial exacto de una carga de prueba q en reposo en r = b, \:03b8 = 0, en el fondo RN (\:03b3 = 0). Vale tambi\:00e9n para el di\:00f3n, porque la ecuaci\:00f3n de Maxwell est\:00e1tica solo ve la m\:00e9trica, con Q\:00b2 = Q_e\:00b2 + Q_m\:00b2:", "Text"],
+
+Cell["p2 = M^2 - Q^2;\nphip = q/(b r) ((r - M) (b - M) - p2 Cos[th])/\n     Sqrt[(r - M)^2 + (b - M)^2 - p2 - 2 (r - M) (b - M) Cos[th] + p2 Cos[th]^2] + q M/(b r);\nBRN = 1 - 2 M/r + Q^2/r^2;\nmaxw = D[r^2 D[phip, r], r] + 1/(BRN Sin[th]) D[Sin[th] D[phip, th], th];\nMax@Table[Abs[maxw /. {M -> 1, Q -> N[Qv, 40], b -> 3, q -> 1, r -> N[rv, 40], th -> N[tv, 40]}],\n  {Qv, {3/10, 4/5, 19/20}}, {rv, {21/10, 4, 9}}, {tv, {1/5, 3/2, 29/10}}]", "Input"],
+
+Cell["Residuo 0 con ~36 d\:00edgitos de exactitud: \:03c6_p satisface Maxwell en el fondo.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["{N[r phip /. {M -> 1, Q -> 4/5, b -> 3, q -> 1, th -> 1, r -> 10^8}, 20],\n chequeo[\"efecto Meissner: \:2202_r \:03c6_p = 0 en r = M si Q = M\",\n  Assuming[b > M > 0 && 0 < th < Pi, Simplify[(D[phip, r] /. Q -> M) /. r -> M]]]}", "Input"],
+
+Cell["La carga total vista desde lejos es q (el t\:00e9rmino qM/(br) de Linet evita cargar el agujero negro), y en el caso extremo el campo radial de la part\:00edcula se anula sobre todo el horizonte: sus l\:00edneas de fuerza no lo atraviesan.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["L\:00edneas de fuerza (di\:00f3n no extremo, Q_e = 0.48, Q_m = 0.64, b = 3, q = 0.1 Q_e)", "Subsection"],
+
+Cell["valsNE = {M -> 1, Q -> 4/5, b -> 3, q -> 12/250};\nphiTot = 12/25/r + phip /. valsNE;\n{dr, dt} = {-D[phiTot, r], -D[phiTot, th]/(r^2 (BRN /. valsNE))};\ncampo = {Sin[th] dr + r Cos[th] dt, Cos[th] dr - r Sin[th] dt} /. {r -> Sqrt[X^2 + Z^2], th -> ArcCos[Z/Sqrt[X^2 + Z^2]]};\nrpNE = 1 + Sqrt[1 - 16/25];\nStreamPlot[campo, {X, -8, 8}, {Z, -8, 8}, RegionFunction -> (Sqrt[#1^2 + #2^2] > rpNE &),\n StreamPoints -> Fine, StreamStyle -> Black, Epilog -> {Disk[{0, 0}, rpNE], cRojo, PointSize[0.015], Point[{0, 3}]},\n FrameLabel -> {\"X = r sin \:03b8\", \"Z = r cos \:03b8\"}, Sequence @@ estilo]", "Input"],
+
+Cell["Mismo campo que el panel (a) de cap7_bini_lineas: el punto silla queda sobre la carga, como en la Fig. 1 de Bini et al.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]]
+},
+WindowSize->{1100, 900},
+StyleDefinitions->"Default.nb"
+]

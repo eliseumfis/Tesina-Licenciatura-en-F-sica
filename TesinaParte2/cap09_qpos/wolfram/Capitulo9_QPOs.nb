@@ -1,0 +1,206 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["Cap\:00edtulo 9 \:2014 QPOs de microcu\:00e1sares y campo del monopolo", "Title"],
+
+Cell["Cuaderno comentado \:00b7 Tesina \:00abMovimiento de part\:00edculas cargadas en un agujero negro di\:00f3nico rodeado por quintaesencia\:00bb \:00b7 Respaldo del Cap\:00edtulo 9 (modelo de precesi\:00f3n relativista, ventana ISCO\:2013OSCO, ajuste de los QPOs 3:2 y campo magn\:00e9tico en el horizonte)", "Subtitle"],
+
+Cell[TextData[{"Idea del cap\:00edtulo: las frecuencias epic\:00edclicas \:03a9_\:03c6 y \:03a9_r de la secci\:00f3n 8.1 (ec. 8.4) son las que el ", StyleBox["modelo de precesi\:00f3n relativista", FontWeight->"Bold"], " (RP) asocia a los QPOs gemelos de alta frecuencia: \:03bd_U = \:03bd_\:03c6 y \:03bd_L = \:03bd_\:03c6 \:2212 \:03bd_r. Este cuaderno respalda cada f\:00f3rmula del cap\:00edtulo:"}], "Text"],
+
+Cell["\:2022 \:00f3rbitas circulares en forma cerrada (una cuadr\:00e1tica en w = \:221a(1 + J\:00b2/r\:00b2));", "Text"],
+
+Cell[TextData[{"\:2022 la ventana ISCO\:2013OSCO del Cap\:00edtulo 8 y los ", StyleBox["dos", FontWeight->"Bold"], " radios donde \:03bd_U/\:03bd_L = 3/2;"}], "Text"],
+
+Cell["\:2022 \:03a9_\:03b8 = \:03a9_\:03c6 (sin precesi\:00f3n nodal) y el caso di\:00f3nico, \:03a9_\:03c8 = (\:1d4a5/K) \:03a9_\:03c6;", "Text"],
+
+Cell["\:2022 la conversi\:00f3n a hertz, el \:00abproblema de la masa\:00bb y el \:03c7\:00b2 de Schwarzschild;", "Text"],
+
+Cell[TextData[{"\:2022 el ", StyleBox["campo magn\:00e9tico del monopolo", FontWeight->"Bold"], " en el horizonte y en la ISCO, en gauss, y la eficiencia \:03b7 = 1 \:2212 E_ISCO."}], "Text"],
+
+Cell[TextData[{"Convenciones de la tesina: m = 1 (q es la carga espec\:00edfica), A_t = \:2212Q_e/r y Q_m = 0 salvo en la secci\:00f3n 3 (Q \:2261 Q_e). Cada identidad se comprueba con ", StyleBox["chequeo[...]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], ", que responde \:2714 si la diferencia simplifica a cero. Los ajustes MCMC completos est\:00e1n en Parte observacional (QPOs)/wolfram/QPOs_Observacional.nb."}], "Text"],
+
+Cell["0. Preparaci\:00f3n", "Section"],
+
+Cell["ClearAll[\"Global`*\"]", "Input"],
+
+Cell["chequeo[etiqueta_, expr_, sup_: True] := Module[{s = FullSimplify[expr, sup]},\n  If[s === 0 || s === True || (ListQ[s] && Union[Flatten[{s}]] === {0}),\n   Row[{Style[\"\\[Checkmark] \", Darker@Green, Bold], etiqueta}],\n   Row[{Style[\"\\[WarningSign] \", Red, Bold], etiqueta, \"   residuo: \", s}]]]", "Input"],
+
+Cell["estilo = {BaseStyle -> {FontFamily -> \"EB Garamond\", FontSize -> 14}, ImageSize -> 560};\nSetOptions[#, Sequence @@ estilo, GridLines -> None] & /@ {Plot, ListPlot, ListLinePlot, LogLogPlot, LogPlot};\ncNeg = RGBColor[0.12, 0.35, 0.65]; cPos = RGBColor[0.75, 0.22, 0.17]; cVer = RGBColor[0.18, 0.55, 0.34];\nBfun[y_] := 1 - 2 M/y + Q^2/y^2 - \\[Gamma] y;", "Input"],
+
+Cell[TextData[{"La energ\:00eda se llama ", StyleBox["En", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " porque ", StyleBox["E", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " es el n\:00famero de Euler. Los nombres no llevan guion bajo (en Mathematica ", StyleBox["a_b", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " es un patr\:00f3n)."}], "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["1. \:00d3rbitas circulares en forma cerrada", "Section"],
+
+Cell["La ecuaci\:00f3n radial del Cap\:00edtulo 8 (ec. 8.2, con m = 1) es \:1e59\:00b2 = R(r):", "Text"],
+
+Cell["Rfun = (En - q Q/r)^2 - Bfun[r] (1 + J^2/r^2);", "Input"],
+
+Cell["R(r) = (E \:2212 qQ/r)\:00b2 \:2212 B(r)(1 + J\:00b2/r\:00b2)", "DisplayFormula"],
+
+Cell["Una \:00f3rbita circular cumple R = R' = 0. Con w \:2261 \:221a(1 + J\:00b2/r\:00b2), la condici\:00f3n R = 0 en la rama futura (E \:2212 qQ/r > 0) es E \:2212 qQ/r = \:221aB w. Se sustituye E y J en funci\:00f3n de w:", "Text"],
+
+Cell["subsW = {En -> Sqrt[Bfun[r]] w + q Q/r, J -> r Sqrt[w^2 - 1]};\nchequeo[\"R = 0 con E \:2212 qQ/r = \:221aB w\", Rfun /. subsW]", "Input"],
+
+Cell[TextData[{"La derivada R' se calcula ", StyleBox["antes", FontWeight->"Bold"], " de sustituir (E y J son constantes) y resulta ser una cuadr\:00e1tica en w:"}], "Text"],
+
+Cell["aC = D[Bfun[r], r] - 2 Bfun[r]/r; bC = -2 q Q Sqrt[Bfun[r]]/r^2; cC = 2 Bfun[r]/r;\nchequeo[\"R' = \:2212(a w\:00b2 + \:03b2 w + c)\", (D[Rfun, r] /. subsW) + (aC w^2 + bC w + cC)]", "Input"],
+
+Cell["R' = \:2212(a w\:00b2 + \:03b2 w + c),   a = B' \:2212 2B/r,   \:03b2 = \:22122qQ\:221aB/r\:00b2,   c = 2B/r", "DisplayFormula"],
+
+Cell["chequeo[\"a = \:2212(2r\:00b2 \:2212 6Mr + 4Q\:00b2 \:2212 \:03b3r\:00b3)/r\:00b3\", aC + (2 r^2 - 6 M r + 4 Q^2 - \\[Gamma] r^3)/r^3]", "Input"],
+
+Cell["a se anula en la esfera de fotones (2r\:00b2 \:2212 6Mr + 4Q\:00b2 = \:03b3r\:00b3) y es negativo fuera de ella, mientras que c > 0 fuera del horizonte. El producto de las ra\:00edces, c/a, es negativo: hay una \:00fanica ra\:00edz positiva,", "Text"],
+
+Cell["w0 = (-bC - Sqrt[bC^2 - 4 aC cC])/(2 aC);", "Input"],
+
+Cell["w\:2080 = [\:2212\:03b2 \:2212 \:221a(\:03b2\:00b2 \:2212 4ac)]/(2a),   E\:2080 = \:221aB w\:2080 + qQ/r,   J\:2080\:00b2 = r\:00b2(w\:2080\:00b2 \:2212 1)", "DisplayFormula"],
+
+Cell["Segunda derivada y l\:00edmite de Schwarzschild", "Subsection"],
+
+Cell["R2 = 2 (2 M - 2 En q Q + \\[Gamma] J^2)/r^3 + 6 (q^2 Q^2 - J^2 - Q^2)/r^4 + 24 M J^2/r^5 - 20 Q^2 J^2/r^6;\nchequeo[\"R'' = ec. 8.5 (m = 1)\", D[Rfun, {r, 2}] - R2]", "Input"],
+
+Cell["schw = {q -> 0, Q -> 0, \\[Gamma] -> 0};\n{chequeo[\"J\:2080\:00b2 = Mr\:00b2/(r \:2212 3M)\", (r^2 (w0^2 - 1) /. schw) - M r^2/(r - 3 M), r > 3 M && M > 0],\n chequeo[\"E\:2080\:00b2 = (r \:2212 2M)\:00b2/[r(r \:2212 3M)]\", ((Sqrt[Bfun[r]] w0)^2 /. schw) - (r - 2 M)^2/(r (r - 3 M)), r > 3 M && M > 0]}", "Input"],
+
+Cell["Frecuencias (ec. 8.4) como funciones num\:00e9ricas", "Subsection"],
+
+Cell[TextData[{"En unidades M = 1: x = r/M, Qh = Q/M, k = qQ/M, G = \:03b3M. ", StyleBox["frec", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " devuelve {E\:2080, J\:2080, \:03a9_\:03c6, R''} sin exigir estabilidad; ", StyleBox["omr", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " da \:03a9_r = (B/X)\:221a(\:2212R''/2), ", StyleBox["coc", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " el cociente \:03a9_r/\:03a9_\:03c6 y ", StyleBox["r2c", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " = R''. El patr\:00f3n ", StyleBox["x_?NumericQ", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " impide que FindRoot las eval\:00fae con x simb\:00f3lico."}], "Text"],
+
+Cell["frec[x_?NumericQ, Qh_, k_, G_] := Module[{Bx, a, be, c, ww, Xv, Ev, Jv},\n   Bx = 1 - 2/x + Qh^2/x^2 - G x; a = 2/x^2 - 2 Qh^2/x^3 - G - 2 Bx/x;\n   be = -2 k Sqrt[Bx]/x^2; c = 2 Bx/x;\n   ww = (-be - Sqrt[be^2 - 4 a c])/(2 a); Xv = Sqrt[Bx] ww; Ev = Xv + k/x; Jv = x Sqrt[ww^2 - 1];\n   {Ev, Jv, Jv Bx/(x^2 Xv),\n    2 (2 - 2 Ev k + G Jv^2)/x^3 + 6 (k^2 - Jv^2 - Qh^2)/x^4 + 24 Jv^2/x^5 - 20 Qh^2 Jv^2/x^6}];\nomr[x_?NumericQ, Qh_, k_, G_] := Module[{f = frec[x, Qh, k, G], Bx = 1 - 2/x + Qh^2/x^2 - G x},\n   Sqrt[-f[[4]]/2] Bx/(f[[1]] - k/x)];\ncoc[x_?NumericQ, Qh_, k_, G_] := omr[x, Qh, k, G]/frec[x, Qh, k, G][[3]];\nr2c[x_?NumericQ, Qh_, k_, G_] := frec[x, Qh, k, G][[4]];\n{coc[8., 0, 0, 0], Sqrt[1 - 6/8.]}", "Input"],
+
+Cell["La segunda columna es el l\:00edmite de Schwarzschild, \:03a9_r = \:03a9_\:03c6 \:221a(1 \:2212 6M/r).", "Text"],
+
+Cell["2. La ventana ISCO\:2013OSCO del Cap\:00edtulo 8 y los dos radios 3:2", "Section"],
+
+Cell["Con M = 1, Q = 0.3, \:03b3 = 0.001 y q = 0, las \:00f3rbitas circulares estables existen s\:00f3lo entre la ISCO y la OSCO (fig. 8.2). Los bordes son los ceros de R'' sobre la secuencia circular:", "Text"],
+
+Cell["rISCO = x /. FindRoot[r2c[x, 0.3, 0, 0.001] == 0, {x, 6}];\nrOSCO = x /. FindRoot[r2c[x, 0.3, 0, 0.001] == 0, {x, 24}];\n{rISCO, frec[rISCO, 0.3, 0, 0.001][[2]], rOSCO, frec[rOSCO, 0.3, 0, 0.001][[2]]}", "Input"],
+
+Cell[TextData[{"Se recuperan r\:2080 = 5.973 (J = 3.400) y r\:2080 = 24.67 (J = 4.439). En ambos bordes \:03a9_r = 0, as\:00ed que \:03bd_L = \:03bd_U: el cociente \:03a9_r/\:03a9_\:03c6 sube desde cero, pasa por un m\:00e1ximo y vuelve a cero. Por eso la condici\:00f3n 3:2, \:03a9_r/\:03a9_\:03c6 = 1/3, se cumple ", StyleBox["dos veces", FontWeight->"Bold"], ":"}], "Text"],
+
+Cell["r32in = x /. FindRoot[coc[x, 0.3, 0, 0.001] == 1/3, {x, 6.8}];\nr32out = x /. FindRoot[coc[x, 0.3, 0, 0.001] == 1/3, {x, 23}];\ncmax = FindMaximum[coc[x, 0.3, 0, 0.001], {x, 14}];\n{r32in, r32out, cmax}", "Input"],
+
+Cell["Show[Plot[{coc[x, 0, 0, 0], coc[x, 0.3, 0, 0.001], coc[x, 0.3, -0.06, 0.001], coc[x, 0.3, 0.06, 0.001]},\n   {x, 5.5, 40}, PlotRange -> {0, 1}, PlotStyle -> {Directive[Gray, Dotted], Black, cNeg, cPos},\n   AxesLabel -> {\"r\\:2080/M\", \"\\[CapitalOmega]r/\\[CapitalOmega]\\[Phi]\"},\n   PlotLegends -> {\"Schwarzschild\", \"q = 0\", \"q = \\[Minus]0.2\", \"q = +0.2\"}],\n  Plot[1/3, {x, 5.5, 40}, PlotStyle -> Gray], ListPlot[{{r32in, 1/3}, {r32out, 1/3}}, PlotStyle -> {Black, PointSize[0.015]}],\n PlotRange -> {{5.5, 40}, {0, 1}}, AxesOrigin -> {5.5, 0}]", "Input"],
+
+Cell["Campo d\:00e9bil: f\:00f3rmulas aproximadas para la OSCO y el radio 3:2 exterior", "Subsection"],
+
+Cell["Para q = 0 se cumple exactamente \:03a9_\:03c6\:00b2 = B'(r)/(2r):", "Text"],
+
+Cell["w2 = -cC/aC /. q -> 0;\nchequeo[\"\:03a9_\:03c6\:00b2 = B'/(2r)  (q = 0)\", (w2 - 1)/w2 Bfun[r]/r^2 - D[Bfun[r], r]/(2 r)]", "Input"],
+
+Cell["Lejos del agujero negro (M/r \:226a 1, \:03b3r \:226a 1) \:03a9\:00b2 \:2243 M/r\:00b3 \:2212 \:03b3/(2r), y la frecuencia epic\:00edclica newtoniana es \:03ba\:00b2 = r\:207b\:00b3 d(r\:2074\:03a9\:00b2)/dr:", "Text"],
+
+Cell["Om2 = M/r^3 - \\[Gamma]/(2 r);\nkap2 = Simplify[D[r^4 Om2, r]/r^3]\n{Solve[kap2 == 0 && r > 0, r, Assumptions -> M > 0 && \\[Gamma] > 0],\n Solve[9 kap2 == Om2 && r > 0, r, Assumptions -> M > 0 && \\[Gamma] > 0]}", "Input"],
+
+Cell["r_OSCO \:2243 \:221a(2M/(3\:03b3)),     r\:2083:\:2082,ext \:2243 \:221a(8M/(13\:03b3))", "DisplayFormula"],
+
+Cell["Es el an\:00e1logo, con quintaesencia, de la OSCO de Schwarzschild\:2013de Sitter, r \:2243 (3M/(4\:039b))^(1/3) (Ghosh et al. 2021, ec. 40), que sale del mismo c\:00e1lculo con \:03a9\:00b2 = M/r\:00b3 \:2212 \:039b/3.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["Table[With[{G = N[G0]}, Module[{xo, xr},\n   xo = x /. FindRoot[r2c[x, 0.3, 0, G] == 0, {x, Sqrt[2/(3 G)]}];\n   xr = x /. FindRoot[coc[x, 0.3, 0, G] == 1/3, {x, 0.97 Sqrt[8/(13 G)]}];\n   {G, xo, xo/Sqrt[2/(3 G)], xr, xr/Sqrt[8/(13 G)]}]], {G0, {10^-3, 10^-4, 10^-5, 10^-6}}] //\n Grid[Prepend[#, {\"\\[Gamma]M\", \"r_OSCO\", \"cociente\", \"r_3:2,ext\", \"cociente\"}], Frame -> All] &", "Input"],
+
+Cell["Los cocientes tienden a 1 cuando \:03b3 \:2192 0: las f\:00f3rmulas son el t\:00e9rmino dominante.", "Text"],
+
+Cell["Umbral de \:03b3 (con Q = q = 0): el m\:00e1ximo de \:03a9_r/\:03a9_\:03c6 en la ventana estable baja hasta 1/3 y la \:00f3rbita 3:2 deja de existir. El m\:00e1ximo es muy plano, por eso se silencia el aviso de tolerancia de FindMaximum.", "Text"],
+
+Cell["cmaxG[G_?NumericQ] := Quiet[First@FindMaximum[coc[x, 0, 0, G], {x, 9, 6.5, 13}], FindMaximum::lstol];\nGth = G /. FindRoot[cmaxG[G] == 1/3, {G, 0.0035, 0.003, 0.004}];\n{Gth, cmaxG[Gth], cmaxG[0.0034] > 1/3, cmaxG[0.0038] < 1/3}", "Input"],
+
+Cell["Da \:03b3M = 3.606\:00d710\:207b\:00b3: por encima no hay radio con raz\:00f3n 3:2 (es donde termina la curva del panel \:00abquintaesencia\:00bb de la figura fig:q9_masa, cap9_problema_masa).", "Text"],
+
+Cell["3. Frecuencia vertical y caso di\:00f3nico", "Section"],
+
+Cell["En el Hamiltoniano la \:00fanica dependencia en \:03b8 (con Q_m = 0) es J\:00b2/(2r\:00b2 sin\:00b2\:03b8). La frecuencia de las oscilaciones en \:03b8 alrededor de \:03c0/2 es \:221a(g^\:03b8\:03b8 V''):", "Text"],
+
+Cell["Vth = J^2/(2 r^2 Sin[th]^2);\nSimplify[Sqrt[(1/r^2) D[Vth, {th, 2}] /. th -> Pi/2], J > 0 && r > 0]", "Input"],
+
+Cell["Es J/r\:00b2 = d\:03c6/d\:03c4: \:03a9_\:03b8 = \:03a9_\:03c6 y la precesi\:00f3n nodal \:03bd_\:03c6 \:2212 \:03bd_\:03b8 es id\:00e9nticamente nula.", "Text"],
+
+Cell["Q_m \:2260 0: la \:00f3rbita en el cono", "Subsection"],
+
+Cell["Con el eje z paralelo al vector de Poincar\:00e9 (p_\:03c6 = \:1d4a5 = \:221a(K\:00b2 + q\:00b2Q_m\:00b2)) el potencial polar es (\:1d4a5 + qQ_m cos \:03b8)\:00b2/(2 sin\:00b2\:03b8). Su m\:00ednimo est\:00e1 en cos \:03b8_c = \:2212qQ_m/\:1d4a5, y ah\:00ed d\:03c6/d\:03bb = \:1d4a5:", "Text"],
+
+Cell["Jp = Sqrt[K^2 + q^2 Qm^2]; thc = ArcCos[-q Qm/Jp];\n{chequeo[\"V'(\:03b8_c) = 0\", D[(Jp + q Qm Cos[th])^2/(2 Sin[th]^2), th] /. th -> thc, K > 0 && q Qm \\[Element] Reals],\n chequeo[\"d\:03c6/d\:03bb = \:1d4a5 en el cono\", ((Jp + q Qm Cos[th])/Sin[th]^2 /. th -> thc) - Jp, K > 0 && q Qm \\[Element] Reals]}", "Input"],
+
+Cell["\:03a9_\:03c8 = \:1d4a5 B(r\:2080)/[r\:2080\:00b2(E\:2080 \:2212 qQ_e/r\:2080)] = (\:1d4a5/K) \:03a9_\:03c6(K)", "DisplayFormula"],
+
+Cell["La ecuaci\:00f3n radial depende de K y de Q\:00b2 = Q_e\:00b2 + Q_m\:00b2. La integraci\:00f3n de las ecuaciones de Hamilton completas (cap9_qpos.py, parte C) confirma \:03a9_\:03c8 y \:03a9_r a 10\:207b\:2075. Para q = 0 s\:00f3lo entra Q\:00b2: un ajuste con part\:00edculas neutras mide \:221a(Q_e\:00b2 + Q_m\:00b2), no c\:00f3mo se reparte la carga.", "Text"],
+
+Cell["4. Hertz, el problema de la masa y el \:03c7\:00b2 de Schwarzschild", "Section"],
+
+Cell["TSUN = 4.925490947*^-6; nu0 = 1/(2 Pi TSUN)", "Input"],
+
+Cell["\:03bd = (c\:00b3/(2\:03c0GM_\:2299)) (\:03a9 M)/(M/M_\:2299) = 32 312.5 Hz \:00b7 (\:03a9 M)/(M/M_\:2299)", "DisplayFormula"],
+
+Cell["En Schwarzschild, \:03bd_\:03c6/(\:03bd_\:03c6 \:2212 \:03bd_r) = 3/2 equivale a 1 \:2212 6M/r = 1/9:", "Text"],
+
+Cell["x32 = x /. First@Solve[1 - 6/x == 1/9, x]\nnuUM = nu0 x32^(-3/2)", "Input"],
+
+Cell["datos = {{\"GRO J1655-40\", 441, 2, 298, 4, 5.4, 0.3}, {\"XTE J1550-564\", 276, 3, 184, 5, 9.1, 0.6},\n   {\"GRS 1915+105\", 168, 3, 113, 5, 12.4, 1.9}};\nGrid[Prepend[{#[[1]], nuUM/#[[2]], #[[6]]} & /@ datos, {\"fuente\", \"M_RP (Schw)\", \"M_din\"}], Frame -> All]", "Input"],
+
+Cell["\:03c7\:00b2 m\:00ednimo del modelo S (par\:00e1metros M y r) para GRO J1655-40, con la masa din\:00e1mica como prior gaussiano:", "Text"],
+
+Cell["chi2S[m_, x_, d_] := ((nu0 x^-1.5/m - d[[2]])/d[[3]])^2 +\n   ((nu0 x^-1.5 (1 - Sqrt[1 - 6/x])/m - d[[4]])/d[[5]])^2 + ((m - d[[6]])/d[[7]])^2;\nNMinimize[{chi2S[m, x, datos[[1]]], 3 < m < 8 && 6.05 < x < 12}, {m, x}]", "Input"],
+
+Cell["\:03c7\:00b2 \:2243 15.0 con un grado de libertad (p \:2243 10\:207b\:2074, 3.9\:03c3), como en la Tabla 9.2.", "Text"],
+
+Cell["5. Campo magn\:00e9tico del monopolo en el horizonte y en la ISCO", "Section"],
+
+Cell["Con A_\:03c6 = \:2212Q_m cos \:03b8, el campo radial que mide un observador est\:00e1tico es B = Q_m/r\:00b2 (ec. C.2), en unidades gaussianas geometrizadas. En el horizonte de Reissner\:2013Nordstr\:00f6m (\:03b3 = 0):", "Text"],
+
+Cell["rH = M + Sqrt[M^2 - Qm^2];\nchequeo[\"B(r\:208a) = (Q_m/M)/[M(1 + \:221a(1 \:2212 Q_m\:00b2/M\:00b2))\:00b2]\", Qm/rH^2 - (Qm/M)/(M (1 + Sqrt[1 - (Qm/M)^2])^2), M > Qm > 0]", "Input"],
+
+Cell["La ISCO de Reissner\:2013Nordstr\:00f6m", "Subsection"],
+
+Cell["Sustituyendo J\:00b2 = r\:00b2(w\:00b2 \:2212 1), con w\:00b2 = \:2212c/a (q = \:03b3 = 0), en R'':", "Text"],
+
+Cell["Factor[Together[R2 /. {q -> 0, \\[Gamma] -> 0} /. J -> r Sqrt[w2 - 1] /. \\[Gamma] -> 0]]", "Input"],
+
+Cell["R''|circ = \:22122(Mr\:00b3 \:2212 6M\:00b2r\:00b2 + 9MQ\:00b2r \:2212 4Q\:2074)/[r\:2074(r\:00b2 \:2212 3Mr + 2Q\:00b2)]", "DisplayFormula"],
+
+Cell["La ISCO es la ra\:00edz mayor de la c\:00fabica. Para el agujero negro extremo, Q = M, se obtiene r = 4M (Ghosh et al. 2021, ec. 37):", "Text"],
+
+Cell["Solve[(r^3 - 6 M r^2 + 9 Q^2 r - 4 Q^4/M == 0) /. Q -> M, r]", "Input"],
+
+Cell["iscoRN[Qh_] := Max[x /. NSolve[x^3 - 6 x^2 + 9 Qh^2 x - 4 Qh^4 == 0, x, Reals]];\nhorRN[Qh_] := 1 + Sqrt[1 - Qh^2];", "Input"],
+
+Cell["Unidades f\:00edsicas", "Subsection"],
+
+Cell["Para pasar a gauss: B[G] = (c\:00b2/\:221aG) Q_m/r\:00b2 con Q_m y r en cm. Escribiendo Q_m = (Q_m/M)\:00b7GM/c\:00b2 y r = xGM/c\:00b2:", "Text"],
+
+Cell["B = B\:2080 (M_\:2299/M) (Q_m/M)/x\:00b2,     B\:2080 = c\:2074/(G^{3/2} M_\:2299) = 2.356 \:00d7 10\:00b9\:2079 G", "DisplayFormula"],
+
+Cell["cc = 2.99792458*^10; GG = 6.67430*^-8; GMsun = 1.32712440018*^26;\nB0 = cc^4/(Sqrt[GG] GMsun)", "Input"],
+
+Cell["Ghosh et al. (2021, ec. 49) dan 2.34 \:00d7 10\:00b9\:2075 T = 2.34 \:00d7 10\:00b9\:2079 G; la diferencia de 0.7 % es de redondeo de constantes.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["Tabla para GRO J1655-40 con la masa del ajuste RN (M = 5.32 M_\:2299, Q/M = 0.804):", "Text"],
+
+Cell["Mg = 5.3212; Qg = 0.80378;\ntabB = Table[{qh, horRN[qh], iscoRN[qh], B0/Mg qh/horRN[qh]^2, B0/Mg qh/iscoRN[qh]^2},\n   {qh, {10^-4, 0.1, 0.5, Qg, 0.9, 1.}}];\nGrid[Prepend[N[tabB, 4], {\"Qm/M\", \"r+/M\", \"rISCO/M\", \"B(r+) [G]\", \"B(rISCO) [G]\"}], Frame -> All]", "Input"],
+
+Cell["Banda de los magnetares: 10\:00b9\:2074\:201310\:00b9\:2075 G. Equivalente de la Fig. 2 de Ghosh et al. (2021), en gauss:", "Text"],
+
+Cell["LogLogPlot[Evaluate@Flatten@Table[{B0/m qh/horRN[qh]^2, B0/m qh/iscoRN[qh]^2}, {qh, {1, Qg, 0.1, 10^-4}}],\n  {m, 10^-2, 3 10^10}, PlotRange -> {10^5, 10^22},\n  PlotStyle -> Flatten[Table[{c, Directive[c, Dashed]}, {c, {Black, cPos, cNeg, cVer}}]],\n  AxesLabel -> {\"M/M\\[CircleDot]\", \"B [G]\"},\n  Epilog -> {Opacity[0.25], Gray, Rectangle[Log[{10^-2, 10^14}], Log[{3 10^10, 10^15}]]}]", "Input"],
+
+Cell["N\:00famero de Dirac y la condici\:00f3n para un disco de protones", "Subsection"],
+
+Cell["La carga magn\:00e9tica en unidades gaussianas es Q_m = (Q_m/M)\:221aG M. En unidades de la carga de Dirac g_D = \:0127c/(2e) (ec. C.9 con n = 1):", "Text"],
+
+Cell["hbar = 1.054571817*^-27; ee = 4.803204712570263*^-10; mp = 1.67262192369*^-24; Msun = GMsun/GG;\ngD = hbar cc/(2 ee); nDirac = Qg Mg Sqrt[GG] Msun/gD", "Input"],
+
+Cell["Para un prot\:00f3n la carga espec\:00edfica geom\:00e9trica es q\:0303_p = e/(m_p\:221aG). El cono del Cap\:00edtulo 4 tiene cos \:03b8_c = \:2212qQ_m/\:1d4a5: si |qQ_m| \:226b K el cono se cierra sobre el eje y no hay \:00f3rbita de disco. Con K \:2243 K_ISCO = 2\:221a3 M:", "Text"],
+
+Cell["qp = ee/(mp Sqrt[GG])\nQmDisco = 2 Sqrt[3.]/qp", "Input"],
+
+Cell["Es decir, Q_m/M \:2272 3 \:00d7 10\:207b\:00b9\:2078 para que un prot\:00f3n pueda orbitar en el plano ecuatorial.", "Text"],
+
+Cell["6. Eficiencia radiativa \:03b7 = 1 \:2212 E_ISCO", "Section"],
+
+Cell["Para q = \:03b3 = 0: E\:2080\:00b2 = B w\:00b2 = B(\:2212c/a). En la ISCO extrema (r = 4M, Q = M):", "Text"],
+
+Cell["Eisco[qh_] := Module[{x = iscoRN[qh], Bx}, Bx = 1 - 2/x + qh^2/x^2;\n   Sqrt[Bx (2 Bx/x)/(-(2/x^2 - 2 qh^2/x^3 - 2 Bx/x))]];\n{Sqrt[(Bfun[r] (-cC/aC)) /. {r -> 4, M -> 1, Q -> 1, \\[Gamma] -> 0}], Sqrt[27/32]}", "Input"],
+
+Cell["Grid[Prepend[Table[{qh, iscoRN[qh], Eisco[qh], 100 (1 - Eisco[qh])}, {qh, {0, 0.3, 0.6, Qg, 0.9, 0.99999}}],\n   {\"Q/M\", \"rISCO/M\", \"E_ISCO\", \"\\[Eta] [%]\"}], Frame -> All]", "Input"],
+
+Cell["\:03b7 crece de 5.72 % (Schwarzschild) a 8.14 % (extremo); con el valor del ajuste, Q/M = 0.80, \:03b7 = 6.89 %. Con \:03b3 \:2260 0 la energ\:00eda no est\:00e1 normalizada en el infinito y \:03b7 deja de tener ese significado.", "Text"]
+},
+WindowSize->{1100, 900},
+StyleDefinitions->"Default.nb"
+]

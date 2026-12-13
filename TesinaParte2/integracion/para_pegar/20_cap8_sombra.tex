@@ -1,0 +1,110 @@
+% N20 | §8.8 nueva | Sombra con acreción
+% Ver la marca N20 en Tesina_integrada_guia.pdf
+
+\section{Sombra con acreción esférica en caída libre}\label{sec:sombra_acrecion}
+
+Un agujero negro aislado no se ve: lo que se observa es la luz del gas que lo rodea. El modelo más simple que muestra la sombra es el de \citet{Bambi2013}, usado también por \citet{Shaikh2019} y por \citet{Kumaran22} (sus figuras~13 y 14): gas ópticamente delgado que cae radialmente en caída libre y emite de forma monocromática en su sistema de reposo. Aquí se adapta al agujero negro diónico con quintaesencia, con dos cambios que impone $\gamma$: el observador está en reposo en $r_O<r_{++}$ y el gas no puede partir del reposo en el infinito.
+
+\subsection{Intensidad observada}
+Como $I_\nu/\nu^3$ se conserva a lo largo del rayo y el medio es ópticamente delgado, la intensidad específica observada es
+\begin{equation}
+    I_{\nu_o}=\int_\gamma g^3\,j(\nu_e)\,dl_{\rm prop},\qquad g=\frac{\nu_o}{\nu_e}=\frac{k_\mu u_O^\mu}{k_\mu u_e^\mu},
+    \label{eq:Inu}
+\end{equation}
+con $k^\mu$ el vector de onda, $u_O^\mu$ la cuadrivelocidad del observador, $u_e^\mu$ la del gas y $dl_{\rm prop}=-k_\mu u_e^\mu d\lambda$ la longitud propia recorrida en el sistema del gas. Con emisión monocromática y perfil radial $1/r^2$, $j(\nu_e)=j_0\,\delta(\nu_e-\nu_*)/r^2$, y como $\nu_e=\nu_o/g$, integrar en la frecuencia observada da un factor $g$ adicional:
+\begin{equation}
+    \int d\nu_o\,\delta\!\left(\frac{\nu_o}{g}-\nu_*\right)=g
+    \quad\Rightarrow\quad
+    F(b)\equiv\int I_{\nu_o}d\nu_o=j_0\int_\gamma\frac{g^4}{r^2}\,dl_{\rm prop}.
+    \label{eq:F_g4}
+\end{equation}
+
+\subsection{Cuadrivelocidades y corrimiento}
+Se normaliza el fotón con $E=1$, de modo que $k_t=-1$, $k_\varphi=b$, y la condición $k^\mu k_\mu=0$ da
+\begin{equation}
+    k^t=\frac{1}{B},\qquad k^r=s\sqrt{1-\frac{B\,b^2}{r^2}},\qquad k^\varphi=\frac{b}{r^2},
+\end{equation}
+con $s=+1$ si el fotón se aleja del agujero y $s=-1$ si se acerca.
+
+\paragraph{Observador.} Está en reposo en $r_O$: $u_O^\mu=(1/\sqrt{B_O},0,0,0)$, con $B_O\equiv B(r_O)$, y entonces $k_\mu u_O^\mu=-1/\sqrt{B_O}$.
+
+\paragraph{Gas.} En Schwarzschild y Reissner-Nordström el gas cae desde el reposo en el infinito, con energía por unidad de masa $\epsilon=1$ y $u_e^\mu=(1/B,-\sqrt{1-B},0,0)$~\citep{Bambi2013,Kumaran22}. Con quintaesencia no existe ese estado: $B\to-\infty$ a grandes $r$ y no hay infinito estático. La partícula radial tiene $\dot r^2=\epsilon^2-B(r)$, así que solo puede estar en reposo, en equilibrio, donde $B'=0$, en el radio estático
+\begin{equation}
+    \gamma r_s^3-2Mr_s+2Q^2=0
+    \label{eq:r_estatico}
+\end{equation}
+(ecuación $r^3B'(r)=0$), donde la atracción del agujero negro y la repulsión de la quintaesencia se compensan. Con $Q=0$, $r_s=\sqrt{2M/\gamma}$. Se elige que el gas parta del reposo en $r_s$:
+\begin{equation}
+    \boxed{\epsilon=\sqrt{B(r_s)},\qquad u_e^\mu=\left(\frac{\epsilon}{B},\,-\sqrt{\epsilon^2-B},\,0,\,0\right)}
+    \label{eq:u_gas}
+\end{equation}
+La elección se justifica así:
+\begin{itemize}
+    \item $B\le B(r_s)$ en toda la región estática, de modo que $\epsilon^2-B\ge0$ y la caída es posible desde $r_s$ hasta $r_+$;
+    \item cuando $\gamma\to0$, $r_s\to\infty$ y $B(r_s)\to1$ (con $Q=0$, $\epsilon^2=1-2\sqrt{2M\gamma}$), así que se recupera exactamente el modelo de Bambi;
+    \item para $r>r_s$ la quintaesencia empuja el gas hacia afuera, así que no hay acreción. La emisión se restringe a $r_+<r<r_{\rm em}\equiv\min(r_s,r_O)$.
+\end{itemize}
+Usar la cuadrivelocidad estática local para el gas no sirve como modelo de acreción, porque el gas no caería. Con $u_e^\mu$ de~\eqref{eq:u_gas},
+\begin{equation}
+    k_\mu u_e^\mu=-\frac{1}{B}\left[\epsilon+s\sqrt{1-\frac{Bb^2}{r^2}}\sqrt{\epsilon^2-B}\right],
+\end{equation}
+y el corrimiento es
+\begin{equation}
+    \boxed{g=\frac{B(r)}{\sqrt{B_O}\left[\epsilon+s\sqrt{1-B b^2/r^2}\,\sqrt{\epsilon^2-B(r)}\right]}}
+    \label{eq:g_acrecion}
+\end{equation}
+El fotón saliente ($s=+1$) emitido por gas que cae sale más corrido al rojo que el entrante ($s=-1$), y cerca de $r_+$, $g\to0$. El factor $1/\sqrt{B_O}$ es el corrimiento al azul que mide un observador en reposo dentro del pozo de potencial. Para la longitud propia, $d\lambda=dr/|k^r|$ y $-k_\mu u_e^\mu=1/(g\sqrt{B_O})$, así que
+\begin{equation}
+    dl_{\rm prop}=\frac{dr}{g\sqrt{B_O}\,|k^r|}
+    \quad\Rightarrow\quad
+    \boxed{F(b)=\frac{j_0}{\sqrt{B_O}}\int_\gamma\frac{g^3}{r^2}\frac{dr}{\sqrt{1-B b^2/r^2}}}
+    \label{eq:F_final}
+\end{equation}
+que con $B_O=\epsilon=1$ es la ecuación~(93) de \citet{Kumaran22}.
+
+\paragraph{El camino de integración.}
+Se sigue el rayo hacia atrás desde el observador:
+\begin{itemize}
+    \item si $b>b_c$, el rayo rebota en $r_D$ (la mayor raíz de $\mathcal P_4$), y se suman el tramo entrante ($s=-1$) y el saliente ($s=+1$), cada uno entre $r_D$ y $r_{\rm em}$ (si $r_D>r_{\rm em}$ el rayo no atraviesa gas y $F=0$);
+    \item si $b<b_c$, el fotón observado salió desde cerca del horizonte, y solo hay tramo saliente, de $r_+$ a $r_{\rm em}$.
+\end{itemize}
+En el primer caso, $r=r_D+t^2$ y $\mathcal P_4(r)=(r-r_D)\mathcal P_3(r)$ eliminan la raíz inversa: $2t\,dt/\sqrt{1-Bb^2/r^2}=2r^2dt/\sqrt{\mathcal P_3(r)}$. Como $\mathfrak b(r)=r/\sqrt{B}$ crece en $(r_{\rm ph},r_{++})$, los rayos con $b>r_s/\sqrt{B(r_s)}$ no entran en la región con gas: la imagen tiene un borde exterior en $b_{\text{lím}}=r_s/\sqrt{B(r_s)}$.
+
+\subsection{Resultados}
+La figura~\ref{fig:sombra_acrecion} compara los cuatro casos $Q\in\{0,0.8\}$ y $\gamma\in\{0,0.01\}$, con $M=1$ y $r_O=50M$; $\gamma=0.01$ por la misma razón que en la sección~\ref{sec:anillos}. Los parámetros derivados están en la tabla~\ref{tab:acrecion}.
+\begin{itemize}
+    \item \textbf{El pico está en $b_c$.} En el borde de la sombra el camino del rayo junto a la esfera de fotones se alarga sin cota, y $F$ diverge logarítmicamente en $b\to b_c$, como $n(b)$ en~\eqref{eq:n_log}. Para $Q=\gamma=0$, el máximo de $F$ en una malla de paso $10^{-4}$ queda a $10^{-4}$ de $3\sqrt3\,M=5.196152$, tanto con $r_O=50M$ como con $r_O=10^4M$~\citep{Chandrasekhar1983}. En los cuatro casos el máximo cae en $b_c$ con la misma precisión.
+    \item \textbf{La carga achica la sombra} ($b_c$ baja de $5.196$ a $4.546$ con $Q=0.8$) y sube el pico, porque la esfera de fotones queda más adentro. Fuera de la sombra, para $b\gtrsim6M$, la intensidad casi no depende de $Q$.
+    \item \textbf{La quintaesencia agranda la sombra} ($b_c$ pasa de $5.196$ a $5.445$ con $Q=0$) y corta la imagen en $b_{\text{lím}}\approx16.3$--$16.7M$. Además, todo se ve más brillante por el factor $1/B_O^2$ de~\eqref{eq:F_final} y~\eqref{eq:g_acrecion} (un $1/\sqrt{B_O}$ de $dl_{\rm prop}$ y $g^3\propto B_O^{-3/2}$), con $B_O=0.46$. Sin ese factor, la intensidad dentro de la sombra es casi la misma con y sin $\gamma$: $F(0)B_O^2=0.0369$ y $0.0379$ para $Q=0$. En cambio, la del exterior baja, $F(10M)B_O^2=0.272\to0.136$, porque el gas se acaba en $r_s$.
+    \item \textbf{Dentro de la sombra $F\neq0$}: los rayos capturados atraviesan gas entre el horizonte y el observador.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{cccccccc}
+\toprule
+$Q$ & $\gamma$ & $r_+$ & $r_{\rm ph}$ & $b_c$ & $r_s$ & $\epsilon$ & $B_O$\\
+\midrule
+$0$ & $0$ & $2.0000$ & $3.0000$ & $5.1962$ & $\infty$ & $1$ & $0.9600$\\
+$0.8$ & $0$ & $1.6000$ & $2.4849$ & $4.5460$ & $\infty$ & $1$ & $0.9603$\\
+$0$ & $0.01$ & $2.0417$ & $3.0464$ & $5.4450$ & $14.142$ & $0.846851$ & $0.4600$\\
+$0.8$ & $0.01$ & $1.6354$ & $2.5249$ & $4.7460$ & $13.811$ & $0.848783$ & $0.4603$\\
+\bottomrule
+\end{tabular}
+\caption{Parámetros del modelo de acreción con $M=1$ y $r_O=50M$: horizonte, esfera de fotones, parámetro crítico, radio estático~\eqref{eq:r_estatico}, energía del gas~\eqref{eq:u_gas} y $B(r_O)$.}
+\label{tab:acrecion}
+\end{table}
+
+\paragraph{Comprobaciones.} $F(b)$ se calculó de dos formas independientes:
+\begin{itemize}
+    \item con la cuadratura~\eqref{eq:F_final};
+    \item integrando la geodésica en el parámetro afín ($\dot r=k^r$, $\dot k^r=-\tfrac{b^2}{2}\,d(B/r^2)/dr$) desde el observador hacia atrás y acumulando $g^4j\,|k_\mu u_e^\mu|\,d\lambda$.
+\end{itemize}
+Las dos coinciden a $10^{-10}$ en los cuatro casos. La contracción $k_\mu u_e^\mu$, las normalizaciones $u_e^\mu u_{e\mu}=-1$ y $k^\mu k_\mu=0$ y la ecuación~\eqref{eq:r_estatico} se verificaron simbólicamente.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\textwidth]{cap8_sombra_acrecion.pdf}
+    \caption{Imagen de la acreción esférica en caída libre (ecuación~\ref{eq:F_final}) vista por un observador estático en $r_O=50M$, con $M=1$, en el formato de las figuras~13 y 14 de \citet{Kumaran22}. Arriba: intensidad en el cielo del observador, con la misma escala de color en los cuatro paneles; la circunferencia punteada tiene radio $b_c$. Abajo: perfil $F(b)$ en escala lineal (izquierda) y logarítmica (derecha); negro, $\gamma=0$; azul, $\gamma=0.01$; continuo, $Q=0$; discontinuo, $Q=0.8$. Con $\gamma>0$ el gas parte del reposo en el radio estático $r_s$, y la imagen se corta en $b=r_s/\sqrt{B(r_s)}$ (líneas punteadas verticales a la derecha). Las líneas grises verticales a la izquierda marcan $b=\pm3\sqrt3\,M$.}
+    \label{fig:sombra_acrecion}
+\end{figure}

@@ -1,0 +1,44 @@
+% N12 | §7.3.3 | Galería de órbitas en 3D
+% Ver la marca N12 en Tesina_integrada_guia.pdf
+
+\paragraph{Galería tridimensional.} Las Figs.~7.5 y 7.6 % AJUSTAR \ref
+son diagramas $(r,\varphi)$. Para ver las órbitas en el espacio conviene el marco con el eje $z$ a lo
+largo del vector de Poincaré. Allí $J=\mathcal{J}=\sqrt{K^2+q^2Q_m^2}$ y
+$\Theta(\theta)=K^2-(J+qQ_m\cos\theta)^2/\sin^2\theta$ tiene una raíz doble en
+$\cos\theta_c=-qQ_m/\mathcal{J}$, porque
+\begin{equation}
+  \Theta(\theta_c)=\Theta'(\theta_c)=0 ,\qquad
+  \frac{d\varphi}{d\lambda}\bigg|_{\theta_c}=\frac{\mathcal{J}+qQ_m\cos\theta_c}{\sin^2\theta_c}
+  =\frac{\mathcal{J}-q^2Q_m^2/\mathcal{J}}{K^2/\mathcal{J}^2}=\mathcal{J} .
+\end{equation}
+La órbita queda entonces sobre el cono y el azimut avanza uniformemente. En la proyección al plano
+$(x,z)$ el cono se ve como la cuña $|x|\le z\tan\theta_c$, entre rectas que salen del origen: es el
+análogo de las rectas $\theta_{\min}$ y $\theta_{\max}$ de Hackmann y Xu, que aquí coinciden. Las
+Figs.~\ref{fig:galeria_ligadas} y~\ref{fig:galeria_criticas} siguen el formato de
+\citet{Gonzalez18}. Se integraron las ecuaciones exactas en tiempo de Mino,
+$r''=P_5'(r)/2$ y $\theta''=\Theta'(\theta)/2$, tanto en este marco como en el original ($J=3$). Los
+vínculos $r'^2=P_5$ y $\theta'^2=\Theta$ se cumplen a $10^{-11}$, y en el marco original el versor
+radial cumple $\hat n\cdot\hat{\jmath}=\cos\theta_c$ a $10^{-11}$, con $\hat\jmath_z=J/\mathcal{J}$.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.9\textwidth]{cap7_galeria_ligadas.pdf}
+  \caption{Órbitas ligadas en el marco $z\parallel\vec{\mathcal{J}}$: vista 3D (izquierda) y
+  proyección $(x,z)$ (derecha), con el cono de Poincaré punteado. (a)~Órbita planetaria con los
+  parámetros del Cap.~8 ($M=1$, $Q_e=0.18$, $Q_m=0.24$, $\gamma=0.001$), $q=-5$, $K=6$ y
+  $E=0.93690$. Precesa entre $r=12.731$ y $r=24.829$, y el cono se abre $\delta\simeq11^\circ$ por
+  encima del plano ecuatorial. (b)~Órbita ligada de segunda especie de la Fig.~7.4(a): % AJUSTAR
+  $q=0.5$, $K=4$, $E=0.8$, que oscila entre $r=0.3973$ (dentro de $r_-$) y $r=2.1850$ (fuera de
+  $r_+$), cruzando ambos horizontes en cada ciclo; las esferas son $r_-$ y $r_+$.}
+  \label{fig:galeria_ligadas}
+\end{figure}
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.9\textwidth]{cap7_galeria_criticas.pdf}
+  \caption{Órbitas críticas con $E=E_U(1-10^{-9})$, $E_U=0.920708$, $r_U=3.001249$ (circunferencia
+  segmentada), con los parámetros de la Fig.~7.6. % AJUSTAR
+  (c)~COFK: llega desde $r=15$, da $\simeq4.4$ vueltas en torno a $r_U$ y vuelve. (d)~COSK: parte del
+  retorno interior, junto a $r_U$, da $\simeq2.2$ vueltas y cruza $r_+$.}
+  \label{fig:galeria_criticas}
+\end{figure}

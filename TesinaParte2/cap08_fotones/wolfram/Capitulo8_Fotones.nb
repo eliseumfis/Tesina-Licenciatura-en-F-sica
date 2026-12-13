@@ -1,0 +1,188 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+Notebook[{
+Cell["Cap\:00edtulo 8 \:2014 Inmersi\:00f3n, anillos de fotones y sombra con acreci\:00f3n", "Title"],
+
+Cell["Cuaderno comentado \:00b7 Tesina \:00abMovimiento de part\:00edculas cargadas en un agujero negro di\:00f3nico rodeado por quintaesencia\:00bb \:00b7 Respaldo de las figuras cap2_inmersion, cap8_anillos, cap8_n_de_b, cap8_anillos_cargados y cap8_sombra_acrecion (formato de Kumaran y \:00d6vg\:00fcn 2022, Figs. 1, 9, 13 y 14)", "Subtitle"],
+
+Cell["Este cuaderno respalda tres resultados nuevos:", "Text"],
+
+Cell[TextData[{"\:2022 el ", StyleBox["diagrama de inmersi\:00f3n", FontWeight->"Bold"], " de la regi\:00f3n est\:00e1tica, que con quintaesencia tiene una garganta doble (tangente vertical en r\:208a y en r\:208a\:208a), con las ISCO/OSCO de part\:00edculas cargadas encima;"}], "Text"],
+
+Cell[TextData[{"\:2022 la clasificaci\:00f3n de Gralla, Holz y Wald de los rayos en ", StyleBox["directos, de lente y de anillo", FontWeight->"Bold"], ", para un observador est\:00e1tico en r_O < r\:208a\:208a, y su versi\:00f3n para la part\:00edcula ultrarrelativista cargada;"}], "Text"],
+
+Cell[TextData[{"\:2022 la ", StyleBox["sombra iluminada por acreci\:00f3n esf\:00e9rica en ca\:00edda libre", FontWeight->"Bold"], ", con el gas partiendo del reposo en el radio est\:00e1tico r_s, donde B'(r_s) = 0."}], "Text"],
+
+Cell[TextData[{"Cada identidad se comprueba con ", StyleBox["chequeo[...]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], ", que responde \:2714 si la diferencia simplifica a cero. Los n\:00fameros se comparan con los scripts de python/ de la misma carpeta."}], "Text"],
+
+Cell["0. Preparaci\:00f3n", "Section"],
+
+Cell["ClearAll[\"Global`*\"]", "Input"],
+
+Cell["chequeo[etiqueta_, expr_] := Module[{s = FullSimplify[expr]},\n  If[s === 0 || s === True || (ListQ[s] && Union[Flatten[{s}]] === {0}),\n   Row[{Style[\"\\[Checkmark] \", Darker@Green, Bold], etiqueta}],\n   Row[{Style[\"\\[WarningSign] \", Red, Bold], etiqueta, \"   residuo: \", s}]]]", "Input"],
+
+Cell["estilo = {BaseStyle -> {FontFamily -> \"EB Garamond\", FontSize -> 14}, ImageSize -> 560};\nSetOptions[#, Sequence @@ estilo, GridLines -> None] & /@ {Plot, ListPlot, ListLinePlot, ParametricPlot};\ncAzul = RGBColor[0.12, 0.31, 0.75]; cCeleste = RGBColor[0.42, 0.61, 0.88]; cRojo = RGBColor[0.78, 0.13, 0.17];\ncNaranjo = RGBColor[0.91, 0.64, 0.23]; cVerde = RGBColor[0.16, 0.62, 0.29];", "Input"],
+
+Cell[TextData[{"La energ\:00eda se llama ", StyleBox["En", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " porque ", StyleBox["E", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " es el n\:00famero de Euler. Los nombres de variables no llevan ", StyleBox["_", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], ", que en Mathematica es un patr\:00f3n."}], "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["1. Diagrama de inmersi\:00f3n (Cap\:00edtulo 2, \:00a72.3)", "Section"],
+
+Cell["El corte t = cte, \:03b8 = \:03c0/2 tiene m\:00e9trica dl\:00b2 = dr\:00b2/B + r\:00b2d\:03c6\:00b2. Sobre una superficie de revoluci\:00f3n z(r) en el espacio eucl\:00eddeo, dl\:00b2 = (1 + z'\:00b2)dr\:00b2 + r\:00b2d\:03c6\:00b2, as\:00ed que:", "Text"],
+
+Cell["dz/dr = \:221a(1/B \:2212 1)", "DisplayFormula"],
+
+Cell["Bfun[r_] := 1 - 2 M/r + Q^2/r^2 - \\[Gamma] r;\nzp = Sqrt[1/Bfun[r] - 1];\nchequeo[\"1 + z'\:00b2 = 1/B\", 1 + zp^2 - 1/Bfun[r]]", "Input"],
+
+Cell[TextData[{"La inmersi\:00f3n existe si 0 < B < 1. En la regi\:00f3n est\:00e1tica B > 0; para la otra cota se escribe 1 \:2212 B = N(r)/r\:00b2 con ", StyleBox["N(r) = \:03b3r\:00b3 + 2Mr \:2212 Q\:00b2", FontWeight->"Bold"], ", que es creciente (N' = 3\:03b3r\:00b2 + 2M > 0) y vale N = r\:00b2(1 \:2212 B), es decir ", StyleBox["N(r\:208a) = r\:208a\:00b2 > 0", FontWeight->"Bold"], " en el horizonte. Entonces N > 0 y B < 1 para todo r > r\:208a."}], "Text"],
+
+Cell["Nfun[r_] := \\[Gamma] r^3 + 2 M r - Q^2;\n{chequeo[\"1 \:2212 B = N/r\:00b2\", 1 - Bfun[r] - Nfun[r]/r^2], chequeo[\"N' = 3\:03b3r\:00b2 + 2M\", D[Nfun[r], r] - (3 \\[Gamma] r^2 + 2 M)]}", "Input"],
+
+Cell["Horizontes y altura de la superficie (M = 1, Q = 0.3, \:03b3 = 0.001)", "Subsection"],
+
+Cell["Los horizontes son las ra\:00edces positivas de r\:00b2B = \:2212\:03b3r\:00b3 + r\:00b2 \:2212 2Mr + Q\:00b2. Con ellos, B = \:2212\:03b3(r \:2212 r\:208b)(r \:2212 r\:208a)(r \:2212 r\:208a\:208a)/r\:00b2, y el cambio r = r\:208a + s\:00b2 cancela la ra\:00edz inversa en r\:208a:", "Text"],
+
+Cell["par = {M -> 1, Q -> 3/10, \\[Gamma] -> 1/1000};\n{rm, rp, rpp} = Sort[Select[x /. NSolve[(x^2 Bfun[x]) == 0 /. par, x, WorkingPrecision -> 30], Im[#] == 0 && # > 0 &]]", "Input"],
+
+Cell["zfun[R_?NumericQ] := Module[{g = 1/1000, Q2 = 9/100},\n  NIntegrate[2 Sqrt[(2/(rp + s^2) - Q2/(rp + s^2)^2 + g (rp + s^2)) (rp + s^2)^2/(g (rp + s^2 - rm) (rpp - rp - s^2))],\n   {s, 0, Sqrt[R - rp]}, WorkingPrecision -> 25, PrecisionGoal -> 12]];\nztot = Module[{g = 1/1000, Q2 = 9/100, rmed = (rp + rpp)/2},\n  zfun[rmed] + NIntegrate[2 Sqrt[(2/(rpp - s^2) - Q2/(rpp - s^2)^2 + g (rpp - s^2)) (rpp - s^2)^2/(g (rpp - s^2 - rm) (rpp - s^2 - rp))],\n    {s, 0, Sqrt[rpp - rmed]}, WorkingPrecision -> 25, PrecisionGoal -> 12]];\n{N[zfun[30], 12], N[ztot, 10]}", "Input"],
+
+Cell[TextData[{"Python (cap2_inmersion.py): z(30) = 15.7910484029 y z(r\:208a\:208a) = 1593.37204. La altura es finita en los dos horizontes aunque la pendiente diverge como 1/\:221a(|B'(r_h)||r \:2212 r_h|): es la ", StyleBox["garganta doble", FontWeight->"Bold"], "."}], "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["Sin quintaesencia ni carga se recupera el paraboloide de Flamm:", "Text"],
+
+Cell["chequeo[\"Flamm: \:222b \:221a(2M/(x \:2212 2M)) dx = \:221a(8M(r \:2212 2M))\",\n Integrate[Sqrt[2 M/(x - 2 M)], {x, 2 M, r}, Assumptions -> r > 2 M > 0] - Sqrt[8 M (r - 2 M)]]", "Input"],
+
+Cell["La pendiente m\:00ednima est\:00e1 donde B es m\:00e1ximo, en el radio est\:00e1tico r_s (B'(r_s) = 0). Ah\:00ed 1/B \:2212 1 = 0.0982: la superficie nunca se aplana.", "Text"],
+
+Cell["rs = x /. FindRoot[(D[Bfun[x], x] /. par) == 0, {x, 40}, WorkingPrecision -> 20];\n{rs, 1/Bfun[rs] - 1 /. par}", "Input"],
+
+Cell["ISCO y OSCO de part\:00edculas cargadas (Q_e = 0.18, Q_m = 0.24, m = 1)", "Subsection"],
+
+Cell["Con V\:208a = qQ_e/r + \:221a(B(m\:00b2 + K\:00b2/r\:00b2)) se resuelve V\:208a' = V\:208a'' = 0 en (r, K):", "Text"],
+
+Cell["Vmas[r_, K_, q_] := q (18/100)/r + Sqrt[(1 - 2/r + (9/100)/r^2 - r/1000) (1 + K^2/r^2)];\nisco[q_, r0_, K0_] := Module[{sol = FindRoot[{D[Vmas[x, k, q], x] == 0, D[Vmas[x, k, q], {x, 2}] == 0},\n     {{x, r0}, {k, K0}}, WorkingPrecision -> 30]}, N[{q, x, k, Vmas[x, k, q]} /. sol, 8]];\ntabIsco = isco @@@ {{-5, 6.2, 4.8}, {-5, 34, 7}, {-2, 6.0, 4.0}, {-2, 28.9, 5.5}, {0, 6, 3.4}, {0, 24.7, 4.4}, {2, 6.1, 2.8}, {2, 19.5, 3.3}};\nGrid[Prepend[tabIsco, {\"q\", \"r\", \"K\", \"E\"}], Frame -> All]", "Input"],
+
+Cell["Coinciden con la tabla de la figura de inmersi\:00f3n y con cap8_fuera_ecuador.py: ISCO 6.1718, 6.0079, 5.9732, 6.1265 y OSCO 34.157, 28.865, 24.674, 19.533 para q = \:22125, \:22122, 0, +2.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["Figura (vista oblicua y perfil)", "Subsection"],
+
+Cell["tabZ = Table[{x, zfun[x]}, {x, rp + (40 - rp) Range[0, 60]^2/3600}];\nzI = Interpolation[tabZ];\nradios = {{6.17184, 34.1568, cAzul}, {6.00789, 28.8655, cCeleste}, {5.97323, 24.6741, Black}, {6.12648, 19.5329, cRojo}};\nsup = ParametricPlot3D[{x Cos[t], x Sin[t], zI[x]}, {x, rp, 40}, {t, 0, 2 Pi}, Mesh -> {8, 24},\n   PlotStyle -> Opacity[0.85, GrayLevel[0.75]], PlotPoints -> {30, 40}];\ncirc = Graphics3D[Table[{c[[3]], Thick, Line[Table[{c[[1]] Cos[t], c[[1]] Sin[t], zI[c[[1]]] + 0.2}, {t, 0, 2 Pi, Pi/60}]],\n     Dashed, Line[Table[{c[[2]] Cos[t], c[[2]] Sin[t], zI[c[[2]]] + 0.2}, {t, 0, 2 Pi, Pi/60}]]}, {c, radios}]];\nShow[sup, circ, BoxRatios -> {1, 1, zI[40]/40}, ViewPoint -> {1.6, -2.4, 1.3}, Boxed -> False, Axes -> False, ImageSize -> 520]", "Input"],
+
+Cell["perfil = Append[Table[{x, zfun[x]}, {x, rp + (rpp - rp) (1 - Cos[Pi Range[0, 79]/80])/2}], {rpp, ztot}];\nListLogLinearPlot[{perfil, {#[[1]], 2 ztot - #[[2]]} & /@ perfil}, Joined -> True,\n PlotStyle -> {Black, Directive[Black, Dashed]}, AxesLabel -> {\"r/M\", \"z/M\"}, PlotRange -> All, GridLines -> None,\n Epilog -> {cRojo, Line[{{Log[rp], 0}, {Log[rp], 3300}}], Line[{{Log[rpp], 0}, {Log[rpp], 3300}}]}, ImageSize -> 520]", "Input"],
+
+Cell["La l\:00ednea continua va de r\:208a a r\:208a\:208a y la discontinua es su reflexi\:00f3n: la superficie cerrada entre dos cuellos en r\:208a con la panza en r\:208a\:208a. En Reissner-Nordstr\:00f6m (\:03b3 = 0) z crece como \:221ar sin cota.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["2. Rayos directos, de lente y de anillo", "Section"],
+
+Cell["Para el fot\:00f3n (\:03c3 = 0) y, en general, para la part\:00edcula ultrarrelativista cargada (\:03c3 = qQ/E), la ecuaci\:00f3n de \:00f3rbita del cap\:00edtulo se factoriza:", "Text"],
+
+Cell["(du/d\:03c6)\:00b2 = f(u) = (1 \:2212 \:03c3u)\:00b2/b\:00b2 \:2212 w(u),   w(u) = u\:00b2B(1/u) = u\:00b2 \:2212 2Mu\:00b3 + Q\:00b2u\:2074 \:2212 \:03b3u", "DisplayFormula"],
+
+Cell["w[u_] := u^2 - 2 M u^3 + Q^2 u^4 - \\[Gamma] u;\nf[u_] := (1 - \\[Sigma] u)^2/b^2 - w[u];\nup4 = -Q^2 u^4 + 2 M u^3 + (q^2 Q^2/J^2 - 1) u^2 + (\\[Gamma] - 2 En q Q/J^2) u + 1/b^2;\n{chequeo[\"f = ecuaci\:00f3n de \:00f3rbita (8.9) con J = bE, q = \:03c3E/Q\", f[u] - (up4 /. J -> b En /. q -> \\[Sigma] En/Q)],\n chequeo[\"u'' = f'(u)/2 = \:2212\:03c3(1 \:2212 \:03c3u)/b\:00b2 \:2212 w'/2\", D[f[u], u]/2 - (-\\[Sigma] (1 - \\[Sigma] u)/b^2 - D[w[u], u]/2)]}", "Input"],
+
+Cell[TextData[{"El observador est\:00e1 ", StyleBox["en reposo en r_O < r\:208a\:208a", FontWeight->"Bold"], ". Siguiendo el rayo hacia atr\:00e1s desde u_O = 1/r_O: si f tiene un cero u_D antes del horizonte, el rayo rebota y vuelve a r_O; si no, cae. El \:00e1ngulo total es"}], "Text"],
+
+Cell["\:03c6_tot = 2\:222b_{u_O}^{u_D} du/\:221af  (rebota),    \:03c6_tot = \:222b_{u_O}^{u\:208a} du/\:221af  (cae),    n = \:03c6_tot/2\:03c0", "DisplayFormula"],
+
+Cell[TextData[{"En ", StyleBox["phiTot", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " la ra\:00edz inversa en u_D se quita con u = u_D \:2212 t\:00b2 y f = (u_D \:2212 u)\:00b7cociente (", StyleBox["PolynomialQuotient", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], "):"}], "Text"],
+
+Cell["phiTot[bv_?NumericQ, uO_?NumericQ, sv_?NumericQ, Mv_, Qv_, gv_] := Module[{pol, up, raices, uD, quo, x, y, t},\n  pol = Expand[(1 - sv x)^2/bv^2 - (x^2 - 2 Mv x^3 + Qv^2 x^4 - gv x)];\n  up = 1/Sort[Select[y /. NSolve[-gv y^3 + y^2 - 2 Mv y + Qv^2 == 0, y, Reals], Positive]][[If[gv == 0, -1, -2]]];\n  raices = Sort[Select[x /. NSolve[pol == 0, x, Reals], uO < # < up &]];\n  If[raices =!= {},\n   uD = First[raices]; quo = PolynomialQuotient[pol, uD - x, x];\n   2 NIntegrate[2/Sqrt[quo /. x -> uD - t^2], {t, 0, Sqrt[uD - uO]}, PrecisionGoal -> 11],\n   NIntegrate[1/Sqrt[pol], {x, uO, up}, PrecisionGoal -> 11]]];\nnOrb[bv_?NumericQ, uO_, sv_, Mv_, Qv_, gv_] := phiTot[bv, uO, sv, Mv, Qv, gv]/(2 Pi);", "Input"],
+
+Cell["Comprobaci\:00f3n contra la deflexi\:00f3n exacta de la secci\:00f3n 8.3", "Subsection"],
+
+Cell[TextData[{"Con u_O \:2192 0, \:03c6_tot \:2212 \:03c0 es la deflexi\:00f3n exacta \:03b4\:03c6 = 4b F(\:03c8, k)/\:221a((r_D \:2212 r_f)(r_F \:2212 r\:2084)) \:2212 \:03c0, con k\:00b2 = (r_F \:2212 r_f)(r_D \:2212 r\:2084)/((r_F \:2212 r\:2084)(r_D \:2212 r_f)) y sin\:00b2\:03c8 = (r_F \:2212 r\:2084)/(r_D \:2212 r\:2084). ", StyleBox["EllipticF[\:03c8, m]", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " usa el par\:00e1metro m = k\:00b2:"}], "Text"],
+
+Cell["defl[bv_, sv_, gv_] := Module[{rr, rD, rF, rf, r4, k2, psi, r},\n  rr = Sort[r /. NSolve[r^4 + (gv bv^2 - 2 sv) r^3 + (sv^2 - bv^2) r^2 + 2 bv^2 r - (9/100) bv^2 == 0, r, Reals, WorkingPrecision -> 30], Greater];\n  {rD, rF, rf, r4} = rr; k2 = (rF - rf) (rD - r4)/((rF - r4) (rD - rf)); psi = ArcSin[Sqrt[(rF - r4)/(rD - r4)]];\n  N[4 bv/Sqrt[(rD - rf) (rF - r4)] EllipticF[psi, k2] - Pi, 15]];\nGrid[Prepend[Flatten[Table[{bv, sv, defl[bv, sv, 1/1000], phiTot[bv, 0, sv, 1, 3/10, 1/1000] - Pi},\n    {bv, {56/10, 8, 20}}, {sv, {0, 6/100, -6/100}}], 1], {\"b\", \"\:03c3\", \"(8.61)\", \"cuadratura\"}], Frame -> All]", "Input"],
+
+Cell["Las dos columnas coinciden a 10\:207b\:00b9\:2075 en Python (con las ra\:00edces de Cardano de la tesina); aqu\:00ed las ra\:00edces vienen de NSolve.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["Clasificaci\:00f3n de Gralla, Holz y Wald", "Subsection"],
+
+Cell[TextData[{"Con el disco visto de frente, el rayo cruza el plano del disco cada vez que \:03c6 pasa por \:03c0/2 + k\:03c0: ", StyleBox["directo", FontWeight->"Bold"], " n < 3/4, ", StyleBox["lente", FontWeight->"Bold"], " 3/4 < n < 5/4, ", StyleBox["anillo", FontWeight->"Bold"], " n > 5/4. Primero Schwarzschild con el observador lejano, que debe dar las fronteras de GHW (5.02, 5.19, 5.23, 6.17):"}], "Text"],
+
+Cell["{b /. FindRoot[nOrb[b, 0, 0, 1, 0, 0] == 3/4, {b, 4.9, 5.1}], b /. FindRoot[nOrb[b, 0, 0, 1, 0, 0] == 5/4, {b, 5.15, 5.19}],\n b /. FindRoot[nOrb[b, 0, 0, 1, 0, 0] == 5/4, {b, 5.21, 5.25}], b /. FindRoot[nOrb[b, 0, 0, 1, 0, 0] == 3/4, {b, 6, 6.3}]}", "Input"],
+
+Cell["El par\:00e1metro cr\:00edtico sale de la ecuaci\:00f3n cr\:00edtica de la secci\:00f3n de \:00f3rbita cr\:00edtica (con \:03c3 = 0 es la esfera de fotones), y b_c = (r_c \:2212 \:03c3)/\:221aB(r_c):", "Text"],
+
+Cell["critR[sv_, gv_] := Module[{r, rr}, rr = Select[r /. NSolve[-gv r^4 + (2 - sv gv) r^3 - 6 r^2 + (4 (9/100) + 2 sv) r - 2 sv 9/100 == 0, r, Reals, WorkingPrecision -> 30], 2 < # < 30 &];\n  First[SortBy[{#, (# - sv)/Sqrt[1 - 2/# + (9/100)/#^2 - gv #]} & /@ rr, Last]]];\nGrid[Prepend[Table[Prepend[critR[c[[1]], c[[2]]], c], {c, {{0, 0}, {0, 1/1000}, {0, 1/100}, {-6/100, 1/1000}, {6/100, 1/1000}}}],\n  {\"(\:03c3, \:03b3)\", \"r_c\", \"b_c\"}], Frame -> All]", "Input"],
+
+Cell["b_c = 5.116795 (\:03b3 = 0), 5.139724 (\:03b3 = 0.001) y 5.359195 (\:03b3 = 0.01). Con \:03c3 = \:22130.06 se reproducen los umbrales de la tabla de la \:00f3rbita cr\:00edtica, 5.244150 y 5.034580.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["Cerca de b_c, f \:2248 (b\:207b\:00b2 \:2212 b_c\:207b\:00b2) + \:03bb\:00b2(u \:2212 u_c)\:00b2 con \:03bb\:00b2 = \:2212w''(u_c)/2, y n \:2248 \:2212ln|b \:2212 b_c|/(2\:03c0\:03bb) a ambos lados:", "Text"],
+
+Cell["{chequeo[\"\:2212w''/2 = 6Mu \:2212 6Q\:00b2u\:00b2 \:2212 1\", -D[w[u], {u, 2}]/2 - (6 M u - 6 Q^2 u^2 - 1)],\n With[{uc = 1/critR[0, 1/100][[1]]}, {6 uc - 6 (9/100) uc^2 - 1, 1/(2 Pi Sqrt[6 uc - 6 (9/100) uc^2 - 1])}]}", "Input"],
+
+Cell["Python: \:03bb\:00b2 = 0.949946 y pendiente num\:00e9rica de n contra \:2212ln|b \:2212 b_c| igual a 0.163294 = 1/(2\:03c0\:03bb).", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["Fronteras con el observador en r_O = 50M (\:03b3 = 0.01)", "Subsection"],
+
+Cell["fr01 = {b /. FindRoot[nOrb[b, 1/50, 0, 1, 3/10, 1/100] == 3/4, {b, 5.10, 5.25}], b /. FindRoot[nOrb[b, 1/50, 0, 1, 3/10, 1/100] == 5/4, {b, 5.33, 5.355}],\n  b /. FindRoot[nOrb[b, 1/50, 0, 1, 3/10, 1/100] == 5/4, {b, 5.37, 5.42}], b /. FindRoot[nOrb[b, 1/50, 0, 1, 3/10, 1/100] == 3/4, {b, 6.1, 6.4}]}", "Input"],
+
+Cell["Python: 5.1658, 5.3496, 5.3925 y 6.2524. En el cielo del observador, sin \:03b1 = b\:221aB(r_O)/r_O.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["Figuras: n(b) y trayectorias", "Subsection"],
+
+Cell["nf0 = Table[{bv, nOrb[bv, 1/50, 0, 1, 3/10, 0]}, {bv, Join[Range[0.1, 5.0, 0.1], 5.116795 + {-0.05, -0.02, -0.005, -0.001, 0.001, 0.005, 0.02, 0.05}, Range[5.2, 9, 0.1]]}];\nnf1 = Table[{bv, nOrb[bv, 1/50, 0, 1, 3/10, 1/100]}, {bv, Join[Range[0.1, 5.2, 0.1], 5.359195 + {-0.05, -0.02, -0.005, -0.001, 0.001, 0.005, 0.02, 0.05}, Range[5.45, 9, 0.1]]}];\nListLinePlot[{nf0, nf1}, PlotStyle -> {Black, cAzul}, PlotRange -> {0, 2.2}, AxesLabel -> {\"b/M\", \"n\"},\n Epilog -> {Gray, Line[{{0, 0.75}, {9, 0.75}}], Line[{{0, 1.25}, {9, 1.25}}]},\n PlotLegends -> Placed[{\"\:03b3 = 0\", \"\:03b3 = 0.01\"}, {0.8, 0.8}]]", "Input"],
+
+Cell["rayo[bv_, sv_, gv_, uO_: 1/50] := Module[{up, sol, u, p, pf, y},\n  up = 1/Sort[Select[y /. NSolve[-gv y^3 + y^2 - 2 y + 9/100 == 0, y, Reals], Positive]][[If[gv == 0, -1, -2]]];\n  sol = NDSolve[{u''[p] == -sv (1 - sv u[p])/bv^2 - (2 u[p] - 6 u[p]^2 + 4 (9/100) u[p]^3 - gv)/2, u[0] == uO,\n     u'[0] == Sqrt[(1 - sv uO)^2/bv^2 - (uO^2 - 2 uO^3 + (9/100) uO^4 - gv uO)],\n     WhenEvent[u[p] > up (1 - 10^-6), \"StopIntegration\"], WhenEvent[u[p] < uO && u'[p] < 0, \"StopIntegration\"]},\n    u, {p, 0, 200}, Method -> \"StiffnessSwitching\", PrecisionGoal -> 10, AccuracyGoal -> 12];\n  pf = sol[[1, 1, 2]][\"Domain\"][[1, 2]];\n  {pf, u /. sol[[1]]}];\ncolorN[n_] := Which[n < 3/4, Black, n < 5/4, cNaranjo, True, cRojo];\nTable[{bv, rayo[bv, 0, 1/100][[1]], phiTot[bv, 1/50, 0, 1, 3/10, 1/100]}, {bv, {2, 4.5, 5.30, 5.36, 5.40, 6, 9}}] // Grid", "Input"],
+
+Cell["\:03c6_tot de la integraci\:00f3n de u'' (segunda columna) y de la cuadratura (tercera) coinciden: 1.00507, 3.00092, 5.97160, 11.66008, 7.64980, 4.99668, 3.67979.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["bsRayos = Union[Range[0.25, 10, 0.25], Subdivide[5.1658, 5.3496, 6], Subdivide[5.3496, 5.3925, 5], Subdivide[5.3925, 6.2524, 10]];\ngrRayos = Table[With[{rr = rayo[bv, 0, 1/100]}, With[{pf = rr[[1]], uf = rr[[2]], phi0 = Pi - ArcSin[bv/50]},\n    ParametricPlot[{Cos[phi0 - p]/uf[p], Sin[phi0 - p]/uf[p]}, {p, 0, pf}, PlotStyle -> Directive[colorN[pf/(2 Pi)], Thin]]]], {bv, bsRayos}];\nShow[grRayos, Graphics[{cVerde, Dashed, Circle[{0, 0}, 2.98421], Gray, Dotted, Circle[{0, 0}, 5.35920], Black, Disk[{0, 0}, 2.04168]}],\n PlotRange -> {{-10, 10}, {-10, 10}}, AspectRatio -> 1, Axes -> False, Frame -> True, ImageSize -> 520]", "Input"],
+
+Cell["Negro: directos; naranjo: de lente; rojo: de anillo. Verde discontinuo: esfera de fotones; gris punteado: radio b_c. Es el panel (b) de cap8_anillos.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["3. Anillos de la part\:00edcula ultrarrelativista cargada", "Section"],
+
+Cell[TextData[{"Con \:03c3 = qQ/E la misma funci\:00f3n ", StyleBox["phiTot", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " sirve (el argumento ", StyleBox["sv", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], "). El umbral es b_C(\:03c3) de la ecuaci\:00f3n cr\:00edtica y el coeficiente logar\:00edtmico \:03bb\:00b2 = \:03c3\:00b2/b_C\:00b2 + 6Mu_c \:2212 6Q\:00b2u_c\:00b2 \:2212 1:"}], "Text"],
+
+Cell["Table[With[{c = critR[sv, 1/1000]}, {sv, c[[2]], sv^2/c[[2]]^2 + 6/c[[1]] - 6 (9/100)/c[[1]]^2 - 1}], {sv, {-3/10, 0, 3/10}}] // Grid", "Input"],
+
+Cell["Python: b_C = 5.65530, 5.13972 y 4.60607, y \:03bb\:00b2 = 0.917633 (\:03c3 = \:22120.3) y 1.050863 (\:03c3 = +0.3). Una interacci\:00f3n atractiva ensancha el anillo (0.0460M) y una repulsiva lo angosta (0.0262M).", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["frCarg[sv_, bc_] := {b /. FindRoot[nOrb[b, 1/50, sv, 1, 3/10, 1/1000] == 5/4, {b, bc - 0.03, bc - 0.003}],\n   b /. FindRoot[nOrb[b, 1/50, sv, 1, 3/10, 1/1000] == 5/4, {b, bc + 0.003, bc + 0.06}]};\n{frCarg[-3/10, 5.65530], frCarg[3/10, 4.60607]}", "Input"],
+
+Cell["Python: anillo en [5.6443, 5.6903] para \:03c3 = \:22120.3 y en [4.6004, 4.6266] para \:03c3 = +0.3.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["4. Sombra con acreci\:00f3n esf\:00e9rica en ca\:00edda libre", "Section"],
+
+Cell["Fot\:00f3n con E = 1: k_t = \:22121, k_\:03c6 = b, k^r = s\:221a(1 \:2212 Bb\:00b2/r\:00b2). Observador en reposo en r_O: u_O = (1/\:221aB_O, 0, 0, 0). Gas que parte del reposo en el radio est\:00e1tico r_s, donde B'(r_s) = 0: \:03b5 = \:221aB(r_s), u_e = (\:03b5/B, \:2212\:221a(\:03b5\:00b2 \:2212 B), 0, 0).", "Text"],
+
+Cell["gmet = DiagonalMatrix[{-B[r], 1/B[r], r^2}];\nkvec = {1/B[r], s Sqrt[1 - B[r] b^2/r^2], b/r^2};\nue = {\\[Epsilon]/B[r], -Sqrt[\\[Epsilon]^2 - B[r]], 0};\n{chequeo[\"k\:00b7k = 0\", kvec.gmet.kvec /. s^2 -> 1], chequeo[\"u_e\:00b7u_e = \:22121\", ue.gmet.ue + 1],\n chequeo[\"k\:00b7u_e = \:2212[\:03b5 + s\:221a(1 \:2212 Bb\:00b2/r\:00b2)\:221a(\:03b5\:00b2 \:2212 B)]/B\", kvec.gmet.ue + (\\[Epsilon] + s Sqrt[1 - B[r] b^2/r^2] Sqrt[\\[Epsilon]^2 - B[r]])/B[r]]}", "Input"],
+
+Cell["g = (k\:00b7u_O)/(k\:00b7u_e) = B/(\:221aB_O [\:03b5 + s\:221a(1 \:2212 Bb\:00b2/r\:00b2)\:221a(\:03b5\:00b2 \:2212 B)])", "DisplayFormula"],
+
+Cell["El radio est\:00e1tico y el l\:00edmite sin quintaesencia (con Q = 0, \:03b5\:00b2 = 1 \:2212 2\:221a(2M\:03b3) \:2192 1):", "Text"],
+
+Cell["Bq = 1 - 2 M/r + Q^2/r^2 - \\[Gamma] r;\n{chequeo[\"r\:00b3B' = \:2212(\:03b3r\:00b3 \:2212 2Mr + 2Q\:00b2)\", r^3 D[Bq, r] + (\\[Gamma] r^3 - 2 M r + 2 Q^2)],\n Simplify[Bq /. Q -> 0 /. r -> Sqrt[2 M/\\[Gamma]], M > 0 && \\[Gamma] > 0]}", "Input"],
+
+Cell["Integrando la emisi\:00f3n monocrom\:00e1tica j \:221d \:03b4(\:03bd_e \:2212 \:03bd*)/r\:00b2 en la frecuencia observada aparece un g extra (\:222bd\:03bd_o \:03b4(\:03bd_o/g \:2212 \:03bd*) = g), y con dl_prop = dr/(g\:221aB_O|k^r|):", "Text"],
+
+Cell["F(b) = (1/\:221aB_O) \:222b g\:00b3 dr / (r\:00b2\:221a(1 \:2212 Bb\:00b2/r\:00b2)),   gas solo en r\:208a < r < r_em = min(r_s, r_O)", "DisplayFormula"],
+
+Cell[TextData[{StyleBox["Facr", FontFamily->"Source Code Pro", FontWeight->"Bold", FontColor->RGBColor[0.12, 0.25, 0.55]], " sigue el rayo hacia atr\:00e1s: si rebota en r_D suma los tramos entrante (s = \:22121) y saliente (s = +1), con r = r_D + t\:00b2 y P\:2084 = (r \:2212 r_D)P\:2083; si cae, solo el tramo saliente desde r\:208a:"}], "Text"],
+
+Cell["Facr[bv_?NumericQ, Qv_, gv_, rO_: 50] := Module[{Bf, rp, rs, eps, BO, rem, raices, rD, p3, gfac, rph, x, t, r, y},\n  Bf[y_] := 1 - 2/y + Qv^2/y^2 - gv y;\n  rp = Sort[Select[y /. NSolve[-gv y^3 + y^2 - 2 y + Qv^2 == 0, y, Reals], Positive]][[If[gv == 0, -1, -2]]];\n  rph = Min[Select[y /. NSolve[-gv y^3 + 2 y^2 - 6 y + 4 Qv^2 == 0, y, Reals], # > rp &]];\n  If[gv == 0, rs = Infinity; eps = 1, rs = Max[Select[y /. NSolve[gv y^3 - 2 y + 2 Qv^2 == 0, y, Reals], # > 2 &]]; eps = Sqrt[Bf[rs]]];\n  BO = Bf[rO]; rem = Min[rs, rO];\n  gfac[y_, sg_, kr_] := Bf[y]/(Sqrt[BO] (eps + sg kr Sqrt[eps^2 - Bf[y]]));\n  raices = Select[x /. NSolve[x^4 + gv bv^2 x^3 - bv^2 x^2 + 2 bv^2 x - Qv^2 bv^2 == 0, x, Reals, WorkingPrecision -> 40], # > rp &];\n  If[raices === {},\n   NIntegrate[gfac[r, 1, Sqrt[1 - Bf[r] bv^2/r^2]]^3/(Sqrt[BO] r^2 Sqrt[1 - Bf[r] bv^2/r^2]), {r, rp, rph, rem}, PrecisionGoal -> 10, MaxRecursion -> 20],\n   rD = Max[raices]; If[rD >= rem, 0,\n    p3 = PolynomialQuotient[x^4 + gv bv^2 x^3 - bv^2 x^2 + 2 bv^2 x - Qv^2 bv^2, x - rD, x];\n    NIntegrate[With[{rr = rD + t^2}, With[{P3 = p3 /. x -> rr, kr = t Sqrt[p3 /. x -> rr]/rr^2},\n       2 (gfac[rr, 1, kr]^3 + gfac[rr, -1, kr]^3)/(Sqrt[BO] Sqrt[P3])]], {t, 0, Sqrt[rem - rD]}, PrecisionGoal -> 10, MaxRecursion -> 20]]]];\ncasos = {{0, 0}, {0.8, 0}, {0, 0.01}, {0.8, 0.01}};\nGrid[Prepend[Table[{c, Facr[2, Sequence @@ c], Facr[8, Sequence @@ c], Facr[12, Sequence @@ c]}, {c, casos}], {\"(Q, \:03b3)\", \"F(2)\", \"F(8)\", \"F(12)\"}], Frame -> All]", "Input"],
+
+Cell["Python (cuadratura y geod\:00e9sica en el par\:00e1metro af\:00edn, que coinciden a 10\:207b\:00b9\:2070): F(8) = 0.380372, 0.379930, 0.921825, 0.910520, y F(12) = 0.237819, 0.237673, 0.444367, 0.428992. F(2) = 0.041476, 0.044836, 0.186947, 0.210115.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["El pico est\:00e1 en b_c = 3\:221a3 M (Q = \:03b3 = 0)", "Subsection"],
+
+Cell["Table[{d, Facr[3 Sqrt[3.] + d, 0, 0]}, {d, {-0.01, -0.001, 0.001, 0.01}}] // Grid", "Input"],
+
+Cell["F crece hacia b_c por los dos lados (0.0866 \:2192 0.1045 por debajo, 0.6390 \:2192 0.6577 por encima; divergencia logar\:00edtmica): el m\:00e1ximo del perfil est\:00e1 en 3\:221a3 M = 5.196152. Python: el m\:00e1ximo en una malla de paso 10\:207b\:2074 queda a 10\:207b\:2074 de 3\:221a3, con r_O = 50M y con r_O = 10\:2074M.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["Figura: perfil e imagen", "Subsection"],
+
+Cell["perfilF[c_] := Table[{bv, Facr[bv, Sequence @@ c]}, {bv, Union[Range[0.05, 20.3, 0.25], critR0[c] + {-0.1, -0.02, -0.003, 0.003, 0.02, 0.1}]}];\ncritR0[{Qv_, gv_}] := Module[{y, rr}, rr = Min[Select[y /. NSolve[-gv y^3 + 2 y^2 - 6 y + 4 Qv^2 == 0, y, Reals], # > 1.5 &]]; rr/Sqrt[1 - 2/rr + Qv^2/rr^2 - gv rr]];\nperfiles = perfilF /@ casos;\nListLinePlot[perfiles, PlotStyle -> {Black, Directive[Black, Dashed], cAzul, Directive[cAzul, Dashed]}, PlotRange -> All,\n AxesLabel -> {\"b/M\", \"F(b)\"}, PlotLegends -> Placed[{\"Q = 0, \:03b3 = 0\", \"Q = 0.8, \:03b3 = 0\", \"Q = 0, \:03b3 = 0.01\", \"Q = 0.8, \:03b3 = 0.01\"}, {0.75, 0.75}]]", "Input"],
+
+Cell["With[{fi = Interpolation[perfiles[[4]], InterpolationOrder -> 1]},\n DensityPlot[If[Sqrt[x^2 + y^2] < 19.9, fi[Sqrt[x^2 + y^2]], 0], {x, -16, 16}, {y, -16, 16}, PlotPoints -> 120,\n  ColorFunction -> \"SunsetColors\", PlotRange -> All, FrameLabel -> {\"X/M\", \"Y/M\"}, PlotLegends -> Automatic, ImageSize -> 420]]", "Input"],
+
+Cell["Imagen para Q = 0.8, \:03b3 = 0.01. El anillo brillante est\:00e1 en b_c = 4.746M y la imagen se corta en b = r_s/\:221aB(r_s) = 16.27M, porque el gas no puede caer desde m\:00e1s afuera del radio est\:00e1tico.", "Text", Background->RGBColor[1., 0.95, 0.85], CellFrame->{{4, 0}, {0, 0}}, CellFrameColor->RGBColor[0.9, 0.55, 0.1]],
+
+Cell["5. Conclusi\:00f3n", "Section"],
+
+Cell["La m\:00e9trica de inmersi\:00f3n y su garganta doble, las ISCO/OSCO, la ecuaci\:00f3n de \:00f3rbita factorizada, el \:00e1ngulo total \:03c6_tot y su comparaci\:00f3n con la deflexi\:00f3n exacta, las fronteras de GHW, b_c, el coeficiente logar\:00edtmico, los anillos cargados, el corrimiento g y la intensidad F(b) est\:00e1n verificados. Todos coinciden con los scripts de TesinaParte2/cap08_fotones/python/.", "Text"]
+},
+WindowSize->{1100, 900},
+StyleDefinitions->"Default.nb"
+]
