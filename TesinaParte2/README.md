@@ -79,8 +79,11 @@ No se hicieron:
 - Los seis bloques `.tex` compilan juntos (natbib, booktabs, hyperref) sin errores; solo quedan por enlazar los labels marcados `% AJUSTAR`.
 - El bloque (A) de `cap08_fotones/latex/cap8_fotones.tex` (inmersión) se superpone con la Fig. 2.4 de la versión oficial: no pegar los dos.
 
-## PDF integrado (13-12-2026)
+## PDF integrado (actualizado el 15-12-2026)
 
-`integracion/Tesina_integrada_guia.pdf`: la tesina oficial completa con las 27 piezas nuevas intercaladas y marcadas (N01 a N27), y una guía al comienzo.
-Los archivos para pegar están en `integracion/para_pegar/`, las 32 figuras en `integracion/graficos/` y la bibliografía en `integracion/AGREGAR_a_07-references.bib`.
+Decisión del 15-12-2026: la tesina queda en los 8 capítulos originales y los apéndices. Los Caps. 9 (QPOs) y 10 (rotación) quedan fuera por ahora; su material sigue en `cap09_qpos/` y `cap10_rotacion/`.
+
+`integracion/Tesina_integrada_guia.pdf`: la tesina oficial completa con las 23 piezas nuevas (N01 a N23) y la bibliografía (N24) intercaladas y marcadas, con una guía al comienzo.
+Los archivos para pegar están en `integracion/para_pegar/`, las 18 figuras en `integracion/graficos/` y las 31 entradas `.bib` nuevas en `integracion/AGREGAR_a_07-references.bib`.
+`integracion/Tesina_oficial_132p_recuperada.pdf` es la versión oficial de 132 páginas, recuperada sin marcas.
 Para rehacerlo: `separar_piezas.py`, `compilar_nuevas.py <carpeta_build> <oficial.pdf>` y `ensamblar.py <carpeta_build> <oficial.pdf>`.

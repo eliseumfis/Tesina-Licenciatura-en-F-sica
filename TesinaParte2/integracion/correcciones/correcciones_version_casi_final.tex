@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{xcolor}
+\usepackage[normalem]{ulem}
+\usepackage{array,booktabs}
+
+\definecolor{rojo}{rgb}{0.75,0.05,0.05}
+\definecolor{azul}{rgb}{0.0,0.25,0.75}
+\newcommand{\viejo}[1]{\textcolor{rojo}{\sout{#1}}\,}
+\newcommand{\nuevo}[1]{\textcolor{azul}{#1}}
+\newcommand{\pag}[3]{\subsection*{Página #1\hfill{\normalfont\small pág.~#2 del PDF --- #3}}}
+\newcommand{\nota}[1]{\par\smallskip{\small\itshape\textcolor{black!60}{#1}}\par\smallskip}
+\newcommand{\cita}[1]{\par\smallskip\noindent\hspace*{1em}\begin{minipage}{0.95\linewidth}#1\end{minipage}\par\smallskip}
+\newenvironment{dice}{\par\noindent{\small\textcolor{rojo}{Dice (eliminar):}}\begingroup\color{rojo}}{\endgroup\par}
+\newenvironment{debe}{\par\noindent{\small\textcolor{azul}{Debe decir:}}\begingroup\color{azul}}{\endgroup\par}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Correcciones a la tesina (versión casi final)}\\[4pt]
+{\small Revisión matemática del 16 de diciembre de 2026}
+\end{center}
+
+\textbf{Cómo leer este documento.} Solo aparecen las páginas que necesitan cambios, y de cada una solo la frase o la ecuación afectada.
+\begin{itemize}\setlength\itemsep{0pt}
+\item \viejo{Texto en rojo tachado}: se elimina.
+\item \nuevo{Texto en azul}: se agrega o reemplaza.
+\item En las ecuaciones, la versión en rojo es la que está en la tesina y la azul es la correcta.
+\item El número de página es el impreso al pie de la tesina. A la derecha va el número que muestra el visor de PDF.
+\end{itemize}
+Las páginas marcadas con \textbf{(!)} tienen errores matemáticos; el resto son números, referencias o tipeo.
+
+%======================================================================
+\section*{Capítulo 2}
+
+\pag{9}{18}{Introducción del capítulo}
+\cita{\ldots con la de un fluido anisotrópico tipo \viejo{Kiselev} \nuevo{(}Kiselev (2003)\nuevo{)}. El resultado es la función lapso general $B(r)$\ldots}
+\nota{En el .tex aparece dos veces ``Kiselev'': el nombre escrito a mano y el \texttt{\textbackslash citet}. Basta con dejar uno.}
+
+\pag{16}{25}{§2.2.5, término lineal de Weyl \textbf{(!)}}
+\cita{Su cota más limpia, \viejo{obteniendo}\nuevo{obtenida} del retardo de radar, es $|a|<3$~nm/s$^2$\ldots\ La gravedad conforme de Weyl también produce un término lineal en la función lapso,}
+\begin{dice}
+\[ B = 1-\frac{2-3\gamma_W}{r}-3\gamma_W+\gamma_W r-kr^2 \]
+\end{dice}
+\begin{debe}
+\[ B = 1-\frac{\beta\,(2-3\beta\gamma_W)}{r}-3\beta\gamma_W+\gamma_W r-kr^2 \]
+\end{debe}
+\cita{(Villanueva \& Olivares (2013)), pero con el signo opuesto ($+\gamma_W r$), allí el \viejo{termino}\nuevo{término} lineal es atractivo, mientras que el de la quintaesencia es repulsivo.}
+\nota{Es la forma de Mannheim--Kazanas. Si se prefiere dejar la fórmula como está, hay que agregar ``(con $\beta=1$)''.}
+
+\pag{21}{30}{§2.3.2, Diagrama de encaje}
+\cita{La figura 2.4 muestra el diagrama de encaje para los parámetros por \viejo{defecto, Aquí}\nuevo{defecto. Aquí} se deduce su ecuación\ldots}
+
+\pag{22}{31}{Figura 2.6}
+\nota{En la leyenda dentro de la figura, el horizonte interno aparece rotulado ``$r$''. Debe ser \nuevo{$r_-$}. Se corrige regenerando la figura.}
+
+\pag{23}{32}{§2.3.2}
+\cita{\ldots el mínimo de $1/B-1$ en $(r_+,r_{++})$ vale 0.0982 y está en $r=$ \viejo{44.67}\,\nuevo{44.68}, que es el radio $r_s$ donde $B$ es máximo ($B'=0$).}
+\nota{$r_s=44.676$, y la Tabla 8.3 ya dice 44.68.}
+\cita{\ldots Cerca de cualquiera de los dos horizontes, $r_h=r_+$ o $r_h=r_{++}$, la raíz es \viejo{simpple}\nuevo{simple} y $B(r)\simeq B'(r_h)(r-r_h)$\ldots}
+
+\pag{24}{33}{§2.3.2}
+\cita{Por eso conviene \viejo{escribir;}\nuevo{escribir:}}
+\cita{\ldots en un cono con desviación $\delta$ respecto del plano \viejo{perperndicular}\nuevo{perpendicular} a $\vec{\mathcal J}$.}
+
+%======================================================================
+\section*{Capítulo 3}
+
+\pag{29}{38}{§3.1.1}
+\cita{Es la constante de tipo Carter \viejo{Carter (1968)}\nuevo{(Carter (1968))} del problema; su significado físico ($K=|\vec L|$) se establece en el capítulo 4.}
+
+%======================================================================
+\section*{Capítulo 4}
+
+\pag{43}{52}{§4.3}
+\cita{\ldots la transición entre un régimen \viejo{”casi ecuatorial”}\,\nuevo{``casi ecuatorial''} y uno \viejo{”casi axial”}\,\nuevo{``casi axial''} ocurre precisamente en $|K|\sim|qQ_m|$\ldots}
+\cita{Este régimen es el \viejo{relvante}\nuevo{relevante} en la astrofísica.}
+\nota{En LaTeX, las comillas de apertura se escriben \texttt{``} (dos acentos graves) y las de cierre \texttt{''} (dos apóstrofos).}
+
+\pag{45}{54}{Leyenda de la Figura 4.2}
+\cita{Las circunferencias punteadas son los radios de retorno $r_p\simeq20.21$ y $r_a\simeq$ \viejo{28.59}\,\nuevo{28.60}, entre los que oscila $r(\lambda)$.}
+\nota{$r_a=28.5959$. Las figuras 5.2 y 5.3 ya dicen 28.60.}
+
+%======================================================================
+\section*{Capítulo 5}
+
+\pag{54}{63}{Figura 5.3}
+\nota{Dentro del panel (b) todavía aparece el texto ``Con rotación, esta recta se abre en una banda (ver cap.~10).'' El capítulo 10 ya no existe, así que hay que regenerar la figura sin esa línea.}
+
+\pag{55}{64}{§5.1, región permitida \textbf{(!)}}
+\cita{La órbita queda confinada por la constante $K$ a la región más chica,
+\viejo{$r_p\le r\le r_a$, $\theta_1\le\theta\le\theta_2$, con $\theta_{1,2}=|\theta_c\mp\arccos(J/\mathcal J)|$}.}
+\begin{debe}
+\[ r_p\le r\le r_a,\qquad \theta_2\le\theta\le\theta_1,\qquad
+\theta_2=\bigl|\theta_c-\arccos(J/\mathcal J)\bigr|,\quad \theta_1=\theta_c+\arccos(J/\mathcal J) \]
+\end{debe}
+\nota{En todo el capítulo 5 se usa $\theta_1>\theta_2$. Si $\theta_c+\arccos(J/\mathcal J)>\pi$, el borde es $\theta_1=2\pi-\theta_c-\arccos(J/\mathcal J)$.}
+
+%======================================================================
+\section*{Capítulo 6}
+
+\pag{58}{67}{§6.1, ecuación (6.2)}
+\begin{dice}
+\[ \frac{u(\xi)}{1-\xi^2}=\frac{u(\xi)}{(1-\xi)(1+\xi)}=\frac{J+qQ_m\xi}{(1-\xi)(1+\xi)}\ \Rightarrow\ \frac{A}{1-\xi}+\frac{B}{1+\xi} \]
+\end{dice}
+\begin{debe}
+\[ \frac{u(\xi)}{1-\xi^2}=\frac{u(\xi)}{(1-\xi)(1+\xi)}=\frac{J+qQ_m\xi}{(1-\xi)(1+\xi)} \]
+\end{debe}
+\nota{El ``$\Rightarrow A/(1-\xi)+B/(1+\xi)$'' sobra: la descomposición se hace en (6.3) con $a_\pm$. Además, $A$ y $B$ chocan con $\mathcal A$ y con la función lapso $B(r)$.}
+
+\pag{64}{73}{§6.2}
+\cita{\ldots allí $\Pi_i$ tiene una divergencia logarítmica (ecuación \viejo{6.37}\,\nuevo{6.38}) y la serie de $F_D^{(5)}$ deja de converger.}
+
+\pag{65}{74}{§6.2}
+\cita{Además, en cada cruce de horizonte $t\to\pm\infty$ (ecuación \viejo{6.37}\,\nuevo{6.38}), por lo que $t$ no es una coordenada válida a través de los horizontes.}
+
+\pag{66}{75}{Leyenda de la Figura 6.2}
+\cita{Como $t\to\pm\infty$ en cada horizonte (ecuación \viejo{6.37}\,\nuevo{6.38}), $t$ queda definido en cada tramo solo salvo una constante aditiva\ldots}
+\nota{La 6.37 es la fórmula de los residuos; la divergencia logarítmica es la 6.38.}
+
+%======================================================================
+\section*{Capítulo 7}
+
+\pag{67}{76}{Introducción del capítulo}
+\cita{\ldots resta integrar la última coordenada de la trayectoria\viejo{ geodésica}: el radio $r$.}
+\nota{Una partícula cargada no sigue una geodésica.}
+
+\pag{77}{86}{Leyenda de la Figura 7.4 \textbf{(!)}}
+\cita{(a) Radial, \viejo{$r^3A_r=2M-2Q^2/r$}\ \nuevo{$r^3A_r=2M-3Q^2/r$}, que no depende de $\gamma$. Los puntos marcan el cambio de signo en $r=3Q^2/2M$.}
+\nota{El eje de la figura y el cero en $3Q^2/2M=0.96$ ya están bien; solo falla la leyenda.}
+
+\pag{78}{87}{Introducción de §7.3}
+\cita{En la sección anterior la ausencia de momento angular ($K=0$) simplificaba el problema: el factor $r^2$ de \viejo{7.7, ya que se cancelaba}\nuevo{7.8 se cancelaba} y la ecuación radial quedaba gobernada por el polinomio cúbico $\mathcal P_3(r)$\ldots}
+
+\pag{83}{92}{§7.3.2, regla de Descartes \textbf{(!)}}
+\cita{Para $E<m$\viejo{ y $a_3>0$}\nuevo{, $a_3>0$ y $a_2=q^2Q_e^2-m^2Q^2-K^2\le0$}, la regla de los signos de Descartes muestra que no hay raíces negativas\ldots}
+\nota{Los signos de los coeficientes de $\mathcal P_5(-r)$ son $(-,-,-,\operatorname{sgn}a_2,-,-)$. Si $a_2>0$ hay dos cambios de signo y puede haber dos raíces negativas.}
+
+\pag{85}{94}{§7.3.3 \textbf{(!)}}
+\cita{Se integraron las ecuaciones exactas en tiempo de Mino, $r''=\mathcal P_5'(r)/2$ y \viejo{$\theta''=\Theta(\theta)/2$}\ \nuevo{$\theta''=\Theta'(\theta)/2$}, tanto en este marco como en el original ($J=3$). \ldots\ en el marco original el versor radial cumple \viejo{$\hat n\cdot\hat{\mathcal J}$}\,\nuevo{$\hat r\cdot\hat{\mathcal J}$}$\;=\cos\theta_c$\ldots}
+
+\pag{88}{97}{Leyenda de la Figura 7.10}
+\cita{Precesa entre $r=12.731$ y $r=24.829$, y el cono se abre \viejo{$\delta\simeq11^\circ$ por encima del plano ecuatorial}\nuevo{$\delta\simeq-11.3^\circ$, es decir, $11.3^\circ$ por encima del plano ecuatorial}.}
+\nota{Con la convención de §8.6 ($\delta=\theta_c-\pi/2$, $\tan\delta=qQ_m/K$), para $q=-5$ queda $\tan\delta=-0.2$. La órbita está sobre el plano, pero $\delta$ es negativo; así coincide con la Tabla 8.3.}
+
+%======================================================================
+\section*{Capítulo 8}
+
+\pag{91}{100}{Introducción del capítulo}
+\cita{Este capítulo traduce esas fórmulas al lenguaje de \viejo{dos}\,\nuevo{tres} pruebas astrofísicas clásicas, la precesión del periastro, la deflexión y el retardo de Shapiro\ldots}
+
+\pag{102}{111}{§8.3, después de (8.60)}
+\cita{con $k$ \viejo{y $\psi$ definidos en las expresiones 8.58 y 8.59}\nuevo{definido en la expresión 8.58 y $\psi\equiv\vartheta_D$ definido en la expresión 8.59}, reemplazando en la expresión del ángulo de deflexión 8.37:}
+\nota{La 8.59 define $\vartheta_D$, no $\psi$. La alternativa es escribir $F(\vartheta_D,k)$ en 8.60 y 8.61.}
+
+\pag{105}{114}{§8.4 y §8.4.1}
+\cita{\ldots generalizando la esfera de fotones al caso de una partícula \viejo{cargada} ultrarrelativista cargada.}
+\cita{\ldots el lado derecho es no \viejo{negarivo}\nuevo{negativo} si y sólo si:}
+
+\pag{106}{115}{§8.4.2, ecuación (8.71) \textbf{(!)}}
+\begin{dice}
+\[ -2\sigma Q^2u_c^4+(4Q^2+2\sigma M)u_c^3-6Mu_c^2+(2-\sigma\gamma)u_c-\sigma=0 \]
+\end{dice}
+\begin{debe}
+\[ \boxed{-2\sigma Q^2u_c^4+(4Q^2+2\sigma M)u_c^3-6Mu_c^2+(2-\sigma\gamma)u_c-\gamma=0} \]
+\end{debe}
+\nota{Al sumar (8.69) y (8.70), el término constante viene solo de $w'=2u-6Mu^2+4Q^2u^3-\gamma$. Con $-\gamma$, la ecuación coincide con (8.72), que termina en $-\gamma r_c^4$, y con el límite $\sigma=0$ escrito más abajo: $4Q^2u^3-6Mu^2+2u-\gamma=0$.}
+
+\pag{107}{116}{§8.4.3 y Tabla 8.1}
+\cita{\ldots una interacción \viejo{coulumbiana}\nuevo{coulombiana} repulsiva ($qQ>0$) disminuye el umbral\ldots\ la ecuación 8.72 \viejo{de}\,\nuevo{da} los valores de la tabla 8.1\ldots\ La derivada numérica $db_C/d\sigma=$ \viejo{$-1.7456321$}\,\nuevo{$-1.746321$} coincide con $-1/\sqrt{B(r_c)}$ a seis cifras, y la aproximación lineal 8.73 da $b_c(\pm0.06)=$ \viejo{5.0350}\,\nuevo{5.0349} y 5.2445, a $4\times10^{-4}$ de los valores exactos.}
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$q$ & $\sigma=qQ/E$ & $r_c/M$ & $b_C/M$ & $b_C(0)-\sigma/\sqrt{B(r_c)}$\\
+\midrule
+$\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$\\
+$+0.2$ & $+0.06$ & $2.922881$ & $5.034580$ & \viejo{5.0350}\ \nuevo{5.0349}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\nota{$-1/\sqrt{B(r_c)}=-1.7463207$ y la derivada numérica da $-1.7463209$: los dígitos estaban traspuestos. Luego $5.139724-0.06\times1.746321=5.034945$. Las demás filas de la tabla están bien.}
+
+\pag{108}{117}{§8.5.1}
+\cita{Con $\dot t=(E-qQ/r)/B(r)$ y, en el límite ultrarrelativista\viejo{.}\nuevo{,} $r^4\dot r^2=E^2\mathcal P_4(r)$ (ecuación 8.9 escrita en $r$\ldots), se obtiene:}
+
+\pag{109}{118}{§8.5.3}
+\cita{Para obtener una expresión elemental se \viejo{desaroolla}\nuevo{desarrolla} 8.74 a primer orden en $M/r$\ldots}
+
+\pag{110}{119}{§8.5.3}
+\cita{\ldots donde se usó $r^2+rr_0+r_0^2=r(r+r_0)+r_0^2$. El \viejo{primero termino}\nuevo{primer término} integra a $\sqrt{R^2-r_0^2}$\ldots}
+\cita{\ldots sumando, el coeficiente de $\operatorname{arccosh}(R/r_0)$ es $(3M-\sigma)-(M-\sigma)+$ \viejo{$\gamma r_0$}\,\nuevo{$\gamma r_0^2$}$\left(\tfrac34-\tfrac14-\tfrac12\right)=2M$, y queda:}
+
+\pag{112}{121}{§8.6.1}
+\cita{Se \viejo{elegie}\nuevo{elige} el eje $z$ paralelo a $\vec{\mathcal J}$.}
+
+\pag{113}{122}{Leyenda de la Figura 8.7 y §8.6.2}
+\cita{Izquierda: $\Delta t_S(r_0)$ exacto (ecuación 8.76) para $q=$ \viejo{$0.2$}\,\nuevo{$-0.2$} (azul), 0 (negro) y $+0.2$ (rojo), que a esta escala casi se superponen. La línea discontinua es la aproximación de campo débil de la ecuación 8.87 para $q=0$, y la punteada, el caso \nuevo{exacto} sin quintaesencia\nuevo{ ($\gamma=0$)}. \viejo{La diferencia entre ambas}\nuevo{La distancia entre la curva negra continua y la punteada}, de unas $6M$, es la contribución de la quintaesencia.}
+\nota{Entre la discontinua y la punteada hay unas $2.7M$ ($12.93-10.26$ en $r_0=6$). Las $\sim6M$ ($5.86$--$5.88M$) son la diferencia entre la curva negra (exacta, $q=0$) y la punteada.}
+\cita{\viejo{La}\nuevo{Las} ecuaciones 8.90--8.94 dan la familia completa sin resolver ningún polinomio.}
+
+\pag{114}{123}{§8.6.3, ecuación (8.97) \textbf{(!)}}
+\begin{dice}
+\[ \frac{\partial^2V_+}{\partial r^2}=\frac{\partial^2V_+}{\partial K\,\partial r}\,\frac{dK}{dr} \]
+\end{dice}
+\begin{debe}
+\[ \frac{\partial^2V_+}{\partial r^2}=\nuevo{-}\,\frac{\partial^2V_+}{\partial K\,\partial r}\,\frac{dK}{dr} \]
+\end{debe}
+\nota{Derivando respecto de $r$ la identidad $\partial_rV_+(r,K(r))\equiv0$ se obtiene $\partial_r^2V_++\partial_K\partial_rV_+\,dK/dr=0$. Solo con el signo menos se sigue la conclusión del texto: como $\partial_K\partial_rV_+<0$, la órbita es estable si y solo si $dK/dr>0$.}
+
+\pag{115}{124}{Leyenda de la Figura 8.8}
+\cita{Órbitas circulares con \viejo{lo}\nuevo{los} parámetros de la tabla 8.3.}
+
+%======================================================================
+\section*{Apéndice A}
+
+\pag{121}{130}{§A.2: encabezado de página y §A.2.1}
+\cita{Encabezado: A.2. LÍMITE $\gamma\to0$: REISSNER-NORDSTR\viejo{öM}\nuevo{ÖM} DIÓNICO PURO}
+\nota{La ö queda en minúscula en el encabezado, y en los marcadores del PDF se pierde (``Reissner-Nordstrm'' en la entrada 1.2). Se arregla escribiendo ``Nordström'' con la ö directa (UTF-8) en los títulos de sección, en vez de \texttt{\{\textbackslash"o\}}. Otra opción es \texttt{\textbackslash texorpdfstring}.}
+\cita{\ldots se tiene $a_5\prod_{i=2}^5(e_i-e_1)\to-a_4\prod_{i=2}^4(e_i-e_1)$\viejo{..}\nuevo{.} Por la propia clasificación del apéndice B\ldots}
+
+\pag{131}{140}{§A.5.3, ecuación (A.70) (opcional)}
+\cita{\viejo{$K^2$}\,\nuevo{$k^2$}$\;=\dfrac{r_D-r_4}{r_F-r_4}\,\dfrac{r_F-r_f}{r_D-r_f}$}
+\nota{Aquí $K$ es el módulo elíptico, pero en la Fig.~A.1 $K=10$ es la constante de Carter. En (8.58) el módulo se llama $k^2$; conviene usar el mismo nombre.}
+
+\pag{135}{144}{Leyenda de la Figura A.4}
+\cita{En azul, las COFK (ecuación A.76): fotones que llegan desde la región exterior (\viejo{$r_{i_1}$}\,\nuevo{$r_{\mathrm I}$}$\;\to\infty$) y se enrollan asintóticamente en espiral\ldots}
+
+%======================================================================
+\section*{Apéndice C}
+
+\pag{146}{155}{Introducción del apéndice (oración repetida)}
+\cita{\ldots no puede distinguir cómo se reparte la carga total entre su componente eléctrica y magnética, solo cuánta energía electromagnética hay en total. \viejo{Esta es la razón, a nivel de primeros principios, de que el agujero negro diónico sea gravitacionalmente indistinguible de un Reissner-Nordström puramente eléctrico con $Q^2\to Q_m^2+Q_e^2$.} Esta es la razón, a nivel de primeros principios, de que el agujero negro diónico sea gravitacionalmente indistinguible de un Reissner-Nordström puramente eléctrico con $Q^2=Q_e^2+Q_m^2$: la geometría, y con ella las geodésicas de partículas neutras, no distingue cómo se reparte la carga.}
+
+\pag{147}{156}{§C.1}
+\cita{\ldots es, exactamente, el promedio de las dos cartas \viejo{”buenas”}\,\nuevo{``buenas''} que también reproduce C.2:}
+
+\pag{148}{157}{§C.2}
+\cita{\ldots en la norma simétrica, $p_\varphi=L_z-qQ_m\cos\theta=\mathcal J_z$, la componente $z$ del vector de Poincaré (capítulo \viejo{5}\,\nuevo{4}).}
+
+\pag{149}{158}{§C.2.1}
+\cita{Esto confirma explícitamente\viejo{,} que la componente eléctrica del potencial diónico C.1 participa activamente en la dinámica\ldots}
+
+\end{document}

@@ -141,42 +141,21 @@
  },
  {
   "n": 21,
-  "f": "21_cap9_qpos.tex",
-  "t": "E",
-  "d": "Cap. 9 nuevo",
-  "q": "QPOs de microcuásares"
- },
- {
-  "n": 22,
-  "f": "22_cap10_rotacion.tex",
-  "t": "O",
-  "d": "Cap. 10 nuevo",
-  "q": "Rotación"
- },
- {
-  "n": 23,
-  "f": "23_conclusiones.tex",
-  "t": "P",
-  "d": "Cap. 11",
-  "q": "Conclusiones (falta escribir)"
- },
- {
-  "n": 24,
-  "f": "24_apA_orbita_critica.tex",
+  "f": "21_apA_orbita_critica.tex",
   "t": "E",
   "d": "§A.5.1",
   "q": "Vínculo con la cuártica crítica"
  },
  {
-  "n": 25,
-  "f": "25_apB_usos_lauricella.tex",
+  "n": 22,
+  "f": "22_apB_usos_lauricella.tex",
   "t": "E",
   "d": "§B.1",
   "q": "Usos previos de Lauricella"
  },
  {
-  "n": 26,
-  "f": "26_apC_schwinger.tex",
+  "n": 23,
+  "f": "23_apC_schwinger.tex",
   "t": "E",
   "d": "§C.2.1",
   "q": "Cuerda simétrica de Schwinger"

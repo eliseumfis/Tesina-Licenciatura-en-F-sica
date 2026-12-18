@@ -1,0 +1,517 @@
+\begin{thebibliography}{71}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Ali} et~al.(2026){Ali}, {Shahzad}, {Rehman}, {Althukair}, and
+  {Abdelfattah}]{Ali26}
+R.~H. {Ali}, M.~R. {Shahzad}, H.~{Rehman}, A.~K. {Althukair}, and
+  W.~{Abdelfattah}.
+\newblock {Periodic Timelike Motion and Gravitational Wave Signatures around a
+  Magnetically Charged Black Hole Surrounded by Quintessence}.
+\newblock \emph{arXiv e-prints}, art. arXiv:2606.23021, June 2026.
+\newblock \doi{10.48550/arXiv.2606.23021}.
+
+\bibitem[{Avalos-Vargas} and {Ares de Parga}(2012)]{AvalosVargas2012}
+A.~{Avalos-Vargas} and G.~{Ares de Parga}.
+\newblock {The precession of the orbit of a charged body interacting with a
+  massive charged body in General Relativity}.
+\newblock \emph{Eur. Phys. J. Plus}, 127:\penalty0 155, 2012.
+\newblock \doi{10.1140/epjp/i2012-12155-2}.
+
+\bibitem[{Benavides-Gallego} et~al.(2020){Benavides-Gallego}, {Abdujabbarov},
+  and {Bambi}]{BenavidesGallego20}
+C.~A. {Benavides-Gallego}, A.~{Abdujabbarov}, and C.~{Bambi}.
+\newblock {Rotating and nonlinear magnetic-charged black hole surrounded by
+  quintessence}.
+\newblock \emph{\prd}, 101\penalty0 (4):\penalty0 044038, 2020.
+\newblock \doi{10.1103/PhysRevD.101.044038}.
+
+\bibitem[Bi{\v{c}}{\'a}k and Dvo{\v{r}}{\'a}k(1980)]{BicakDvorak1980}
+J.~Bi{\v{c}}{\'a}k and L.~Dvo{\v{r}}{\'a}k.
+\newblock Stationary electromagnetic fields around black holes. {III}.
+\newblock \emph{Phys. Rev. D}, 22:\penalty0 2933, 1980.
+\newblock \doi{10.1103/PhysRevD.22.2933}.
+
+\bibitem[{Bini} et~al.(2008){Bini}, {Geralico}, and {Ruffini}]{Bini08}
+D.~{Bini}, A.~{Geralico}, and R.~{Ruffini}.
+\newblock {Charged massive particle at rest in the field of a
+  Reissner-Nordstr{\"o}m black hole. II. Analysis of the field lines and the
+  electric Meissner effect}.
+\newblock \emph{\prd}, 77:\penalty0 064020, March 2008.
+\newblock \doi{10.1103/PhysRevD.77.064020}.
+
+\bibitem[{Bronnikov}(2001)]{Bronnikov01}
+K.~A. {Bronnikov}.
+\newblock {Regular magnetic black holes and monopoles from nonlinear
+  electrodynamics}.
+\newblock \emph{\prd}, 63:\penalty0 044005, 2001.
+\newblock \doi{10.1103/PhysRevD.63.044005}.
+
+\bibitem[{C{\'a}rdenas} et~al.(2021){C{\'a}rdenas}, {Fathi}, {Olivares}, and
+  {Villanueva}]{Cardenas2021}
+V.~H. {C{\'a}rdenas}, Mohsen {Fathi}, Marco {Olivares}, and J.~R. {Villanueva}.
+\newblock {Probing the parameters of a Schwarzschild black hole surrounded by
+  quintessence and cloud of strings through four standard astrophysical tests}.
+\newblock \emph{Eur. Phys. J. C}, 81:\penalty0 866, 2021.
+\newblock \doi{10.1140/epjc/s10052-021-09654-z}.
+
+\bibitem[{Carter}(1968)]{Carter1968}
+Brandon {Carter}.
+\newblock {Global Structure of the Kerr Family of Gravitational Fields}.
+\newblock \emph{Phys. Rev.}, 174:\penalty0 1559--1571, November 1968.
+\newblock \doi{10.1103/PhysRev.174.1559}.
+
+\bibitem[Chandrasekhar(1983)]{Chandrasekhar1983}
+S.~Chandrasekhar.
+\newblock \emph{The Mathematical Theory of Black Holes}.
+\newblock International Series of Monographs on Physics. Oxford University
+  Press (Clarendon Press), 1983.
+\newblock ISBN 978-0-19-850370-5.
+
+\bibitem[{Chatterjee} et~al.(2019){Chatterjee}, {Flathmann}, {Nandan}, and
+  {Rudra}]{Chatterjee2019}
+Arindam~Kumar {Chatterjee}, Kai {Flathmann}, Hemwati {Nandan}, and Anik
+  {Rudra}.
+\newblock {Analytic solutions of the geodesic equation for
+  Reissner-Nordstr{\"o}m-(anti-)de Sitter black holes surrounded by different
+  kinds of regular and exotic matter fields}.
+\newblock \emph{Phys. Rev. D}, 100:\penalty0 024044, 2019.
+\newblock \doi{10.1103/PhysRevD.100.024044}.
+
+\bibitem[{Chen} et~al.(2022){Chen}, {L{\"u}tf{\"u}o{\u{g}}lu}, {Hassanabadi},
+  and {Long}]{Chen25}
+H.~{Chen}, B.~C. {L{\"u}tf{\"u}o{\u{g}}lu}, H.~{Hassanabadi}, and Z.-W. {Long}.
+\newblock {Thermodynamics of the Reissner-Nordstr{\"o}m black hole with
+  quintessence matter on the EGUP framework}.
+\newblock \emph{Phys. Lett. B}, 827:\penalty0 136994, 2022.
+\newblock \doi{10.1016/j.physletb.2022.136994}.
+
+\bibitem[{Crisnejo} et~al.(2019){Crisnejo}, {Gallo}, and
+  {Villanueva}]{Crisnejo2019}
+Gabriel {Crisnejo}, Emanuel {Gallo}, and J.~R. {Villanueva}.
+\newblock {Gravitational lensing in dispersive media and deflection angle of
+  charged massive particles in terms of curvature scalars and energy-momentum
+  tensor}.
+\newblock \emph{Phys. Rev. D}, 100:\penalty0 044006, 2019.
+\newblock \doi{10.1103/PhysRevD.100.044006}.
+
+\bibitem[{Das} et~al.(2017){Das}, {Sk}, and {Ghosh}]{Das17}
+P.~{Das}, R.~{Sk}, and S.~{Ghosh}.
+\newblock {Motion of charged particle in Reissner-Nordstr{\"o}m spacetime: a
+  Jacobi-metric approach}.
+\newblock \emph{Eur. Phys. J. C}, 77\penalty0 (11):\penalty0 735, 2017.
+\newblock \doi{10.1140/epjc/s10052-017-5295-6}.
+
+\bibitem[{de Oliveira} and
+  {Schmidt}(2026{\natexlab{a}})]{deOliveiraSchmidt2026}
+M.~D. {de Oliveira} and Alexandre G.~M. {Schmidt}.
+\newblock {Dynamics of a spinless scalar particle in a Reissner-Nordstr{\"o}m
+  black hole background surrounded by quintessence}.
+\newblock \emph{Phys. Lett. B}, 881:\penalty0 140906, 2026{\natexlab{a}}.
+\newblock \doi{10.1016/j.physletb.2026.140906}.
+
+\bibitem[{de Oliveira} and
+  {Schmidt}(2026{\natexlab{b}})]{deOliveiraSchmidt2026rot}
+M.~D. {de Oliveira} and Alexandre G.~M. {Schmidt}.
+\newblock {Dyonic rotating cosmological black hole surrounded by quintessence}.
+\newblock \emph{Eur. Phys. J. C}, 86:\penalty0 1112, 2026{\natexlab{b}}.
+\newblock \doi{10.1140/epjc/s10052-026-16309-4}.
+
+\bibitem[{Denardo} and {Ruffini}(1973)]{DenardoRuffini1973}
+G.~{Denardo} and R.~{Ruffini}.
+\newblock {On the energetics of Reissner-Nordstr{\"o}m geometries}.
+\newblock \emph{Phys. Lett. B}, 45:\penalty0 259--262, 1973.
+\newblock \doi{10.1016/0370-2693(73)90198-6}.
+
+\bibitem[Dirac(1931)]{Dirac1931}
+P.~A.~M. Dirac.
+\newblock Quantised singularities in the electromagnetic field.
+\newblock \emph{Proc. R. Soc. Lond. A}, 133\penalty0 (821):\penalty0 60--72,
+  1931.
+\newblock \doi{10.1098/rspa.1931.0130}.
+
+\bibitem[{Dyson} and {Pere{\~n}iguez}(2023)]{DysonPereniguez2023}
+Conor {Dyson} and David {Pere{\~n}iguez}.
+\newblock {Magnetic black holes: from Thomson dipoles to the Penrose process
+  and cosmic censorship}.
+\newblock \emph{arXiv e-prints}, page arXiv:2306.15751, 2023.
+
+\bibitem[{Enolski} et~al.(2011){Enolski}, {Hackmann}, {Kagramanova}, {Kunz},
+  and {L{\"a}mmerzahl}]{Enolski2011}
+V.~Z. {Enolski}, E.~{Hackmann}, V.~{Kagramanova}, J.~{Kunz}, and
+  C.~{L{\"a}mmerzahl}.
+\newblock {Inversion of hyperelliptic integrals of arbitrary genus with
+  application to particle motion in general relativity}.
+\newblock \emph{J. Geom. Phys.}, 61:\penalty0 899--921, 2011.
+\newblock \doi{10.1016/j.geomphys.2011.01.001}.
+
+\bibitem[{Fernando}(2012)]{Fernando2012}
+Sharmanthie {Fernando}.
+\newblock {Schwarzschild black hole surrounded by quintessence: Null
+  geodesics}.
+\newblock \emph{Gen. Rel. Grav.}, 44:\penalty0 1857--1879, 2012.
+\newblock \doi{10.1007/s10714-012-1368-x}.
+
+\bibitem[{Ghosh} et~al.(2021){Ghosh}, {Thalapillil}, and {Ullah}]{Ghosh2021}
+Diptimoy {Ghosh}, Arun {Thalapillil}, and Farman {Ullah}.
+\newblock {Astrophysical hints for magnetic black holes}.
+\newblock \emph{Phys. Rev. D}, 103:\penalty0 023006, 2021.
+\newblock \doi{10.1103/PhysRevD.103.023006}.
+
+\bibitem[{Gibbons}(2016)]{Gibbons2016Jacobi}
+G.~W. {Gibbons}.
+\newblock {The Jacobi-metric for timelike geodesics in static spacetimes}.
+\newblock \emph{Class. Quantum Grav.}, 33:\penalty0 025004, 2016.
+\newblock \doi{10.1088/0264-9381/33/2/025004}.
+
+\bibitem[{Gonzalez} et~al.(2018){Gonzalez}, {Olivares}, {Papantonopoulos},
+  {Saavedra}, and {Vasquez}]{Gonzalez18}
+P.~A. {Gonzalez}, Marco {Olivares}, Eleftherios {Papantonopoulos}, Joel
+  {Saavedra}, and Yerko {Vasquez}.
+\newblock {Motion of magnetically charged particles in a magnetically charged
+  stringy black hole spacetime}.
+\newblock \emph{Phys. Rev. D}, 98:\penalty0 084040, October 2018.
+\newblock \doi{10.1103/PhysRevD.98.084040}.
+
+\bibitem[{Gradshteyn} and {Ryzhik}(2007)]{GradshteynRyzhik2007}
+I.~S. {Gradshteyn} and I.~M. {Ryzhik}.
+\newblock \emph{{Table of Integrals, Series, and Products}}.
+\newblock Academic Press, Amsterdam, 7th edition, 2007.
+\newblock ISBN 978-0-12-373637-6.
+\newblock A. Jeffrey y D. Zwillinger (eds.). Ver \S\S2.55--2.56, entrada 2.553.
+
+\bibitem[{Grumiller}(2010)]{Grumiller2010}
+Daniel {Grumiller}.
+\newblock {Model for gravity at large distances}.
+\newblock \emph{Phys. Rev. Lett.}, 105:\penalty0 211303, 2010.
+\newblock \doi{10.1103/PhysRevLett.105.211303}.
+\newblock Erratum: Phys. Rev. Lett. 106, 039901 (2011).
+
+\bibitem[{Grunau} and {Kagramanova}(2011)]{Grunau11}
+S.~{Grunau} and V.~{Kagramanova}.
+\newblock {Geodesics of electrically and magnetically charged test particles in
+  the Reissner-Nordstr{\"o}m space-time: Analytical solutions}.
+\newblock \emph{\prd}, 83:\penalty0 044009, 2011.
+\newblock \doi{10.1103/PhysRevD.83.044009}.
+
+\bibitem[{Grunau} and {Kunz}(2022)]{GrunauKunz2022}
+Saskia {Grunau} and Jutta {Kunz}.
+\newblock {Hyperelliptic functions and motion in general relativity}.
+\newblock \emph{Mathematics}, 10:\penalty0 1958, 2022.
+\newblock \doi{10.3390/math10121958}.
+
+\bibitem[{Hackmann} and {L{\"a}mmerzahl}(2008)]{HackmannLammerzahl2008}
+Eva {Hackmann} and Claus {L{\"a}mmerzahl}.
+\newblock {Complete analytic solution of the geodesic equation in
+  Schwarzschild-(anti) de Sitter space-times}.
+\newblock \emph{Phys. Rev. Lett.}, 100:\penalty0 171101, 2008.
+\newblock \doi{10.1103/PhysRevLett.100.171101}.
+
+\bibitem[{Hackmann} and {Xu}(2013)]{HackmannXu2013}
+Eva {Hackmann} and Hongxiao {Xu}.
+\newblock {Charged particle motion in Kerr-Newmann space-times}.
+\newblock \emph{Phys. Rev. D}, 87:\penalty0 124030, 2013.
+\newblock \doi{10.1103/PhysRevD.87.124030}.
+
+\bibitem[{Haddad} et~al.(2025){Haddad}, {Se{\c{c}}uk}, and {Delice}]{Haddad25}
+H.~M. {Haddad}, M.~H. {Se{\c{c}}uk}, and {\"O}.~{Delice}.
+\newblock {Innermost stable circular orbits around a
+  Reissner-Nordstr{\"o}m-global monopole spacetime in a homogeneous magnetic
+  field}.
+\newblock \emph{Nucl. Phys. B}, 1018:\penalty0 117097, 2025.
+\newblock \doi{10.1016/j.nuclphysb.2025.117097}.
+
+\bibitem[{Hagihara}(1931)]{Hagihara1931}
+Y.~{Hagihara}.
+\newblock {Theory of the relativistic trajectories in a gravitational field of
+  Schwarzschild}.
+\newblock \emph{Jpn. J. Astron. Geophys.}, 8:\penalty0 67, 1931.
+
+\bibitem[{Hasnain}(2025)]{Hasnain25}
+A.~{Hasnain}.
+\newblock {Scalar quasinormal modes of magnetically charged black holes in a
+  quintessence field}.
+\newblock \emph{arXiv e-prints}, art. arXiv:2509.08845, September 2025.
+\newblock \doi{10.48550/arXiv.2509.08845}.
+
+\bibitem[Hubeny(1999)]{Hubeny1999}
+Veronika~E. Hubeny.
+\newblock Overcharging a black hole and cosmic censorship.
+\newblock \emph{Phys. Rev. D}, 59:\penalty0 064013, 1999.
+\newblock \doi{10.1103/PhysRevD.59.064013}.
+
+\bibitem[{Juraeva} et~al.(2021){Juraeva}, {Rayimbaev}, {Abdujabbarov},
+  {Ahmedov}, and {Palvanov}]{Juraeva21}
+N.~{Juraeva}, J.~{Rayimbaev}, A.~{Abdujabbarov}, B.~{Ahmedov}, and
+  S.~{Palvanov}.
+\newblock {Distinguishing magnetically and electrically charged
+  Reissner-Nordstr{\"o}m black holes by magnetized particle motion}.
+\newblock \emph{Eur. Phys. J. C}, 81\penalty0 (1):\penalty0 70, January 2021.
+\newblock \doi{10.1140/epjc/s10052-021-08876-5}.
+
+\bibitem[{Khan} et~al.(2021){Khan}, {Khan}, {Islam}, {Jan}, {Nisar}, and
+  {Shah}]{Khan21}
+I.~A. {Khan}, A.~S. {Khan}, S.~{Islam}, S.~Q. {Jan}, K.~S. {Nisar}, and M.~U.
+  {Shah}.
+\newblock {Particle dynamics around quintessential Reissner-Nordstr{\"o}m black
+  hole}.
+\newblock \emph{Results in Physics}, 21:\penalty0 103790, 2021.
+\newblock \doi{10.1016/j.rinp.2020.103790}.
+
+\bibitem[{Kiselev}(2003)]{Kiselev03}
+V.~V. {Kiselev}.
+\newblock {Quintessence and black holes}.
+\newblock \emph{Class. Quantum Grav.}, 20:\penalty0 1187--1198, March 2003.
+\newblock \doi{10.1088/0264-9381/20/6/310}.
+
+\bibitem[{Kraniotis}(2005)]{Kraniotis2005}
+G.~V. {Kraniotis}.
+\newblock {Frame-dragging and bending of light in Kerr and Kerr-(anti) de
+  Sitter spacetimes}.
+\newblock \emph{Class. Quantum Grav.}, 22:\penalty0 4391--4424, 2005.
+\newblock \doi{10.1088/0264-9381/22/21/001}.
+
+\bibitem[{Kraniotis} and {Whitehouse}(2003)]{KraniotisWhitehouse2003}
+G.~V. {Kraniotis} and S.~B. {Whitehouse}.
+\newblock {Compact calculation of the perihelion precession of Mercury in
+  general relativity, the cosmological constant and Jacobi's inversion
+  problem}.
+\newblock \emph{Class. Quantum Grav.}, 20:\penalty0 4817--4835, 2003.
+\newblock \doi{10.1088/0264-9381/20/22/007}.
+
+\bibitem[{Kumaran} and {{\"O}vg{\"u}n}(2022)]{Kumaran22}
+Y.~{Kumaran} and A.~{{\"O}vg{\"u}n}.
+\newblock {Deflection Angle and Shadow of the Reissner-Nordstr{\"o}m Black Hole
+  with Higher-Order Magnetic Correction in Einstein-Nonlinear-Maxwell Fields}.
+\newblock \emph{Symmetry}, 14\penalty0 (10):\penalty0 2054, 2022.
+\newblock \doi{10.3390/sym14102054}.
+
+\bibitem[L{\'e}aut{\'e} and Linet(1976)]{LeauteLinet1976}
+B.~L{\'e}aut{\'e} and B.~Linet.
+\newblock Electrostatics in a {Reissner-Nordstr{\"o}m} space-time.
+\newblock \emph{Phys. Lett. A}, 58:\penalty0 5--6, 1976.
+
+\bibitem[{Li} et~al.(2026){Li}, {Del Grosso}, and
+  {Kaplan}]{LiDelGrossoKaplan2026}
+Xilai {Li}, Loris {Del Grosso}, and David~E. {Kaplan}.
+\newblock {Off-equatorial orbits around magnetically charged black holes}.
+\newblock \emph{Phys. Rev. D}, 114:\penalty0 044001, 2026.
+\newblock \doi{10.1103/71mz-hj6t}.
+
+\bibitem[{Lynden-Bell} and {Nouri-Zonoz}(1998)]{LyndenBell1996}
+D.~{Lynden-Bell} and M.~{Nouri-Zonoz}.
+\newblock {Classical monopoles: Newton, NUT-space, gravomagnetic lensing and
+  atomic spectra}.
+\newblock \emph{Rev. Mod. Phys.}, 70:\penalty0 427--446, 1998.
+\newblock \doi{10.1103/RevModPhys.70.427}.
+
+\bibitem[{Majeed} et~al.(2015){Majeed}, {Hussain}, and {Jamil}]{Majeed15}
+B.~{Majeed}, S.~{Hussain}, and M.~{Jamil}.
+\newblock {Particle Dynamics around Weakly Magnetized Reissner-Nordstr{\"o}m
+  Black Hole}.
+\newblock \emph{Adv. High Energy Phys.}, 2015:\penalty0 671259, 2015.
+\newblock \doi{10.1155/2015/671259}.
+
+\bibitem[{Majeed} et~al.(2023){Majeed}, {Rahim}, and {Rayimbaev}]{Majeed23}
+B.~{Majeed}, R.~{Rahim}, and J.~{Rayimbaev}.
+\newblock {Dynamics of Charged Particles around Weakly Magnetized Loop Quantum
+  Gravity Black Hole}.
+\newblock \emph{Class. Quantum Grav.}, 40\penalty0 (11):\penalty0 115003, 2023.
+\newblock \doi{10.1088/1361-6382/accbff}.
+
+\bibitem[{Maldacena}(2021)]{Maldacena2020}
+Juan {Maldacena}.
+\newblock {Comments on magnetic black holes}.
+\newblock \emph{J. High Energy Phys.}, 04:\penalty0 079, 2021.
+\newblock \doi{10.1007/JHEP04(2021)079}.
+
+\bibitem[McDonald(2015)]{McDonald:2015}
+Kirk~T. McDonald.
+\newblock Birkeland, {D}arboux and {P}oincar{\'e}: {M}otion of an {E}lectric
+  {C}harge in the {F}ield of a {M}agnetic {P}ole.
+\newblock Technical report, Joseph Henry Laboratories, Princeton University,
+  2015.
+\newblock URL \url{http://kirkmcd.princeton.edu/examples/birkeland.pdf}.
+\newblock Updated June 28, 2017.
+
+\bibitem[{Mino}(2003)]{Mino2003}
+Yasushi {Mino}.
+\newblock {Perturbative approach to an orbital evolution around a supermassive
+  black hole}.
+\newblock \emph{Phys. Rev. D}, 67:\penalty0 084027, 2003.
+\newblock \doi{10.1103/PhysRevD.67.084027}.
+
+\bibitem[Misner et~al.(2017)Misner, Thorne, and Wheeler]{Misner:1973}
+C.~W. Misner, K.~S. Thorne, and J.~A. Wheeler.
+\newblock \emph{Gravitation}.
+\newblock Princeton University Press, 2017.
+\newblock URL
+  \url{https://press.princeton.edu/books/hardcover/9780691177793/gravitation}.
+\newblock Reimpresi{\'o}n de la edici{\'o}n original de 1973 (W. H. Freeman).
+
+\bibitem[{Murodov} et~al.(2024){Murodov}, {Badalov}, {Rayimbaev}, {Ahmedov},
+  and {Stuchl{\'i}k}]{Murodov2024}
+Sardor {Murodov}, Kodir {Badalov}, Javlon {Rayimbaev}, Bobomurat {Ahmedov}, and
+  Zden{\v e}k {Stuchl{\'i}k}.
+\newblock {Charged particles orbiting charged black-bounce black holes}.
+\newblock \emph{Symmetry}, 16:\penalty0 109, 2024.
+\newblock \doi{10.3390/sym16010109}.
+
+\bibitem[{Nakao} et~al.(2025){Nakao}, {Endo}, {Ishihara}, {Matsuo}, {Sueto},
+  {Ueda}, and {Yoshino}]{Nakao2025}
+Ken-ichi {Nakao}, Yota {Endo}, Hideki {Ishihara}, Kenta {Matsuo}, Kensuke
+  {Sueto}, Koudai {Ueda}, and Hirotaka {Yoshino}.
+\newblock {Motion of a charged test particle around a static black hole in a
+  monopole magnetic field}.
+\newblock \emph{arXiv e-prints}, page arXiv:2512.03484, 2025.
+
+\bibitem[{Nam}(2018)]{Nam18}
+Cao~H. {Nam}.
+\newblock {On non-linear magnetic-charged black hole surrounded by
+  quintessence}.
+\newblock \emph{Gen. Rel. Grav.}, 50:\penalty0 57, June 2018.
+\newblock \doi{10.1007/s10714-018-2380-6}.
+
+\bibitem[{Olivares} et~al.(2011){Olivares}, {Saavedra}, {Villanueva}, and
+  {Leiva}]{Olivares11}
+M.~{Olivares}, J.~{Saavedra}, J.~R. {Villanueva}, and C.~{Leiva}.
+\newblock {Motion of charged particles on the Reissner-Nordstr{\"o}m (Anti)-de
+  Sitter black holes}.
+\newblock \emph{Mod. Phys. Lett. A}, 26\penalty0 (39):\penalty0 2923--2950,
+  2011.
+\newblock \doi{10.1142/S0217732311037261}.
+
+\bibitem[{Pang} and {Jia}(2019)]{PangJia2019}
+Xiankai {Pang} and Junji {Jia}.
+\newblock {Gravitational lensing of massive particles in Reissner-Nordstr{\"o}m
+  spacetime}.
+\newblock \emph{Class. Quantum Grav.}, 36:\penalty0 065012, 2019.
+\newblock \doi{10.1088/1361-6382/ab0512}.
+
+\bibitem[Poincar{\'e}(1896)]{Poincare:1896}
+H.~Poincar{\'e}.
+\newblock Remarques sur une exp{\'e}rience de {M}. {B}irkeland.
+\newblock \emph{Comptes Rendus Hebdomadaires des S{\'e}ances de l'Acad{\'e}mie
+  des Sciences}, 123:\penalty0 530--533, 1896.
+
+\bibitem[{Polo} and {Singh}(2025)]{Polo25}
+C.~L. {Polo} and H.~S. {Singh}.
+\newblock {Electromagnetic interactions in magnetized Reissner-Nordstr{\"o}m
+  black holes}.
+\newblock \emph{J. Astrophys. Astron.}, 46\penalty0 (2):\penalty0 88, 2025.
+\newblock \doi{10.1007/s12036-025-10116-1}.
+
+\bibitem[Preskill(1984)]{Preskill1984}
+John Preskill.
+\newblock Magnetic monopoles.
+\newblock \emph{Ann. Rev. Nucl. Part. Sci.}, 34:\penalty0 461--530, 1984.
+\newblock \doi{10.1146/annurev.ns.34.120184.002333}.
+
+\bibitem[{Pugliese} et~al.(2011){Pugliese}, {Quevedo}, and
+  {Ruffini}]{Pugliese11}
+D.~{Pugliese}, H.~{Quevedo}, and R.~{Ruffini}.
+\newblock {Motion of charged test particles in Reissner-Nordstr{\"o}m
+  spacetime}.
+\newblock \emph{\prd}, 83:\penalty0 104052, 2011.
+\newblock \doi{10.1103/PhysRevD.83.104052}.
+
+\bibitem[Schutz(2009)]{Schutz2009}
+Bernard Schutz.
+\newblock \emph{A First Course in General Relativity}.
+\newblock Cambridge University Press, Cambridge, 2nd edition, 2009.
+\newblock ISBN 978-0-521-88705-2.
+\newblock \doi{10.1017/CBO9780511984181}.
+
+\bibitem[{Schwinger}(1966)]{Schwinger1966}
+Julian {Schwinger}.
+\newblock {Magnetic charge and quantum field theory}.
+\newblock \emph{Phys. Rev.}, 144:\penalty0 1087, 1966.
+\newblock \doi{10.1103/PhysRev.144.1087}.
+
+\bibitem[Schwinger(1969)]{Schwinger1969}
+Julian Schwinger.
+\newblock A magnetic model of matter.
+\newblock \emph{Science}, 165\penalty0 (3895):\penalty0 757--761, 1969.
+\newblock \doi{10.1126/science.165.3895.757}.
+
+\bibitem[{Shapiro}(1964)]{Shapiro1964}
+Irwin~I. {Shapiro}.
+\newblock {Fourth Test of General Relativity}.
+\newblock \emph{Phys. Rev. Lett.}, 13\penalty0 (26):\penalty0 789--791, 1964.
+\newblock \doi{10.1103/PhysRevLett.13.789}.
+
+\bibitem[{Shaymatov} et~al.(2021){Shaymatov}, {Narzilloev}, {Abdujabbarov}, and
+  {Bambi}]{Shaymatov21}
+S.~{Shaymatov}, B.~{Narzilloev}, A.~{Abdujabbarov}, and C.~{Bambi}.
+\newblock {Charged particle motion around a magnetized Reissner-Nordstr{\"o}m
+  black hole}.
+\newblock \emph{\prd}, 103\penalty0 (12):\penalty0 124066, June 2021.
+\newblock \doi{10.1103/PhysRevD.103.124066}.
+
+\bibitem[Sorce and Wald(2017)]{SorceWald2017}
+Jonathan Sorce and Robert~M. Wald.
+\newblock Gedanken experiments to destroy a black hole. {II}. {Kerr-Newman}
+  black holes cannot be overcharged or overspun.
+\newblock \emph{Phys. Rev. D}, 96:\penalty0 104014, 2017.
+\newblock \doi{10.1103/PhysRevD.96.104014}.
+
+\bibitem[{Sun} et~al.(2022){Sun}, {Liu}, {Qian}, and {Yue}]{Sun22}
+C.~{Sun}, Y.~{Liu}, W.-L. {Qian}, and R.~{Yue}.
+\newblock {Shadows of magnetically charged rotating black holes surrounded by
+  quintessence}.
+\newblock \emph{Chin. Phys. C}, 46\penalty0 (6):\penalty0 065103, 2022.
+\newblock \doi{10.1088/1674-1137/ac588c}.
+
+\bibitem[{Tang} and {Zhang}(2023)]{Tang23}
+H.~{Tang} and J.~{Zhang}.
+\newblock {The Reissner-Nordstr{\"o}m black hole surrounded by quintessence may
+  not be destroyed}.
+\newblock \emph{Chin. Phys. B}, 32\penalty0 (12):\penalty0 120402, December
+  2023.
+\newblock \doi{10.1088/1674-1056/ace104}.
+
+\bibitem[{Uniyal} et~al.(2015){Uniyal}, {Devi}, {Nandan}, and
+  {Purohit}]{Uniyal2014}
+Rashmi {Uniyal}, N.~Chandrachani {Devi}, Hemwati {Nandan}, and K.~D. {Purohit}.
+\newblock {Geodesic motion in Schwarzschild spacetime surrounded by
+  quintessence}.
+\newblock \emph{Gen. Rel. Grav.}, 47:\penalty0 16, 2015.
+\newblock \doi{10.1007/s10714-015-1857-9}.
+
+\bibitem[{Villanueva} et~al.(2026){Villanueva}, {Olivares}, {Jélvez}, and
+  {Pincheira}]{Villanueva}
+J.~R. {Villanueva}, M.~{Olivares}, M.~{Jélvez}, and C.~{Pincheira}.
+\newblock {Photon paths in a magnetically charged black hole immersed in a
+  quintessence field}.
+\newblock En preparaci{\'o}n, 2026.
+
+\bibitem[Wald(1974)]{Wald1974}
+Robert~M. Wald.
+\newblock Gedanken experiments to destroy a black hole.
+\newblock \emph{Ann. Phys.}, 82:\penalty0 548--556, 1974.
+
+\bibitem[Wu and Yang(1975)]{WuYang1975}
+T.~T. Wu and C.~N. Yang.
+\newblock Concept of nonintegrable phase factors and global formulation of
+  gauge fields.
+\newblock \emph{\prd}, 12:\penalty0 3845--3857, 1975.
+\newblock \doi{10.1103/PhysRevD.12.3845}.
+
+\bibitem[{Zhou} et~al.(2023){Zhou}, {Chen}, and {Jia}]{ZhouChenJia2022}
+Shangjie {Zhou}, Muchun {Chen}, and Junji {Jia}.
+\newblock {Effect of electric interaction on the deflection and gravitational
+  lensing in the strong field limit}.
+\newblock \emph{Eur. Phys. J. C}, 83:\penalty0 883, 2023.
+\newblock \doi{10.1140/epjc/s10052-023-12047-z}.
+
+\bibitem[Zwanziger(1968)]{Zwanziger1968}
+Daniel Zwanziger.
+\newblock Quantum field theory of particles with both electric and magnetic
+  charges.
+\newblock \emph{Phys. Rev.}, 176\penalty0 (5):\penalty0 1489--1495, 1968.
+\newblock \doi{10.1103/PhysRev.176.1489}.
+
+\end{thebibliography}

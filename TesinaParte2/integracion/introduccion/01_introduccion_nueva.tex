@@ -1,0 +1,114 @@
+% =====================================================================
+% Capítulo 1 -- Introducción (versión nueva, dic. 2026)
+% Reemplaza completo al capítulo 1 actual.
+% Claves de cita: las de 07-references.bib y AGREGAR_a_07-references.bib.
+% Las referencias que no están en esos archivos van en
+% refs_introduccion_nuevas.bib (ver la lista al inicio de ese archivo).
+% =====================================================================
+
+\chapter{Introducción}
+
+\section{Motivación y contexto astrofísico}
+
+Los agujeros negros son, dentro de la relatividad general, el escenario más extremo en el que puede ponerse a prueba la interacción entre la geometría del espacio-tiempo y los campos que se propagan en él. La solución de Schwarzschild describe el caso más simple, una masa sin carga ni rotación. Al agregar carga eléctrica se obtiene la solución de Reissner-Nordström, que introduce un ingrediente esencial: el acoplamiento entre la curvatura y un campo electromagnético \citep{Bini08}. Los agujeros negros astrofísicos se neutralizan eléctricamente en escalas de tiempo muy cortas comparadas con las de acreción. Aun así, el estudio de partículas cargadas en espacio-tiempos cargados sigue siendo relevante por dos razones.
+
+Por un lado, es un límite teórico idealizado y exactamente resoluble. Permite entender, sin la complejidad de un plasma magnetizado, cómo la carga de la fuente modifica las órbitas, los horizontes y la estructura causal. Por otro, sirve de modelo para fenómenos genuinamente astrofísicos. La dinámica de partículas cargadas alrededor de objetos compactos inmersos en campos electromagnéticos es central para entender la aceleración de partículas, la formación de magnetosferas y la fenomenología de los discos de acreción cerca del horizonte \citep{Pugliese11,Olivares11,Das17,Shaymatov21}. Además, la carga habilita mecanismos de extracción de energía sin rotación. Un ejemplo es la ergosfera generalizada de \citet{DenardoRuffini1973}, una región exterior al horizonte donde una partícula cargada puede tener energía negativa.
+
+El caso magnético es aún más favorable. Una carga eléctrica neta es neutralizada rápidamente por el plasma circundante. En cambio, no se conocen monopolos libres que puedan neutralizar una carga magnética, así que un agujero negro magnéticamente cargado conservaría su carga. Esto ha renovado el interés en los agujeros negros con carga magnética como objetos astrofísicos posibles. \citet{Maldacena2020} discutió su estructura en el Modelo Estándar, con una región de simetría electrodébil restaurada cerca del horizonte. \citet{Ghosh2021} reunieron las cotas y firmas astrofísicas que permitirían detectarlos. \citet{DysonPereniguez2023} estudiaron su dinámica, desde el dipolo de Thomson hasta el proceso de Penrose y la censura cósmica. \citet{Nakao2025} estimaron que, con un campo monopolar del orden de $10$~G cerca del horizonte, como el que se infiere en Sgr~A$^*$ y en M87, el cociente $qQ_m/(mc^2r_g)$ es del orden de $10^6$ para un protón, de modo que el acoplamiento carga-monopolo domina la dinámica.
+
+A esto se suma que ningún agujero negro astrofísico existe en un vacío perfecto. Está inmerso en un universo en expansión acelerada, cuya componente dominante a gran escala, la energía oscura, puede modelarse fenomenológicamente como un fluido con ecuación de estado negativa. Incorporar este fondo según la propuesta de \citet{Kiselev03} permite estudiar cómo una componente cosmológica modifica la dinámica local de partículas de prueba. El tema ha recibido considerable atención en la última década para distintas familias de agujeros negros cargados y magnetizados \citep{Nam18,BenavidesGallego20,Khan21,Sun22}. Las pruebas clásicas de la relatividad general (la precesión del periastro, la deflexión de trayectorias y el retardo de Shapiro; \citealp{Shapiro1964}) ofrecen el puente natural entre estos modelos y las observaciones \citep{Cardenas2021}.
+
+\section{Partículas cargadas en agujeros negros de Reissner-Nordström}
+
+El movimiento de una partícula de prueba con carga eléctrica en el espacio-tiempo de Reissner-Nordström se ha abordado desde múltiples enfoques. \citet{Pugliese11} clasificaron exhaustivamente las órbitas según los parámetros de carga y energía. \citet{Olivares11} extendieron el análisis a los casos (anti-)de Sitter, una primera generalización cosmológica del problema. \citet{Grunau11} obtuvieron las soluciones analíticas para partículas con carga eléctrica y magnética en Reissner-Nordström, en términos de funciones elípticas de Weierstrass. \citet{HackmannXu2013} extendieron ese tratamiento a Kerr-Newman y clasificaron los tipos de órbita posibles. \citet{Das17} reformularon el problema con la métrica de Jacobi, que traduce la dinámica relativista en un problema geodésico riemanniano efectivo \citep{Gibbons2016Jacobi}. Más recientemente, \citet{Murodov2024} estudiaron órbitas de partículas cargadas alrededor de agujeros negros cargados de tipo \emph{black-bounce}.
+
+Varios aspectos particulares del problema tienen literatura propia. Sobre la carga en reposo, \citet{LeauteLinet1976} obtuvieron en forma cerrada el potencial de una carga de prueba estática en Reissner-Nordström. \citet{Bini08} analizaron sus líneas de campo, su condición de equilibrio y el efecto Meissner eléctrico del caso extremo, ya señalado por \citet{BicakDvorak1980}. La interacción coulombiana también modifica los observables orbitales. \citet{AvalosVargas2012} calcularon la precesión de la órbita de un cuerpo cargado alrededor de una masa cargada. \citet{Crisnejo2019} expresaron el ángulo de deflexión de partículas masivas cargadas en términos de escalares de curvatura y del tensor energía-momento. \citet{PangJia2019} obtuvieron en forma exacta la deflexión de partículas masivas neutras en Reissner-Nordström, con su parámetro de impacto crítico. \citet{ZhouChenJia2022} incluyeron la interacción eléctrica en la deflexión de campo fuerte. En conjunto, estos trabajos fijan el comportamiento de referencia del movimiento cargado sin campos magnéticos de la fuente ni componentes cosmológicas. Son el punto de partida natural de las generalizaciones que motivan esta tesina.
+
+\section{Agujeros negros magnetizados, diónicos y monopolos magnéticos}
+
+Conviene distinguir dos familias. En los agujeros negros \emph{magnetizados}, un campo magnético externo, típicamente asintóticamente uniforme, se superpone a la geometría sin alterar la métrica de fondo. En los agujeros negros \emph{diónicos} o magnéticamente cargados, la propia fuente gravitacional porta una carga magnética $Q_m$ además de su carga eléctrica $Q_e$. En ese caso $Q^2=Q_m^2+Q_e^2$ entra directamente en la función lapso.
+
+A la primera familia pertenecen, por ejemplo, los trabajos de \citet{Majeed15}, \citet{Shaymatov21} y \citet{Juraeva21}; estos últimos muestran que el movimiento de partículas magnetizadas permite distinguir observacionalmente una carga eléctrica de una magnética. \citet{Majeed23} estudiaron el problema en gravedad cuántica de lazos, y \citet{Haddad25} un monopolo global inmerso en un campo magnético homogéneo. \citet{Polo25} y \citet{Kumaran22} se enfocaron en el ángulo de deflexión y la sombra. En la segunda familia, \citet{Gonzalez18} estudiaron partículas magnéticamente cargadas en un agujero negro de cuerdas con carga magnética. Más recientemente, \citet{Nakao2025} analizaron una partícula cargada en un agujero negro estático inmerso en un campo monopolar. \citet{LiDelGrossoKaplan2026} mostraron que, alrededor de un agujero negro con carga magnética, las órbitas circulares no están en un plano que pase por el centro, sino sobre un cono.
+
+La carga magnética como propiedad intrínseca de la fuente tiene un antecedente mucho más antiguo. Se remonta al problema clásico de una partícula cargada en el campo de un monopolo magnético puntual, estudiado ya por \citet{Poincare:1896} y sistematizado modernamente por \citet{McDonald:2015} como el problema de Birkeland-Poincaré. Poincaré mostró que la carga se mueve sobre la superficie de un cono, cuyo eje es un vector conservado que suma al momento angular orbital una contribución del campo. \citet{LyndenBell1996} reinterpretaron esa contribución como el momento angular electromagnético del sistema carga-monopolo, el dipolo de Thomson, y explotaron la geometría del cono desarrollado. Este problema clásico es el antecedente directo de la construcción del vector conservado de Poincaré de esta tesina.
+
+El monopolo adquirió legitimidad teórica con el argumento de cuantización de la carga de \citet{Dirac1931}. \citet{WuYang1975} lo reformularon sin cuerdas, como un potencial definido por cartas sobre la esfera. \citet{Schwinger1966,Schwinger1969} y \citet{Zwanziger1968} lo generalizaron a partículas con ambas cargas (diones). \citet{Preskill1984} revisó su estado teórico. En el contexto de agujeros negros regulares, \citet{Bronnikov01} mostró además que una carga magnética efectiva puede originarse de forma no singular a partir de electrodinámica no lineal. Esto ofrece, para el término $Q_m$ en la métrica, una motivación adicional e independiente del monopolo de Dirac.
+
+\section{Quintaesencia y su acoplamiento a la geometría}
+
+El modelo fenomenológico de \citet{Kiselev03} describe la energía oscura como un fluido anisotrópico con un parámetro de estado $w_q$. Al resolverlo junto con las ecuaciones de Einstein, aparece en la función lapso un término adicional de la forma $-\gamma_w\,r^{-(3w_q+1)}$. Para $w_q=-2/3$ ese término es lineal en $r$. Tiene la misma forma que el término de Rindler del modelo de gravedad a grandes distancias de \citet{Grumiller2010} e introduce un horizonte cosmológico adicional.
+
+El caso neutro ya se conoce bien. \citet{Fernando2012} resolvió las geodésicas nulas de Schwarzschild con quintaesencia en términos de funciones elípticas de Jacobi. \citet{Uniyal2014} estudiaron las geodésicas temporales y la ecuación de desviación geodésica. \citet{Cardenas2021} sometieron un agujero negro de Schwarzschild con quintaesencia y nube de cuerdas a las cuatro pruebas astrofísicas estándar. \citet{Chatterjee2019} obtuvieron las soluciones analíticas de las geodésicas de Reissner-Nordström-(anti-)de Sitter rodeado de distintos campos de materia, entre ellos la quintaesencia.
+
+El formalismo se ha aplicado también a numerosas familias de agujeros negros cargados y magnetizados:
+\begin{itemize}
+\item \citet{Nam18} y \citet{BenavidesGallego20} lo incorporan a agujeros negros con carga magnética no lineal. Los segundos usan la versión rotante y específicamente el caso $w_q=-2/3$, el mismo de esta tesina.
+\item \citet{Khan21} estudiaron la dinámica de partículas alrededor de un agujero negro de Reissner-Nordström con quintaesencia.
+\item \citet{Sun22} estudiaron las sombras del caso rotante con carga magnética.
+\item \citet{Chen25} estudiaron la termodinámica en el formalismo EGUP.
+\item \citet{Hasnain25} calculó los modos cuasinormales escalares.
+\item \citet{deOliveiraSchmidt2026} estudiaron la dinámica de una partícula escalar en Reissner-Nordström con quintaesencia.
+\item \citet{deOliveiraSchmidt2026rot} construyeron la versión diónica, rotante y con constante cosmológica.
+\end{itemize}
+
+La pregunta de si un agujero negro cargado puede sobrecargarse más allá del caso extremo \citep{Wald1974,Hubeny1999,SorceWald2017} también se ha examinado con quintaesencia \citep{Tang23}. Más recientemente, \citet{Ali26} estudiaron órbitas temporales periódicas y sus firmas en ondas gravitacionales para un agujero negro magnéticamente cargado rodeado de quintaesencia, un problema muy cercano en espíritu al de esta tesina.
+
+\section{Métodos analíticos: de Weierstrass a Lauricella}
+
+Desde \citet{Hagihara1931}, que integró las geodésicas de Schwarzschild con funciones elípticas de Weierstrass, se sabe que el movimiento en espacio-tiempos esféricamente simétricos se reduce a integrales de la forma $\int dr/\sqrt{P(r)}$, con $P$ un polinomio. Cuando $P$ es de grado tres o cuatro, la integral es elíptica, como en Reissner-Nordström \citep{Grunau11}, en Schwarzschild con quintaesencia \citep{Fernando2012} y en la caída radial de partículas magnéticamente cargadas \citep{Gonzalez18}.
+
+La constante cosmológica o la quintaesencia elevan el grado a cinco o seis, y el problema pasa a ser hiperelíptico de género dos. \citet{KraniotisWhitehouse2003} trataron la precesión del perihelio con constante cosmológica como un problema de inversión de Jacobi de género dos. \citet{HackmannLammerzahl2008} dieron la solución completa de Schwarzschild-(anti-)de Sitter con funciones sigma de Klein. \citet{Enolski2011} extendieron la inversión a género arbitrario; \citet{GrunauKunz2022} revisan esos métodos. Una alternativa es escribir la integral, no su inversa, con funciones hipergeométricas de Lauricella $F_D^{(n)}$, como hizo \citet{Kraniotis2005} para Kerr-(anti-)de Sitter.
+
+Dos herramientas completan el cuadro. La separación de variables de Hamilton-Jacobi de \citet{Carter1968} desacopla las ecuaciones de movimiento con una constante adicional. El tiempo de \citet{Mino2003}, $d\lambda=d\tau/r^2$, convierte las ecuaciones radial y angular en ecuaciones independientes. Esta tesina sigue ese camino: separa el problema con la constante de Carter, trabaja en tiempo de Mino y expresa todas las integrales radiales mediante una única familia de funciones de Lauricella.
+
+\section{Antecedente directo de esta tesina}
+
+El antecedente más directo es el trabajo de \citet{Villanueva}, que estudió las trayectorias de fotones ($m=0$) en la misma geometría diónica de Reissner-Nordström rodeada de quintaesencia con $w_q=-2/3$ que se usa aquí. Esta tesina puede entenderse como la extensión natural de ese trabajo a partículas masivas y cargadas ($m\neq0$, $q\neq0$), y completa así el estudio de la geometría para toda la familia de partículas de prueba, masivas y no masivas.
+
+La extensión no es trivial. La carga de la partícula se acopla con $Q_e$ a través del término coulombiano, y con $Q_m$ a través del término de Poincaré, que saca a la partícula del plano ecuatorial. A la vez, la masa eleva el polinomio radial de grado cuatro a grado cinco. Los resultados principales son:
+\begin{itemize}
+\item La constante de Carter es exactamente la magnitud del momento angular orbital, $K=|\vec L|$.
+\item El vector de Poincaré conservado tiene la forma cerrada $\mathcal J=\sqrt{K^2+q^2Q_m^2}$ y define un cono invariante exacto en presencia de gravedad y quintaesencia.
+\item Los sectores angular y azimutal se resuelven con funciones elementales.
+\item El movimiento radial general se resuelve en forma cerrada con la función de Lauricella $F_D^{(4)}$.
+\item Las pruebas clásicas, la órbita crítica de captura, el retardo de Shapiro y las órbitas circulares fuera del plano ecuatorial se generalizan al caso cargado, diónico y con quintaesencia.
+\end{itemize}
+
+\section{Objetivos}
+
+El objetivo general de esta tesina es caracterizar de manera completa el movimiento de una partícula de prueba masiva y eléctricamente cargada en el espacio-tiempo de Reissner-Nordström diónico rodeado de quintaesencia con $w_q=-2/3$. Con ello se extiende al caso masivo el tratamiento fotónico de \citet{Villanueva}. También se generalizan al caso diónico y con quintaesencia los resultados de \citet{Pugliese11}, \citet{Olivares11}, \citet{Bini08} y \citet{Das17} para Reissner-Nordström puro. Para ello se sigue el formalismo de \citet{Carter1968}, con la formulación lagrangiana como verificación cruzada. Se usan las herramientas estándar de la relatividad general \citep{Chandrasekhar1983,Misner:1973,Schutz2009} y las tablas de integrales de \citet{GradshteynRyzhik2007}.
+
+Los objetivos específicos son:
+\begin{itemize}
+\item Derivar, a partir de las ecuaciones de Einstein-Maxwell y del modelo de \citet{Kiselev03}, la función lapso $B(r)$ de la geometría diónica. Caracterizar sus horizontes, sus casos extremos y su diagrama de encaje (capítulo~2).
+\item Obtener, mediante la separación de Hamilton-Jacobi, las cuatro ecuaciones de movimiento desacopladas (radial, angular, azimutal y temporal) y el potencial efectivo de la partícula (capítulo~3).
+\item Construir el vector conservado de Poincaré $\vec{\mathcal J}$, interpretarlo como el momento angular total de la partícula y del campo, e identificar el cono invariante sobre el que se restringe el movimiento angular (capítulo~4).
+\item Resolver en forma cerrada la dinámica angular $\theta(\lambda)$, su período y la geometría del cono desarrollado (capítulo~5).
+\item Resolver la dinámica azimutal $\varphi(\lambda)$ con funciones elementales, y la temporal $t(r)$ con funciones de Lauricella, incluyendo su comportamiento al cruzar los horizontes (capítulo~6).
+\item Caracterizar el movimiento radial en todo su rango (capítulo~7):
+  \begin{itemize}
+  \item la caída radial ($K=0$), reducible a funciones de Weierstrass, con su ergosfera generalizada, sus fuerzas de marea y el equilibrio y las líneas de fuerza de una carga en reposo;
+  \item el caso general hiperelíptico, resuelto con $F_D^{(4)}$.
+  \end{itemize}
+\item Aplicar estos resultados a observables astrofísicos (capítulo~8):
+  \begin{itemize}
+  \item las órbitas casi circulares y la precesión del periastro, también en el caso diónico;
+  \item la deflexión de partículas ultrarrelativistas cargadas, con su órbita crítica y su radio de captura;
+  \item el retardo de Shapiro, exacto y en campo débil;
+  \item las órbitas circulares fuera del plano ecuatorial.
+  \end{itemize}
+\item Verificar la consistencia de la solución general en los límites $q\to0$, $\gamma\to0$, $Q\to0$ y en el caso fotónico $m\to0$, $q\to0$ (apéndice~A).
+\end{itemize}
+
+\section{Organización de la tesina}
+
+\begin{itemize}
+\item \textbf{Capítulo 2:} presenta la geometría de fondo del agujero negro diónico con quintaesencia.
+\item \textbf{Capítulo 3:} deriva las ecuaciones de movimiento separadas para la partícula de prueba masiva y cargada.
+\item \textbf{Capítulo 4:} introduce el vector conservado de Poincaré y el cono invariante.
+\item \textbf{Capítulos 5, 6 y 7:} resuelven, respectivamente, la dinámica angular, la azimutal-temporal y la radial.
+\item \textbf{Capítulo 8:} traduce estos resultados en observables astrofísicos y los contrasta con la literatura.
+\item \textbf{Apéndice A:} verifica los límites de consistencia de la solución general.
+\item \textbf{Apéndice B:} desarrolla la maquinaria de funciones de Lauricella usada a lo largo del trabajo.
+\item \textbf{Apéndice C:} justifica, a partir del monopolo de Dirac, la elección del potencial diónico del capítulo~2 y discute su condición de cuantización, incluida la de Schwinger-Zwanziger.
+\end{itemize}

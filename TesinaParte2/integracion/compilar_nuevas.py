@@ -18,7 +18,7 @@ CAP = {1:'Introducción',2:'Geometría de Fondo',4:'Vector conservado de Poincar
        8:'Observables y pruebas astrofísicas','A':'Límites de consistencia','B':'Funciones de Lauricella','C':'Potencial diónico y monopolo de Dirac'}
 # pieza -> (capitulo, contadores section/subsection, modo de numeracion)
 CFG = {1:(1,1,2),2:(1,1,3),3:(1,1,5),4:(2,2,5),5:(2,3,1),6:(4,2,0),7:(4,3,2),8:(5,3,0),9:(7,2,3),10:(7,2,3),11:(7,2,4),12:(7,3,3),13:(7,3,3),
-       14:(8,0,0),15:(8,2,1),16:(8,3,0),17:(8,4,0),18:(8,5,0),19:(8,6,0),20:(8,7,0),24:('A',5,1),25:('B',1,0),26:('C',2,1)}
+       14:(8,0,0),15:(8,2,1),16:(8,3,0),17:(8,4,0),18:(8,5,0),19:(8,6,0),20:(8,7,0),21:('A',5,1),22:('B',1,0),23:('C',2,1)}
 L = [r'''\documentclass[11pt,letterpaper]{report}
 \usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}
 \usepackage[spanish,es-nodecimaldot,es-noshorthands,es-tabla]{babel}
@@ -60,7 +60,7 @@ for m in meta:
         L.append(r'\modoR\renewcommand{\cabecera}{Capítulo \thechapter. %s}' % m['q'].split(' (')[0]); ant = None
     L.append(r'\phantomsection\label{pz:%d}' % n)
     L.append(r'\input{%s}' % f)
-L.append(r'\clearpage\renewcommand{\cabecera}{Bibliografía}\phantomsection\label{pz:27}\bibliographystyle{mnras}')
+L.append(r'\clearpage\renewcommand{\cabecera}{Bibliografía}\phantomsection\label{pz:24}\bibliographystyle{mnras}')
 of = ''.join(p.get_text() for p in __import__('pymupdf').open(PDF).pages(129, 132))
 base = (A/'../../Claude outputs/referencias_corregido.bib').resolve().read_text(encoding='utf-8')
 (B/'base.bib').write_text('\n'.join(l for l in base.split('\n') if not l.lstrip().startswith('%')), encoding='utf-8'); shutil.copy(A/'AGREGAR_a_07-references.bib', B/'nuevo.bib')

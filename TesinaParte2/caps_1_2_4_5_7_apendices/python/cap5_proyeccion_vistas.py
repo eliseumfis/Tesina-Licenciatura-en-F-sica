@@ -191,8 +191,6 @@ ax2.set_xlim(0, 32); ax2.set_ylim(-4, 30); ax2.set_aspect("equal")
 ax2.set_xlabel(r"$\rho=\sqrt{x^2+y^2}$"); ax2.set_ylabel(r"$z$")
 ax2.set_title(r"(b) Proyección $(\rho,z)$: toda la órbita cae sobre una recta")
 ax2.legend(frameon=False, loc="upper left")
-fig.text(0.5, -0.01, "Con rotación, esta recta se abre en una banda (ver cap. 10).", ha="center",
-         fontsize=11, style="italic")
 fig.tight_layout()
 for ext in ("pdf", "png"):
     fig.savefig(GRAFICOS / f"cap5_proyeccion_cono.{ext}", bbox_inches="tight")

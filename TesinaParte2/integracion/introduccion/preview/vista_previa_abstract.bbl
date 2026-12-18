@@ -1,0 +1,60 @@
+\begin{thebibliography}{7}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Bini} et~al.(2008){Bini}, {Geralico}, and {Ruffini}]{Bini08}
+D.~{Bini}, A.~{Geralico}, and R.~{Ruffini}.
+\newblock {Charged massive particle at rest in the field of a
+  Reissner-Nordstr{\"o}m black hole. II. Analysis of the field lines and the
+  electric Meissner effect}.
+\newblock \emph{\prd}, 77:\penalty0 064020, March 2008.
+\newblock \doi{10.1103/PhysRevD.77.064020}.
+
+\bibitem[{Das} et~al.(2017){Das}, {Sk}, and {Ghosh}]{Das17}
+P.~{Das}, R.~{Sk}, and S.~{Ghosh}.
+\newblock {Motion of charged particle in Reissner-Nordstr{\"o}m spacetime: a
+  Jacobi-metric approach}.
+\newblock \emph{Eur. Phys. J. C}, 77\penalty0 (11):\penalty0 735, 2017.
+\newblock \doi{10.1140/epjc/s10052-017-5295-6}.
+
+\bibitem[{Grumiller}(2010)]{Grumiller2010}
+Daniel {Grumiller}.
+\newblock {Model for gravity at large distances}.
+\newblock \emph{Phys. Rev. Lett.}, 105:\penalty0 211303, 2010.
+\newblock \doi{10.1103/PhysRevLett.105.211303}.
+\newblock Erratum: Phys. Rev. Lett. 106, 039901 (2011).
+
+\bibitem[{Kiselev}(2003)]{Kiselev03}
+V.~V. {Kiselev}.
+\newblock {Quintessence and black holes}.
+\newblock \emph{Class. Quantum Grav.}, 20:\penalty0 1187--1198, March 2003.
+\newblock \doi{10.1088/0264-9381/20/6/310}.
+
+\bibitem[{Olivares} et~al.(2011){Olivares}, {Saavedra}, {Villanueva}, and
+  {Leiva}]{Olivares11}
+M.~{Olivares}, J.~{Saavedra}, J.~R. {Villanueva}, and C.~{Leiva}.
+\newblock {Motion of charged particles on the Reissner-Nordstr{\"o}m (Anti)-de
+  Sitter black holes}.
+\newblock \emph{Mod. Phys. Lett. A}, 26\penalty0 (39):\penalty0 2923--2950,
+  2011.
+\newblock \doi{10.1142/S0217732311037261}.
+
+\bibitem[{Pugliese} et~al.(2011){Pugliese}, {Quevedo}, and
+  {Ruffini}]{Pugliese11}
+D.~{Pugliese}, H.~{Quevedo}, and R.~{Ruffini}.
+\newblock {Motion of charged test particles in Reissner-Nordstr{\"o}m
+  spacetime}.
+\newblock \emph{\prd}, 83:\penalty0 104052, 2011.
+\newblock \doi{10.1103/PhysRevD.83.104052}.
+
+\bibitem[{Villanueva} et~al.(2026){Villanueva}, {Olivares}, {Jélvez}, and
+  {Pincheira}]{Villanueva}
+J.~R. {Villanueva}, M.~{Olivares}, M.~{Jélvez}, and C.~{Pincheira}.
+\newblock {Photon paths in a magnetically charged black hole immersed in a
+  quintessence field}.
+\newblock En preparaci{\'o}n, 2026.
+
+\end{thebibliography}

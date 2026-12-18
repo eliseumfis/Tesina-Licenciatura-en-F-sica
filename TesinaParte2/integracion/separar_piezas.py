@@ -66,12 +66,9 @@ P = [
  (18,'cap8_fuera_ecuador','E','§8.6 nueva','Órbitas circulares fuera del ecuador',desde(FE,r'\section{Órbitas circulares')),
  (19,'cap8_anillos','O','§8.7 nueva','Rayos directos, de lente y de anillo',desde(FO,r'\section{Rayos directos',r'% ####')),
  (20,'cap8_sombra','O','§8.8 nueva','Sombra con acreción',desde(FO,r'\section{Sombra con acreción')),
- (21,'cap9_qpos','E','Cap. 9 nuevo','QPOs de microcuásares',desde(rd('cap09_qpos/latex/cap9_qpos.tex'),r'\chapter{')),
- (22,'cap10_rotacion','O','Cap. 10 nuevo','Rotación',desde(rd('cap10_rotacion/latex/cap10_rotacion.tex'),r'\chapter{')),
- (23,'conclusiones','P','Cap. 11','Conclusiones (falta escribir)',CONC),
- (24,'apA_orbita_critica','E','§A.5.1','Vínculo con la cuártica crítica',bloque(REFS,'A')),
- (25,'apB_usos_lauricella','E','§B.1','Usos previos de Lauricella',bloque(REFS,'B')),
- (26,'apC_schwinger','E','§C.2.1','Cuerda simétrica de Schwinger',bloque(REFS,'C')),
+ (21,'apA_orbita_critica','E','§A.5.1','Vínculo con la cuártica crítica',bloque(REFS,'A')),
+ (22,'apB_usos_lauricella','E','§B.1','Usos previos de Lauricella',bloque(REFS,'B')),
+ (23,'apC_schwinger','E','§C.2.1','Cuerda simétrica de Schwinger',bloque(REFS,'C')),
 ]
 for f in (A/'para_pegar').glob('*.tex'): f.unlink()
 meta = []
@@ -87,5 +84,12 @@ for g in glob.glob(str(A/'graficos'/'*.pdf')): pathlib.Path(g).unlink()
 for g in figs:
     src = [x for x in T.glob('*/graficos/'+g) if 'integracion' not in str(x)]; assert len(src) == 1, (g, src)
     shutil.copy(src[0], A/'graficos'/g)
-shutil.copy(T/'bib/AGREGAR_a_07-references.bib', A/'AGREGAR_a_07-references.bib')
+# solo las entradas citadas en las piezas (los caps. 9 y 10 quedaron fuera de la tesina)
+citas = set(k.strip() for g in re.findall(r'\\cite[a-z]*\{([^}]*)\}', txt) for k in g.split(','))
+ent = re.split(r'\n(?=% usada en)', (T/'bib/AGREGAR_a_07-references.bib').read_text(encoding='utf-8'))
+cab, ent = ent[0], ent[1:]
+key = lambda e: re.search(r'@\w+\{([^,]+),', e)[1].strip()
+usa = [e for e in ent if key(e) in citas]
+(A/'AGREGAR_a_07-references.bib').write_text(cab.rstrip() + '\n\n' + '\n'.join(e.rstrip() + '\n' for e in usa), encoding='utf-8', newline='\n')
+print(len(usa), 'entradas .bib de', len(ent))
 print(len(meta), 'piezas;', len(figs), 'figuras')
